@@ -7,7 +7,9 @@ import {
   CheckCircle,
   EnvelopeSimple,
   Lifebuoy,
+  MapPin,
   Phone,
+  UserCircle,
   Wrench,
 } from "@phosphor-icons/react";
 import { BDPhoneInput } from "@/components/auth/bd-phone-input";
@@ -31,12 +33,13 @@ import {
   TabsTrigger,
   useToast,
 } from "@/components/ui";
+import { NEARFIX_SUPPORT_CONTACT } from "@/data/support-contact";
 import { formatBDPhoneDisplay, isValidBDPhone } from "@/lib/phone";
 
 type ProviderLoginMethod = "phone" | "email";
 
 export function ProviderLoginForm() {
-  const { pick } = useLanguage();
+  const { locale, pick } = useLanguage();
   const { toast } = useToast();
   const [method, setMethod] = React.useState<ProviderLoginMethod>("phone");
   const [phone, setPhone] = React.useState("");
@@ -333,24 +336,47 @@ export function ProviderLoginForm() {
                 "নিবন্ধিত মোবাইল নম্বর পরিবর্তন, আবেদন যাচাই বা কাজের সময়সূচি নিয়ে সহায়তার জন্য যোগাযোগ করুন।",
               )}
             </p>
-            <div className="space-y-2 rounded-[var(--radius-md)] border border-border-subtle bg-subtle/70 p-3.5 text-xs">
+            <div className="space-y-2.5 rounded-[var(--radius-md)] border border-border-subtle bg-subtle/70 p-3.5 text-xs">
               <div className="flex items-center gap-2 text-fg-primary">
-                <Phone size={14} aria-hidden={true} />
-                <span className="font-mono">+880 9600-000000 (Sample)</span>
+                <UserCircle size={14} className="shrink-0 text-brand-ink" aria-hidden={true} />
+                <span className="font-medium">
+                  {locale === "bn"
+                    ? NEARFIX_SUPPORT_CONTACT.contactPersonBn
+                    : NEARFIX_SUPPORT_CONTACT.contactPerson}
+                </span>
               </div>
               <div className="flex items-center gap-2 text-fg-primary">
-                <EnvelopeSimple size={14} aria-hidden={true} />
-                <span>providers@nearfix.local</span>
+                <Phone size={14} className="shrink-0 text-brand-ink" aria-hidden={true} />
+                <a
+                  href={NEARFIX_SUPPORT_CONTACT.phoneHref}
+                  className="font-mono font-medium hover:text-brand-ink hover:underline"
+                >
+                  {NEARFIX_SUPPORT_CONTACT.phone}
+                </a>
               </div>
-              <p className="text-fg-muted">
-                {pick(
-                  "Sat – Thu · 8:00 AM – 9:00 PM (Sylhet Coordination Desk)",
-                  "শনি – বৃহস্পতি · সকাল ৮টা – রাত ৯টা (সিলেট ডেস্ক)",
-                )}
-              </p>
+              <div className="flex items-center gap-2 text-fg-primary">
+                <EnvelopeSimple size={14} className="shrink-0 text-brand-ink" aria-hidden={true} />
+                <a
+                  href={NEARFIX_SUPPORT_CONTACT.emailHref}
+                  className="break-all font-medium hover:text-brand-ink hover:underline"
+                >
+                  {NEARFIX_SUPPORT_CONTACT.email}
+                </a>
+              </div>
+              <div className="flex items-center gap-2 text-fg-muted">
+                <MapPin size={14} className="shrink-0 text-brand-ink" aria-hidden={true} />
+                <span>
+                  {locale === "bn"
+                    ? NEARFIX_SUPPORT_CONTACT.locationBn
+                    : NEARFIX_SUPPORT_CONTACT.location}
+                </span>
+              </div>
             </div>
           </DialogBody>
           <DialogFooter>
+            <LinkButton href="/support#provider-assistance" variant="ghost" size="sm">
+              {pick("Provider help", "প্রোভাইডার সহায়তা")}
+            </LinkButton>
             <LinkButton href="/technician/apply" variant="outline" size="sm">
               {pick("New Provider Application", "নতুন প্রোভাইডার আবেদন")}
             </LinkButton>

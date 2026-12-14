@@ -1,19 +1,23 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   CalendarBlank,
   CheckCircle,
   CreditCard,
+  EnvelopeSimple,
   Info,
   MapPin,
+  Phone,
   Printer,
   Wrench,
 } from "@phosphor-icons/react";
 import { Badge, Button, LinkButton } from "@/components/ui";
 import { CANCELLATION_POLICY_POINTS } from "@/data/mock-booking";
+import { NEARFIX_SUPPORT_CONTACT } from "@/data/support-contact";
 import { formatBDTRange } from "@/lib/format";
 import type { ConfirmedDemoBooking } from "@/types/booking";
 import { CONFIRMED_BOOKING_STORAGE_KEY } from "./booking-flow-client";
@@ -196,7 +200,10 @@ export function BookingConfirmationClient() {
 
                 <div className="sm:text-right">
                   <span className="block text-xs text-fg-muted">
-                    Sample estimate (BDT)
+                    {booking.estimatedMinBDT <= 0 &&
+                    booking.estimatedMaxBDT <= 0
+                      ? "Pricing mode"
+                      : "Demo estimate (BDT)"}
                   </span>
                   <span className="font-mono text-lg font-semibold tabular-nums text-fg-primary">
                     {formatBDTRange(
@@ -248,6 +255,34 @@ export function BookingConfirmationClient() {
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
+
+                <div className="mt-4 border-t border-border-subtle pt-3.5 text-xs text-fg-secondary">
+                  <p className="font-medium text-fg-primary">
+                    Booking assistance ({NEARFIX_SUPPORT_CONTACT.contactPerson})
+                  </p>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <a
+                      href={NEARFIX_SUPPORT_CONTACT.phoneHref}
+                      className="inline-flex items-center gap-1 font-mono font-medium text-fg-primary hover:text-brand-ink hover:underline"
+                    >
+                      <Phone size={12} aria-hidden={true} />
+                      {NEARFIX_SUPPORT_CONTACT.phone}
+                    </a>
+                    <a
+                      href={NEARFIX_SUPPORT_CONTACT.emailHref}
+                      className="inline-flex items-center gap-1 font-medium text-fg-primary hover:text-brand-ink hover:underline"
+                    >
+                      <EnvelopeSimple size={12} aria-hidden={true} />
+                      {NEARFIX_SUPPORT_CONTACT.email}
+                    </a>
+                    <Link
+                      href="/support#booking-assistance"
+                      className="font-medium text-brand-ink hover:underline"
+                    >
+                      Help Center
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

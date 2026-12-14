@@ -4,23 +4,13 @@ import * as React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  Bell,
-  CalendarCheck,
   Info,
-  Percent,
+  Lifebuoy,
+  ShieldCheck,
   UserCheck,
   WarningOctagon,
-  Wrench,
 } from "@phosphor-icons/react";
-import {
-  Badge,
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  LinkButton,
-} from "@/components/ui";
+import { Badge, LinkButton } from "@/components/ui";
 import { useAdminPortal } from "@/components/admin/admin-portal-context";
 import {
   CategoryDemandChart,
@@ -31,9 +21,15 @@ import { formatBDT } from "@/lib/format";
 export default function AdminDashboardPage() {
   const {
     bookings,
+    customers,
     technicians,
+    verifications,
+    services,
+    areas,
     payments,
     commissionRules,
+    complaints,
+    disputes,
     auditLogs,
     unassignedCount,
     pendingVerificationCount,
@@ -58,11 +54,51 @@ export default function AdminDashboardPage() {
     [technicians],
   );
 
+  const activeAreasCount = React.useMemo(
+    () => areas.filter((a) => a.status === "active").length,
+    [areas],
+  );
+
+  const activeServicesCount = React.useMemo(
+    () => services.filter((s) => s.active).length,
+    [services],
+  );
+
   const unassignedBookings = React.useMemo(
     () =>
       bookings.filter((b) => b.status === "requested" && !b.assignedTechnicianId),
     [bookings],
   );
+
+  const pendingVerifications = React.useMemo(
+    () =>
+      verifications.filter(
+        (v) => v.status === "pending" || v.status === "clarification-requested",
+      ),
+    [verifications],
+  );
+
+  const openSupportItems = React.useMemo(() => {
+    const compItems = complaints
+      .filter((c) => c.status !== "resolved")
+      .map((c) => ({
+        id: c.id,
+        kind: "Complaint" as const,
+        subject: c.subject,
+        meta: `${c.customerName} · ${c.areaName}`,
+        href: "/admin/complaints",
+      }));
+    const dispItems = disputes
+      .filter((d) => d.status !== "resolved")
+      .map((d) => ({
+        id: d.id,
+        kind: "Support" as const,
+        subject: d.subject,
+        meta: `${d.reporterName} (${d.reporterType})`,
+        href: "/admin/support",
+      }));
+    return [...compItems, ...dispItems].slice(0, 4);
+  }, [complaints, disputes]);
 
   const avgCommissionPct = React.useMemo(() => {
     const active = commissionRules.filter((r) => r.active);
@@ -74,18 +110,19 @@ export default function AdminDashboardPage() {
   }, [commissionRules]);
 
   return (
-    <div className="space-y-6">
-      <header className="flex flex-col justify-between gap-4 border-b border-border-subtle pb-5 sm:flex-row sm:items-end">
+    <div className="space-y-8">
+      {/* Operations Header */}
+      <header className="flex flex-col justify-between gap-4 border-b border-border-subtle pb-6 sm:flex-row sm:items-end">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-display text-3xl font-medium text-fg-primary">
-              Operations overview
-            </h1>
-            <Badge variant="neutral">Demonstration Analytics</Badge>
-          </div>
-          <p className="mt-1 text-sm text-fg-secondary">
-            Sylhet service dispatch, verification queues, complaints,
-            commissions, and sample BDT billing activity.
+          <p className="text-xs font-semibold uppercase tracking-[0.09em] text-role-admin-fg">
+            Sylhet Operations Console · Demo Analytics
+          </p>
+          <h1 className="mt-1 font-display text-3xl font-medium leading-tight text-fg-primary sm:text-4xl">
+            Platform operations overview
+          </h1>
+          <p className="mt-1.5 text-sm text-fg-secondary">
+            Live queue view of bookings, technician dispatch, provider
+            verification, service catalog, and customer support.
           </p>
         </div>
 
@@ -95,7 +132,7 @@ export default function AdminDashboardPage() {
             size="sm"
             leftIcon={<UserCheck size={15} aria-hidden={true} />}
           >
-            Dispatch queue ({unassignedCount})
+            Assign technicians ({unassignedCount})
           </LinkButton>
           <LinkButton href="/admin/bookings" variant="outline" size="sm">
             All bookings
@@ -103,167 +140,363 @@ export default function AdminDashboardPage() {
         </div>
       </header>
 
-      {/* Clear Demo Analytics Notice */}
-      <div className="flex items-start gap-2.5 rounded-[var(--radius-md)] border border-border-subtle bg-subtle/70 px-4 py-3 text-xs text-fg-secondary">
+      {/* Honest Demo Dataset Banner (Quiet Left Accent Strip) */}
+      <div className="flex items-start gap-2.5 border-l-2 border-brand bg-subtle/80 py-3 pr-4 pl-4 text-xs leading-relaxed text-fg-secondary">
         <Info
-          size={16}
-          className="mt-0.5 shrink-0 text-brand"
+          size={15}
+          className="mt-0.5 shrink-0 text-brand-ink"
           aria-hidden={true}
         />
-        <span>
-          <strong className="font-medium text-fg-primary">
-            Fictional demonstration dataset:
+        <p>
+          <strong className="font-semibold text-fg-primary">
+            Demonstration operational metrics:
           </strong>{" "}
-          Metrics, charts, Sylhet queues, and commission previews reflect local
-          frontend mock state only. Actions update session state and record to
-          the Audit Log without modifying any production database.
-        </span>
+          Counts, charts, Sylhet dispatch queues, and BDT billing summaries
+          reflect local session fixtures only. Changes update local state and
+          log to the Audit Log without affecting any production database.
+        </p>
       </div>
 
-      {/* 4 High-Signal Operational KPIs */}
+      {/* 5-Column Open Hairline Operational Summary Bar */}
       <section
         aria-label="Key operational indicators"
-        className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        className="grid grid-cols-2 divide-y divide-border-subtle rounded-[var(--radius-lg)] bg-surface md:grid-cols-3 xl:grid-cols-5 xl:divide-x xl:divide-y-0"
       >
         {[
           {
-            label: "Unassigned bookings",
-            value: String(unassignedCount),
-            sub: `${bookings.length} total demo records`,
-            href: "/admin/dispatch",
-            Icon: CalendarCheck,
+            label: "Booking overview",
+            value: String(bookings.length),
+            sub: `${unassignedCount} awaiting assignment`,
+            href: "/admin/bookings",
           },
           {
-            label: "Verified on-duty providers",
-            value: `${onDutyVerifiedCount} / ${technicians.length}`,
-            sub: `${pendingVerificationCount} pending verification`,
+            label: "Customers & providers",
+            value: `${customers.length} / ${technicians.length}`,
+            sub: `${onDutyVerifiedCount} verified on duty`,
             href: "/admin/technicians",
-            Icon: Wrench,
           },
           {
-            label: "Open complaints & tickets",
+            label: "Pending verification",
+            value: String(pendingVerificationCount),
+            sub: "NID & trade doc queue",
+            href: "/admin/verification",
+          },
+          {
+            label: "Support & complaints",
             value: String(openComplaintCount + openDisputeCount),
             sub: `${openComplaintCount} complaints · ${openDisputeCount} tickets`,
-            href: "/admin/complaints",
-            Icon: WarningOctagon,
+            href: "/admin/support",
           },
           {
-            label: "Settled demo volume",
+            label: "Demo settled volume",
             value: formatBDT(settledDemoVolume),
-            sub: `~${avgCommissionPct}% avg demo commission`,
-            href: "/admin/commissions",
-            Icon: Percent,
+            sub: `~${avgCommissionPct}% demo commission`,
+            href: "/admin/payments",
           },
-        ].map(({ label, value, sub, href, Icon }) => (
-          <Link key={label} href={href} className="block">
-            <Card variant="interactive" className="h-full p-5">
-              <div className="flex items-center justify-between text-xs text-fg-muted">
-                <span>{label}</span>
-                <Icon size={16} className="text-brand" aria-hidden={true} />
-              </div>
-              <p className="mt-2 font-display text-2xl font-medium tabular-nums text-fg-primary">
-                {value}
-              </p>
-              <p className="mt-0.5 text-xs text-fg-muted">{sub}</p>
-            </Card>
+        ].map(({ label, value, sub, href }) => (
+          <Link
+            key={label}
+            href={href}
+            className="block p-5 transition-colors duration-150 hover:bg-subtle/50"
+          >
+            <span className="text-xs font-medium text-fg-secondary">
+              {label}
+            </span>
+            <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-fg-primary">
+              {value}
+            </p>
+            <p className="mt-0.5 text-[11px] text-fg-muted">{sub}</p>
           </Link>
         ))}
       </section>
 
-      {/* Two Purposeful, Accessible Charts */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <Card className="lg:col-span-7">
-          <CardHeader className="border-b border-border-subtle pb-3.5">
-            <CardTitle>Weekly booking throughput</CardTitle>
-            <CardDescription>
-              Completed vs. scheduled Sylhet visits across the past 7 days
-              (demo).
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="pt-5">
+      {/* Purposeful Operational Analytics (Clean Surface Panels) */}
+      <section
+        aria-label="Operational charts"
+        className="grid grid-cols-1 gap-6 lg:grid-cols-12"
+      >
+        <div className="rounded-[var(--radius-lg)] bg-surface p-6 lg:col-span-7">
+          <div className="border-b border-border-subtle pb-4">
+            <h2 className="font-display text-xl font-medium text-fg-primary">
+              Weekly booking throughput
+            </h2>
+            <p className="mt-0.5 text-xs text-fg-secondary">
+              Completed vs. scheduled Sylhet visits over the past 7 days (demo).
+            </p>
+          </div>
+          <div className="pt-5">
             <WeeklyBookingsChart />
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
-        <Card className="lg:col-span-5">
-          <CardHeader className="border-b border-border-subtle pb-3.5">
-            <CardTitle>Trade demand mix</CardTitle>
-            <CardDescription>
-              Share of sample Sylhet requests across Nearfix service categories.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="pt-5">
+        <div className="rounded-[var(--radius-lg)] bg-surface p-6 lg:col-span-5">
+          <div className="border-b border-border-subtle pb-4">
+            <h2 className="font-display text-xl font-medium text-fg-primary">
+              Trade demand mix
+            </h2>
+            <p className="mt-0.5 text-xs text-fg-secondary">
+              Distribution of sample Sylhet requests across service categories.
+            </p>
+          </div>
+          <div className="pt-5">
             <CategoryDemandChart />
-          </CardContent>
-        </Card>
-      </div>
+          </div>
+        </div>
+      </section>
 
-      {/* Quick Operational Queues & Audit Feed */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <Card className="lg:col-span-6">
-          <CardHeader className="flex-row items-center justify-between border-b border-border-subtle pb-3.5">
+      {/* Primary Actionable Queues: Technician Assignments + Verification & Support */}
+      <div className="grid grid-cols-1 gap-8 border-t border-border-subtle pt-8 lg:grid-cols-12">
+        {/* Technician Assignments Queue */}
+        <section className="space-y-3.5 lg:col-span-6">
+          <div className="flex items-baseline justify-between gap-2">
             <div>
-              <CardTitle>Awaiting provider assignment</CardTitle>
-              <CardDescription>
-                New requests requiring Sylhet provider matching.
-              </CardDescription>
+              <h2 className="font-display text-xl font-medium text-fg-primary">
+                Technician assignments ({unassignedBookings.length})
+              </h2>
+              <p className="text-xs text-fg-secondary">
+                New Sylhet booking requests waiting for specialist matching.
+              </p>
             </div>
             <Link
               href="/admin/dispatch"
-              className="inline-flex items-center gap-1 text-xs font-medium text-brand-ink hover:underline"
+              className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-brand-ink hover:underline"
             >
-              <span>Assign</span>
+              <span>Open dispatch</span>
               <ArrowRight size={13} aria-hidden={true} />
             </Link>
-          </CardHeader>
-          <CardContent className="divide-y divide-border-subtle pt-1">
+          </div>
+
+          <div className="divide-y divide-border-subtle rounded-[var(--radius-lg)] bg-surface">
             {unassignedBookings.length === 0 ? (
-              <p className="py-6 text-center text-xs text-fg-muted">
+              <p className="px-5 py-8 text-center text-xs text-fg-muted">
                 All requested bookings currently have an assigned provider.
               </p>
             ) : (
               unassignedBookings.slice(0, 4).map((b) => (
                 <div
                   key={b.reference}
-                  className="flex items-center justify-between gap-3 py-3 text-xs"
+                  className="flex items-center justify-between gap-3 px-5 py-4 text-xs"
                 >
                   <div className="min-w-0">
                     <p className="font-semibold text-fg-primary">
                       {b.serviceTitle}
                     </p>
-                    <p className="text-fg-muted">
+                    <p className="mt-0.5 text-fg-muted">
                       <span className="font-mono">{b.reference}</span> ·{" "}
                       {b.areaName}, Sylhet · {b.scheduledDate} ({b.timeWindow})
                     </p>
                   </div>
-                  <LinkButton href="/admin/dispatch" variant="outline" size="sm">
-                    Dispatch
-                  </LinkButton>
+                  <div className="flex shrink-0 items-center gap-3">
+                    <span className="hidden font-mono font-semibold text-fg-primary sm:inline">
+                      {formatBDT(b.estimatedBDT)}
+                    </span>
+                    <LinkButton
+                      href="/admin/dispatch"
+                      variant="outline"
+                      size="sm"
+                    >
+                      Assign
+                    </LinkButton>
+                  </div>
                 </div>
               ))
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </section>
 
-        <Card className="lg:col-span-6">
-          <CardHeader className="flex-row items-center justify-between border-b border-border-subtle pb-3.5">
-            <div>
-              <CardTitle>Recent administrative audit log</CardTitle>
-              <CardDescription>
-                Every demo action updates this local operational trace.
-              </CardDescription>
+        {/* Pending Verification + Support Requests */}
+        <section className="space-y-6 lg:col-span-6">
+          {/* Pending Provider Verifications */}
+          <div className="space-y-3">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-[0.07em] text-fg-primary">
+                <ShieldCheck
+                  size={15}
+                  className="text-brand-ink"
+                  aria-hidden={true}
+                />
+                Pending verification ({pendingVerifications.length})
+              </h2>
+              <Link
+                href="/admin/verification"
+                className="text-xs font-semibold text-brand-ink hover:underline"
+              >
+                Review queue
+              </Link>
             </div>
+
+            <div className="divide-y divide-border-subtle rounded-[var(--radius-lg)] bg-surface">
+              {pendingVerifications.length === 0 ? (
+                <p className="px-5 py-4 text-xs text-fg-muted">
+                  No provider applications pending review.
+                </p>
+              ) : (
+                pendingVerifications.slice(0, 3).map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex items-center justify-between gap-3 px-5 py-3.5 text-xs"
+                  >
+                    <div className="min-w-0">
+                      <p className="font-semibold text-fg-primary">
+                        {item.applicantName}{" "}
+                        <span className="font-normal text-fg-muted">
+                          · {item.tradeLabel}
+                        </span>
+                      </p>
+                      <p className="mt-0.5 text-fg-secondary">
+                        {item.experienceYears} yrs exp ·{" "}
+                        {item.preferredZones.slice(0, 2).join(", ")}
+                      </p>
+                    </div>
+                    <Badge
+                      variant={
+                        item.status === "clarification-requested"
+                          ? "warning"
+                          : "brand"
+                      }
+                    >
+                      {item.status === "clarification-requested"
+                        ? "Clarification"
+                        : "Pending"}
+                    </Badge>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+
+          {/* Open Support & Complaints */}
+          <div className="space-y-3">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-[0.07em] text-fg-primary">
+                <Lifebuoy
+                  size={15}
+                  className="text-warning-fg"
+                  aria-hidden={true}
+                />
+                Support &amp; complaints ({openComplaintCount + openDisputeCount})
+              </h2>
+              <Link
+                href="/admin/complaints"
+                className="text-xs font-semibold text-brand-ink hover:underline"
+              >
+                Manage cases
+              </Link>
+            </div>
+
+            <div className="divide-y divide-border-subtle rounded-[var(--radius-lg)] bg-surface">
+              {openSupportItems.length === 0 ? (
+                <p className="px-5 py-4 text-xs text-fg-muted">
+                  No open complaints or support tickets.
+                </p>
+              ) : (
+                openSupportItems.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="flex items-center justify-between gap-3 px-5 py-3.5 text-xs transition-colors hover:bg-subtle/50"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold text-fg-primary">
+                        {item.subject}
+                      </p>
+                      <p className="mt-0.5 text-fg-muted">{item.meta}</p>
+                    </div>
+                    <Badge
+                      variant={item.kind === "Complaint" ? "warning" : "neutral"}
+                    >
+                      {item.kind}
+                    </Badge>
+                  </Link>
+                ))
+              )}
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* Service Operations Snapshot + Audit Trace */}
+      <div className="grid grid-cols-1 gap-8 border-t border-border-subtle pt-8 lg:grid-cols-12">
+        {/* Service Operations Summary */}
+        <section className="space-y-3 lg:col-span-5">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.07em] text-fg-primary">
+              Service operations
+            </h2>
+            <Link
+              href="/admin/services"
+              className="text-xs font-semibold text-brand-ink hover:underline"
+            >
+              Manage catalog
+            </Link>
+          </div>
+
+          <dl className="divide-y divide-border-subtle rounded-[var(--radius-lg)] bg-surface px-5 py-1 text-xs">
+            <div className="flex items-center justify-between py-3.5">
+              <dt className="text-fg-secondary">Active catalog services</dt>
+              <dd className="font-mono font-semibold text-fg-primary">
+                {activeServicesCount} / {services.length}
+              </dd>
+            </div>
+            <div className="flex items-center justify-between py-3.5">
+              <dt className="text-fg-secondary">Active Sylhet sample areas</dt>
+              <dd className="font-mono font-semibold text-fg-primary">
+                {activeAreasCount} / {areas.length}
+              </dd>
+            </div>
+            <div className="flex items-center justify-between py-3.5">
+              <dt className="text-fg-secondary">Avg. demo commission split</dt>
+              <dd className="font-mono font-semibold text-fg-primary">
+                {avgCommissionPct}%
+              </dd>
+            </div>
+            <div className="flex items-center justify-between py-3.5">
+              <dt className="text-fg-secondary">Unread ops notifications</dt>
+              <dd className="font-mono font-semibold text-fg-primary">
+                {unreadAdminNotificationCount}
+              </dd>
+            </div>
+          </dl>
+
+          <div className="flex flex-wrap gap-2 pt-1">
+            <LinkButton href="/admin/services" variant="outline" size="sm">
+              Services &amp; Pricing
+            </LinkButton>
+            <LinkButton href="/admin/areas" variant="outline" size="sm">
+              Sylhet Areas
+            </LinkButton>
+            <LinkButton href="/admin/commissions" variant="ghost" size="sm">
+              Commissions
+            </LinkButton>
+            <LinkButton href="/admin/notifications" variant="ghost" size="sm">
+              Alerts ({unreadAdminNotificationCount})
+            </LinkButton>
+          </div>
+        </section>
+
+        {/* Recent Audit Log */}
+        <section className="space-y-3 lg:col-span-7">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-[0.07em] text-fg-primary">
+              <WarningOctagon
+                size={15}
+                className="text-brand-ink"
+                aria-hidden={true}
+              />
+              Recent audit log
+            </h2>
             <Link
               href="/admin/audit-log"
-              className="inline-flex items-center gap-1 text-xs font-medium text-brand-ink hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-brand-ink hover:underline"
             >
               <span>Full log</span>
               <ArrowRight size={13} aria-hidden={true} />
             </Link>
-          </CardHeader>
-          <CardContent className="divide-y divide-border-subtle pt-1">
+          </div>
+
+          <div className="divide-y divide-border-subtle rounded-[var(--radius-lg)] bg-surface">
             {auditLogs.slice(0, 4).map((entry) => (
-              <div key={entry.id} className="py-3 text-xs">
+              <div key={entry.id} className="px-5 py-3.5 text-xs">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-semibold text-fg-primary">
                     {entry.action} ·{" "}
@@ -271,71 +504,15 @@ export default function AdminDashboardPage() {
                       {entry.target}
                     </span>
                   </span>
-                  <span className="text-fg-muted">{entry.timestamp}</span>
+                  <span className="shrink-0 text-fg-muted">
+                    {entry.timestamp}
+                  </span>
                 </div>
                 <p className="mt-0.5 text-fg-secondary">{entry.summary}</p>
               </div>
             ))}
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Quick Module Shortcuts (Governance, Notifications & Commissions) */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Card variant="subtle" className="flex items-center justify-between gap-3 p-4">
-          <div className="flex items-center gap-3">
-            <Percent size={18} className="shrink-0 text-brand" aria-hidden={true} />
-            <div>
-              <p className="text-xs font-semibold text-fg-primary">
-                Commission Rules
-              </p>
-              <p className="text-[11px] text-fg-muted">
-                8 category splits &amp; BDT calculator
-              </p>
-            </div>
           </div>
-          <LinkButton href="/admin/commissions" variant="outline" size="sm">
-            Open
-          </LinkButton>
-        </Card>
-
-        <Card variant="subtle" className="flex items-center justify-between gap-3 p-4">
-          <div className="flex items-center gap-3">
-            <WarningOctagon
-              size={18}
-              className="shrink-0 text-warning-fg"
-              aria-hidden={true}
-            />
-            <div>
-              <p className="text-xs font-semibold text-fg-primary">
-                Customer Complaints ({openComplaintCount})
-              </p>
-              <p className="text-[11px] text-fg-muted">
-                Escalated service &amp; billing cases
-              </p>
-            </div>
-          </div>
-          <LinkButton href="/admin/complaints" variant="outline" size="sm">
-            Review
-          </LinkButton>
-        </Card>
-
-        <Card variant="subtle" className="flex items-center justify-between gap-3 p-4">
-          <div className="flex items-center gap-3">
-            <Bell size={18} className="shrink-0 text-brand" aria-hidden={true} />
-            <div>
-              <p className="text-xs font-semibold text-fg-primary">
-                Notifications ({unreadAdminNotificationCount} unread)
-              </p>
-              <p className="text-[11px] text-fg-muted">
-                Ops alerts &amp; demo broadcasts
-              </p>
-            </div>
-          </div>
-          <LinkButton href="/admin/notifications" variant="outline" size="sm">
-            Inbox
-          </LinkButton>
-        </Card>
+        </section>
       </div>
     </div>
   );

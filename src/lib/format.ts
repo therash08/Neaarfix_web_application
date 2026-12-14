@@ -10,6 +10,8 @@ export function formatBDT(amount: number): string {
 }
 
 export function formatBDTRange(min: number, max: number): string {
+  if (min <= 0 && max <= 0) return "Request a quote";
+  if (min === max) return formatBDT(min);
   return `${formatBDT(min)}–${formatBDT(max)}`;
 }
 

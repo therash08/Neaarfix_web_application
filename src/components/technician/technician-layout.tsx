@@ -368,7 +368,7 @@ export function TechnicianLayout({ children }: { children: React.ReactNode }) {
       {/* Desktop Sidebar */}
       <aside
         className={cn(
-          "hidden shrink-0 flex-col border-r border-border-subtle bg-subtle/60 transition-[width] duration-150 lg:flex",
+          "hidden shrink-0 flex-col border-r border-border-subtle bg-subtle transition-[width] duration-150 lg:flex",
           collapsed ? "w-[74px]" : "w-64",
         )}
       >
@@ -396,11 +396,11 @@ export function TechnicianLayout({ children }: { children: React.ReactNode }) {
 
         {!collapsed ? (
           <div className="border-t border-border-subtle p-4 text-xs">
-            <div className="mb-1.5 inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-role-provider-border bg-role-provider-bg px-2 py-0.5 text-[11px] font-semibold text-role-provider-fg">
+            <p className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.07em] text-role-provider-fg">
               <Wrench size={11} aria-hidden={true} />
               <span>{pick("Sylhet Provider", "সিলেট প্রোভাইডার")}</span>
-            </div>
-            <p className="font-semibold text-fg-primary">{profile.name}</p>
+            </p>
+            <p className="mt-1 font-semibold text-fg-primary">{profile.name}</p>
             <p className="font-mono text-[11px] text-fg-muted">
               {profile.badgeCode} ·{" "}
               {pick(profile.dispatchHub, profile.dispatchHubBn)}

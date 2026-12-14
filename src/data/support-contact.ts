@@ -1,6 +1,7 @@
 /**
  * Centralized Nearfix Sylhet Support & Contact Configuration.
- * Single source of truth used across navigation, footer, support, and contact sections.
+ * Single source of truth used across footer, contact page, help center,
+ * customer support, provider support, booking assistance, and auth assistance.
  */
 
 export const NEARFIX_SUPPORT_CONTACT = {
@@ -14,9 +15,60 @@ export const NEARFIX_SUPPORT_CONTACT = {
   emailHref: "mailto:therash792@gmail.com",
   location: "Sylhet, Bangladesh",
   locationBn: "সিলেট, বাংলাদেশ",
-  hoursEn: "Sat – Thu, 8:00 AM – 9:00 PM",
-  hoursBn: "শনি – বৃহঃ, সকাল ৮:০০ – রাত ৯:০০",
 } as const;
+
+export function getFormattedSupportContactText(locale: "en" | "bn" = "en"): string {
+  if (locale === "bn") {
+    return [
+      "Nearfix সাপোর্ট ও যোগাযোগ",
+      `যোগাযোগের ব্যক্তি: ${NEARFIX_SUPPORT_CONTACT.contactPersonBn} (${NEARFIX_SUPPORT_CONTACT.contactPerson})`,
+      `ফোন: ${NEARFIX_SUPPORT_CONTACT.phone} (${NEARFIX_SUPPORT_CONTACT.phoneIntl})`,
+      `ইমেইল: ${NEARFIX_SUPPORT_CONTACT.email}`,
+      `অবস্থান: ${NEARFIX_SUPPORT_CONTACT.locationBn}`,
+    ].join("\n");
+  }
+
+  return [
+    "Nearfix Support & Contact",
+    `Contact Person: ${NEARFIX_SUPPORT_CONTACT.contactPerson}`,
+    `Phone: ${NEARFIX_SUPPORT_CONTACT.phone} (${NEARFIX_SUPPORT_CONTACT.phoneIntl})`,
+    `Email: ${NEARFIX_SUPPORT_CONTACT.email}`,
+    `Location: ${NEARFIX_SUPPORT_CONTACT.location}`,
+  ].join("\n");
+}
+
+export interface SupportDraftPayload {
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  bookingRef?: string;
+  message: string;
+}
+
+export function buildSupportMailtoHref(draft: SupportDraftPayload): string {
+  const subjectPrefix = draft.bookingRef?.trim()
+    ? `[Nearfix · ${draft.bookingRef.trim()}] `
+    : "[Nearfix Support] ";
+  const fullSubject = `${subjectPrefix}${draft.subject.trim()}`;
+  const bodyLines = [
+    `Name: ${draft.fullName.trim()}`,
+    `Mobile: ${draft.mobile.trim()}`,
+    `Email: ${draft.email.trim()}`,
+    ...(draft.bookingRef?.trim()
+      ? [`Booking Reference: ${draft.bookingRef.trim()}`]
+      : []),
+    "",
+    draft.message.trim(),
+  ];
+
+  const params = new URLSearchParams({
+    subject: fullSubject,
+    body: bodyLines.join("\n"),
+  });
+
+  return `${NEARFIX_SUPPORT_CONTACT.emailHref}?${params.toString().replace(/\+/g, "%20")}`;
+}
 
 /**
  * Designated local demonstration customer profile (strictly scoped to local demo state).

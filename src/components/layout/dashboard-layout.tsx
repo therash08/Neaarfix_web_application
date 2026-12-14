@@ -19,8 +19,6 @@ import {
   SidebarSimple,
   SignOut,
   Star,
-  Swatches,
-  UserCircle,
 } from "@phosphor-icons/react";
 import { NearfixLogo } from "@/components/brand/nearfix-logo";
 import { useCustomerPortal } from "@/components/dashboard/customer-portal-context";
@@ -50,7 +48,12 @@ import {
 } from "@/components/ui";
 import { cn } from "@/lib/cn";
 
-const IS_DEV = process.env.NODE_ENV !== "production";
+function getInitials(fullName: string): string {
+  const parts = fullName.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "NF";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
 
 interface CustomerNavItem {
   labelEn: string;
@@ -279,8 +282,8 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
               className={cn(
                 "flex items-center gap-3 rounded-[var(--radius-md)] px-3 py-2 text-sm font-medium transition-colors duration-150",
                 isActive
-                  ? "bg-brand-subtle text-brand-ink"
-                  : "text-fg-secondary hover:bg-muted/70 hover:text-fg-primary",
+                  ? "bg-surface text-brand-ink shadow-[var(--shadow-xs)]"
+                  : "text-fg-secondary hover:bg-surface/70 hover:text-fg-primary",
                 isCompact && "justify-center px-2",
               )}
             >
@@ -315,22 +318,6 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
           );
         },
       )}
-
-      {IS_DEV ? (
-        <Link
-          href="/dev/ui"
-          title={isCompact ? "UI Showcase" : undefined}
-          className={cn(
-            "mt-4 flex items-center gap-3 rounded-[var(--radius-md)] border border-border-subtle px-3 py-2 text-xs font-medium text-fg-muted transition-colors duration-150 hover:bg-muted/70 hover:text-fg-primary",
-            isCompact && "justify-center px-2",
-          )}
-        >
-          <Swatches size={16} aria-hidden={true} />
-          {!isCompact ? (
-            <span className="truncate">UI Showcase (Dev)</span>
-          ) : null}
-        </Link>
-      ) : null}
     </nav>
   );
 
@@ -346,7 +333,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
       {/* Desktop Sidebar */}
       <aside
         className={cn(
-          "hidden shrink-0 flex-col border-r border-border-subtle bg-subtle/60 transition-[width] duration-150 lg:flex",
+          "hidden shrink-0 flex-col border-r border-border-subtle bg-subtle transition-[width] duration-150 lg:flex",
           collapsed ? "w-[72px]" : "w-64",
         )}
       >
@@ -374,15 +361,31 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
 
         {!collapsed ? (
           <div className="border-t border-border-subtle p-4">
-            <p className="text-xs font-medium text-fg-primary">
-              {pick("Customer Portal · Sylhet", "কাস্টমার পোর্টাল · সিলেট")}
-            </p>
-            <p className="mt-0.5 text-xs text-fg-muted">
-              {pick(
-                "Simulated frontend records only. Changes stay in local browser state.",
-                "কেবল লোকাল ডেমো তথ্য। পরিবর্তনগুলো ব্রাউজার সেশনে থাকে।",
-              )}
-            </p>
+            <Link
+              href="/customer/profile"
+              className="flex items-center gap-2.5 rounded-[var(--radius-md)] transition-colors hover:opacity-85"
+            >
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-subtle text-xs font-semibold text-brand-ink">
+                {profile.avatarPreviewUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={profile.avatarPreviewUrl}
+                    alt={profile.name}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  getInitials(profile.name)
+                )}
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate text-xs font-semibold text-fg-primary">
+                  {profile.name}
+                </span>
+                <span className="block truncate text-[11px] text-fg-muted">
+                  {pick("Sylhet Customer · Demo", "সিলেট কাস্টমার · ডেমো")}
+                </span>
+              </span>
+            </Link>
           </div>
         ) : null}
       </aside>
@@ -413,6 +416,12 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                     </DrawerTitle>
                   </DrawerHeader>
                   <DrawerBody className="space-y-5">
+                    <div className="flex items-center justify-between gap-2 rounded-[var(--radius-md)] bg-subtle px-3 py-2 text-xs sm:hidden">
+                      <span className="font-medium text-fg-secondary">
+                        {pick("Language", "ভাষা")}
+                      </span>
+                      <LanguageSwitcher />
+                    </div>
                     {renderNavLinks(false, true)}
                     <div className="border-t border-border-subtle pt-4">
                       <DrawerClose asChild>
@@ -434,14 +443,14 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
             <div className="hidden sm:block">
               <Breadcrumbs items={breadcrumbs} />
             </div>
-            <div className="sm:hidden">
-              <span className="font-display text-base font-semibold text-fg-primary">
-                {pick("Nearfix Customer", "Nearfix কাস্টমার")}
-              </span>
+            <div className="shrink-0 sm:hidden">
+              <Link href="/customer/dashboard" aria-label="Nearfix Customer">
+                <NearfixLogo size="sm" layout="compact" />
+              </Link>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <LinkButton
               href="/book"
               className="hidden sm:inline-flex"
@@ -451,7 +460,9 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
               {pick("Book service", "সার্ভিস বুক করুন")}
             </LinkButton>
 
-            <LanguageSwitcher />
+            <div className="hidden sm:block">
+              <LanguageSwitcher />
+            </div>
             <ThemeSwitcher variant="compact" />
 
             <DropdownMenu>
@@ -459,14 +470,21 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   aria-label={pick("Customer account menu", "অ্যাকাউন্ট মেনু")}
-                  className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-[var(--radius-md)] border border-border-default bg-surface px-2.5 text-sm font-medium text-fg-primary transition-colors duration-150 hover:bg-subtle"
+                  className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-[var(--radius-md)] border border-border-subtle bg-surface px-2.5 text-sm font-medium text-fg-primary transition-colors duration-150 hover:bg-subtle"
                 >
-                  <UserCircle
-                    size={18}
-                    className="text-fg-muted"
-                    aria-hidden={true}
-                  />
-                  <span className="hidden max-w-[120px] truncate sm:inline">
+                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-subtle text-[11px] font-semibold text-brand-ink">
+                    {profile.avatarPreviewUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={profile.avatarPreviewUrl}
+                        alt={profile.name}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      getInitials(profile.name)
+                    )}
+                  </span>
+                  <span className="hidden max-w-[140px] truncate sm:inline">
                     {profile.name}
                   </span>
                   <CaretDown

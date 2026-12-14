@@ -6,11 +6,11 @@ import {
   CalendarBlank,
   Clock,
   Info,
-  MapPin,
+  ShieldCheck,
 } from "@phosphor-icons/react";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { usePublicShell } from "@/components/layout/public-shell-context";
-import { Badge, Button, Select } from "@/components/ui";
+import { Button, Select } from "@/components/ui";
 import {
   DEFAULT_CITY_ID,
   getAreaById,
@@ -21,7 +21,12 @@ import {
   AVAILABILITY_LABELS,
   AVAILABILITY_LABELS_BN,
 } from "@/data/mock-services";
-import { formatBDTRange, formatDurationMinutes } from "@/lib/format";
+import {
+  formatServiceItemPrice,
+  PRICING_MODEL_LABELS,
+  STANDARD_INSPECTION_FEE_BDT,
+} from "@/data/service-pricing";
+import { formatBDT, formatDurationMinutes } from "@/lib/format";
 import type { ServiceItem } from "@/types/domain";
 
 export interface AreaAvailabilityCardProps {
@@ -29,8 +34,8 @@ export interface AreaAvailabilityCardProps {
 }
 
 /**
- * Reusable Sylhet sample location selector, mock scheduling info, and booking CTA card.
- * Explicitly avoids fabricating live technician availability.
+ * Reusable Sylhet sample location selector, transparent pricing summary, and booking CTA panel.
+ * Explicitly avoids fabricating live technician availability or hidden charges.
  */
 export function AreaAvailabilityCard({ service }: AreaAvailabilityCardProps) {
   const { locale, pick } = useLanguage();
@@ -61,87 +66,54 @@ export function AreaAvailabilityCard({ service }: AreaAvailabilityCardProps) {
       ? AVAILABILITY_LABELS_BN[service.availabilityTier]
       : AVAILABILITY_LABELS[service.availabilityTier];
 
+  const pricingTypeLabel = PRICING_MODEL_LABELS[service.pricingModel][locale];
+  const priceDisplay = formatServiceItemPrice(service, locale);
+  const isQuote = service.pricingModel === "quote";
+
   return (
-    <div className="rounded-[var(--radius-lg)] border border-border-default bg-surface p-5 sm:p-6">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <span className="text-xs font-medium text-fg-muted">
-            {pick("Sample labor estimate (BDT)", "আনুমানিক শ্রমমূল্য (নমুনা)")}
-          </span>
-          <p className="mt-0.5 font-mono text-2xl font-medium tabular-nums text-fg-primary">
-            {formatBDTRange(service.estimatedMinBDT, service.estimatedMaxBDT)}
-          </p>
-        </div>
-        {service.availabilityTier ? (
-          <Badge
-            variant={
-              service.availabilityTier === "same-day"
-                ? "success"
-                : service.availabilityTier === "next-day"
-                  ? "brand"
-                  : "neutral"
-            }
-            dot
-          >
-            {tierLabel}
-          </Badge>
-        ) : null}
+    <div className="rounded-[var(--radius-lg)] border-t-2 border-brand bg-surface p-6">
+      {/* Scannable Pricing Header */}
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-brand-ink">
+          {pricingTypeLabel}
+        </p>
+        <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-fg-primary">
+          {priceDisplay}
+        </p>
+        <p className="mt-1.5 text-xs leading-relaxed text-fg-secondary">
+          {service.pricingNote}
+        </p>
       </div>
 
-      <p className="mt-2 text-xs leading-relaxed text-fg-muted">
-        {service.pricingNote}
-      </p>
-
-      <div className="mt-5 space-y-3 border-t border-border-subtle pt-5">
-        <Select
-          label={pick(
-            "Sylhet neighborhood (sample choice)",
-            "সিলেটের এলাকা (নমুনা নির্বাচন)",
-          )}
-          value={selectedAreaId}
-          onValueChange={setSelectedAreaId}
-          options={areaOptions}
-        />
-
-        {/* Honest Location & Mock Scheduling Notice (No Fabricated Live Coverage) */}
-        <div
-          role="status"
-          className="rounded-[var(--radius-md)] border border-border-subtle bg-subtle/70 p-3.5 text-xs"
-        >
-          <div className="flex items-start gap-2.5">
-            <Info
-              size={16}
-              className="mt-0.5 shrink-0 text-accent-secondary"
-              aria-hidden={true}
-            />
-            <div>
-              <p className="font-medium text-fg-primary">
-                {pick(
-                  `Sample area selected: ${areaLabel}, Sylhet (${selectedArea.postalRange})`,
-                  `নির্বাচিত নমুনা এলাকা: ${areaLabel}, সিলেট (${selectedArea.postalRange})`,
-                )}
-              </p>
-              <p className="mt-1 leading-relaxed text-fg-secondary">
-                {isInSampleAreaList
-                  ? pick(
-                      `Prototype tier: ${tierLabel}. Sample location choices do not confirm live provider availability—exact timing is confirmed during booking coordination.`,
-                      `নমুনা সময়সূচি: ${tierLabel}। নমুনা এলাকা নির্বাচন তাৎক্ষণিক টেকনিশিয়ান উপস্থিতি নিশ্চিত করে না—বুকিং সমন্বয়ের সময় সঠিক সময় জানানো হয়।`,
-                    )
-                  : pick(
-                      "This specialized mock service is currently tagged for central Sylhet sample areas. You can still preview a booking request or choose another sample area.",
-                      "এই বিশেষায়িত নমুনা সার্ভিসটি বর্তমানে কেন্দ্রীয় সিলেটের নমুনা এলাকার জন্য চিহ্নিত। তবুও আপনি বুকিং প্রিভিউ দেখতে বা অন্য এলাকা বেছে নিতে পারেন।",
-                    )}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
+      {/* Pricing Clarity Highlights */}
       <dl className="mt-5 space-y-2.5 border-t border-border-subtle pt-4 text-xs">
         <div className="flex items-center justify-between gap-3">
+          <dt className="text-fg-muted">
+            {pick("Materials & spare parts", "যন্ত্রাংশ ও উপকরণ")}
+          </dt>
+          <dd className="font-medium text-fg-primary">
+            {service.materialsExcluded
+              ? pick("Excluded (approved on site)", "আলাদা (সম্মতি সাপেক্ষে)")
+              : pick("Basic supplies included", "মৌলিক উপকরণ অন্তর্ভুক্ত")}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between gap-3">
+          <dt className="text-fg-muted">
+            {pick("Inspection fee", "পরিদর্শন ফি")}
+          </dt>
+          <dd className="font-medium text-fg-primary">
+            {service.pricingModel === "inspection"
+              ? pick("Included in diagnosis", "ডায়াগনসিসে অন্তর্ভুক্ত")
+              : pick(
+                  `Not charged twice (std ${formatBDT(STANDARD_INSPECTION_FEE_BDT)})`,
+                  `দুইবার নয় (স্ট্যান্ডার্ড ${formatBDT(STANDARD_INSPECTION_FEE_BDT)})`,
+                )}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between gap-3">
           <dt className="inline-flex items-center gap-1.5 text-fg-muted">
-            <Clock size={14} aria-hidden={true} />
-            {pick("Estimated duration", "আনুমানিক সময়")}
+            <Clock size={13} aria-hidden={true} />
+            {pick("Estimated visit", "আনুমানিক সময়")}
           </dt>
           <dd className="font-medium text-fg-primary">
             {formatDurationMinutes(service.durationMinutes)}
@@ -149,24 +121,52 @@ export function AreaAvailabilityCard({ service }: AreaAvailabilityCardProps) {
         </div>
         <div className="flex items-center justify-between gap-3">
           <dt className="inline-flex items-center gap-1.5 text-fg-muted">
-            <CalendarBlank size={14} aria-hidden={true} />
-            {pick("Coordination hours", "সমন্বয় সময়")}
+            <CalendarBlank size={13} aria-hidden={true} />
+            {pick("Scheduling tier", "সময়সূচি")}
           </dt>
-          <dd className="font-medium text-fg-primary">
-            {pick("Sat – Thu · 8 AM – 9 PM", "শনি – বৃহস্পতি · সকাল ৮টা – রাত ৯টা")}
-          </dd>
-        </div>
-        <div className="flex items-center justify-between gap-3">
-          <dt className="inline-flex items-center gap-1.5 text-fg-muted">
-            <MapPin size={14} aria-hidden={true} />
-            {pick("Account required", "অ্যাকাউন্ট প্রয়োজন")}
-          </dt>
-          <dd className="font-medium text-fg-primary">
-            {pick("No — browse freely", "না — সরাসরি দেখুন")}
-          </dd>
+          <dd className="font-medium text-fg-primary">{tierLabel}</dd>
         </div>
       </dl>
 
+      {/* Sylhet Sample Area Selector */}
+      <div className="mt-5 space-y-3 border-t border-border-subtle pt-5">
+        <Select
+          label={pick(
+            "Sylhet neighborhood (sample)",
+            "সিলেটের এলাকা (নমুনা)",
+          )}
+          value={selectedAreaId}
+          onValueChange={setSelectedAreaId}
+          options={areaOptions}
+        />
+
+        <div
+          role="status"
+          className="flex items-start gap-2.5 bg-subtle/75 p-3 text-xs leading-relaxed text-fg-secondary"
+        >
+          <Info
+            size={15}
+            className="mt-0.5 shrink-0 text-accent-secondary"
+            aria-hidden={true}
+          />
+          <p>
+            <strong className="font-medium text-fg-primary">
+              {areaLabel}, Sylhet ({selectedArea.postalRange}):
+            </strong>{" "}
+            {isInSampleAreaList
+              ? pick(
+                  "Sample location choice — exact arrival timing is confirmed during booking coordination.",
+                  "নমুনা এলাকা — সঠিক সময় বুকিং সমন্বয়ের সময় নিশ্চিত করা হয়।",
+                )
+              : pick(
+                  "Tagged for central Sylhet sample areas, but you can still preview a booking request here.",
+                  "কেন্দ্রীয় সিলেটের নমুনা এলাকার জন্য চিহ্নিত, তবে আপনি এখনো বুকিং প্রিভিউ দেখতে পারেন।",
+                )}
+          </p>
+        </div>
+      </div>
+
+      {/* Primary Booking Action */}
       <div className="mt-6">
         <Button
           size="lg"
@@ -174,13 +174,19 @@ export function AreaAvailabilityCard({ service }: AreaAvailabilityCardProps) {
           rightIcon={<ArrowRight size={16} aria-hidden={true} />}
           onClick={() => openBooking({ serviceId: service.id })}
         >
-          {pick("Request this service", "এই সার্ভিস বুক করুন")}
+          {isQuote
+            ? pick("Request a custom quote", "কোটেশন অনুরোধ করুন")
+            : pick("Request this service", "এই সার্ভিস বুক করুন")}
         </Button>
-        <p className="mt-2.5 text-center text-[11px] text-fg-muted">
-          {pick(
-            "No upfront payment · Final scope confirmed on site before work begins.",
-            "আগাম পেমেন্ট নয় · কাজ শুরুর আগে ঘটনাস্থলেই চূড়ান্ত পরিধি নিশ্চিত করা হয়।",
-          )}
+
+        <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[11px] text-fg-muted">
+          <ShieldCheck size={13} className="shrink-0 text-brand-ink" aria-hidden={true} />
+          <span>
+            {pick(
+              "No upfront payment · Extra work requires your approval.",
+              "আগাম পেমেন্ট নয় · অতিরিক্ত কাজে আপনার সম্মতি প্রয়োজন।",
+            )}
+          </span>
         </p>
       </div>
     </div>

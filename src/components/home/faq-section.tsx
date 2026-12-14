@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { Accordion, type AccordionItemData } from "@/components/ui";
 import { HOMEPAGE_FAQ_ITEMS } from "@/data/mock-homepage";
@@ -51,8 +52,8 @@ export function FaqSection() {
               </p>
               <p>
                 {locale === "bn"
-                  ? NEARFIX_SUPPORT_CONTACT.hoursBn
-                  : NEARFIX_SUPPORT_CONTACT.hoursEn}
+                  ? NEARFIX_SUPPORT_CONTACT.locationBn
+                  : NEARFIX_SUPPORT_CONTACT.location}
               </p>
               <p>
                 <a
@@ -68,6 +69,20 @@ export function FaqSection() {
                 >
                   {NEARFIX_SUPPORT_CONTACT.email}
                 </a>
+              </p>
+              <p className="flex flex-wrap gap-x-3 pt-1">
+                <Link
+                  href="/support"
+                  className="font-medium text-brand-ink hover:underline underline-offset-4"
+                >
+                  {pick("Visit Help Center", "হেল্প সেন্টার")}
+                </Link>
+                <Link
+                  href="/contact"
+                  className="font-medium text-brand-ink hover:underline underline-offset-4"
+                >
+                  {pick("Contact page", "যোগাযোগ পেজ")}
+                </Link>
               </p>
             </div>
           </div>

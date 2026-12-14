@@ -28,11 +28,16 @@ import {
   AVAILABILITY_LABELS,
   MOCK_SERVICE_CATEGORIES,
 } from "@/data/mock-services";
-import { formatBDTRange, formatDurationMinutes } from "@/lib/format";
+import {
+  formatServicePrice,
+  PRICING_MODEL_LABELS,
+} from "@/data/service-pricing";
+import { formatDurationMinutes } from "@/lib/format";
 import type { AdminServicePricingItem } from "@/types/admin";
 import type {
   ServiceAvailabilityTier,
   ServiceCategorySlug,
+  ServicePricingModel,
 } from "@/types/domain";
 
 export default function AdminServicesPricingPage() {
@@ -48,8 +53,9 @@ export default function AdminServicesPricingPage() {
     title: "",
     titleBn: "",
     category: "ac-repair",
-    minBDT: 800,
-    maxBDT: 1400,
+    pricingModel: "range",
+    minBDT: 500,
+    maxBDT: 800,
     durationMinutes: 60,
     availability: "same-day",
     active: true,
@@ -75,8 +81,9 @@ export default function AdminServicesPricingPage() {
       title: "",
       titleBn: "",
       category: "ac-repair",
-      minBDT: 800,
-      maxBDT: 1400,
+      pricingModel: "range",
+      minBDT: 500,
+      maxBDT: 800,
       durationMinutes: 60,
       availability: "same-day",
       active: true,
@@ -98,12 +105,28 @@ export default function AdminServicesPricingPage() {
       setError("Enter a service title.");
       return;
     }
-    if (form.minBDT <= 0 || form.maxBDT < form.minBDT) {
+    if (
+      form.pricingModel !== "quote" &&
+      (form.minBDT <= 0 || form.maxBDT < form.minBDT)
+    ) {
       setError("Maximum BDT estimate must be greater than or equal to minimum.");
       return;
     }
+    const normalizedMin = form.pricingModel === "quote" ? 0 : form.minBDT;
+    const normalizedMax =
+      form.pricingModel === "quote"
+        ? 0
+        : form.pricingModel === "fixed"
+          ? form.minBDT
+          : form.maxBDT;
     upsertServicePricing(
-      { ...form, title: form.title.trim(), titleBn: form.titleBn.trim() },
+      {
+        ...form,
+        title: form.title.trim(),
+        titleBn: form.titleBn.trim(),
+        minBDT: normalizedMin,
+        maxBDT: normalizedMax,
+      },
       isNew,
     );
     toast({
@@ -137,14 +160,25 @@ export default function AdminServicesPricingPage() {
       render: (r) => <Badge variant="neutral">{r.category}</Badge>,
     },
     {
+      key: "pricingModel",
+      header: "Model",
+      sortable: true,
+      sortValue: (r) => r.pricingModel,
+      render: (r) => (
+        <span className="text-xs text-fg-secondary">
+          {PRICING_MODEL_LABELS[r.pricingModel].shortEn}
+        </span>
+      ),
+    },
+    {
       key: "estimate",
-      header: "Sample Estimate (BDT)",
+      header: "Demo Estimate (BDT)",
       align: "right",
       sortable: true,
       sortValue: (r) => r.minBDT,
       render: (r) => (
         <span className="font-mono text-xs font-semibold tabular-nums text-fg-primary">
-          {formatBDTRange(r.minBDT, r.maxBDT)}
+          {formatServicePrice(r.minBDT, r.maxBDT, r.pricingModel, "en")}
         </span>
       ),
     },
@@ -299,23 +333,53 @@ export default function AdminServicesPricingPage() {
                 />
               </div>
 
+              <Select
+                label="Pricing model"
+                value={form.pricingModel}
+                onValueChange={(v) =>
+                  setForm((p) => ({
+                    ...p,
+                    pricingModel: v as ServicePricingModel,
+                    ...(v === "quote"
+                      ? { minBDT: 0, maxBDT: 0 }
+                      : v === "fixed"
+                        ? { maxBDT: p.minBDT || 500 }
+                        : {}),
+                  }))
+                }
+                options={[
+                  { value: "fixed", label: "Fixed estimate" },
+                  { value: "starting", label: "Starting estimate" },
+                  { value: "range", label: "Estimated range" },
+                  { value: "inspection", label: "Inspection / diagnosis" },
+                  { value: "quote", label: "Quote-based (Request a quote)" },
+                ]}
+              />
+
               <div className="grid grid-cols-3 gap-3">
                 <Input
                   label="Min BDT (৳)"
                   type="number"
-                  min={100}
+                  min={form.pricingModel === "quote" ? 0 : 100}
+                  disabled={form.pricingModel === "quote"}
                   value={String(form.minBDT)}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    const nextMin = Number(e.target.value) || 0;
                     setForm((p) => ({
                       ...p,
-                      minBDT: Number(e.target.value) || 0,
-                    }))
-                  }
+                      minBDT: nextMin,
+                      maxBDT: p.pricingModel === "fixed" ? nextMin : p.maxBDT,
+                    }));
+                  }}
                 />
                 <Input
                   label="Max BDT (৳)"
                   type="number"
-                  min={100}
+                  min={form.pricingModel === "quote" ? 0 : 100}
+                  disabled={
+                    form.pricingModel === "quote" ||
+                    form.pricingModel === "fixed"
+                  }
                   value={String(form.maxBDT)}
                   onChange={(e) =>
                     setForm((p) => ({

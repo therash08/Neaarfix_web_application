@@ -4,6 +4,7 @@ import type {
   ServiceCategorySlug,
   ServiceItem,
 } from "@/types/domain";
+import { STANDARD_INSPECTION_FEE_BDT } from "./service-pricing";
 
 const ALL_SYLHET_SAMPLE_AREAS = [
   "zindabazar",
@@ -29,7 +30,7 @@ const CENTRAL_SYLHET_SAMPLE_AREAS = [
 export const AVAILABILITY_LABELS: Record<ServiceAvailabilityTier, string> = {
   "same-day": "Same-day slot (sample)",
   "next-day": "Next-day slot (sample)",
-  scheduled: "Scheduled inspection",
+  scheduled: "Scheduled visit",
 };
 
 export const AVAILABILITY_LABELS_BN: Record<ServiceAvailabilityTier, string> = {
@@ -39,8 +40,8 @@ export const AVAILABILITY_LABELS_BN: Record<ServiceAvailabilityTier, string> = {
 };
 
 /**
- * Typed frontend mock catalog for Nearfix Bangladesh home services.
- * All prices are illustrative sample estimates in BDT (৳).
+ * Typed frontend catalog for Nearfix Sylhet home services.
+ * All figures are editable demonstration estimates in BDT (৳), not production prices.
  */
 export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
   {
@@ -48,7 +49,7 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
     name: "Electrical",
     nameBn: "ইলেকট্রিক্যাল সার্ভিস",
     shortDescription:
-      "Switchboards, circuit breakers, fan and lighting fixtures, and apartment wiring diagnostics.",
+      "Switch and socket repairs, ceiling fan and light fitting, and safe switchboard inspection.",
     imageSrc: "/images/home/service-electrical.jpg",
     imageAlt:
       "Technician testing and aligning a wall-mounted electrical switchboard with insulated tools",
@@ -58,7 +59,7 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
     name: "Plumbing",
     nameBn: "প্লাম্বিং সার্ভিস",
     shortDescription:
-      "Tap and mixer repairs, under-sink leaks, concealed pipe checks, and water line fittings.",
+      "Water tap repairs, minor pipe leaks, drain clearing, and bathroom fixture servicing.",
     imageSrc: "/images/home/service-plumbing.jpg",
     imageAlt:
       "Technician adjusting a brushed-steel kitchen sink mixer faucet with a wrench",
@@ -68,7 +69,7 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
     name: "AC Repair",
     nameBn: "এসি সার্ভিসিং ও মেরামত",
     shortDescription:
-      "Split and window AC foam wash, cooling troubleshooting, drain flush, and seasonal servicing.",
+      "Basic and master AC servicing, cooling diagnosis, and clean split AC installation.",
     imageSrc: "/images/home/service-ac-repair.jpg",
     imageAlt:
       "Wall-mounted split air conditioner unit undergoing indoor coil servicing",
@@ -78,7 +79,7 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
     name: "Home Cleaning",
     nameBn: "হোম ক্লিনিং",
     shortDescription:
-      "Scheduled deep cleaning for kitchens, bathrooms, balconies, and everyday living spaces in Sylhet.",
+      "Practical bathroom cleaning, kitchen degreasing, and custom full-home cleaning quotes.",
     imageSrc: "/images/home/service-cleaning.jpg",
     imageAlt:
       "Sunlit apartment kitchen counter detailed with clean microfiber cloths and tidy tools",
@@ -88,7 +89,7 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
     name: "Appliance Repair",
     nameBn: "অ্যাপ্লায়েন্স মেরামত",
     shortDescription:
-      "Washing machines, refrigerators, microwaves, and water heaters inspected at home.",
+      "At-home diagnosis for refrigerators, washing machines, water geysers, and microwaves.",
     imageSrc: "/images/home/service-appliance.jpg",
     imageAlt:
       "Technician inspecting a front-loading washing machine in an apartment utility area",
@@ -98,7 +99,7 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
     name: "Painting",
     nameBn: "ইন্টারিয়র পেইন্টিং",
     shortDescription:
-      "Room repainting, damp-wall prep, putty leveling, and clean trim touch-ups.",
+      "Targeted wall paint touch-ups, damp-patch prep, and room repainting quotes.",
     imageSrc: "/images/home/service-painting.jpg",
     imageAlt:
       "Freshly rolled warm-alabaster apartment wall with masked trim and canvas drop cloth",
@@ -108,7 +109,7 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
     name: "Carpentry",
     nameBn: "কার্পেন্ট্রি ও ফার্নিচার কাজ",
     shortDescription:
-      "Door hinges, cabinet alignment, wardrobe locks, shelving installation, and wood fixture repairs.",
+      "Minor furniture repairs, door and cabinet hinges, locks, and shelf or curtain mounting.",
     imageSrc: "/images/home/service-carpentry.jpg",
     imageAlt:
       "Carpenter adjusting a concealed metal hinge on a solid teak wooden cabinet door inside a bright home",
@@ -118,7 +119,7 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
     name: "Pest Control",
     nameBn: "পেস্ট কন্ট্রোল",
     shortDescription:
-      "Targeted kitchen gel treatment, cockroach and ant control, and low-odor indoor prevention visits.",
+      "Low-odor kitchen gel treatments and full-home ant and cockroach prevention quotes.",
     imageSrc: "/images/home/service-pest-control.jpg",
     imageAlt:
       "Technician in protective gloves applying precision gel treatment along a clean kitchen cabinet corner",
@@ -126,55 +127,116 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
 ];
 
 export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
+  // =========================================================================
+  // AC REPAIR
+  // =========================================================================
+  {
+    id: "svc-ac-basic-wash",
+    slug: "ac-basic-servicing",
+    category: "ac-repair",
+    title: "AC Basic Servicing",
+    titleBn: "এসি বেসিক সার্ভিসিং",
+    summary:
+      "Indoor filter wash, light dry-brush coil dusting, drain tray check, and airflow verification for split or window ACs.",
+    detailedDescription:
+      "Ideal for routine mid-season upkeep when your air conditioner cools steadily but needs filter cleaning and airflow maintenance. Covers indoor filter washing, front louver wipe-down, drain line check, and cooling outlet verification.",
+    imageSrc: "/images/home/hero-technician.jpg",
+    imageAlt:
+      "Technician checking airflow and cleaning filters on a split air conditioner in a sunlit room",
+    estimatedMinBDT: 800,
+    estimatedMaxBDT: 800,
+    pricingModel: "fixed",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
+    durationMinutes: 45,
+    pricingNote:
+      "Fixed demo estimate per 1–2 ton unit. Materials, spare parts, or refrigerant are excluded and require your approval.",
+    availabilityTier: "same-day",
+    availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
+    featured: true,
+    included: [
+      "Indoor mesh filter removal, wash, and drying",
+      "Indoor louver and blower exterior dusting",
+      "Condensate drain check and airflow verification",
+      "Basic cooling temperature and remote response check",
+    ],
+    notIncluded: [
+      "High-pressure wet foam wash of coils (book AC Master Servicing)",
+      "Refrigerant (gas) top-up, leak pressure testing, or spare parts",
+      "PCB or capacitor replacement",
+    ],
+    preparationSteps: [
+      "Keep the AC remote handy and clear small items directly beneath the indoor unit.",
+      "Ensure nearby bathroom or basin tap access for rinsing removable filters.",
+    ],
+    pricingExplanation: [
+      {
+        label: "Fixed labor estimate",
+        detail: "৳800 demo labor estimate per unit. No separate ৳300 inspection fee is added when servicing is carried out.",
+      },
+      {
+        label: "Materials & additional work",
+        detail: "Replacement parts, capacitors, or gas refills are excluded and always quoted for your approval before work starts.",
+      },
+    ],
+    faqs: [
+      {
+        id: "ac-basic-vs-master",
+        question: "When should I choose AC Basic vs. AC Master Servicing?",
+        answer:
+          "Choose AC Basic Servicing (৳800) for regular filter upkeep during the season. Choose AC Master Servicing (৳1,200) if airflow is weak, dust is packed deep inside the coil, or the unit has not been washed for 6+ months.",
+      },
+    ],
+  },
   {
     id: "svc-ac-master-wash",
     slug: "split-ac-master-service",
     category: "ac-repair",
-    title: "Split AC Master Servicing",
-    titleBn: "স্প্লিট এসি মাস্টার সার্ভিসিং",
+    title: "AC Master Servicing",
+    titleBn: "এসি মাস্টার সার্ভিসিং",
     summary:
-      "Indoor evaporator and outdoor condenser foam wash, drain line flush, airflow measurement, and thermostat check.",
+      "Deep indoor and outdoor coil wash with waterproof catch jacket, condensate drain flush, and cooling performance check.",
     detailedDescription:
-      "Designed for Sylhet's humid summers and seasonal dust build-up. A technician protects the surrounding wall with a wash jacket, cleans both indoor and outdoor coils, flushes blocked condensate drains, and checks stable cooling output before wrapping up.",
+      "Built for Sylhet's humid summers and seasonal dust accumulation. A technician fits a protective wash jacket around the indoor unit, washes indoor and accessible outdoor coils, clears blocked condensate pipes, and checks cooling output before wrap-up.",
     imageSrc: "/images/home/service-ac-repair.jpg",
     imageAlt:
-      "Technician performing indoor coil servicing on a wall-mounted split AC unit",
+      "Technician performing indoor coil jet-washing on a wall-mounted split AC unit",
     estimatedMinBDT: 1200,
-    estimatedMaxBDT: 1600,
+    estimatedMaxBDT: 1200,
+    pricingModel: "fixed",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
     durationMinutes: 75,
-    pricingNote: "Sample estimate per 1–2 ton unit — parts or refrigerant quoted on site.",
+    pricingNote:
+      "Fixed demo estimate per split unit. Inspection is included; gas or spare parts are excluded unless approved on site.",
     availabilityTier: "same-day",
     availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
     featured: true,
     included: [
       "Indoor filter removal, detergent wash, and drying",
-      "Evaporator coil foam wash with waterproof catch jacket",
+      "Evaporator coil jet/foam wash with waterproof catch jacket",
       "Outdoor condenser fin rinse where safely accessible",
-      "Drain pipe flush to prevent indoor water dripping",
-      "Outlet air temperature and remote response check",
+      "Drain pipe flush to clear indoor dripping",
+      "Outlet air temperature and electrical current check",
     ],
     notIncluded: [
-      "Refrigerant (gas) top-up or nitrogen leak pressure testing",
-      "PCB repair, capacitor replacement, or motor rewinding",
-      "External scaffolding or rope access for unreachable outdoor units",
+      "Refrigerant (gas) refill or nitrogen leak pressure testing",
+      "Capacitor, sensor, fan motor, or PCB replacement",
+      "External scaffolding or rope work for unreachable outdoor brackets",
     ],
     preparationSteps: [
       "Ensure access to a nearby water tap and power socket for the wash pump.",
-      "Move fragile electronics, beds, or curtains directly underneath the indoor unit.",
-      "Inform apartment security if outdoor compressor access requires rooftop or service-shaft entry.",
+      "Move fragile electronics, bedding, or curtains directly underneath the indoor unit.",
+      "Inform building security if outdoor unit entry requires rooftop or service-shaft access.",
     ],
     pricingExplanation: [
       {
-        label: "Sample labor range",
-        detail: "৳1,200–৳1,600 per split AC unit depending on tonnage (1 ton to 2 ton) and outdoor unit access.",
+        label: "Fixed labor estimate",
+        detail: "৳1,200 demo labor estimate per 1–2 ton split unit. Inspection is already included (no extra ৳300 inspection charge).",
       },
       {
-        label: "Inspection confirmation",
-        detail: "If the unit shows a cooling fault or gas leak during servicing, the technician pauses and confirms any repair cost before proceeding.",
-      },
-      {
-        label: "Multi-unit visits",
-        detail: "Additional units serviced in the same visit are scoped together on site.",
+        label: "Parts & gas exclusion",
+        detail: "Refrigerant or replacement components are excluded and require your explicit approval before installation.",
       },
     ],
     faqs: [
@@ -182,13 +244,13 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
         id: "ac-wash-water",
         question: "Will coil washing wet my bedroom walls or furniture?",
         answer:
-          "Technicians fit a protective wash jacket around the indoor unit to channel rinse water into a bucket. Clearing small items directly under the unit keeps the workspace clean.",
+          "Technicians fit a protective wash jacket around the indoor unit to channel rinse water into a bucket. Clearing small items under the unit keeps the room clean.",
       },
       {
         id: "ac-wash-gas",
-        question: "Does master servicing include gas refill?",
+        question: "Does AC Master Servicing include gas refill?",
         answer:
-          "No. Refrigerant is only needed if there is a leak or low pressure. The technician checks cooling temperature first and quotes gas charging separately only if required.",
+          "No. Refrigerant is only needed if a leak or low pressure is found. The technician confirms findings and quotes gas work separately for your approval.",
       },
     ],
   },
@@ -196,107 +258,228 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
     id: "svc-ac-cooling-check",
     slug: "ac-cooling-fault-diagnosis",
     category: "ac-repair",
-    title: "AC Cooling & Leak Diagnostics",
-    titleBn: "এসি কুলিং সমস্যা ও গ্যাস চেকআপ",
+    title: "AC Diagnosis",
+    titleBn: "এসি সমস্যা নির্ণয় (ডায়াগনসিস)",
     summary:
-      "Troubleshoot weak cooling, compressor tripping, unusual indoor noise, or recurring ice buildup.",
+      "Technical fault-finding for weak cooling, compressor tripping, water leaks, error codes, or unusual AC noise.",
     detailedDescription:
-      "Focused diagnostic visit for split or window ACs that run without cooling properly, shut off unexpectedly, or drip heavily. Includes electrical current check, pressure inspection, and a clear repair estimate before any component is changed.",
+      "Dedicated diagnostic visit when your AC runs without cooling, shuts off early, flashes error lights, or trips the breaker. Includes amp-draw testing, capacitor and sensor inspection, and a clear repair quote before any work proceeds.",
     imageSrc: "/images/home/hero-technician.jpg",
     imageAlt:
-      "Technician testing airflow and temperature output of a split air conditioner",
-    estimatedMinBDT: 600,
-    estimatedMaxBDT: 1000,
-    durationMinutes: 60,
-    pricingNote: "Sample diagnostic range — capacitor, PCB, or gas work billed separately.",
+      "Technician testing airflow and electrical load of a split air conditioner",
+    estimatedMinBDT: 500,
+    estimatedMaxBDT: 500,
+    pricingModel: "inspection",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
+    durationMinutes: 45,
+    pricingNote:
+      "Fixed demo diagnosis fee (৳500). Not billed twice if folded into an approved repair quote; parts and gas excluded.",
     availabilityTier: "same-day",
     availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
     included: [
       "Compressor amp draw and capacitor health testing",
-      "Refrigerant pressure gauge check",
-      "Thermostat sensor and swing motor check",
-      "Written on-site scope breakdown for any needed parts",
+      "Refrigerant pressure check where service valves are accessible",
+      "Indoor sensor, swing motor, and error-code diagnosis",
+      "Written on-site estimate for any required repair or spare parts",
     ],
     notIncluded: [
-      "Full coil foam wash (book Split AC Master Servicing)",
-      "Replacement capacitors, flare nuts, copper piping, or refrigerant",
-      "Full uninstallation and wall re-mounting",
+      "Full coil jet wash (book AC Master Servicing)",
+      "Replacement capacitors, flare nuts, copper piping, PCB work, or refrigerant",
+      "Uninstallation or wall re-mounting",
     ],
     preparationSteps: [
-      "Keep the AC remote handy and note any error codes displayed on the indoor panel.",
-      "Ensure main AC circuit breaker access inside the apartment distribution board.",
+      "Keep the AC remote handy and note any error codes displayed on the indoor unit.",
+      "Ensure access to the apartment AC breaker inside the distribution board.",
     ],
     pricingExplanation: [
       {
-        label: "Diagnostic visit estimate",
-        detail: "৳600–৳1,000 covers technician inspection and fault identification.",
+        label: "Diagnosis fee",
+        detail: "৳500 covers specialist AC troubleshooting and fault identification (no additional ৳300 general inspection fee).",
       },
       {
-        label: "On-site repair approval",
-        detail: "Any part replacement or gas refill is quoted clearly before you approve the work.",
+        label: "Approval before repair",
+        detail: "Any part replacement or gas refill is quoted clearly on site and proceeds only after your approval.",
       },
     ],
     faqs: [
       {
         id: "ac-diag-same-visit",
-        question: "Can minor faults like a weak capacitor be fixed in the same visit?",
+        question: "Will I pay another inspection fee if I approve the repair?",
         answer:
-          "Often yes, once you approve the part cost. For specialized inverter PCB repairs, the technician explains the timeline before removing any board.",
+          "No. Inspection is never charged twice when you approve the repair quote from the same visit.",
       },
     ],
   },
   {
-    id: "svc-elec-inspection",
-    slug: "electrical-fault-diagnosis",
-    category: "electrical",
-    title: "Circuit & Switchboard Inspection",
-    titleBn: "সার্কিট ও সুইচবোর্ড চেকআপ",
+    id: "svc-ac-installation",
+    slug: "ac-installation",
+    category: "ac-repair",
+    title: "AC Installation",
+    titleBn: "এসি ইনস্টলেশন",
     summary:
-      "Trace frequent breaker trips, replace loose sockets or switches, and verify apartment load distribution.",
+      "Indoor wall-plate mounting, outdoor bracket fitting, copper pipe flaring, vacuum/leak check, and power test.",
     detailedDescription:
-      "Ideal for flickering lights, warm wall sockets, or MCBs tripping when heavy appliances switch on. Our electrician inspects connections with insulated test instruments, isolates faulty points, and replaces worn modular switches cleanly.",
-    imageSrc: "/images/home/service-electrical.jpg",
+      "Clean, level split AC installation for Sylhet apartments and residences. Covers indoor bracket mounting, core-hole routing through standard walls, outdoor condenser placement, flare connections, and full test run.",
+    imageSrc: "/images/home/service-ac-repair.jpg",
     imageAlt:
-      "Electrician testing a modular wall switchboard with insulated tools",
-    estimatedMinBDT: 600,
-    estimatedMaxBDT: 1100,
-    durationMinutes: 60,
-    pricingNote: "Sample labor estimate — switches, sockets, or MCB hardware billed separately.",
-    availabilityTier: "same-day",
+      "Split air conditioner mounted cleanly on a bright interior wall",
+    estimatedMinBDT: 1800,
+    estimatedMaxBDT: 2500,
+    pricingModel: "range",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
+    durationMinutes: 150,
+    pricingNote:
+      "Demo labor range (৳1,800–৳2,500) depending on tonnage and mounting height. Copper pipe, angle brackets, and cables excluded.",
+    availabilityTier: "next-day",
     availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
-    featured: true,
     included: [
-      "Voltage and continuity testing across affected circuits",
-      "Distribution board (DB) breaker terminal tightening and load check",
-      "Replacement labor for up to two standard switches or sockets",
-      "Safety test of earthing and residual tripping behavior",
+      "Spirit-level indoor plate and unit mounting",
+      "Standard outdoor condenser mounting on accessible balcony or ledge",
+      "Copper pipe flaring, drain pipe connection, and joint leak check",
+      "Test run and cooling output verification",
     ],
     notIncluded: [
-      "Concealed full-apartment rewiring or concrete wall chasing",
-      "Utility meter or DESCO/DPDC main pole line work",
-      "Cost of replacement modular switches, MCBs, or cables",
+      "Extra copper tubing, insulation foam, power cable, or outdoor wall brackets",
+      "Heavy masonry core cutting through reinforced concrete beams",
+      "High-rise external rope rigging or scaffolding",
     ],
     preparationSteps: [
-      "Keep the apartment main distribution board unlocked and clear of obstructions.",
-      "Note which appliance or room triggers the breaker trip if intermittent.",
-      "Save unsaved computer work before brief circuit shutoffs during testing.",
+      "Confirm wall placement and dedicated AC power point availability before installation.",
+      "Verify whether standard box-included copper pipe length reaches your outdoor ledge.",
     ],
     pricingExplanation: [
       {
-        label: "Sample labor range",
-        detail: "৳600–৳1,100 covers fault tracing and standard switchboard servicing.",
+        label: "Demo installation range",
+        detail: "৳1,800–৳2,500 based on unit tonnage (1–2 ton) and outdoor bracket accessibility.",
       },
       {
-        label: "Hardware sourcing",
-        detail: "You may provide matching brand switches/breakers or ask the electrician to source them after confirming price.",
+        label: "Materials excluded",
+        detail: "Outdoor steel angles, extra copper pipe per foot, drain hose, or circuit breakers are billed separately upon approval.",
       },
     ],
     faqs: [
       {
-        id: "elec-power-off",
-        question: "Will the power to my whole apartment need to be turned off?",
+        id: "ac-install-materials",
+        question: "Are outdoor wall brackets and extra copper pipe included?",
         answer:
-          "Usually only the affected room or circuit breaker is switched off during work. Brief main shutoff is only needed if the main isolator is being inspected.",
+          "No. Standard labor covers installation using the kit supplied with the AC. Extra pipe, insulation, or brackets are confirmed with you before fitting.",
+      },
+    ],
+  },
+
+  // =========================================================================
+  // ELECTRICAL
+  // =========================================================================
+  {
+    id: "svc-elec-switch-socket",
+    slug: "switch-socket-repair",
+    category: "electrical",
+    title: "Switch & Socket Repair",
+    titleBn: "সুইচ ও সকেট মেরামত",
+    summary:
+      "Fix loose or sparking wall switches, power sockets, multi-plug points, and worn modular plates safely.",
+    detailedDescription:
+      "Quick, tidy repair or replacement labor for faulty light switches, loose 3-pin sockets, warm power outlets, or cracked switchboard plates. Tested for proper polarity and snug terminal connections.",
+    imageSrc: "/images/home/service-electrical.jpg",
+    imageAlt:
+      "Electrician carefully servicing a modular wall switchboard with insulated screwdrivers",
+    estimatedMinBDT: 250,
+    estimatedMaxBDT: 350,
+    pricingModel: "range",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
+    durationMinutes: 35,
+    pricingNote:
+      "Demo labor estimate for 1–2 switches or sockets. Replacement switches, sockets, or plates are excluded.",
+    availabilityTier: "same-day",
+    availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
+    featured: true,
+    included: [
+      "Isolation of affected circuit and terminal safety check",
+      "Repair or replacement labor for 1–2 standard switches or sockets",
+      "Voltage and polarity test after reassembly",
+    ],
+    notIncluded: [
+      "Cost of replacement switches, power sockets, or gang boxes",
+      "Full room rewiring or masonry wall cutting",
+    ],
+    preparationSteps: [
+      "Keep replacement switches ready if you want a specific brand match, or ask the technician to confirm local market cost first.",
+      "Ensure access to the apartment circuit breaker box.",
+    ],
+    pricingExplanation: [
+      {
+        label: "Demo labor range",
+        detail: "৳250–৳350 covers repair or swap labor for 1–2 standard points (inspection included—no extra ৳300 charge).",
+      },
+      {
+        label: "Hardware & extra points",
+        detail: "Switch hardware and additional points beyond 2 are confirmed with you before work proceeds.",
+      },
+    ],
+    faqs: [
+      {
+        id: "switch-parts",
+        question: "Are new switches or sockets included in ৳250–৳350?",
+        answer:
+          "No. The estimate covers electrician labor. You can supply matching switches yourself or approve the parts cost on site.",
+      },
+    ],
+  },
+  {
+    id: "svc-elec-light-install",
+    slug: "light-installation",
+    category: "electrical",
+    title: "Light Installation",
+    titleBn: "লাইট ইনস্টলেশন",
+    summary:
+      "Install LED tube lights, wall sconces, panel lights, holders, or replace faulty ballasts and drivers.",
+    detailedDescription:
+      "Clean, level fitting for household indoor lighting—covering LED battens, ceiling panel lights, balcony bulkheads, and lamp holders using insulated tools and clean wire joints.",
+    imageSrc: "/images/home/why-nearfix-craft.jpg",
+    imageAlt:
+      "Electrician verifying residential lighting wiring inside a Sylhet apartment",
+    estimatedMinBDT: 250,
+    estimatedMaxBDT: 350,
+    pricingModel: "range",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
+    durationMinutes: 35,
+    pricingNote:
+      "Demo labor estimate for 1–2 standard light fixtures. Light fittings, bulbs, and wall plugs are excluded.",
+    availabilityTier: "same-day",
+    availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
+    included: [
+      "Mounting and wiring of 1–2 standard LED tube, holder, or wall lights",
+      "Switch response and insulation check",
+      "Tidy wipe-up of minor drilling dust",
+    ],
+    notIncluded: [
+      "Heavy multi-tier chandeliers or false-ceiling gypsum cutting",
+      "Cost of light fixtures, drivers, or new conduit wiring",
+    ],
+    preparationSteps: [
+      "Keep new light fixtures and mounting screws unboxed and ready.",
+      "Clear furniture directly underneath the installation spot.",
+    ],
+    pricingExplanation: [
+      {
+        label: "Demo labor range",
+        detail: "৳250–৳350 for 1–2 standard household fixtures (inspection included—no duplicate inspection fee).",
+      },
+      {
+        label: "Additional fixtures",
+        detail: "Extra light points or decorative fixtures are confirmed up front before starting.",
+      },
+    ],
+    faqs: [
+      {
+        id: "light-multiple",
+        question: "Can I book multiple lights in the same visit?",
+        answer:
+          "Yes. Select the quantity in Step 1 of the booking flow or list total fixtures in your issue notes for a clear on-site confirmation.",
       },
     ],
   },
@@ -304,43 +487,46 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
     id: "svc-elec-fan-light",
     slug: "ceiling-fan-light-fixture-installation",
     category: "electrical",
-    title: "Ceiling Fan & Light Fixture Installation",
-    titleBn: "সিলিং ফ্যান ও লাইট ইনস্টলেশন",
+    title: "Ceiling Fan Installation",
+    titleBn: "সিলিং ফ্যান ইনস্টলেশন",
     summary:
-      "Mount ceiling fans, wall sconces, LED panel lights, or replace noisy fan regulators and capacitors.",
+      "Mount ceiling fans, wire regulators, replace weak fan capacitors, and check for smooth wobble-free operation.",
     detailedDescription:
-      "Clean, level installation for new apartments or fixture upgrades. Includes anchor check, regulator wiring, balancing check for ceiling fans, and tidy cleanup of packaging dust.",
+      "Safe installation and assembly for standard ceiling fans in Sylhet bedrooms and living areas. Includes hook check, downrod assembly, regulator wiring inside the existing switchboard, and balance check.",
     imageSrc: "/images/home/why-nearfix-craft.jpg",
     imageAlt:
       "Technician testing electrical connections cleanly inside a contemporary Sylhet apartment",
-    estimatedMinBDT: 500,
-    estimatedMaxBDT: 1200,
-    durationMinutes: 60,
-    pricingNote: "Sample estimate for 1–3 fixtures — heavy chandeliers quoted on site.",
-    availabilityTier: "next-day",
+    estimatedMinBDT: 350,
+    estimatedMaxBDT: 500,
+    pricingModel: "range",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
+    durationMinutes: 45,
+    pricingNote:
+      "Demo labor estimate per ceiling fan (৳350–৳500). Fan unit, regulator, and capacitor parts are excluded.",
+    availabilityTier: "same-day",
     availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
     included: [
-      "Mounting and wiring of standard ceiling fans or LED lights",
-      "Dimmer or step-regulator fitting inside existing switchbox",
-      "Operational check for wobble, noise, and switch polarity",
+      "Fan blade assembly, canopy fitting, and ceiling hook mounting",
+      "Regulator connection inside existing switchboard",
+      "Speed test and wobble check before completion",
     ],
     notIncluded: [
-      "False-ceiling gypsum cutting or structural ceiling hook welding",
-      "Heavy multi-tier crystal chandeliers requiring two technicians",
-      "Cost of fans, light fixtures, or downrods",
+      "Structural ceiling hook welding or false-ceiling cutting",
+      "Cost of ceiling fan, regulator, or replacement capacitor",
     ],
     preparationSteps: [
-      "Confirm all fixture boxes, mounting brackets, and bulbs are on site.",
-      "Clear table or seating directly beneath the installation point.",
+      "Keep the boxed fan, blades, and mounting bolt kit ready on site.",
+      "Mention in booking notes if ceiling height exceeds 10 feet so a taller ladder is coordinated.",
     ],
     pricingExplanation: [
       {
-        label: "Sample installation range",
-        detail: "৳500–৳1,200 depending on fixture count and ceiling height.",
+        label: "Demo labor range",
+        detail: "৳350–৳500 per ceiling fan depending on regulator fitting and ceiling height.",
       },
       {
-        label: "Additional points",
-        detail: "Installing more than three fixtures is confirmed up front during inspection.",
+        label: "Materials excluded",
+        detail: "Regulators, capacitors, or extended downrods are billed separately only if needed and approved.",
       },
     ],
     faqs: [
@@ -348,53 +534,172 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
         id: "elec-fan-ladder",
         question: "Does the electrician bring a ladder?",
         answer:
-          "For standard apartment ceilings up to 10 feet, technicians coordinate a compact step ladder when requested in your booking note.",
+          "For standard apartment ceilings up to 10 feet, technicians coordinate a step ladder when noted during booking.",
       },
     ],
   },
   {
-    id: "svc-plumb-leak",
-    slug: "sink-faucet-leak-repair",
-    category: "plumbing",
-    title: "Kitchen Sink & Faucet Leak Repair",
-    titleBn: "কিচেন সিঙ্ক ও ট্যাপ লিক মেরামত",
+    id: "svc-elec-inspection",
+    slug: "electrical-fault-diagnosis",
+    category: "electrical",
+    title: "Switchboard Inspection",
+    titleBn: "সুইচবোর্ড ও সার্কিট চেকআপ",
     summary:
-      "Inspect under-sink traps, reseal leaking joints, and fit replacement cartridges or angle stop valves.",
+      "Trace frequent breaker trips, test apartment switchboard terminals, check earthing, and isolate circuit faults.",
     detailedDescription:
-      "Stops persistent dripping faucets, wet kitchen cabinets, and slow sink drainage. The plumber isolates the local angle valve, checks seals and flexible braided hoses, and tests under full water pressure before finishing.",
-    imageSrc: "/images/home/service-plumbing.jpg",
+      "Thorough electrical inspection for flickering circuits, warm switchboards, or MCB breakers tripping under normal load. Uses insulated test meters to pinpoint loose neutrals, overloaded lines, or worn breakers safely.",
+    imageSrc: "/images/home/service-electrical.jpg",
     imageAlt:
-      "Plumber adjusting a stainless kitchen mixer faucet with a wrench",
-    estimatedMinBDT: 550,
-    estimatedMaxBDT: 950,
-    durationMinutes: 45,
-    pricingNote: "Sample labor estimate — valves, hoses, or cartridges confirmed before fitting.",
+      "Electrician testing a modular wall switchboard with insulated tools",
+    estimatedMinBDT: 350,
+    estimatedMaxBDT: 600,
+    pricingModel: "range",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
+    durationMinutes: 50,
+    pricingNote:
+      "Demo labor range (৳350–৳600). Inspection included; replacement MCBs, switches, or cables excluded.",
     availabilityTier: "same-day",
     availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
     featured: true,
     included: [
-      "Under-sink bottle trap and drain joint inspection and resealing",
-      "Faucet aerator, washer, or mixer cartridge replacement labor",
-      "Angle stop valve and flexible connector leak check",
-      "Full pressure test after reassembly",
+      "Voltage, continuity, and circuit load testing across affected lines",
+      "Distribution board (DB) breaker terminal tightening",
+      "Earthing and residual trip safety check",
+      "Clear scope and parts quote if hardware replacement is needed",
     ],
     notIncluded: [
-      "Breaking kitchen tiles or concealed masonry pipe replacement",
-      "Cost of brand-specific ceramic cartridges, mixers, or braided hoses",
-      "Main building riser shaft plumbing",
+      "Concealed full-apartment rewiring or wall chasing",
+      "Utility meter or external pole line work",
+      "Replacement MCBs, RCCBs, modular switches, or heavy cables",
     ],
     preparationSteps: [
-      "Empty cleaning bottles or storage bins from the cabinet beneath the sink.",
-      "Keep a small bucket and dry floor cloth available near the work area.",
+      "Keep the main distribution board unlocked and clear of obstructions.",
+      "Note which appliance or room triggers the breaker trip if intermittent.",
     ],
     pricingExplanation: [
       {
-        label: "Sample labor range",
-        detail: "৳550–৳950 for standard sink, faucet, or under-counter leak repairs.",
+        label: "Demo inspection & servicing range",
+        detail: "৳350–৳600 covers switchboard diagnostics and terminal tightening (no duplicate ৳300 inspection fee).",
       },
       {
-        label: "Fittings & spare parts",
-        detail: "Exact valve or cartridge pricing is agreed on site before purchase or installation.",
+        label: "Hardware sourcing",
+        detail: "Replacement breakers or switches are excluded and approved by you before purchase or fitting.",
+      },
+    ],
+    faqs: [
+      {
+        id: "elec-power-off",
+        question: "Will power to my whole home need to be turned off?",
+        answer:
+          "Usually only the affected room or circuit breaker is switched off during work. Brief main shutoff is only needed when inspecting the main isolator.",
+      },
+    ],
+  },
+  {
+    id: "svc-tech-inspection",
+    slug: "technician-general-inspection",
+    category: "electrical",
+    title: "Technician Inspection",
+    titleBn: "টেকনিশিয়ান পরিদর্শন ভিজিট",
+    summary:
+      "Book a standalone on-site visit to assess an electrical, plumbing, or household issue and receive a written work quote.",
+    detailedDescription:
+      "Not sure what repair or spare parts your home issue requires? Request a transparent ৳300 technician inspection visit. The technician diagnoses the fault on site and gives you an itemized labor and parts estimate with no obligation to proceed.",
+    imageSrc: "/images/home/why-nearfix-craft.jpg",
+    imageAlt:
+      "Home service technician reviewing an on-site inspection checklist with a homeowner",
+    estimatedMinBDT: STANDARD_INSPECTION_FEE_BDT,
+    estimatedMaxBDT: STANDARD_INSPECTION_FEE_BDT,
+    pricingModel: "inspection",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
+    durationMinutes: 30,
+    pricingNote:
+      "Fixed demo inspection fee (৳300). Never charged twice when folded into an approved repair on the same visit.",
+    availabilityTier: "same-day",
+    availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
+    included: [
+      "On-site visual and meter/tool assessment of the reported fault",
+      "Clear explanation of root cause and repair options",
+      "Written labor and estimated materials quote before any work begins",
+    ],
+    notIncluded: [
+      "Repair labor or installation work beyond initial inspection",
+      "Spare parts, fittings, or consumables",
+    ],
+    preparationSteps: [
+      "Describe the symptom briefly in your booking notes so the right trade technician is assigned.",
+      "Ensure access to the affected room, switchboard, or water shutoff valve.",
+    ],
+    pricingExplanation: [
+      {
+        label: "Standard inspection fee",
+        detail: `৳${STANDARD_INSPECTION_FEE_BDT} covers the technician's travel and diagnostic assessment in Sylhet.`,
+      },
+      {
+        label: "No double charging",
+        detail: "If you approve a service charge that already includes inspection, this ৳300 fee is not billed twice.",
+      },
+    ],
+    faqs: [
+      {
+        id: "inspect-decline",
+        question: "What if I decide not to proceed after the inspection?",
+        answer:
+          "You only settle the ৳300 inspection visit fee and receive a clear summary of what was found.",
+      },
+    ],
+  },
+
+  // =========================================================================
+  // PLUMBING
+  // =========================================================================
+  {
+    id: "svc-plumb-leak",
+    slug: "sink-faucet-leak-repair",
+    category: "plumbing",
+    title: "Water Tap Repair",
+    titleBn: "পানির ট্যাপ ও কল মেরামত",
+    summary:
+      "Stop dripping kitchen or bathroom taps, replace worn washers or cartridges, and tighten loose faucet bodies.",
+    detailedDescription:
+      "Resolves persistent dripping taps, stiff mixer handles, and leaking tap spindles across kitchens and bathrooms. Tested under full pressure after reassembly to confirm a clean seal.",
+    imageSrc: "/images/home/service-plumbing.jpg",
+    imageAlt:
+      "Plumber adjusting a stainless kitchen mixer faucet with a wrench",
+    estimatedMinBDT: 350,
+    estimatedMaxBDT: 500,
+    pricingModel: "range",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
+    durationMinutes: 40,
+    pricingNote:
+      "Demo labor estimate (৳350–৳500). Replacement tap cartridges, washers, or faucets are excluded.",
+    availabilityTier: "same-day",
+    availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
+    featured: true,
+    included: [
+      "Local valve shutoff and faucet disassembly",
+      "Washer, aerator, or ceramic cartridge replacement labor",
+      "Teflon tape resealing and full water-pressure leak test",
+    ],
+    notIncluded: [
+      "Breaking wall tiles or concealed pipe excavation",
+      "Cost of replacement taps, mixers, or brand cartridges",
+    ],
+    preparationSteps: [
+      "Clear utensils or bottles around the sink and keep a dry cloth nearby.",
+      "Keep any replacement faucet ready if you have already purchased one.",
+    ],
+    pricingExplanation: [
+      {
+        label: "Demo labor range",
+        detail: "৳350–৳500 for standard tap repair or replacement (inspection included—no extra ৳300 fee).",
+      },
+      {
+        label: "Spare parts excluded",
+        detail: "New spindles, cartridges, or faucets are priced separately and require your approval first.",
       },
     ],
     faqs: [
@@ -402,7 +707,117 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
         id: "plumb-shutoff",
         question: "Do I need to turn off the building's main water tank?",
         answer:
-          "Usually no—if your apartment has a working kitchen angle valve or bathroom isolation valve, only that line is shut off.",
+          "Usually no—if your apartment has a working angle valve or bathroom shutoff, only that local line is closed.",
+      },
+    ],
+  },
+  {
+    id: "svc-plumb-pipe-leak",
+    slug: "minor-pipe-leak-repair",
+    category: "plumbing",
+    title: "Minor Pipe Leak Repair",
+    titleBn: "ছোট পাইপ লিকেজ মেরামত",
+    summary:
+      "Reseal exposed under-sink joints, leaking angle valves, braided hoses, and accessible PVC/uPVC pipe couplings.",
+    detailedDescription:
+      "Stops damp kitchen cabinets, dripping under-basin joints, and leaking utility water lines. Focuses on accessible exposed plumbing connections with clean sealing and pressure testing.",
+    imageSrc: "/images/home/service-plumbing.jpg",
+    imageAlt:
+      "Plumber checking under-sink pipe joints and angle stop valves",
+    estimatedMinBDT: 500,
+    estimatedMaxBDT: 1000,
+    pricingModel: "range",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
+    durationMinutes: 60,
+    pricingNote:
+      "Demo labor estimate (৳500–৳1,000) for exposed pipe leaks. Pipe sections, solvent, and valves excluded.",
+    availabilityTier: "same-day",
+    availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
+    included: [
+      "Leak source inspection along exposed under-sink or utility lines",
+      "Resealing or replacing faulty joints, braided hoses, or angle valves",
+      "Full pressure test before completion",
+    ],
+    notIncluded: [
+      "Breaking tiled walls or concealed masonry pipe replacement",
+      "Cost of PVC pipes, elbows, angle valves, or flexible hoses",
+    ],
+    preparationSteps: [
+      "Empty storage bins beneath the sink or leaking pipe zone.",
+      "Keep a small bucket and floor towel handy.",
+    ],
+    pricingExplanation: [
+      {
+        label: "Demo labor range",
+        detail: "৳500–৳1,000 depending on joint accessibility and number of leaking points.",
+      },
+      {
+        label: "Concealed leak note",
+        detail: "If inspection shows a concealed masonry leak requiring tile work, the plumber pauses and shares a separate quote for approval.",
+      },
+    ],
+    faqs: [
+      {
+        id: "pipe-concealed",
+        question: "Does this cover leaks hidden behind bathroom tiles?",
+        answer:
+          "No. Concealed wall pipe leaks require masonry assessment and are quoted separately after inspection.",
+      },
+    ],
+  },
+  {
+    id: "svc-plumb-drain-clean",
+    slug: "drain-cleaning",
+    category: "plumbing",
+    title: "Drain Cleaning",
+    titleBn: "ড্রেইন ও সিঙ্ক পরিষ্কার",
+    summary:
+      "Clear clogged kitchen sinks, slow bathroom floor traps, balcony drains, and grease-blocked waste pipes.",
+    detailedDescription:
+      "Restores smooth water flow in blocked apartment sinks, washbasins, and bathroom floor drains using manual drain augers, trap disassembly, and safe flushing—leaving the floor clean afterward.",
+    imageSrc: "/images/home/service-plumbing.jpg",
+    imageAlt:
+      "Technician clearing and testing a residential sink drainage trap",
+    estimatedMinBDT: 500,
+    estimatedMaxBDT: 1500,
+    pricingModel: "range",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
+    durationMinutes: 60,
+    pricingNote:
+      "Demo labor estimate (৳500–৳1,500) based on blockage depth. Replacement trap pipes or main-line jetting excluded.",
+    availabilityTier: "same-day",
+    availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
+    included: [
+      "Under-sink bottle trap disassembly, cleaning, and re-sealing",
+      "Manual spring-auger clearing of bathroom or kitchen waste lines",
+      "Flow test with running water and post-work floor rinse",
+    ],
+    notIncluded: [
+      "Building main sewer shaft excavation or municipal line clearing",
+      "Replacement waste pipes, floor gratings, or traps",
+    ],
+    preparationSteps: [
+      "Avoid pouring harsh acid drain openers right before the technician arrives (fumes can be hazardous).",
+      "Clear cleaning bottles beneath the blocked sink.",
+    ],
+    pricingExplanation: [
+      {
+        label: "Demo labor range",
+        detail: "৳500–৳1,500 depending on whether the clog is inside the local trap or deeper in the branch waste pipe.",
+      },
+      {
+        label: "Approval before escalation",
+        detail: "Any replacement trap or extended clearing needed is confirmed with you before work continues.",
+      },
+    ],
+    faqs: [
+      {
+        id: "drain-chemicals",
+        question: "Should I use acid drain cleaner before booking?",
+        answer:
+          "No. Strong acids can damage PVC joints and pose splash risks during trap disassembly. Manual clearing is safer for household pipes.",
       },
     ],
   },
@@ -410,158 +825,114 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
     id: "svc-plumb-bathroom",
     slug: "bathroom-fittings-flush-repair",
     category: "plumbing",
-    title: "Bathroom Fittings & Commode Flush Repair",
+    title: "Bathroom Fittings & Flush Repair",
     titleBn: "বাথরুম ফিটিংস ও ফ্লাশ মেরামত",
     summary:
-      "Repair running cisterns, replace hand showers or push showers, and seal shower mixer leaks.",
+      "Repair running commode cisterns, replace hand or push showers, and reseal leaking shower mixers.",
     detailedDescription:
-      "Addresses water wastage from continuously running commode flush tanks, low hand-shower pressure, or loose bathroom fixtures. Completed cleanly with non-marring wrenches to protect chrome finishes.",
+      "Stops water waste from running commode flush tanks and fixes loose hand showers, bib cocks, or mixer joints using chrome-safe tools.",
     imageSrc: "/images/home/service-plumbing.jpg",
     imageAlt:
       "Close-up of plumbing fittings adjustment on clean ceramic tilework",
-    estimatedMinBDT: 600,
-    estimatedMaxBDT: 1100,
-    durationMinutes: 60,
-    pricingNote: "Sample labor estimate — cistern mechanisms or shower sets billed separately.",
+    estimatedMinBDT: 500,
+    estimatedMaxBDT: 900,
+    pricingModel: "starting",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
+    durationMinutes: 50,
+    pricingNote:
+      "Starting demo estimate from ৳500 (typical ৳500–৳900). Cistern kits and chrome fixtures excluded.",
     availabilityTier: "same-day",
     availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
     included: [
-      "Commode cistern float valve and flapper inspection or swap labor",
-      "Push shower, hand shower, or bib cock fitting replacement",
-      "Silicone edge touch-up around basin drain where needed",
+      "Commode cistern float valve and flush mechanism inspection or swap labor",
+      "Push shower, hand shower, or bib cock fitting",
+      "Leak and flush cycle test",
     ],
     notIncluded: [
       "Concealed wall-hung cistern masonry opening",
-      "Full commode pan removal and re-tiling",
-      "Replacement flush kits or chrome fixtures",
+      "Replacement dual-flush kits or brand fixtures",
     ],
     preparationSteps: [
-      "Keep the bathroom floor dry before arrival and clear toiletries around the basin.",
-      "If replacing a fixture with one you already bought, keep the box ready on site.",
+      "Keep the bathroom floor dry and clear toiletries near the basin.",
+      "Keep any pre-purchased shower or flush kit box ready on site.",
     ],
     pricingExplanation: [
       {
-        label: "Sample labor range",
-        detail: "৳600–৳1,100 covers up to two standard bathroom fitting repairs.",
+        label: "Starting labor estimate",
+        detail: "Starts from ৳500 (typically ৳500–৳900 for 1–2 bathroom fittings).",
       },
       {
-        label: "Parts confirmation",
-        detail: "Dual-flush mechanisms vary by commode brand; the plumber confirms compatibility first.",
+        label: "Parts excluded",
+        detail: "Brand-specific flush kits or shower sets are confirmed with you before purchase or installation.",
       },
     ],
     faqs: [
       {
         id: "plumb-brand-cistern",
-        question: "What if my commode uses a specific brand flush kit?",
+        question: "What if my commode needs a brand-specific flush kit?",
         answer:
-          "The plumber inspects the existing tank internals first and confirms whether a universal dual-flush kit fits or if a brand-specific seal is required.",
+          "The plumber inspects the tank internals first and confirms compatibility and part price before fitting anything.",
       },
     ],
   },
+
+  // =========================================================================
+  // APPLIANCE REPAIR
+  // =========================================================================
   {
-    id: "svc-clean-kitchen-bath",
-    slug: "kitchen-bathroom-deep-clean",
-    category: "home-cleaning",
-    title: "Kitchen & Bathroom Deep Cleaning",
-    titleBn: "কিচেন ও বাথরুম ডিপ ক্লিনিং",
+    id: "svc-appliance-fridge",
+    slug: "refrigerator-diagnosis",
+    category: "appliance-repair",
+    title: "Refrigerator Diagnosis",
+    titleBn: "ফ্রিজ সমস্যা নির্ণয় (ডায়াগনসিস)",
     summary:
-      "Degreasing exhaust hoods, tile grout scrubbing, fixture descaling, and cabinet exterior detailing.",
+      "At-home inspection for weak cooling, heavy frost buildup, water leakage, door seal wear, or compressor relay faults.",
     detailedDescription:
-      "A methodical deep clean tailored for Sylhet kitchens and bathrooms affected by cooking grease and mineral residue. Focuses on wall tiles, countertops, exhaust fans, mirrors, and chrome fixtures using surface-safe agents.",
-    imageSrc: "/images/home/service-cleaning.jpg",
+      "Structured home troubleshooting for single-door, double-door, and inverter refrigerators. Checks thermostat response, defrost heater/timer, compressor start relay, and door gasket sealing before quoting any repair.",
+    imageSrc: "/images/home/service-appliance.jpg",
     imageAlt:
-      "Bright modern apartment kitchen counter detailed with clean microfiber cloths and tidy tools",
-    estimatedMinBDT: 1800,
-    estimatedMaxBDT: 2600,
-    durationMinutes: 150,
-    pricingNote: "Sample estimate — depends on kitchen size and number of bathrooms.",
-    availabilityTier: "next-day",
+      "Technician inspecting a household appliance with diagnostic test tools",
+    estimatedMinBDT: 400,
+    estimatedMaxBDT: 500,
+    pricingModel: "inspection",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
+    durationMinutes: 45,
+    pricingNote:
+      "Demo diagnosis estimate (৳400–৳500). Not billed twice if folded into approved repair; spare parts or gas excluded.",
+    availabilityTier: "same-day",
     availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
-    featured: true,
     included: [
-      "Kitchen hood exterior, stovetop surround, and backsplash degreasing",
-      "Cabinet exterior wipe-down and stainless sink descaling",
-      "Bathroom wall tile scrubbing, mirror polish, and fixture descaling",
-      "Floor scrub and dry microfiber finish",
+      "Thermostat, defrost circuit, and relay continuity testing",
+      "Compressor current draw and cooling coil inspection",
+      "Door seal and drain tray check",
+      "Written repair and parts estimate for your approval",
     ],
     notIncluded: [
-      "Inside full pantry cabinets unless emptied beforehand",
-      "Permanent rust, acid-burned marble restoration, or exterior high-rise glass",
-      "Pest control chemical spraying",
+      "Replacement compressors, relays, thermostats, door gaskets, or refrigerant",
+      "Workshop transport if sealed-system overhaul is needed",
     ],
     preparationSteps: [
-      "Clear utensils, spice jars, and personal toiletries from countertops.",
-      "Ensure running water and electricity are available during the session.",
+      "Clear items near the back panel so the technician can pull the refrigerator forward safely.",
+      "Note whether the freezer cools while the lower compartment stays warm.",
     ],
     pricingExplanation: [
       {
-        label: "Sample session range",
-        detail: "৳1,800–৳2,600 for one standard kitchen and up to two bathrooms.",
+        label: "Diagnosis range",
+        detail: "৳400–৳500 covers specialist refrigerator fault-finding (no separate ৳300 inspection charge).",
       },
       {
-        label: "Additional bathrooms",
-        detail: "Extra bathrooms or heavy post-renovation dust are confirmed before starting.",
+        label: "Parts & repair approval",
+        detail: "Any replacement part or gas work is quoted clearly for your approval before work starts.",
       },
     ],
     faqs: [
       {
-        id: "clean-supplies",
-        question: "Do cleaners bring their own supplies and cloths?",
+        id: "fridge-warranty",
+        question: "Should I check my brand warranty first?",
         answer:
-          "Yes, standard surface-safe degreasers, descalers, brushes, and color-coded microfiber cloths are included in the visit.",
-      },
-    ],
-  },
-  {
-    id: "svc-clean-apartment",
-    slug: "full-apartment-refresh-clean",
-    category: "home-cleaning",
-    title: "Full Apartment Deep Refresh",
-    titleBn: "সম্পূর্ণ ফ্ল্যাট ডিপ ক্লিনিং",
-    summary:
-      "Room-by-room floor scrubbing, window track vacuuming, fan blade dusting, and balcony wash.",
-    detailedDescription:
-      "Suitable before family gatherings, seasonal transitions, or move-in preparation. Covers living areas, bedrooms, window channels, doors, switches, and balconies in a structured checklist order.",
-    imageSrc: "/images/home/service-cleaning.jpg",
-    imageAlt:
-      "Spotless contemporary apartment interior with warm daylight across clean tiles",
-    estimatedMinBDT: 3200,
-    estimatedMaxBDT: 5400,
-    durationMinutes: 270,
-    pricingNote: "Sample estimate for 1,100–1,800 sq ft apartments — confirmed on site.",
-    availabilityTier: "scheduled",
-    availableAreaIds: CENTRAL_SYLHET_SAMPLE_AREAS,
-    included: [
-      "Ceiling fan blades, light fixtures, and upper wall cobweb dusting",
-      "Window glass interior and sliding track vacuuming",
-      "Door frames, switch plates, and baseboard wipe-down",
-      "Full floor mopping and balcony wash",
-    ],
-    notIncluded: [
-      "Sofa/carpet wet shampoo extraction (booked separately)",
-      "Moving heavy wardrobes or unpacking personal cartons",
-      "Post-construction paint or cement scraping",
-    ],
-    preparationSteps: [
-      "Secure small valuables, documents, and fragile decor before the team arrives.",
-      "Confirm apartment building elevator or service entry rules if equipment is brought.",
-    ],
-    pricingExplanation: [
-      {
-        label: "Sample range by floor area",
-        detail: "৳3,200–৳5,400 based on apartment size (2 to 4 bedrooms) and bathroom count.",
-      },
-      {
-        label: "Team assignment",
-        detail: "Nearfix assigns 2 to 3 cleaners depending on apartment square footage.",
-      },
-    ],
-    faqs: [
-      {
-        id: "clean-move-in",
-        question: "Can I book this before moving furniture into a new flat?",
-        answer:
-          "Yes. Empty-apartment move-in cleans are faster and let the team reach every corner and cabinet interior easily.",
+          "Yes. If your refrigerator compressor or unit is still under official brand warranty, contacting the authorized center preserves your warranty.",
       },
     ],
   },
@@ -569,52 +940,56 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
     id: "svc-appliance-washer",
     slug: "washing-machine-diagnostics",
     category: "appliance-repair",
-    title: "Washing Machine & Fridge Diagnostics",
-    titleBn: "ওয়াশিং মেশিন ও ফ্রিজ চেকআপ",
+    title: "Washing Machine Diagnosis",
+    titleBn: "ওয়াশিং মেশিন ডায়াগনসিস",
     summary:
-      "On-site inspection for drainage faults, spin imbalance, cooling drop, or door-seal wear.",
+      "On-site troubleshooting for drainage faults, spin vibration, water inlet errors, door lock issues, or blinking error codes.",
     detailedDescription:
-      "Covers front-load and top-load washing machines as well as inverter and non-inverter refrigerators. Our technician checks error codes, inlet filters, drain pumps, thermostats, and compressor operation at home.",
+      "Covers front-load and top-load automatic washing machines. Our technician checks error codes, cleans inlet mesh and drain pump traps, tests motor/lid switches, and explains any required replacement parts clearly.",
     imageSrc: "/images/home/service-appliance.jpg",
     imageAlt:
       "Technician inspecting a front-loading washing machine in an apartment utility area",
-    estimatedMinBDT: 700,
-    estimatedMaxBDT: 1300,
-    durationMinutes: 60,
-    pricingNote: "Sample diagnostic estimate — replacement pumps, belts, or seals quoted separately.",
+    estimatedMinBDT: 400,
+    estimatedMaxBDT: 600,
+    pricingModel: "inspection",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
+    durationMinutes: 50,
+    pricingNote:
+      "Demo diagnosis estimate (৳400–৳600). Includes filter check; replacement pumps, belts, or boards excluded.",
     availabilityTier: "same-day",
     availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
     featured: true,
     included: [
       "Error-code diagnosis and electrical continuity check",
-      "Water inlet mesh and drain pump filter cleaning",
-      "Door gasket, leveling feet, or thermostat check",
+      "Water inlet filter mesh and drain pump trap cleaning",
+      "Door interlock, spin balance, and leveling check",
       "Transparent repair quote before replacing any component",
     ],
     notIncluded: [
-      "Replacement drain pumps, drum bearings, inverter boards, or compressor units",
-      "Workshop transport if heavy drum disassembly is needed",
+      "Replacement drain pumps, drum bearings, inlet valves, or control PCBs",
+      "Workshop transport for full drum disassembly",
     ],
     preparationSteps: [
-      "Empty wet laundry from the washing machine or clear items near the fridge back panel.",
-      "Note the appliance model number and any blinking panel code.",
+      "Empty laundry from the drum and keep a shallow towel near the drain trap.",
+      "Note the machine model and any error code shown on the display.",
     ],
     pricingExplanation: [
       {
-        label: "Sample inspection range",
-        detail: "৳700–৳1,300 covers on-site troubleshooting and minor filter clearing.",
+        label: "Diagnosis range",
+        detail: "৳400–৳600 covers troubleshooting and minor filter clearing (no extra ৳300 inspection fee).",
       },
       {
         label: "Part replacements",
-        detail: "If a part must be replaced, exact cost is approved by you before fitting.",
+        detail: "Any spare part or repair labor beyond diagnosis requires your explicit approval first.",
       },
     ],
     faqs: [
       {
         id: "app-warranty",
-        question: "Should I check manufacturer warranty first?",
+        question: "Can minor drain clogs be cleared during diagnosis?",
         answer:
-          "Yes. If your appliance is still within an active official brand warranty, contacting the brand's authorized center first protects your coverage.",
+          "Yes. Clearing coins or lint from the front drain filter trap is included in the diagnostic visit.",
       },
     ],
   },
@@ -627,23 +1002,27 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
     summary:
       "Heating element check, thermostat reset, safety valve inspection, and microwave heating diagnostics.",
     detailedDescription:
-      "Timely servicing for bathroom electric water heaters and kitchen microwaves. Focuses on safe earth-leakage testing, heating element continuity, and pressure-relief checks.",
+      "Safe at-home servicing for bathroom electric water heaters and kitchen microwaves, covering earth-leakage testing, heating element continuity, and pressure-relief checks.",
     imageSrc: "/images/home/service-appliance.jpg",
     imageAlt:
       "Appliance technician checking electrical components with a digital clamp meter",
-    estimatedMinBDT: 650,
-    estimatedMaxBDT: 1200,
-    durationMinutes: 60,
-    pricingNote: "Sample inspection & labor range — elements or magnetrons quoted separately.",
+    estimatedMinBDT: 500,
+    estimatedMaxBDT: 900,
+    pricingModel: "starting",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
+    durationMinutes: 55,
+    pricingNote:
+      "Starting demo estimate from ৳500 (typical ৳500–৳900). Replacement elements, thermostats, or magnetrons excluded.",
     availabilityTier: "next-day",
     availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
     included: [
-      "Thermostat, thermal cut-out, and heating element resistance testing",
+      "Thermostat, thermal cut-out, and heating element resistance check",
       "Geyser pressure-release valve and pipe joint check",
-      "Microwave door interlock, fuse, and high-voltage safety check",
+      "Microwave door interlock, fuse, and safety inspection",
     ],
     notIncluded: [
-      "Internal corroded geyser tank welding",
+      "Corroded geyser tank welding",
       "Cost of replacement heating elements, thermostats, or magnetrons",
     ],
     preparationSteps: [
@@ -652,12 +1031,12 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
     ],
     pricingExplanation: [
       {
-        label: "Sample labor range",
-        detail: "৳650–৳1,200 depending on unit mounting height and fault complexity.",
+        label: "Starting estimate",
+        detail: "Starts from ৳500 (typically ৳500–৳900 depending on mounting height and fault complexity).",
       },
       {
         label: "Parts approval",
-        detail: "Replacement heating elements or fuses are confirmed before installation.",
+        detail: "Replacement heating elements or fuses are confirmed with you before installation.",
       },
     ],
     faqs: [
@@ -665,166 +1044,244 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
         id: "geyser-descale",
         question: "Why does my geyser take longer to heat than before?",
         answer:
-          "Scale sediment builds up around the heating element over time in household water lines, slowing heat transfer or triggering the thermal cut-out.",
+          "Mineral sediment builds up around the heating element over time, slowing heat transfer or tripping the thermal cut-out.",
+      },
+    ],
+  },
+
+  // =========================================================================
+  // HOME CLEANING
+  // =========================================================================
+  {
+    id: "svc-clean-bathroom",
+    slug: "bathroom-cleaning",
+    category: "home-cleaning",
+    title: "Bathroom Cleaning",
+    titleBn: "বাথরুম ডিপ ক্লিনিং",
+    summary:
+      "Tile and grout scrubbing, hard-water descaling on taps and glass, basin and commode sanitizing, and dry finish.",
+    detailedDescription:
+      "Methodical single-bathroom deep clean tailored for Sylhet's water mineral spots and humidity. Covers wall tiles, floor grout, mirrors, exhaust cover, chrome fittings, and commode sanitization using surface-safe agents.",
+    imageSrc: "/images/home/service-cleaning.jpg",
+    imageAlt:
+      "Clean, bright interior fixtures and organized microfiber detailing tools",
+    estimatedMinBDT: 500,
+    estimatedMaxBDT: 800,
+    pricingModel: "range",
+    materialsExcluded: false,
+    inspectionFeeIncluded: true,
+    durationMinutes: 60,
+    pricingNote:
+      "Demo estimate per bathroom (৳500–৳800). Basic cleaning cloths & surface-safe agents included; specialty restoration excluded.",
+    availabilityTier: "same-day",
+    availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
+    included: [
+      "Wall tile and floor grout scrubbing",
+      "Tap, shower head, and mirror hard-water descaling",
+      "Washbasin, commode, and drain cover sanitizing",
+      "Dry microfiber wipe-down of fixtures and glass",
+    ],
+    notIncluded: [
+      "Permanent rust or acid-burned marble restoration",
+      "Plumbing leak repairs or silicone re-caulking",
+    ],
+    preparationSteps: [
+      "Move personal toiletries, towels, and laundry baskets out of the bathroom.",
+      "Ensure running tap water is available during the visit.",
+    ],
+    pricingExplanation: [
+      {
+        label: "Demo range per bathroom",
+        detail: "৳500–৳800 depending on bathroom size and mineral buildup.",
+      },
+      {
+        label: "Supplies note",
+        detail: "Standard brushes, cloths, and mild descalers are carried by the cleaner; any specialty chemical request is agreed up front.",
+      },
+    ],
+    faqs: [
+      {
+        id: "bath-clean-multi",
+        question: "Can I book cleaning for 2 or 3 bathrooms together?",
+        answer:
+          "Yes. Choose the number of bathrooms in the booking flow for a combined session estimate.",
       },
     ],
   },
   {
-    id: "svc-paint-accent",
-    slug: "single-room-wall-refresh",
-    category: "painting",
-    title: "Single Room Wall Refresh & Damp Prep",
-    titleBn: "রুম পেইন্টিং ও ড্যাম্প রিপেয়ার",
+    id: "svc-clean-kitchen-bath",
+    slug: "kitchen-bathroom-deep-clean",
+    category: "home-cleaning",
+    title: "Kitchen Cleaning",
+    titleBn: "কিচেন ডিপ ক্লিনিং",
     summary:
-      "Surface scraping, putty smoothing, primer coat, and two matte finish coats with floor protection.",
+      "Degreasing stovetop surround and exhaust hood exterior, backsplash tile scrubbing, cabinet exteriors, and sink descaling.",
     detailedDescription:
-      "Refreshes scuffed living rooms or bedrooms with disciplined prep work. Painters mask wooden trim and switch plates, cover flooring with canvas drop cloths, treat localized plaster flaking, and roll smooth matte coats.",
-    imageSrc: "/images/home/service-painting.jpg",
+      "Focused kitchen deep clean designed for daily cooking oil and spice residue. Cleans backsplash tiles, hood exterior, countertops, stainless sink, cabinet fronts, and kitchen floor thoroughly without harsh fumes.",
+    imageSrc: "/images/home/service-cleaning.jpg",
     imageAlt:
-      "Freshly rolled warm-alabaster apartment wall with blue masking tape along trim and drop cloth",
-    estimatedMinBDT: 4500,
-    estimatedMaxBDT: 7500,
-    durationMinutes: 360,
-    pricingNote: "Sample labor range for one standard bedroom — paint materials & damp-sealers confirmed after wall survey.",
-    availabilityTier: "scheduled",
+      "Bright modern apartment kitchen counter detailed with clean microfiber cloths and tidy tools",
+    estimatedMinBDT: 800,
+    estimatedMaxBDT: 1500,
+    pricingModel: "range",
+    materialsExcluded: false,
+    inspectionFeeIncluded: true,
+    durationMinutes: 120,
+    pricingNote:
+      "Demo estimate per kitchen (৳800–৳1,500) based on kitchen size & grease level. Inside-cabinet emptying excluded unless cleared.",
+    availabilityTier: "next-day",
     availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
     featured: true,
     included: [
-      "Masking of skirting boards, door frames, and switch plates",
-      "Floor and nearby furniture covering with clean drop cloths",
-      "Localized flaking plaster scraping, putty touch-up, and sanding",
-      "One primer coat (where repaired) and two finish roller coats",
+      "Stovetop surround, hood exterior, and backsplash tile degreasing",
+      "Cabinet exterior wipe-down and stainless sink descaling",
+      "Countertop detailing and window mesh/ledge wipe-down",
+      "Kitchen floor scrubbing and dry microfiber finish",
     ],
     notIncluded: [
-      "Fixing active structural plumbing leaks causing chronic wall seepage",
-      "Cost of paint drums, specialized damp-proof membranes, or enamel door polishing",
-      "Ceiling scaffolding above standard apartment height",
+      "Unpacking or reorganizing full pantry shelves",
+      "Chimney motor internal disassembly",
+      "Pest control gel or spray treatments",
     ],
     preparationSteps: [
-      "Move small wall frames, curtains, and lightweight items away from target walls.",
-      "Confirm preferred paint brand and shade code before the scheduled paint day.",
+      "Clear utensils, spice jars, and small appliances from countertops.",
+      "Ensure running water and electricity are available during the session.",
     ],
     pricingExplanation: [
       {
-        label: "Sample single-room range",
-        detail: "৳4,500–৳7,500 labor estimate for a typical 12×14 ft room depending on wall prep needed.",
+        label: "Demo kitchen range",
+        detail: "৳800–৳1,500 depending on kitchen square footage and oil buildup.",
       },
       {
-        label: "On-site measurement",
-        detail: "A brief wall survey confirms exact square footage, putty requirements, and material quantities before painting starts.",
+        label: "Scope confirmation",
+        detail: "Add-ons like refrigerator exterior or extra balcony wash are confirmed with you before starting.",
       },
     ],
     faqs: [
       {
-        id: "paint-damp",
-        question: "Will repainting permanently stop damp walls?",
+        id: "clean-supplies",
+        question: "Do cleaners bring their own supplies and microfiber cloths?",
         answer:
-          "Surface putty and damp-proof primer help localized moisture, but if water is leaking from a concealed pipe or exterior crack, the plumbing or masonry source must be repaired first.",
+          "Yes, standard surface-safe degreasers, scrub brushes, and color-coded microfiber cloths are included in the visit.",
       },
     ],
   },
   {
-    id: "svc-paint-touchup",
-    slug: "damp-patch-putty-touchup",
-    category: "painting",
-    title: "Damp Patch & Wall Touch-Up",
-    titleBn: "ড্যাম্প প্যাচ ও দেয়াল টাচ-আপ",
+    id: "svc-clean-apartment",
+    slug: "full-apartment-refresh-clean",
+    category: "home-cleaning",
+    title: "Full Home Cleaning",
+    titleBn: "সম্পূর্ণ বাসা ডিপ ক্লিনিং",
     summary:
-      "Targeted repair for bubbling paint patches near balconies, AC drain lines, or bathroom outer walls.",
+      "Custom quote for room-by-room floor scrubbing, window track vacuuming, fan blade dusting, kitchen, bathrooms, and balconies.",
     detailedDescription:
-      "A focused half-day visit when a whole-room repaint isn't necessary. Scrapes loose salt-efflorescence plaster, applies fresh putty and sanding, and blends finish coats cleanly across the affected wall section.",
-    imageSrc: "/images/home/service-painting.jpg",
+      "Because apartment sizes, room counts, and post-move or occupied conditions vary widely across Sylhet, Full Home Cleaning is scoped with a clear custom quote before scheduling—never a surprise bill.",
+    imageSrc: "/images/home/service-cleaning.jpg",
     imageAlt:
-      "Cleanly masked interior apartment wall prepped with smooth matte finish",
-    estimatedMinBDT: 1600,
-    estimatedMaxBDT: 2800,
-    durationMinutes: 180,
-    pricingNote: "Sample estimate for up to 40 sq ft patch area — matching paint shade supplied or confirmed on site.",
+      "Spotless contemporary apartment interior with warm daylight across clean tiles",
+    estimatedMinBDT: 0,
+    estimatedMaxBDT: 0,
+    pricingModel: "quote",
+    materialsExcluded: false,
+    inspectionFeeIncluded: true,
+    durationMinutes: 240,
+    pricingNote:
+      "Quote-based service — share your apartment size (sq ft / bedrooms) and room condition to receive a clear BDT quote first.",
     availabilityTier: "scheduled",
     availableAreaIds: CENTRAL_SYLHET_SAMPLE_AREAS,
     included: [
-      "Loose paint scraping and wire-brushing of affected wall patch",
-      "Putty leveling, drying, and fine sanding",
-      "Sealer coat and roller blending over the repaired section",
+      "Room-by-room fan blade, fixture, and upper wall cobweb dusting",
+      "Interior window glass and sliding track vacuuming",
+      "Door frames, switch plates, floor mopping, and balcony wash",
+      "Custom team size matched to your home layout",
     ],
     notIncluded: [
-      "Full four-wall room repainting",
-      "Concealed plumbing leak repair behind tiled walls",
-      "Custom tint-matched paint purchase",
+      "Sofa/carpet wet extraction shampoo (quoted separately if requested)",
+      "Moving heavy wardrobes or unpacking personal cartons",
+      "Post-construction cement scraping unless included in custom quote",
     ],
     preparationSteps: [
-      "Keep leftover original wall paint or its shade code handy for closest color match.",
-      "Move furniture at least 3 feet away from the damp wall.",
+      "Share approximate square footage, bedroom/bathroom count, and whether the flat is furnished or empty in your booking notes.",
+      "Secure small valuables and fragile decor before the team arrives.",
     ],
     pricingExplanation: [
       {
-        label: "Sample patch range",
-        detail: "৳1,600–৳2,800 depending on patch size and whether plaster re-skimming is needed.",
+        label: "Custom quote before booking",
+        detail: "No fixed flat rate is forced—Nearfix confirms an itemized BDT quote based on rooms, bathrooms, and floor area before you confirm.",
       },
       {
-        label: "Color blending note",
-        detail: "Older walls fade slightly over time; the painter advises whether corner-to-corner rolling on one wall gives a cleaner finish.",
+        label: "Zero obligation",
+        detail: "You only proceed once the written quote and team schedule match your expectations.",
       },
     ],
     faqs: [
       {
-        id: "patch-dry-time",
-        question: "Can putty and finish paint be finished in one day?",
+        id: "clean-move-in",
+        question: "How do I get a quote for Full Home Cleaning?",
         answer:
-          "Small thin patches often finish in one half-day visit, while deeper damp plaster may require drying overnight before the final coat.",
+          "Click 'Request a quote', share your bedroom count, bathrooms, and Sylhet area in the booking notes, and our coordination desk confirms an itemized BDT estimate before dispatch.",
       },
     ],
   },
+
+  // =========================================================================
+  // CARPENTRY
+  // =========================================================================
   {
     id: "svc-carpentry-door-cabinet",
     slug: "door-cabinet-hinge-repair",
     category: "carpentry",
-    title: "Door, Lock & Cabinet Repair",
-    titleBn: "দরজা, লক ও ক্যাবিনেট মেরামত",
+    title: "Minor Furniture Repair",
+    titleBn: "ফার্নিচার, দরজা ও ক্যাবিনেট মেরামত",
     summary:
-      "Cabinet hinge alignment, sagging door adjustments, mortise or knob lock replacement, and wall shelf mounting.",
+      "Tighten wobbly chairs or beds, align cabinet hinges, adjust sticking wooden doors, and fix drawer channels or locks.",
     detailedDescription:
-      "Covers common household woodwork adjustments in Sylhet homes—from swollen monsoon-season wooden doors and misaligned kitchen cabinet hinges to replacing worn locks or securely mounting curtain rods and shelves.",
+      "Everyday carpentry care for Sylhet homes—covering monsoon-swollen wooden doors, loose kitchen cabinet hinges, sticking drawer runners, wobbly dining chairs, and door lock adjustments.",
     imageSrc: "/images/home/service-carpentry.jpg",
     imageAlt:
       "Carpenter adjusting a solid wooden cabinet door hinge with a screwdriver and spirit level",
-    estimatedMinBDT: 700,
-    estimatedMaxBDT: 1400,
+    estimatedMinBDT: 400,
+    estimatedMaxBDT: 800,
+    pricingModel: "range",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
     durationMinutes: 60,
-    pricingNote: "Sample labor estimate for up to 2–3 fixtures — hardware and locks priced separately.",
+    pricingNote:
+      "Demo labor range (৳400–৳800) for minor woodwork & hardware adjustment. Hinges, drawer channels, and locks excluded.",
     availabilityTier: "next-day",
     availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
+    featured: true,
     included: [
-      "Hinge realignment or replacement on doors and cabinets",
-      "Door lock, latch, or handle fitting and adjustment",
-      "Basic planing for mildly sticking wooden doors",
-      "Clean-up of wood shavings before sign-off",
+      "Hinge alignment or replacement labor on doors and cabinets",
+      "Tightening and joint stabilization for chairs, tables, or bed frames",
+      "Mild planing for sticking doors and lock/latch alignment",
+      "Clean-up of wood dust before wrap-up",
     ],
     notIncluded: [
-      "Custom furniture manufacturing or full wardrobe fabrication",
-      "Varnishing, lacquer spraying, or full door frame replacement",
-      "Replacement locks, hinges, or wall fasteners",
+      "Custom furniture building or full wardrobe fabrication",
+      "Lacquer spraying, full French polishing, or frame replacement",
+      "Replacement locks, hydraulic hinges, or drawer slides",
     ],
     preparationSteps: [
-      "Empty the cabinet shelves near the hinges being adjusted.",
-      "Keep replacement locks or hinges ready if you prefer specific hardware brands.",
+      "Empty cabinet shelves or drawers near the hardware being repaired.",
+      "Keep replacement locks or hinges ready if you prefer a specific brand.",
     ],
     pricingExplanation: [
       {
-        label: "Sample labor estimate",
-        detail: "৳700–৳1,400 depending on number of hinges, locks, or wall drill points.",
+        label: "Demo labor range",
+        detail: "৳400–৳800 covers 1–3 minor furniture, hinge, or door adjustments (inspection included).",
       },
       {
-        label: "Hardware note",
-        detail: "Standard screws are carried on hand; specialized locks or soft-close hinges are quoted before fitting.",
+        label: "Hardware excluded",
+        detail: "Specialized locks, soft-close hinges, or wood panels are confirmed with you before purchase or fitting.",
       },
     ],
     faqs: [
       {
         id: "carpentry-hardware",
-        question: "Can the carpenter help pick replacement hinges or locks?",
+        question: "Can the carpenter confirm compatible hinges or locks on site?",
         answer:
-          "Yes. The technician inspects the existing cutout size first and can confirm compatible hardware options before installation.",
+          "Yes. The technician measures existing cutouts first and confirms hardware cost before fitting.",
       },
     ],
   },
@@ -832,97 +1289,220 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
     id: "svc-carpentry-shelf-mounting",
     slug: "shelf-curtain-rod-furniture-fitting",
     category: "carpentry",
-    title: "Wall Shelf, Curtain Rod & Furniture Fitting",
-    titleBn: "ওয়াল শেলফ, পর্দার রড ও ফার্নিচার ফিটিং",
+    title: "Wall Shelf & Curtain Rod Fitting",
+    titleBn: "ওয়াল শেলফ ও পর্দার রড ফিটিং",
     summary:
-      "Level wall drilling and mounting for shelves, curtain rods, mirrors, and flat-pack or home furniture assembly.",
+      "Level wall drilling and secure mounting for curtain rods, wall shelves, mirrors, and home furniture assembly.",
     detailedDescription:
-      "Accurate wall mounting and everyday home carpentry for Sylhet apartments and residences—covering spirit-level alignment, masonry wall plugs, curtain brackets, floating shelves, and tightening wobbly beds or study desks.",
+      "Spirit-level wall mounting and flat-pack fitting across Sylhet apartments—checking wall surfaces carefully before drilling, fitting masonry plugs cleanly, and wiping dust around anchor points.",
     imageSrc: "/images/home/service-carpentry.jpg",
     imageAlt:
       "Carpenter using a screwdriver and spirit level to align wooden interior fixtures cleanly",
-    estimatedMinBDT: 650,
-    estimatedMaxBDT: 1300,
+    estimatedMinBDT: 400,
+    estimatedMaxBDT: 800,
+    pricingModel: "range",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
     durationMinutes: 60,
-    pricingNote: "Sample estimate for up to 3 mounting points — anchors, screws, or brackets priced separately if supplied.",
+    pricingNote:
+      "Demo labor estimate (৳400–৳800) for up to 2–3 mounting points. Curtain rods, brackets, and heavy anchors excluded.",
     availabilityTier: "next-day",
     availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
     included: [
-      "Wall inspection to avoid visible conduit paths before drilling",
-      "Spirit-level measurement and masonry anchor installation",
-      "Mounting of up to 3 shelves, curtain rods, or wall frames",
-      "Dust wipe-down around drilled points before wrap-up",
+      "Wall check to avoid visible electrical conduit paths before drilling",
+      "Spirit-level measurement and masonry wall-plug fitting",
+      "Mounting of up to 2–3 curtain rods, shelves, or frames",
+      "Dust wipe-down around drilled spots",
     ],
     notIncluded: [
-      "Custom woodwork fabrication or wall-to-wall built-in cabinetry",
-      "Structural concrete coring or heavy commercial TV truss rigs",
-      "Curtain rods, brackets, or shelves themselves",
+      "Custom cabinetry fabrication or structural concrete coring",
+      "Curtain rods, brackets, shelves, or specialty toggle anchors",
     ],
     preparationSteps: [
-      "Mark or decide the exact height and position for shelves or curtain rods beforehand.",
-      "Keep all mounting brackets and accessories unboxed and ready.",
+      "Decide exact wall height and placement beforehand.",
+      "Keep all brackets and accessories unboxed and ready.",
     ],
     pricingExplanation: [
       {
-        label: "Sample mounting range",
-        detail: "৳650–৳1,300 based on wall material (brick vs. reinforced concrete) and total drill points.",
+        label: "Demo mounting range",
+        detail: "৳400–৳800 depending on wall type (brick vs. concrete) and number of mounting points.",
       },
       {
-        label: "Furniture assembly note",
-        detail: "Multi-door wardrobes or large beds may require extended labor confirmed on site.",
+        label: "Additional work",
+        detail: "Large wardrobe assembly or extra drill points are confirmed with you before work starts.",
       },
     ],
     faqs: [
       {
         id: "masonry-drill",
-        question: "Does the carpenter bring a hammer drill and spirit level?",
+        question: "Does the technician bring a hammer drill and spirit level?",
         answer:
-          "Yes. Technicians carry standard masonry drilling tools and measuring instruments for typical home installations.",
+          "Yes. Technicians carry standard masonry drilling tools and spirit levels for household mounting.",
+      },
+    ],
+  },
+
+  // =========================================================================
+  // PAINTING
+  // =========================================================================
+  {
+    id: "svc-paint-touchup",
+    slug: "damp-patch-putty-touchup",
+    category: "painting",
+    title: "Wall Paint Touch-Up",
+    titleBn: "দেয়াল পেইন্ট টাচ-আপ ও ড্যাম্প রিপেয়ার",
+    summary:
+      "Targeted putty smoothing and paint touch-up for scuffed walls, flaking damp patches, or marks around AC/balcony areas.",
+    detailedDescription:
+      "Practical half-day refresh when a full room repaint is unnecessary. Scrapes loose flaking plaster, applies smooth putty and fine sanding, and blends finish paint cleanly over the repaired area.",
+    imageSrc: "/images/home/service-painting.jpg",
+    imageAlt:
+      "Freshly rolled warm-alabaster apartment wall with blue masking tape along trim and drop cloth",
+    estimatedMinBDT: 800,
+    estimatedMaxBDT: 1500,
+    pricingModel: "range",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
+    durationMinutes: 150,
+    pricingNote:
+      "Demo labor estimate (৳800–৳1,500) for localized patch touch-up. Paint, putty, and damp-sealer materials excluded.",
+    availabilityTier: "scheduled",
+    availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
+    featured: true,
+    included: [
+      "Loose paint scraping and surface prep on affected patch",
+      "Putty leveling, smoothing, and fine sanding",
+      "Floor and skirting protection with clean drop cloth",
+      "Sealer/finish roller blending over repaired section",
+    ],
+    notIncluded: [
+      "Full four-wall room repainting (request a custom quote)",
+      "Fixing concealed plumbing leaks causing active wall seepage",
+      "Cost of matching paint, putty, or damp-proof primer",
+    ],
+    preparationSteps: [
+      "Keep leftover original wall paint or its shade code handy for closest color match.",
+      "Move furniture 3 feet away from the wall section.",
+    ],
+    pricingExplanation: [
+      {
+        label: "Demo touch-up range",
+        detail: "৳800–৳1,500 labor estimate based on patch area and plaster prep required.",
+      },
+      {
+        label: "Materials excluded",
+        detail: "Paint tins, putty, and primers are excluded—you may supply them or approve material cost on site.",
+      },
+    ],
+    faqs: [
+      {
+        id: "patch-dry-time",
+        question: "Can wall touch-up finish in one visit?",
+        answer:
+          "Small surface touch-ups often finish in one visit; deeper damp plaster patches may require drying overnight before the final coat.",
       },
     ],
   },
   {
-    id: "svc-pest-kitchen-gel",
-    slug: "kitchen-gel-pest-treatment",
-    category: "pest-control",
-    title: "Kitchen Gel & Indoor Pest Treatment",
-    titleBn: "কিচেন জেল ও পেস্ট কন্ট্রোল সার্ভিস",
+    id: "svc-paint-accent",
+    slug: "single-room-wall-refresh",
+    category: "painting",
+    title: "Single Room Wall Repainting",
+    titleBn: "সম্পূর্ণ রুম পেইন্টিং (কোটেশন)",
     summary:
-      "Targeted low-odor gel bait application for kitchen cabinets, under-sink corners, and utility crevices.",
+      "Custom square-foot quote for full-room wall prep, putty leveling, primer, and two clean matte coats.",
     detailedDescription:
-      "Designed for busy family kitchens in Sylhet where harsh chemical sprays are impractical. Focuses on precision gel dots inside hinges, cabinet corners, under-sink joints, and appliance edges without requiring full kitchen evacuation.",
-    imageSrc: "/images/home/service-pest-control.jpg",
+      "Because room dimensions, ceiling heights, and wall damp conditions differ widely, full-room repainting is confirmed via a clear on-site measurement and written BDT quote before work begins.",
+    imageSrc: "/images/home/service-painting.jpg",
     imageAlt:
-      "Technician wearing nitrile gloves applying precision gel bait along a kitchen cabinet baseboard",
-    estimatedMinBDT: 1100,
-    estimatedMaxBDT: 2000,
-    durationMinutes: 60,
-    pricingNote: "Sample estimate for standard kitchen & adjacent utility zone — full-apartment coverage quoted on site.",
-    availabilityTier: "next-day",
-    availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
+      "Cleanly masked interior apartment wall prepped with smooth matte finish",
+    estimatedMinBDT: 0,
+    estimatedMaxBDT: 0,
+    pricingModel: "quote",
+    materialsExcluded: true,
+    inspectionFeeIncluded: true,
+    durationMinutes: 360,
+    pricingNote:
+      "Quote-based service — wall area, prep depth, and paint brand are confirmed on site before you approve.",
+    availabilityTier: "scheduled",
+    availableAreaIds: CENTRAL_SYLHET_SAMPLE_AREAS,
     included: [
-      "Inspection of cabinet hinges, crevices, and moisture zones",
-      "Low-odor gel bait placement in targeted kitchen hotspots",
-      "Basic perimeter crevice treatment for ants and cockroaches",
-      "Post-visit ventilation and hygiene guidance",
+      "On-site wall measurement and scope confirmation",
+      "Trim, switch-plate, and floor protection",
+      "Putty smoothing, primer, and two finish coats as quoted",
     ],
     notIncluded: [
-      "Structural termite drilling or wood fumigation",
-      "Rodent exclusion masonry or outdoor drain sealing",
-      "Deep grease scrubbing prior to gel application",
+      "Active structural plumbing seepage repair",
+      "Paint drums and specialty damp membranes unless listed in your approved quote",
     ],
     preparationSteps: [
-      "Store uncovered food, utensils, and drinking water securely before the visit.",
-      "Wipe down heavy countertop grease so gel dots adhere cleanly.",
+      "Note approximate room size and number of walls in your booking request.",
+      "Choose your preferred paint brand and shade code ahead of work day.",
     ],
     pricingExplanation: [
       {
-        label: "Kitchen & utility range",
-        detail: "৳1,100–৳2,000 sample estimate based on kitchen size and infestation severity.",
+        label: "Quote-based pricing",
+        detail: "Full-room repainting is quoted transparently per room/sq ft after reviewing wall condition—no guesswork or hidden add-ons.",
+      },
+    ],
+    faqs: [
+      {
+        id: "paint-damp",
+        question: "Will repainting permanently stop damp walls?",
+        answer:
+          "Putty and damp-proof primer help localized moisture, but if water leaks from a concealed pipe or exterior crack, the water source should be repaired first.",
+      },
+    ],
+  },
+
+  // =========================================================================
+  // PEST CONTROL
+  // =========================================================================
+  {
+    id: "svc-pest-kitchen-gel",
+    slug: "kitchen-gel-pest-treatment",
+    category: "pest-control",
+    title: "Kitchen Gel Pest Treatment",
+    titleBn: "কিচেন জেল পেস্ট কন্ট্রোল",
+    summary:
+      "Targeted low-odor gel bait treatment inside kitchen cabinet hinges, under-sink corners, and utility crevices.",
+    detailedDescription:
+      "Practical kitchen pest control for Sylhet households where heavy sprays are disruptive. Uses precision low-odor gel bait dots in cabinet corners and hinges without requiring kitchen evacuation.",
+    imageSrc: "/images/home/service-pest-control.jpg",
+    imageAlt:
+      "Technician wearing nitrile gloves applying precision gel bait along a kitchen cabinet baseboard",
+    estimatedMinBDT: 800,
+    estimatedMaxBDT: 1400,
+    pricingModel: "starting",
+    materialsExcluded: false,
+    inspectionFeeIncluded: true,
+    durationMinutes: 50,
+    pricingNote:
+      "Starting demo estimate from ৳800 (typical ৳800–৳1,400) for standard kitchen. Gel treatment included.",
+    availabilityTier: "next-day",
+    availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
+    included: [
+      "Inspection of cabinet hinges, crevices, and moisture hotspots",
+      "Precision low-odor gel bait placement across kitchen zones",
+      "Perimeter ant and cockroach crevice treatment",
+      "Post-visit hygiene and dry-time guidance",
+    ],
+    notIncluded: [
+      "Structural termite drilling or wood fumigation",
+      "Rodent masonry sealing or deep grease scrubbing",
+    ],
+    preparationSteps: [
+      "Store uncovered food, utensils, and drinking water securely before arrival.",
+      "Wipe heavy grease from cabinet edges so gel dots adhere cleanly.",
+    ],
+    pricingExplanation: [
+      {
+        label: "Starting kitchen estimate",
+        detail: "Starts from ৳800 (typically ৳800–৳1,400 depending on cabinet layout and infestation level).",
       },
       {
-        label: "Follow-up inspection",
-        detail: "Recommendations for preventing repeat entry are shared before wrap-up.",
+        label: "Treatment materials included",
+        detail: "Standard low-odor gel bait for the kitchen area is included; extra rooms require your approval.",
       },
     ],
     faqs: [
@@ -930,7 +1510,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
         id: "pest-odor",
         question: "Do we need to leave the home during kitchen gel treatment?",
         answer:
-          "For standard gel-only kitchen treatments, residents typically do not need to vacate, though keeping children and pets away from treated lower corners is advised.",
+          "For gel-only kitchen visits, residents usually do not need to vacate, though keeping children and pets away from treated lower corners is advised.",
       },
     ],
   },
@@ -938,44 +1518,43 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
     id: "svc-pest-full-home-prevention",
     slug: "full-home-cockroach-ant-prevention",
     category: "pest-control",
-    title: "Full-Home Cockroach & Ant Prevention",
-    titleBn: "সম্পূর্ণ বাসার তেলাপোকা ও পিঁপড়া দমন",
+    title: "Full-Home Pest Prevention",
+    titleBn: "সম্পূর্ণ বাসার পেস্ট কন্ট্রোল (কোটেশন)",
     summary:
-      "Room-by-room perimeter gel and crevice inspection for kitchens, bathrooms, balconies, and storage cabinets.",
+      "Custom apartment quote covering kitchen, bathrooms, storage cabinets, and balcony perimeter pest control.",
     detailedDescription:
-      "A thorough preventive household visit tailored for Sylhet's humid rainy months when ants and cockroaches seek indoor shelter. Covers kitchen cabinetry, bathroom drain edges, utility areas, and floor skirting corners with low-odor targeted products.",
+      "Preventive multi-room treatment tailored for Sylhet's humid rainy season. Scoped transparently by room count and infestation level before you confirm.",
     imageSrc: "/images/home/service-pest-control.jpg",
     imageAlt:
       "Pest control specialist carefully inspecting and treating cabinet baseboards in a clean apartment",
-    estimatedMinBDT: 1800,
-    estimatedMaxBDT: 3200,
+    estimatedMinBDT: 0,
+    estimatedMaxBDT: 0,
+    pricingModel: "quote",
+    materialsExcluded: false,
+    inspectionFeeIncluded: true,
     durationMinutes: 90,
-    pricingNote: "Sample estimate for standard 2–3 bedroom home — larger multi-floor residences quoted after inspection.",
+    pricingNote:
+      "Quote-based service — final BDT quote is confirmed based on apartment size and room count before scheduling.",
     availabilityTier: "scheduled",
     availableAreaIds: CENTRAL_SYLHET_SAMPLE_AREAS,
     included: [
-      "Inspection of kitchen, bathrooms, storage rooms, and balcony drains",
-      "Targeted gel bait and crevice perimeter application across active zones",
-      "Identification of common moisture and entry gaps",
-      "Post-treatment ventilation and cleaning timeline guidance",
+      "Inspection of kitchen, bathrooms, storage areas, and drains",
+      "Targeted low-odor gel and crevice perimeter application",
+      "Identification of moisture and entry gaps",
+      "Post-treatment safety and cleaning timeline",
     ],
     notIncluded: [
-      "Structural subterranean termite barrier drilling",
-      "Rodent trapping or outdoor garden fogging",
-      "Post-visit deep kitchen cabinet scrubbing",
+      "Subterranean termite barrier drilling",
+      "Outdoor garden fogging or masonry repair",
     ],
     preparationSteps: [
-      "Cover or store exposed food items, cutlery, and baby feeding utensils.",
-      "Ensure under-sink and utility corners are reachable for inspection.",
+      "Share bedroom count and target rooms in your quote request.",
+      "Store exposed food items and cutlery before treatment.",
     ],
     pricingExplanation: [
       {
-        label: "Sample apartment range",
-        detail: "৳1,800–৳3,200 depending on total rooms, kitchen cabinets, and infestation level.",
-      },
-      {
-        label: "Safety & dry time",
-        detail: "The technician confirms exact safe re-entry and wipe-down timing for each treated surface.",
+        label: "Custom apartment quote",
+        detail: "Quoted cleanly by apartment size and infestation severity before dispatch—no hidden fees.",
       },
     ],
     faqs: [
@@ -983,7 +1562,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
         id: "pest-followup",
         question: "How long after treatment can we mop treated corners?",
         answer:
-          "Avoid wet mopping directly along treated baseboard edges for 24–48 hours so gel and crevice applications remain effective.",
+          "Avoid wet mopping directly along treated baseboard edges for 24–48 hours so gel applications remain effective.",
       },
     ],
   },
@@ -995,6 +1574,10 @@ export function getCategoryBySlug(slug: string): ServiceCategory | undefined {
 
 export function getServiceBySlug(slug: string): ServiceItem | undefined {
   return MOCK_SAMPLE_SERVICES.find((svc) => svc.slug === slug);
+}
+
+export function getServiceById(id: string): ServiceItem | undefined {
+  return MOCK_SAMPLE_SERVICES.find((svc) => svc.id === id);
 }
 
 export function getRelatedServices(

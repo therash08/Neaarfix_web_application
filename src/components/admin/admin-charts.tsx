@@ -90,9 +90,7 @@ export function WeeklyBookingsChart() {
                 rx="2"
                 fill="var(--brand-border)"
               >
-                <title>
-                  {point.day}: {point.scheduled} scheduled
-                </title>
+                <title>{`${point.day}: ${point.scheduled} scheduled`}</title>
               </rect>
               <rect
                 x={colX}
@@ -102,9 +100,7 @@ export function WeeklyBookingsChart() {
                 rx="2"
                 fill="var(--brand-primary)"
               >
-                <title>
-                  {point.day}: {point.completed} completed
-                </title>
+                <title>{`${point.day}: ${point.completed} completed`}</title>
               </rect>
               <text
                 x={colX + barW / 2}

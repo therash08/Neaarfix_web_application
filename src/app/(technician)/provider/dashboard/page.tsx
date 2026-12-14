@@ -5,10 +5,10 @@ import Link from "next/link";
 import {
   ArrowRight,
   Bell,
-  CalendarCheck,
+  CalendarBlank,
   CheckCircle,
   ClipboardText,
-  CurrencyDollarSimple,
+  Clock,
   MapPin,
   ShieldWarning,
   Tray,
@@ -17,9 +17,10 @@ import { useLanguage } from "@/components/i18n/language-provider";
 import { DeclineRequestDialog } from "@/components/technician/decline-request-dialog";
 import { FieldJobCard } from "@/components/technician/field-job-card";
 import { useTechnicianPortal } from "@/components/technician/technician-portal-context";
-import { Badge, Button, Card, EmptyState, LinkButton, useToast } from "@/components/ui";
+import { Badge, Button, EmptyState, LinkButton, useToast } from "@/components/ui";
 import { getAreaById } from "@/data/mock-areas";
-import { formatBDT } from "@/lib/format";
+import { JOB_STATUS_LABELS, JOB_STATUS_LABELS_BN } from "@/data/mock-technician";
+import { formatBDT, formatBDTRange } from "@/lib/format";
 import type { TechnicianJobRecord } from "@/types/technician";
 
 export default function ProviderDashboardPage() {
@@ -33,7 +34,6 @@ export default function ProviderDashboardPage() {
     schedule,
     notifications,
     pendingRequestCount,
-    assignedQueueCount,
     activeJobCount,
     unreadNotificationCount,
     toggleOnDuty,
@@ -43,6 +43,12 @@ export default function ProviderDashboardPage() {
     React.useState<TechnicianJobRecord | null>(null);
 
   const pendingRequests = jobs.filter((j) => j.status === "assigned");
+  const todaysJobs = jobs.filter(
+    (j) => j.scheduleBucket === "today" && j.status !== "completed",
+  );
+  const upcomingAppointments = jobs.filter(
+    (j) => j.scheduleBucket === "upcoming" && j.status !== "completed",
+  );
   const activeJobs = jobs.filter(
     (j) =>
       j.status === "on-the-way" ||
@@ -50,7 +56,10 @@ export default function ProviderDashboardPage() {
       j.status === "awaiting-confirmation",
   );
   const spotlightJob =
-    activeJobs[0] ?? jobs.find((j) => j.status === "accepted") ?? null;
+    activeJobs[0] ??
+    todaysJobs.find((j) => j.status === "accepted") ??
+    todaysJobs[0] ??
+    null;
 
   const totalNetBDT = earnings.reduce(
     (sum, rec) => sum + rec.technicianShareBDT + rec.partsReimbursedBDT,
@@ -60,28 +69,30 @@ export default function ProviderDashboardPage() {
     (d) => d.status !== "verified",
   ).length;
   const activeScheduleDays = schedule.filter((d) => d.enabled).length;
-  const recentAlerts = notifications.slice(0, 3);
+  const recentAlerts = notifications.slice(0, 4);
 
   return (
-    <div className="space-y-6">
-      {/* Provider Welcome & Duty Bar */}
-      <div className="flex flex-col justify-between gap-4 border-b border-border-subtle pb-5 sm:flex-row sm:items-end">
+    <div className="space-y-8">
+      {/* Mobile-First Provider Header & Work Status Control */}
+      <header className="flex flex-col justify-between gap-5 border-b border-border-subtle pb-6 lg:flex-row lg:items-end">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-role-provider-border bg-role-provider-bg px-2.5 py-0.5 text-xs font-semibold text-role-provider-fg">
-              {pick("Sylhet Provider Portal", "সিলেট প্রোভাইডার পোর্টাল")}
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
+            <span className="font-semibold uppercase tracking-[0.09em] text-role-provider-fg">
+              {pick("Provider Workspace · Sylhet", "প্রোভাইডার ওয়ার্কস্পেস · সিলেট")}
             </span>
-            <span className="font-mono text-xs font-medium text-fg-muted">
-              {profile.badgeCode}
+            <span aria-hidden="true" className="text-fg-muted">
+              ·
             </span>
+            <span className="font-mono text-fg-muted">{profile.badgeCode}</span>
             <Badge variant={profile.onDuty ? "success" : "neutral"} dot>
               {profile.onDuty
-                ? pick("On Duty (Sylhet)", "অন ডিউটি (সিলেট)")
+                ? pick("On Duty", "অন ডিউটি")
                 : pick("Off Duty", "অফ ডিউটি")}
             </Badge>
           </div>
+
           <h1 className="mt-2 font-display text-3xl font-medium leading-tight text-fg-primary sm:text-4xl">
-            {pick("Field Overview", "কাজের ওভারভিউ")} — {profile.name}
+            {profile.name}
           </h1>
           <p className="mt-1 text-sm text-fg-secondary">
             {pick(profile.tradeTitle, profile.tradeTitleBn)} ·{" "}
@@ -89,11 +100,12 @@ export default function ProviderDashboardPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2.5">
+        {/* Large Touch-Target Field Actions */}
+        <div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap">
           <LinkButton
             href="/provider/active"
             size="lg"
-            className="h-11"
+            className="h-11 justify-center"
             leftIcon={<ClipboardText size={16} aria-hidden={true} />}
           >
             {pick("Active Jobs", "চলমান কাজ")} ({activeJobCount})
@@ -101,7 +113,7 @@ export default function ProviderDashboardPage() {
           <Button
             variant={profile.onDuty ? "outline" : "secondary"}
             size="lg"
-            className="h-11"
+            className="h-11 justify-center"
             onClick={() => {
               toggleOnDuty();
               toast({
@@ -116,90 +128,65 @@ export default function ProviderDashboardPage() {
             }}
           >
             {profile.onDuty
-              ? pick("Pause new requests", "অনুরোধ বিরতি দিন")
+              ? pick("Pause new requests", "নতুন অনুরোধ বিরতি")
               : pick("Go On Duty", "অন ডিউটি চালু করুন")}
           </Button>
         </div>
-      </div>
+      </header>
 
-      {/* 4 High-Clarity KPI Cards */}
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-        <Link href="/provider/requests" className="block">
-          <Card variant="interactive" className="p-4">
-            <div className="flex items-center justify-between text-xs text-fg-muted">
-              <span>{pick("New Requests", "নতুন অনুরোধ")}</span>
-              <Tray size={16} className="text-warning-fg" aria-hidden={true} />
-            </div>
-            <p className="mt-2 font-display text-2xl font-medium tabular-nums text-fg-primary">
-              {pendingRequestCount}
+      {/* Open 4-Metric Field Summary Strip (High-Contrast Mobile & Desktop) */}
+      <section
+        aria-label={pick("Work status summary", "কাজের সারসংক্ষেপ")}
+        className="grid grid-cols-2 divide-y divide-border-subtle rounded-[var(--radius-lg)] bg-surface lg:grid-cols-4 lg:divide-x lg:divide-y-0"
+      >
+        {[
+          {
+            label: pick("Today's jobs", "আজকের কাজ"),
+            value: String(todaysJobs.length),
+            note: pick(
+              `${activeJobCount} active right now`,
+              `${activeJobCount}টি এখন চলমান`,
+            ),
+            href: "/provider/active",
+          },
+          {
+            label: pick("Job requests", "নতুন অনুরোধ"),
+            value: String(pendingRequestCount),
+            note: pick("Accept or decline", "গ্রহণ বা বাতিল করুন"),
+            href: "/provider/requests",
+          },
+          {
+            label: pick("Upcoming visits", "আসন্ন অ্যাপয়েন্টমেন্ট"),
+            value: String(upcomingAppointments.length),
+            note: pick("Scheduled ahead", "আগামী দিনের সময়সূচি"),
+            href: "/provider/assigned",
+          },
+          {
+            label: pick("Demo net earnings", "ডেমো মোট আয়"),
+            value: formatBDT(totalNetBDT),
+            note: pick("Sample payout summary", "নমুনা আয় হিসাব"),
+            href: "/provider/earnings",
+          },
+        ].map(({ label, value, note, href }) => (
+          <Link
+            key={label}
+            href={href}
+            className="block p-4 transition-colors duration-150 hover:bg-subtle/50 sm:p-5"
+          >
+            <span className="text-xs font-medium text-fg-secondary">
+              {label}
+            </span>
+            <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-fg-primary">
+              {value}
             </p>
-            <p className="mt-0.5 text-xs text-fg-muted">
-              {pick("Accept or decline", "গ্রহণ বা বাতিল করুন")}
-            </p>
-          </Card>
-        </Link>
+            <p className="mt-0.5 text-[11px] text-fg-muted">{note}</p>
+          </Link>
+        ))}
+      </section>
 
-        <Link href="/provider/assigned" className="block">
-          <Card variant="interactive" className="p-4">
-            <div className="flex items-center justify-between text-xs text-fg-muted">
-              <span>{pick("Assigned Queue", "নির্ধারিত তালিকা")}</span>
-              <CalendarCheck
-                size={16}
-                className="text-brand"
-                aria-hidden={true}
-              />
-            </div>
-            <p className="mt-2 font-display text-2xl font-medium tabular-nums text-fg-primary">
-              {assignedQueueCount}
-            </p>
-            <p className="mt-0.5 text-xs text-fg-muted">
-              {pick("Accepted & scheduled", "গৃহীত ও নির্ধারিত")}
-            </p>
-          </Card>
-        </Link>
-
-        <Link href="/provider/active" className="block">
-          <Card variant="interactive" className="p-4">
-            <div className="flex items-center justify-between text-xs text-fg-muted">
-              <span>{pick("Active Now", "এখন চলমান")}</span>
-              <ClipboardText
-                size={16}
-                className="text-role-provider-fg"
-                aria-hidden={true}
-              />
-            </div>
-            <p className="mt-2 font-display text-2xl font-medium tabular-nums text-fg-primary">
-              {activeJobCount}
-            </p>
-            <p className="mt-0.5 text-xs text-fg-muted">
-              {pick("On way / on site", "পথে / সাইটে কাজ")}
-            </p>
-          </Card>
-        </Link>
-
-        <Link href="/provider/earnings" className="block">
-          <Card variant="interactive" className="p-4">
-            <div className="flex items-center justify-between text-xs text-fg-muted">
-              <span>{pick("Demo Net Earnings", "ডেমো মোট আয়")}</span>
-              <CurrencyDollarSimple
-                size={16}
-                className="text-success-fg"
-                aria-hidden={true}
-              />
-            </div>
-            <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-fg-primary">
-              {formatBDT(totalNetBDT)}
-            </p>
-            <p className="mt-0.5 text-xs text-fg-muted">
-              {pick("Sample BDT payout total", "নমুনা পেমেন্ট হিসাব")}
-            </p>
-          </Card>
-        </Link>
-      </div>
-
-      {/* Verification Reminder if Needed */}
+      {/* Verification Attention Strip (Quiet Left Border) */}
       {docsActionCount > 0 ? (
-        <div className="flex flex-col justify-between gap-3 rounded-[var(--radius-lg)] border border-warning-border bg-warning-bg px-4 py-3.5 text-xs text-warning-fg sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-3 border-l-2 border-warning-solid bg-warning-bg/70 px-4 py-3.5 text-xs text-warning-fg sm:flex-row sm:items-center">
           <div className="flex items-start gap-2.5">
             <ShieldWarning
               size={18}
@@ -210,21 +197,23 @@ export default function ProviderDashboardPage() {
               <p className="font-semibold">
                 {docsActionCount}{" "}
                 {pick(
-                  "verification item needs attention or Sylhet desk review",
+                  docsActionCount === 1
+                    ? "verification document needs attention or desk review"
+                    : "verification documents need attention or desk review",
                   "টি ভেরিফিকেশন ডকুমেন্ট পর্যালোচনা বা আপডেটের অপেক্ষায় আছে",
                 )}
               </p>
               <p className="mt-0.5 opacity-90">
                 {pick(
-                  "Review your NID, trade certificate, and safety tool preview (demo UI).",
-                  "এনআইডি, ট্রেড সনদ ও টুল কিট প্রিভিউ যাচাই করুন (ডেমো ইউআই)।",
+                  "Review your NID, trade certificate, and tool kit preview.",
+                  "এনআইডি, ট্রেড সনদ ও টুল কিট প্রিভিউ যাচাই করুন।",
                 )}
               </p>
             </div>
           </div>
           <LinkButton
             href="/provider/verification"
-            className="shrink-0"
+            className="h-10 shrink-0"
             variant="outline"
             size="sm"
           >
@@ -233,19 +222,27 @@ export default function ProviderDashboardPage() {
         </div>
       ) : null}
 
-      {/* Main Split: Active Spotlight + Pending Requests */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section aria-labelledby="spotlight-heading" className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2
-              id="spotlight-heading"
-              className="font-display text-xl font-medium text-fg-primary"
-            >
-              {pick("Active Job Spotlight", "চলমান কাজের অগ্রাধিকার")}
-            </h2>
+      {/* Main Field Split: Today's Active Spotlight + Incoming Job Requests */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <section aria-labelledby="spotlight-heading" className="space-y-3.5">
+          <div className="flex items-baseline justify-between gap-2">
+            <div>
+              <h2
+                id="spotlight-heading"
+                className="font-display text-2xl font-medium text-fg-primary"
+              >
+                {pick("Today's priority job", "আজকের অগ্রাধিকার কাজ")}
+              </h2>
+              <p className="text-xs text-fg-secondary">
+                {pick(
+                  "Tap to advance work status or submit an on-site quotation.",
+                  "কাজের ধাপ এগিয়ে নিতে বা অতিরিক্ত কোটেশন যোগ করতে ট্যাপ করুন।",
+                )}
+              </p>
+            </div>
             <Link
               href="/provider/active"
-              className="inline-flex items-center gap-1 text-xs font-medium text-brand-ink hover:underline"
+              className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-brand-ink hover:underline"
             >
               <span>{pick("All active", "সব চলমান")}</span>
               <ArrowRight size={13} aria-hidden={true} />
@@ -262,8 +259,8 @@ export default function ProviderDashboardPage() {
                 "এই মুহূর্তে কোনো চলমান কাজ নেই",
               )}
               description={pick(
-                "Accept a new request or check your assigned schedule for upcoming Sylhet visits.",
-                "নতুন অনুরোধ গ্রহণ করুন অথবা নির্ধারিত কাজের তালিকা দেখুন।",
+                "Accept a new request or review your upcoming Sylhet appointments.",
+                "নতুন অনুরোধ গ্রহণ করুন অথবা আসন্ন অ্যাপয়েন্টমেন্ট দেখুন।",
               )}
               action={
                 <LinkButton href="/provider/requests" size="sm">
@@ -274,18 +271,26 @@ export default function ProviderDashboardPage() {
           )}
         </section>
 
-        <section aria-labelledby="requests-heading" className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2
-              id="requests-heading"
-              className="font-display text-xl font-medium text-fg-primary"
-            >
-              {pick("Awaiting Response", "নতুন কাজের অনুরোধ")} (
-              {pendingRequests.length})
-            </h2>
+        <section aria-labelledby="requests-heading" className="space-y-3.5">
+          <div className="flex items-baseline justify-between gap-2">
+            <div>
+              <h2
+                id="requests-heading"
+                className="font-display text-2xl font-medium text-fg-primary"
+              >
+                {pick("Incoming job requests", "নতুন কাজের অনুরোধ")} (
+                {pendingRequests.length})
+              </h2>
+              <p className="text-xs text-fg-secondary">
+                {pick(
+                  "Exact flat number remains masked until you accept the visit.",
+                  "কাজ গ্রহণ না করা পর্যন্ত গ্রাহকের পূর্ণ ঠিকানা গোপন থাকে।",
+                )}
+              </p>
+            </div>
             <Link
               href="/provider/requests"
-              className="inline-flex items-center gap-1 text-xs font-medium text-brand-ink hover:underline"
+              className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-brand-ink hover:underline"
             >
               <span>{pick("Full queue", "সব অনুরোধ")}</span>
               <ArrowRight size={13} aria-hidden={true} />
@@ -313,85 +318,204 @@ export default function ProviderDashboardPage() {
         </section>
       </div>
 
-      {/* Bottom Operational Strips: Areas/Schedule + Recent Notifications */}
-      <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
-        <Card className="p-5">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-start gap-3">
+      {/* Upcoming Appointments Strip */}
+      <section
+        aria-labelledby="upcoming-appointments-heading"
+        className="border-t border-border-subtle pt-8"
+      >
+        <div className="flex items-baseline justify-between gap-2 pb-4">
+          <div>
+            <h2
+              id="upcoming-appointments-heading"
+              className="font-display text-2xl font-medium text-fg-primary"
+            >
+              {pick("Upcoming appointments", "আসন্ন অ্যাপয়েন্টমেন্টসমূহ")}
+            </h2>
+            <p className="text-xs text-fg-secondary">
+              {pick(
+                "Scheduled Sylhet visits beyond today's active queue.",
+                "আজকের পরের নির্ধারিত সিলেট ভিজিটগুলো।",
+              )}
+            </p>
+          </div>
+          <Link
+            href="/provider/schedule"
+            className="text-xs font-semibold text-brand-ink hover:underline"
+          >
+            {pick("Work schedule", "কাজের সময়সূচি")}
+          </Link>
+        </div>
+
+        {upcomingAppointments.length > 0 ? (
+          <div className="divide-y divide-border-subtle rounded-[var(--radius-lg)] bg-surface">
+            {upcomingAppointments.map((job) => (
+              <div
+                key={job.id}
+                className="flex flex-col justify-between gap-3 px-5 py-4 sm:flex-row sm:items-center"
+              >
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      href={`/provider/jobs/${job.id}`}
+                      className="text-sm font-semibold text-fg-primary hover:text-brand-ink"
+                    >
+                      {pick(job.serviceTitle, job.serviceTitleBn)}
+                    </Link>
+                    <span className="font-mono text-[11px] text-fg-muted">
+                      {job.bookingRef}
+                    </span>
+                    <Badge variant="neutral">
+                      {pick(
+                        JOB_STATUS_LABELS[job.status],
+                        JOB_STATUS_LABELS_BN[job.status],
+                      )}
+                    </Badge>
+                  </div>
+                  <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-fg-secondary">
+                    <span className="inline-flex items-center gap-1">
+                      <CalendarBlank size={13} aria-hidden={true} />
+                      {job.dateLabel}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px]">
+                      <Clock size={12} aria-hidden={true} />
+                      {job.timeWindow}
+                    </span>
+                    <span>· {job.areaName}, Sylhet</span>
+                  </p>
+                </div>
+
+                <div className="flex shrink-0 items-center justify-between gap-4 sm:justify-end">
+                  <span className="font-mono text-sm font-semibold tabular-nums text-fg-primary">
+                    {formatBDTRange(
+                      job.baseEstimateMinBDT,
+                      job.baseEstimateMaxBDT,
+                    )}
+                  </span>
+                  <LinkButton
+                    href={`/provider/jobs/${job.id}`}
+                    variant="outline"
+                    size="sm"
+                    className="h-9"
+                  >
+                    {pick("Open job", "বিস্তারিত")}
+                  </LinkButton>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="rounded-[var(--radius-lg)] bg-surface px-5 py-6 text-sm text-fg-secondary">
+            {pick(
+              "No future appointments scheduled beyond today yet.",
+              "আজকের পরের কোনো নির্ধারিত অ্যাপয়েন্টমেন্ট নেই।",
+            )}
+          </p>
+        )}
+      </section>
+
+      {/* Bottom Open Split: Availability & Sylhet Zones + Recent Activity */}
+      <div className="grid grid-cols-1 gap-8 border-t border-border-subtle pt-8 lg:grid-cols-12">
+        <section className="space-y-4 lg:col-span-6">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.07em] text-fg-primary">
               <MapPin
-                size={20}
-                className="mt-0.5 shrink-0 text-role-provider-fg"
+                size={16}
+                className="text-role-provider-fg"
                 aria-hidden={true}
               />
+              {pick("Availability & Sylhet zones", "উপস্থিতি ও সিলেট এলাকা")}
+            </h2>
+            <Link
+              href="/provider/availability"
+              className="text-xs font-semibold text-brand-ink hover:underline"
+            >
+              {pick("Adjust availability", "সমন্বয় করুন")}
+            </Link>
+          </div>
+
+          <div className="rounded-[var(--radius-lg)] bg-surface p-5">
+            <dl className="grid grid-cols-2 gap-4 border-b border-border-subtle pb-4 text-xs">
               <div>
-                <h2 className="text-sm font-semibold text-fg-primary">
-                  {pick(
-                    "Active Sylhet Coverage & Schedule",
-                    "সক্রিয় সিলেট এলাকা ও সময়সূচি",
-                  )}
-                </h2>
-                <p className="mt-1 text-xs text-fg-secondary">
-                  {activeScheduleDays} {pick("days active", "দিন সক্রিয়")} ·{" "}
-                  {pick("Max", "সর্বোচ্চ")} {profile.maxDailyJobs}{" "}
-                  {pick("jobs/day", "কাজ/দিন")}
-                </p>
+                <dt className="text-fg-muted">
+                  {pick("Duty status", "ডিউটি অবস্থা")}
+                </dt>
+                <dd className="mt-1 text-sm font-semibold text-fg-primary">
+                  {profile.onDuty
+                    ? pick("Available for Sylhet dispatch", "সার্ভিসের জন্য প্রস্তুত")
+                    : pick("Paused / Off duty", "সাময়িক বিরতি")}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-fg-muted">
+                  {pick("Weekly capacity", "সাপ্তাহিক সক্ষমতা")}
+                </dt>
+                <dd className="mt-1 text-sm font-semibold text-fg-primary">
+                  {activeScheduleDays} {pick("days", "দিন")} ·{" "}
+                  {pick("Max", "সর্বোচ্চ")} {profile.maxDailyJobs}/
+                  {pick("day", "দিন")}
+                </dd>
+              </div>
+            </dl>
+
+            <div className="mt-4">
+              <p className="text-xs font-medium text-fg-muted">
+                {pick("Active Sylhet sample neighborhoods", "সক্রিয় সিলেটের এলাকা")}
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {profile.activeZones.map((zoneId) => {
+                  const area = getAreaById(zoneId);
+                  return (
+                    <span
+                      key={zoneId}
+                      className="rounded-[var(--radius-sm)] bg-subtle px-2.5 py-1 text-xs font-medium text-fg-primary"
+                    >
+                      {pick(area.name, area.nameBn)}
+                    </span>
+                  );
+                })}
               </div>
             </div>
-            <LinkButton href="/provider/areas" variant="outline" size="sm">
-              {pick("Edit areas", "এলাকা পরিবর্তন")}
-            </LinkButton>
-          </div>
 
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {profile.activeZones.map((zoneId) => {
-              const area = getAreaById(zoneId);
-              return (
-                <Badge key={zoneId} variant="neutral">
-                  {pick(area.name, area.nameBn)}
-                </Badge>
-              );
-            })}
-          </div>
-
-          <div className="mt-4 flex flex-wrap gap-2 border-t border-border-subtle pt-3">
-            <LinkButton href="/provider/schedule" variant="ghost" size="sm">
-              {pick("Weekly Schedule", "সাপ্তাহিক সময়সূচি")}
-            </LinkButton>
-            <LinkButton href="/provider/services" variant="ghost" size="sm">
-              {pick("My Services", "আমার সার্ভিস")} (
-              {profile.offeredServiceIds.length})
-            </LinkButton>
-            <LinkButton href="/provider/pricing" variant="ghost" size="sm">
-              {pick("Sample Pricing", "মূল্য তালিকা")}
-            </LinkButton>
-          </div>
-        </Card>
-
-        <Card className="p-5">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Bell size={18} className="text-brand" aria-hidden={true} />
-              <h2 className="text-sm font-semibold text-fg-primary">
-                {pick("Recent Dispatch Alerts", "সাম্প্রতিক নোটিফিকেশন")}
-              </h2>
-              {unreadNotificationCount > 0 ? (
-                <Badge variant="warning">{unreadNotificationCount}</Badge>
-              ) : null}
+            <div className="mt-5 flex flex-wrap gap-2 border-t border-border-subtle pt-4">
+              <LinkButton href="/provider/areas" variant="outline" size="sm">
+                {pick("Service Areas", "এলাকা")}
+              </LinkButton>
+              <LinkButton href="/provider/services" variant="ghost" size="sm">
+                {pick("My Services", "আমার সার্ভিস")} (
+                {profile.offeredServiceIds.length})
+              </LinkButton>
+              <LinkButton href="/provider/pricing" variant="ghost" size="sm">
+                {pick("Pricing", "মূল্য তালিকা")}
+              </LinkButton>
             </div>
+          </div>
+        </section>
+
+        <section className="space-y-4 lg:col-span-6">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.07em] text-fg-primary">
+              <Bell size={15} className="text-brand-ink" aria-hidden={true} />
+              {pick("Recent activity & alerts", "সাম্প্রতিক কার্যক্রম ও বিজ্ঞপ্তি")}
+              {unreadNotificationCount > 0 ? (
+                <span className="font-mono text-xs text-brand-ink">
+                  ({unreadNotificationCount})
+                </span>
+              ) : null}
+            </h2>
             <Link
               href="/provider/notifications"
-              className="text-xs font-medium text-brand-ink hover:underline"
+              className="text-xs font-semibold text-brand-ink hover:underline"
             >
               {pick("View all", "সব দেখুন")}
             </Link>
           </div>
 
-          <ul className="mt-3 divide-y divide-border-subtle">
+          <ul className="divide-y divide-border-subtle rounded-[var(--radius-lg)] bg-surface">
             {recentAlerts.map((item) => (
-              <li key={item.id} className="py-2.5 first:pt-0 last:pb-0">
+              <li key={item.id}>
                 <Link
                   href={item.href ?? "/provider/notifications"}
-                  className="block rounded-[var(--radius-sm)] transition-colors hover:bg-subtle/60"
+                  className="block px-5 py-3.5 transition-colors hover:bg-subtle/50"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-xs font-semibold text-fg-primary">
@@ -407,14 +531,14 @@ export default function ProviderDashboardPage() {
                       {pick(item.timestampLabel, item.timestampLabelBn)}
                     </span>
                   </div>
-                  <p className="mt-0.5 line-clamp-1 text-xs text-fg-secondary">
+                  <p className="mt-1 line-clamp-1 text-xs text-fg-secondary">
                     {pick(item.message, item.messageBn)}
                   </p>
                 </Link>
               </li>
             ))}
           </ul>
-        </Card>
+        </section>
       </div>
 
       <DeclineRequestDialog

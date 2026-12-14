@@ -121,4 +121,6 @@ export interface CustomerProfileState {
   smsArrivalAlerts: boolean;
   emailReceipts: boolean;
   seasonalReminders: boolean;
+  /** Optional local browser preview URL for profile photo upload UI (prototype only). */
+  avatarPreviewUrl?: string;
 }

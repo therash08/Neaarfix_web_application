@@ -272,7 +272,19 @@ export function AuthShell({
                   "ফ্রন্টএন্ড প্রোটোটাইপ · Nearfix সিলেট অপারেশনস",
                 )}
               </span>
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                <Link
+                  href="/support"
+                  className="underline-offset-2 hover:text-fg-primary hover:underline"
+                >
+                  {pick("Support", "সহায়তা")}
+                </Link>
+                <Link
+                  href="/contact"
+                  className="underline-offset-2 hover:text-fg-primary hover:underline"
+                >
+                  {pick("Contact", "যোগাযোগ")}
+                </Link>
                 <button
                   type="button"
                   onClick={() => setLegalOpen("terms")}
@@ -411,7 +423,19 @@ export function AuthShell({
                   "ফ্রন্টএন্ড প্রোটোটাইপ · Nearfix সিলেট",
                 )}
               </span>
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                <Link
+                  href="/support"
+                  className="underline-offset-2 hover:text-fg-primary hover:underline"
+                >
+                  {pick("Help & Support", "সহায়তা")}
+                </Link>
+                <Link
+                  href="/contact"
+                  className="underline-offset-2 hover:text-fg-primary hover:underline"
+                >
+                  {pick("Contact", "যোগাযোগ")}
+                </Link>
                 <button
                   type="button"
                   onClick={() => setLegalOpen("terms")}

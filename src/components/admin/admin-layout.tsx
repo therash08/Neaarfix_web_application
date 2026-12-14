@@ -235,8 +235,8 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
                   className={cn(
                     "flex min-h-[38px] items-center gap-2.5 rounded-[var(--radius-md)] px-3 py-1.5 text-sm font-medium transition-colors duration-150",
                     isActive
-                      ? "bg-brand-subtle text-brand-ink"
-                      : "text-fg-secondary hover:bg-muted/70 hover:text-fg-primary",
+                      ? "bg-surface text-brand-ink shadow-[var(--shadow-xs)]"
+                      : "text-fg-secondary hover:bg-surface/70 hover:text-fg-primary",
                     isCompact && "justify-center px-2 py-2",
                   )}
                 >
@@ -296,7 +296,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
       {/* Collapsible Desktop Sidebar */}
       <aside
         className={cn(
-          "hidden shrink-0 flex-col border-r border-border-subtle bg-subtle/60 transition-[width] duration-150 lg:flex",
+          "hidden shrink-0 flex-col border-r border-border-subtle bg-subtle transition-[width] duration-150 lg:flex",
           collapsed ? "w-[68px]" : "w-64",
         )}
       >

@@ -8,7 +8,10 @@ import {
   EnvelopeSimple,
   Lifebuoy,
   LockKey,
+  MapPin,
+  Phone,
   ShieldCheck,
+  UserCircle,
 } from "@phosphor-icons/react";
 import { PasswordInput } from "@/components/auth/password-input";
 import { useLanguage } from "@/components/i18n/language-provider";
@@ -27,9 +30,10 @@ import {
   LinkButton,
   useToast,
 } from "@/components/ui";
+import { NEARFIX_SUPPORT_CONTACT } from "@/data/support-contact";
 
 export function AdminLoginForm() {
-  const { pick } = useLanguage();
+  const { locale, pick } = useLanguage();
   const { toast } = useToast();
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
@@ -287,11 +291,47 @@ export function AdminLoginForm() {
                 "ব্যাকএন্ড যুক্ত হওয়ার পর প্রতিষ্ঠানের নির্ধারিত ইমেইল, সার্ভার-ভিত্তিক অনুমতি এবং দ্বি-স্তর যাচাইকরণ বাধ্যতামূলক হবে।",
               )}
             </p>
-            <p className="rounded-[var(--radius-md)] border border-border-subtle bg-subtle/70 p-3 font-mono text-xs text-fg-primary">
-              ops-support@nearfix.local · Sylhet Desk
-            </p>
+            <div className="space-y-2 rounded-[var(--radius-md)] border border-border-subtle bg-subtle/70 p-3.5 text-xs">
+              <div className="flex items-center gap-2 text-fg-primary">
+                <UserCircle size={14} className="shrink-0 text-brand-ink" aria-hidden={true} />
+                <span className="font-medium">
+                  {locale === "bn"
+                    ? NEARFIX_SUPPORT_CONTACT.contactPersonBn
+                    : NEARFIX_SUPPORT_CONTACT.contactPerson}
+                </span>
+              </div>
+              <div className="flex items-center gap-2 text-fg-primary">
+                <Phone size={14} className="shrink-0 text-brand-ink" aria-hidden={true} />
+                <a
+                  href={NEARFIX_SUPPORT_CONTACT.phoneHref}
+                  className="font-mono font-medium hover:text-brand-ink hover:underline"
+                >
+                  {NEARFIX_SUPPORT_CONTACT.phone}
+                </a>
+              </div>
+              <div className="flex items-center gap-2 text-fg-primary">
+                <EnvelopeSimple size={14} className="shrink-0 text-brand-ink" aria-hidden={true} />
+                <a
+                  href={NEARFIX_SUPPORT_CONTACT.emailHref}
+                  className="break-all font-medium hover:text-brand-ink hover:underline"
+                >
+                  {NEARFIX_SUPPORT_CONTACT.email}
+                </a>
+              </div>
+              <div className="flex items-center gap-2 text-fg-muted">
+                <MapPin size={14} className="shrink-0 text-brand-ink" aria-hidden={true} />
+                <span>
+                  {locale === "bn"
+                    ? NEARFIX_SUPPORT_CONTACT.locationBn
+                    : NEARFIX_SUPPORT_CONTACT.location}
+                </span>
+              </div>
+            </div>
           </DialogBody>
           <DialogFooter>
+            <LinkButton href="/contact" variant="ghost" size="sm">
+              {pick("Contact page", "যোগাযোগ পেজ")}
+            </LinkButton>
             <LinkButton href="/forgot-password" variant="outline" size="sm">
               {pick("Recovery screen", "রিসেট পেজ")}
             </LinkButton>

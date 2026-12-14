@@ -11,11 +11,16 @@ import {
   XCircle,
 } from "@phosphor-icons/react";
 import { useLanguage } from "@/components/i18n/language-provider";
-import { Accordion, Badge, Breadcrumbs } from "@/components/ui";
+import { Accordion, Breadcrumbs } from "@/components/ui";
 import {
   AVAILABILITY_LABELS,
   AVAILABILITY_LABELS_BN,
 } from "@/data/mock-services";
+import {
+  formatServiceItemPrice,
+  PRICING_MODEL_LABELS,
+  PRICING_TRANSPARENCY_RULES,
+} from "@/data/service-pricing";
 import { formatDurationMinutes } from "@/lib/format";
 import type { ServiceCategory, ServiceItem } from "@/types/domain";
 import { AreaAvailabilityCard } from "./area-availability-card";
@@ -29,9 +34,10 @@ export interface ServiceDetailViewProps {
 }
 
 /**
- * Reusable Sylhet-first Service Details page layout.
- * Covers hero photography, description, scope of work (included & excluded),
- * sample pricing explanation, preparation guidance, FAQ, related services, and booking CTA.
+ * Editorial Sylhet-first Service Details page layout.
+ * Covers hero photography, clear scope (included & excluded), transparent starter pricing
+ * policies (no duplicate inspection fee, materials clarity, approval before extra work),
+ * preparation guidance, service FAQ, related services, and sticky booking CTA.
  */
 export function ServiceDetailView({
   service,
@@ -46,11 +52,12 @@ export function ServiceDetailView({
       : category.name
     : undefined;
 
-  const tierLabel = service.availabilityTier
-    ? locale === "bn"
+  const tierLabel =
+    locale === "bn"
       ? AVAILABILITY_LABELS_BN[service.availabilityTier]
-      : AVAILABILITY_LABELS[service.availabilityTier]
-    : null;
+      : AVAILABILITY_LABELS[service.availabilityTier];
+
+  const pricingTypeLabel = PRICING_MODEL_LABELS[service.pricingModel][locale];
 
   return (
     <div className="pb-24 lg:pb-16">
@@ -73,31 +80,31 @@ export function ServiceDetailView({
         />
 
         {/* Main 12-Column Editorial Detail Layout */}
-        <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-7 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Primary Service Content (8 cols) */}
           <div className="space-y-12 lg:col-span-8">
             {/* Title + Hero Photography */}
             <header className="space-y-6">
               <div>
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-fg-muted">
                   {category && categoryLabel ? (
-                    <Link href={`/services/category/${category.slug}`}>
-                      <Badge variant="brand">{categoryLabel}</Badge>
+                    <Link
+                      href={`/services/category/${category.slug}`}
+                      className="font-semibold uppercase tracking-[0.08em] text-brand-ink hover:underline"
+                    >
+                      {categoryLabel}
                     </Link>
                   ) : null}
-                  <span className="inline-flex items-center gap-1.5 text-xs text-fg-muted">
-                    <Clock size={14} aria-hidden={true} />
-                    {pick("Estimated duration:", "আনুমানিক সময়:")}{" "}
-                    <strong className="font-medium text-fg-primary">
-                      {formatDurationMinutes(service.durationMinutes)}
-                    </strong>
+                  <span aria-hidden="true">·</span>
+                  <span className="inline-flex items-center gap-1">
+                    <Clock size={13} aria-hidden={true} />
+                    {formatDurationMinutes(service.durationMinutes)}
                   </span>
-                  {tierLabel ? (
-                    <span className="text-xs text-fg-muted">· {tierLabel}</span>
-                  ) : null}
+                  <span aria-hidden="true">·</span>
+                  <span>{tierLabel}</span>
                 </div>
 
-                <h1 className="mt-3 font-display text-3xl font-medium leading-[1.12] text-fg-primary sm:text-4xl lg:text-[2.75rem]">
+                <h1 className="mt-3 font-display text-3xl font-medium leading-[1.1] text-fg-primary sm:text-4xl lg:text-[2.85rem]">
                   {locale === "bn" ? service.titleBn : service.title}
                 </h1>
                 <p
@@ -111,8 +118,8 @@ export function ServiceDetailView({
                 </p>
               </div>
 
-              <figure className="overflow-hidden rounded-[var(--radius-lg)] border border-border-subtle bg-surface">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-subtle">
+              <figure>
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-lg)] bg-subtle">
                   <Image
                     src={service.imageSrc}
                     alt={service.imageAlt}
@@ -125,12 +132,12 @@ export function ServiceDetailView({
               </figure>
             </header>
 
-            {/* Mobile/Tablet Inline Location & Booking Card */}
+            {/* Mobile/Tablet Inline Location & Booking Panel */}
             <div className="lg:hidden">
               <AreaAvailabilityCard service={service} />
             </div>
 
-            {/* Scope of Work: What's Included & What's Not Included */}
+            {/* Scope of Work: Open Hairline-Divided Columns (No Heavy Double Boxes) */}
             <section
               aria-labelledby="scope-heading"
               className="border-t border-border-subtle pt-10"
@@ -138,26 +145,26 @@ export function ServiceDetailView({
               <div className="flex items-center gap-2">
                 <ListChecks
                   size={20}
-                  className="text-brand"
+                  className="text-brand-ink"
                   aria-hidden={true}
                 />
                 <h2
                   id="scope-heading"
-                  className="font-display text-2xl font-medium text-fg-primary"
+                  className="font-display text-2xl font-medium text-fg-primary sm:text-[1.75rem]"
                 >
                   {pick("Scope of work", "কাজের পরিধি")}
                 </h2>
               </div>
               <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-fg-secondary">
                 {pick(
-                  "Review what is typically covered during a standard visit and what requires a separate quote or specialist arrangement.",
-                  "একটি সাধারণ ভিজিটে কী কী কাজ অন্তর্ভুক্ত থাকে এবং কোন কাজের জন্য আলাদা সম্মতি বা কোটেশন প্রয়োজন তা আগে দেখে নিন।",
+                  "Understand clearly what is included in a standard visit and what requires separate materials or approval.",
+                  "একটি সাধারণ ভিজিটে কী কী কাজ অন্তর্ভুক্ত থাকে এবং কোন কাজের জন্য আলাদা উপকরণ বা সম্মতি প্রয়োজন তা আগেই দেখে নিন।",
                 )}
               </p>
 
-              <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-                <div className="rounded-[var(--radius-lg)] border border-border-subtle bg-surface p-6">
-                  <h3 className="text-base font-semibold text-fg-primary">
+              <div className="mt-7 grid grid-cols-1 gap-8 md:grid-cols-2">
+                <div className="rounded-[var(--radius-lg)] bg-surface p-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.07em] text-fg-primary">
                     {pick("What's included", "যা অন্তর্ভুক্ত")}
                   </h3>
                   <ul className="mt-4 space-y-3 text-sm leading-relaxed text-fg-secondary">
@@ -175,8 +182,8 @@ export function ServiceDetailView({
                   </ul>
                 </div>
 
-                <div className="rounded-[var(--radius-lg)] border border-border-subtle bg-subtle/50 p-6">
-                  <h3 className="text-base font-semibold text-fg-primary">
+                <div className="rounded-[var(--radius-lg)] bg-subtle/80 p-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.07em] text-fg-primary">
                     {pick("What's not included", "যা অন্তর্ভুক্ত নয়")}
                   </h3>
                   <ul className="mt-4 space-y-3 text-sm leading-relaxed text-fg-secondary">
@@ -195,31 +202,30 @@ export function ServiceDetailView({
               </div>
             </section>
 
-            {/* Sample Pricing Explanation */}
+            {/* Transparent Starter Pricing & Policy Guide */}
             <section
               aria-labelledby="pricing-heading"
               className="border-t border-border-subtle pt-10"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2
-                  id="pricing-heading"
-                  className="font-display text-2xl font-medium text-fg-primary"
-                >
-                  {pick(
-                    "Sample pricing & estimate guide",
-                    "নমুনা মূল্য ও খরচের ধারণা",
-                  )}
-                </h2>
-                <Badge variant="neutral">
-                  {pick("Sample Pricing", "নমুনা মূল্য")}
-                </Badge>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-brand-ink">
+                    {pricingTypeLabel}
+                  </p>
+                  <h2
+                    id="pricing-heading"
+                    className="mt-1 font-display text-2xl font-medium text-fg-primary sm:text-[1.75rem]"
+                  >
+                    {pick(
+                      "Transparent pricing & estimate guide",
+                      "স্বচ্ছ নমুনা মূল্য ও নীতিমালা",
+                    )}
+                  </h2>
+                </div>
+                <span className="font-mono text-xl font-semibold tabular-nums text-fg-primary">
+                  {formatServiceItemPrice(service, locale)}
+                </span>
               </div>
-              <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-fg-secondary">
-                {pick(
-                  "All BDT (৳) ranges shown here are illustrative sample labor estimates for Sylhet residences. Exact scope and any replacement parts are confirmed on site before work starts.",
-                  "এখানে দেখানো টাকা (৳)-এর পরিসর সিলেটের বাসাবাড়ির জন্য প্রাথমিক নমুনা শ্রমমূল্য। কাজ শুরুর আগে ঘটনাস্থলেই সঠিক খরচ ও যন্ত্রাংশ নিশ্চিত করা হয়।",
-                )}
-              </p>
 
               <dl className="mt-6 divide-y divide-border-subtle border-y border-border-subtle">
                 {service.pricingExplanation.map((point) => (
@@ -227,7 +233,7 @@ export function ServiceDetailView({
                     key={point.label}
                     className="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-12 sm:gap-6"
                   >
-                    <dt className="text-sm font-medium text-fg-primary sm:col-span-4">
+                    <dt className="text-sm font-semibold text-fg-primary sm:col-span-4">
                       {point.label}
                     </dt>
                     <dd className="text-sm leading-relaxed text-fg-secondary sm:col-span-8">
@@ -236,6 +242,20 @@ export function ServiceDetailView({
                   </div>
                 ))}
               </dl>
+
+              {/* Platform-Wide Fair Pricing Rules (Hairline Grid, Zero Fake Discounts) */}
+              <div className="mt-6 grid grid-cols-1 gap-5 bg-subtle/70 p-5 sm:grid-cols-2">
+                {PRICING_TRANSPARENCY_RULES.map((rule) => (
+                  <div key={rule.id}>
+                    <h3 className="text-xs font-semibold text-fg-primary">
+                      {rule.title[locale]}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-fg-secondary">
+                      {rule.detail[locale]}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </section>
 
             {/* Preparation Guidance */}
@@ -245,7 +265,7 @@ export function ServiceDetailView({
             >
               <h2
                 id="prep-heading"
-                className="font-display text-2xl font-medium text-fg-primary"
+                className="font-display text-2xl font-medium text-fg-primary sm:text-[1.75rem]"
               >
                 {pick("Preparation guidance", "ভিজিটের আগে প্রস্তুতি")}
               </h2>
@@ -256,13 +276,13 @@ export function ServiceDetailView({
                 )}
               </p>
 
-              <ol className="mt-5 space-y-3">
+              <ol className="mt-5 divide-y divide-border-subtle border-y border-border-subtle">
                 {service.preparationSteps.map((step, index) => (
                   <li
                     key={step}
-                    className="flex items-start gap-3.5 rounded-[var(--radius-md)] border border-border-subtle bg-surface px-4 py-3.5 text-sm leading-relaxed text-fg-secondary"
+                    className="flex items-start gap-4 py-4 text-sm leading-relaxed text-fg-secondary"
                   >
-                    <span className="pt-0.5 font-mono text-xs font-medium text-brand-ink">
+                    <span className="pt-0.5 font-mono text-xs font-semibold text-brand-ink">
                       0{index + 1}
                     </span>
                     <span>{step}</span>
@@ -270,15 +290,15 @@ export function ServiceDetailView({
                 ))}
               </ol>
 
-              <div className="mt-4 flex items-start gap-2.5 rounded-[var(--radius-md)] border border-border-subtle bg-subtle/60 p-3.5 text-xs leading-relaxed text-fg-secondary">
+              <div className="mt-5 flex items-start gap-2.5 border-l-2 border-brand bg-surface py-3 pr-4 pl-4 text-xs leading-relaxed text-fg-secondary">
                 <Info
-                  size={16}
-                  className="mt-0.5 shrink-0 text-brand"
+                  size={15}
+                  className="mt-0.5 shrink-0 text-brand-ink"
                   aria-hidden={true}
                 />
                 <span>
                   {pick(
-                    "Need to share gate notes, floor access, or problem photos? You can add them directly in the booking flow.",
+                    "Need to share gate notes, floor access, or problem photos? You can attach them in the booking flow.",
                     "বাসার গেট বা তলা সংক্রান্ত নির্দেশনা বা সমস্যার ছবি যুক্ত করতে চাইলে বুকিং ধাপে সহজেই দিতে পারবেন।",
                   )}
                 </span>
@@ -293,7 +313,7 @@ export function ServiceDetailView({
               >
                 <h2
                   id="service-faq-heading"
-                  className="font-display text-2xl font-medium text-fg-primary"
+                  className="font-display text-2xl font-medium text-fg-primary sm:text-[1.75rem]"
                 >
                   {pick("Service-specific questions", "এই সার্ভিস সম্পর্কিত প্রশ্ন")}
                 </h2>
@@ -310,7 +330,7 @@ export function ServiceDetailView({
           {/* Sticky Desktop Location & Booking CTA Sidebar (4 cols) */}
           <aside
             aria-label={pick(
-              "Service sample estimate and booking",
+              "Service estimate and booking",
               "আনুমানিক খরচ ও বুকিং",
             )}
             className="hidden lg:col-span-4 lg:block"
@@ -350,7 +370,7 @@ export function ServiceDetailView({
               </Link>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {relatedServices.map((item) => (
                 <ServiceCard key={item.id} service={item} />
               ))}

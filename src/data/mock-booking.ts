@@ -4,12 +4,16 @@ import type {
   ServicePackageOption,
   SimulatedTimeSlot,
 } from "@/types/booking";
-import type { ServiceItem } from "@/types/domain";
+import type { ServiceItem, ServicePricingModel } from "@/types/domain";
+import {
+  formatServicePrice,
+  STANDARD_INSPECTION_FEE_BDT,
+} from "./service-pricing";
 
 export const BOOKING_STEPS = [
-  { number: 1, shortLabel: "Service", title: "Service & package" },
+  { number: 1, shortLabel: "Service", title: "Service & scope" },
   { number: 2, shortLabel: "Details", title: "Problem & photos" },
-  { number: 3, shortLabel: "Address", title: "Contact & address" },
+  { number: 3, shortLabel: "Address", title: "Contact & Sylhet address" },
   { number: 4, shortLabel: "Schedule", title: "Date & time slot" },
   { number: 5, shortLabel: "Summary", title: "Review & estimate" },
   { number: 6, shortLabel: "Payment", title: "Payment preference" },
@@ -20,9 +24,9 @@ export const SERVICE_PACKAGES: ServicePackageOption[] = [
   {
     id: "standard",
     name: "Standard service visit",
-    tagline: "Most common",
+    tagline: "Standard scope",
     description:
-      "Full standard labor scope listed for this service, including inspection and post-work clean-up.",
+      "Full labor scope listed for this service, including on-site check and clean wrap-up. Inspection is included—not charged separately.",
     priceMultiplier: 1,
     durationDeltaMinutes: 0,
   },
@@ -31,19 +35,19 @@ export const SERVICE_PACKAGES: ServicePackageOption[] = [
     name: "Extended / multi-point care",
     tagline: "Thorough checkup",
     description:
-      "Includes extended preventive inspection of adjacent connections, fittings, or secondary units during the same visit.",
-    priceMultiplier: 1.35,
-    durationDeltaMinutes: 30,
+      "Adds extended preventive inspection of adjacent fixtures, switches, or secondary connections during the same Sylhet visit.",
+    priceMultiplier: 1.3,
+    durationDeltaMinutes: 25,
   },
   {
     id: "inspection",
-    name: "Inspection & quote visit only",
-    tagline: "Diagnose first",
+    name: "Technician inspection & quote only",
+    tagline: `৳${STANDARD_INSPECTION_FEE_BDT} inspection`,
     description:
-      "Technician assesses the issue on site and provides a clear written labor and parts scope before any major work.",
+      "Technician diagnoses the issue on site and shares a clear written labor and parts quote before any repair. Never billed twice if included in an approved repair.",
     priceMultiplier: 1,
-    fixedMinBDT: 500,
-    fixedMaxBDT: 700,
+    fixedMinBDT: STANDARD_INSPECTION_FEE_BDT,
+    fixedMaxBDT: STANDARD_INSPECTION_FEE_BDT,
     durationDeltaMinutes: -15,
   },
 ];
@@ -84,41 +88,125 @@ export const PROBLEM_QUICK_NOTES = [
 
 export const CANCELLATION_POLICY_POINTS = [
   "Free rescheduling or cancellation at any time before technician dispatch.",
-  "Let our coordination desk know at least 2 hours before your arrival window if plans change.",
-  "If an on-site inspection reveals scope beyond your budget, you may decline repair work after the visit.",
+  "Let our Sylhet support contact know at least 2 hours before your arrival window if plans change.",
+  "Any additional work, materials, or replacement parts require your explicit on-site approval before starting.",
+  `The standard ৳${STANDARD_INSPECTION_FEE_BDT} inspection fee is never charged twice when inspection is already included in an approved service charge.`,
 ];
+
+export interface BookingEstimateResult {
+  minBDT: number;
+  maxBDT: number;
+  durationMinutes: number;
+  isQuoteBased: boolean;
+  pricingModel: ServicePricingModel;
+  displayPrice: string;
+  inspectionFeeStatus: string;
+}
 
 export function calculateEstimatedRange(
   service: ServiceItem,
   pkg: ServicePackageOption,
   quantity: number,
-): { minBDT: number; maxBDT: number; durationMinutes: number } {
+  locale: "en" | "bn" = "en",
+): BookingEstimateResult {
   const safeQty = Math.max(1, Math.min(4, quantity));
 
-  if (pkg.fixedMinBDT !== undefined && pkg.fixedMaxBDT !== undefined) {
+  // Inspection-only package: use service's own specialist diagnosis rate if it's already an inspection service,
+  // otherwise use the standard ৳300 inspection fee — never billing inspection twice.
+  if (pkg.id === "inspection") {
+    const minBDT =
+      service.pricingModel === "inspection" && service.estimatedMinBDT > 0
+        ? service.estimatedMinBDT
+        : STANDARD_INSPECTION_FEE_BDT;
+    const maxBDT =
+      service.pricingModel === "inspection" && service.estimatedMaxBDT > 0
+        ? service.estimatedMaxBDT
+        : STANDARD_INSPECTION_FEE_BDT;
+
     return {
-      minBDT: pkg.fixedMinBDT,
-      maxBDT: pkg.fixedMaxBDT,
-      durationMinutes: Math.max(30, service.durationMinutes + pkg.durationDeltaMinutes),
+      minBDT,
+      maxBDT,
+      durationMinutes: Math.max(30, Math.min(45, service.durationMinutes)),
+      isQuoteBased: false,
+      pricingModel: "inspection",
+      displayPrice: formatServicePrice(minBDT, maxBDT, "inspection", locale),
+      inspectionFeeStatus:
+        locale === "bn"
+          ? "পরিদর্শন ফি (অনুমোদিত মেরামতে দ্বিগুণ চার্জ নয়)"
+          : "Inspection visit fee (not billed twice if folded into repair)",
     };
   }
 
-  const unitMin = Math.round((service.estimatedMinBDT * pkg.priceMultiplier) / 50) * 50;
-  const unitMax = Math.round((service.estimatedMaxBDT * pkg.priceMultiplier) / 50) * 50;
+  // Quote-based services (e.g., Full Home Cleaning, Single Room Repainting)
+  if (service.pricingModel === "quote" || service.estimatedMinBDT <= 0) {
+    return {
+      minBDT: 0,
+      maxBDT: 0,
+      durationMinutes: Math.max(
+        60,
+        service.durationMinutes + pkg.durationDeltaMinutes,
+      ),
+      isQuoteBased: true,
+      pricingModel: "quote",
+      displayPrice: formatServicePrice(0, 0, "quote", locale),
+      inspectionFeeStatus:
+        locale === "bn"
+          ? "কোটেশন নিশ্চিতকরণের পর নির্ধারিত"
+          : "Confirmed in custom written quote",
+    };
+  }
+
+  // Exact single-unit standard pricing (preserves exact starter prices such as ৳800, ৳1,200, ৳250–৳350)
+  if (pkg.id === "standard" && safeQty === 1) {
+    return {
+      minBDT: service.estimatedMinBDT,
+      maxBDT: service.estimatedMaxBDT,
+      durationMinutes: service.durationMinutes,
+      isQuoteBased: false,
+      pricingModel: service.pricingModel,
+      displayPrice: formatServicePrice(
+        service.estimatedMinBDT,
+        service.estimatedMaxBDT,
+        service.pricingModel,
+        locale,
+      ),
+      inspectionFeeStatus:
+        locale === "bn"
+          ? "অন্তর্ভুক্ত — আলাদা ৳৩০০ পরিদর্শন ফি নেই"
+          : `Included — no separate ৳${STANDARD_INSPECTION_FEE_BDT} inspection fee`,
+    };
+  }
+
+  const unitMin =
+    Math.round((service.estimatedMinBDT * pkg.priceMultiplier) / 50) * 50;
+  const unitMax =
+    Math.round((service.estimatedMaxBDT * pkg.priceMultiplier) / 50) * 50;
   const multiFactor = safeQty === 1 ? 1 : 1 + (safeQty - 1) * 0.85;
 
+  const minBDT = Math.round((unitMin * multiFactor) / 50) * 50;
+  const maxBDT = Math.round((unitMax * multiFactor) / 50) * 50;
+  const effectiveModel: ServicePricingModel =
+    minBDT === maxBDT ? "fixed" : service.pricingModel;
+
   return {
-    minBDT: Math.round((unitMin * multiFactor) / 50) * 50,
-    maxBDT: Math.round((unitMax * multiFactor) / 50) * 50,
+    minBDT,
+    maxBDT,
     durationMinutes: Math.max(
       30,
-      service.durationMinutes + pkg.durationDeltaMinutes + (safeQty - 1) * 35,
+      service.durationMinutes + pkg.durationDeltaMinutes + (safeQty - 1) * 30,
     ),
+    isQuoteBased: false,
+    pricingModel: effectiveModel,
+    displayPrice: formatServicePrice(minBDT, maxBDT, effectiveModel, locale),
+    inspectionFeeStatus:
+      locale === "bn"
+        ? "অন্তর্ভুক্ত — আলাদা ৳৩০০ পরিদর্শন ফি নেই"
+        : `Included — no separate ৳${STANDARD_INSPECTION_FEE_BDT} inspection fee`,
   };
 }
 
 /**
- * Generates deterministic upcoming dates starting tomorrow (relative to a stable reference date)
+ * Generates deterministic upcoming dates starting tomorrow
  * so SSR and client hydration remain consistent.
  */
 export function generateUpcomingDates(count = 10): BookingDateOption[] {

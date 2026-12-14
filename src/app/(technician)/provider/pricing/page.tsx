@@ -14,7 +14,12 @@ import {
   useToast,
 } from "@/components/ui";
 import { MOCK_SAMPLE_SERVICES } from "@/data/mock-services";
-import { formatBDT, formatBDTRange } from "@/lib/format";
+import {
+  formatServicePrice,
+  PRICING_MODEL_LABELS,
+  STANDARD_INSPECTION_FEE_BDT,
+} from "@/data/service-pricing";
+import { formatBDT } from "@/lib/format";
 
 export default function ProviderPricingPage() {
   const { pick } = useLanguage();
@@ -102,8 +107,8 @@ export default function ProviderPricingPage() {
         />
         <p>
           {pick(
-            "Sample rates cover standard labor only. Spare parts or extended pipework discovered on site must be logged as an Additional Cost Quotation inside Job Details for customer agreement.",
-            "এগুলো সাধারণ শ্রমের নমুনা মূল্য। কাজের সময় অতিরিক্ত পার্টস লাগলে জব ডিটেইলস থেকে গ্রাহকের সম্মতির জন্য কোটেশন পাঠান।",
+            `Starter demo rates cover standard labor only. Standard inspection is ${formatBDT(STANDARD_INSPECTION_FEE_BDT)} and is never billed twice when included in an approved charge. Any materials, spare parts, or extra work require customer approval via Additional Cost Quotation inside Job Details.`,
+            `এগুলো সাধারণ শ্রমের নমুনা মূল্য। সাধারণ পরিদর্শন ফি ${formatBDT(STANDARD_INSPECTION_FEE_BDT)}, যা অনুমোদিত চার্জে অন্তর্ভুক্ত থাকলে দুইবার নেওয়া হয় না। অতিরিক্ত পার্টস বা কাজের জন্য জব ডিটেইলস থেকে গ্রাহকের সম্মতি নিন।`,
           )}
         </p>
       </div>
@@ -137,13 +142,16 @@ export default function ProviderPricingPage() {
                   <div className="flex shrink-0 flex-wrap items-center gap-4">
                     <div className="text-left sm:text-right">
                       <p className="text-[11px] text-fg-muted">
-                        {pick("Est. labor range", "আনুমানিক শ্রম")}
+                        {pick(
+                          PRICING_MODEL_LABELS[svc.pricingModel].en,
+                          PRICING_MODEL_LABELS[svc.pricingModel].bn,
+                        )}
                       </p>
                       <p className="font-mono text-base font-semibold tabular-nums text-fg-primary">
-                        {formatBDTRange(minBDT, maxBDT)}
+                        {formatServicePrice(minBDT, maxBDT, svc.pricingModel)}
                       </p>
                       <p className="font-mono text-[11px] text-fg-muted">
-                        {pick("Inspection:", "পরিদর্শন ফি:")} {formatBDT(feeBDT)}
+                        {pick("Std. inspection:", "পরিদর্শন ফি:")} {formatBDT(feeBDT)}
                       </p>
                     </div>
 

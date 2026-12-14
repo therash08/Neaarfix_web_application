@@ -15,6 +15,13 @@ export type ServiceCategorySlug =
 
 export type ServiceAvailabilityTier = "same-day" | "next-day" | "scheduled";
 
+export type ServicePricingModel =
+  | "fixed"
+  | "starting"
+  | "range"
+  | "inspection"
+  | "quote";
+
 export interface ServiceFaqItem {
   id: string;
   question: string;
@@ -47,6 +54,11 @@ export interface ServiceItem {
   imageAlt: string;
   estimatedMinBDT: number;
   estimatedMaxBDT: number;
+  pricingModel: ServicePricingModel;
+  /** True when replacement parts, hardware, or major materials are billed separately upon approval. */
+  materialsExcluded: boolean;
+  /** True when the service/diagnostic estimate already includes inspection (no duplicate inspection fee). */
+  inspectionFeeIncluded: boolean;
   durationMinutes: number;
   pricingNote: string;
   availabilityTier: ServiceAvailabilityTier;

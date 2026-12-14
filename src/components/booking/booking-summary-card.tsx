@@ -2,21 +2,24 @@
 
 import * as React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   CalendarBlank,
   CaretDown,
   Clock,
   MapPin,
+  Phone,
   ShieldCheck,
 } from "@phosphor-icons/react";
-import { Badge } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { MOCK_SERVICE_AREAS } from "@/data/mock-areas";
 import {
   calculateEstimatedRange,
   SERVICE_PACKAGES,
 } from "@/data/mock-booking";
-import { formatBDTRange, formatDurationMinutes } from "@/lib/format";
+import { PRICING_MODEL_LABELS } from "@/data/service-pricing";
+import { NEARFIX_SUPPORT_CONTACT } from "@/data/support-contact";
+import { formatDurationMinutes } from "@/lib/format";
 import type {
   BookingDateOption,
   BookingDraft,
@@ -54,11 +57,13 @@ export function BookingSummaryCard({
     draft.quantity,
   );
 
+  const pricingTypeLabel = PRICING_MODEL_LABELS[estimate.pricingModel].en;
+
   const summaryBody = (
     <div className="space-y-4">
       {/* Service Header */}
       <div className="flex items-start gap-3">
-        <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-[var(--radius-md)] border border-border-subtle bg-subtle">
+        <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-[var(--radius-md)] bg-subtle">
           <Image
             src={service.imageSrc}
             alt={service.imageAlt}
@@ -73,7 +78,9 @@ export function BookingSummaryCard({
           </p>
           <p className="mt-0.5 text-xs text-fg-secondary">
             {selectedPackage.name}
-            {draft.packageId !== "inspection" && draft.quantity > 1
+            {draft.packageId !== "inspection" &&
+            !estimate.isQuoteBased &&
+            draft.quantity > 1
               ? ` · Qty ${draft.quantity}`
               : ""}
           </p>
@@ -120,12 +127,24 @@ export function BookingSummaryCard({
         </div>
       </dl>
 
-      {/* Estimated Cost Breakdown */}
+      {/* Transparent Cost Breakdown */}
       <div className="space-y-2 border-t border-border-subtle pt-3.5 text-xs">
         <div className="flex items-center justify-between gap-3">
-          <span className="text-fg-muted">Sample labor estimate</span>
+          <span className="text-fg-muted">{pricingTypeLabel}</span>
           <span className="font-mono font-medium tabular-nums text-fg-primary">
-            {formatBDTRange(estimate.minBDT, estimate.maxBDT)}
+            {estimate.displayPrice}
+          </span>
+        </div>
+        <div className="flex items-start justify-between gap-3">
+          <span className="text-fg-muted">Inspection fee</span>
+          <span className="text-right font-medium text-fg-secondary">
+            {estimate.inspectionFeeStatus}
+          </span>
+        </div>
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-fg-muted">Materials &amp; parts</span>
+          <span className="font-medium text-fg-secondary">
+            {service.materialsExcluded ? "Excluded (on-site approval)" : "Basic supplies incl."}
           </span>
         </div>
         <div className="flex items-center justify-between gap-3">
@@ -134,52 +153,81 @@ export function BookingSummaryCard({
             ৳0
           </span>
         </div>
-        <div className="flex items-baseline justify-between gap-3 border-t border-border-subtle pt-2.5">
+
+        <div className="flex items-baseline justify-between gap-3 border-t border-border-subtle pt-3">
           <div>
             <span className="text-sm font-semibold text-fg-primary">
-              Estimated total
+              {estimate.isQuoteBased ? "Pricing mode" : "Estimated total"}
             </span>
             <span className="block text-[11px] text-fg-muted">
-              Sample BDT range
+              Demo BDT estimate
             </span>
           </div>
           <span className="font-mono text-lg font-semibold tabular-nums text-fg-primary">
-            {formatBDTRange(estimate.minBDT, estimate.maxBDT)}
+            {estimate.displayPrice}
           </span>
         </div>
         <p className="text-[11px] leading-relaxed text-fg-muted">
-          Excludes replacement spare parts. Final scope is confirmed on site
-          before work begins.
+          No hidden fees. Any additional work or replacement parts require your
+          explicit approval before work starts.
         </p>
       </div>
 
       {/* Managed Assignment Note */}
-      <div className="flex items-start gap-2 rounded-[var(--radius-md)] border border-border-subtle bg-subtle/70 p-3 text-xs text-fg-secondary">
+      <div className="flex items-start gap-2 bg-subtle/75 p-3 text-xs text-fg-secondary">
         <ShieldCheck
           size={16}
-          className="mt-0.5 shrink-0 text-brand"
+          className="mt-0.5 shrink-0 text-brand-ink"
           aria-hidden={true}
         />
         <span>
-          Nearfix assigns a vetted technician for this trade—no manual provider
-          selection needed.
+          Nearfix coordinates a suitable technician for your trade and Sylhet
+          neighborhood.
         </span>
+      </div>
+
+      {/* Booking Assistance (Centralized Contact) */}
+      <div className="border-t border-border-subtle pt-3.5 text-xs text-fg-secondary">
+        <p className="font-medium text-fg-primary">Need booking assistance?</p>
+        <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-fg-muted">
+          <a
+            href={NEARFIX_SUPPORT_CONTACT.phoneHref}
+            className="inline-flex items-center gap-1 font-mono font-medium text-fg-primary hover:text-brand-ink hover:underline"
+          >
+            <Phone size={12} aria-hidden={true} />
+            {NEARFIX_SUPPORT_CONTACT.phone}
+          </a>
+          <span>·</span>
+          <a
+            href={NEARFIX_SUPPORT_CONTACT.emailHref}
+            className="break-all font-medium text-fg-primary hover:text-brand-ink hover:underline"
+          >
+            {NEARFIX_SUPPORT_CONTACT.email}
+          </a>
+          <span>·</span>
+          <Link
+            href="/support#booking-assistance"
+            className="font-medium text-brand-ink hover:underline"
+          >
+            Help Center
+          </Link>
+        </p>
       </div>
     </div>
   );
 
   if (compactMobile) {
     return (
-      <div className="rounded-[var(--radius-lg)] border border-border-default bg-surface lg:hidden">
+      <div className="rounded-[var(--radius-lg)] bg-surface lg:hidden">
         <button
           type="button"
           aria-expanded={mobileExpanded}
           onClick={() => setMobileExpanded((prev) => !prev)}
-          className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left"
+          className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left"
         >
           <div className="min-w-0">
             <span className="block text-[11px] font-medium text-fg-muted">
-              Booking summary · Sample estimate
+              Booking summary · {pricingTypeLabel}
             </span>
             <span className="block truncate text-sm font-semibold text-fg-primary">
               {service.title}
@@ -187,7 +235,7 @@ export function BookingSummaryCard({
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <span className="font-mono text-sm font-semibold tabular-nums text-fg-primary">
-              {formatBDTRange(estimate.minBDT, estimate.maxBDT)}
+              {estimate.displayPrice}
             </span>
             <CaretDown
               size={16}
@@ -212,13 +260,15 @@ export function BookingSummaryCard({
   return (
     <aside
       aria-label="Booking summary"
-      className="rounded-[var(--radius-lg)] border border-border-default bg-surface p-5 sm:p-6"
+      className="rounded-[var(--radius-lg)] border-t-2 border-brand bg-surface p-5 sm:p-6"
     >
       <div className="mb-4 flex items-center justify-between border-b border-border-subtle pb-3">
         <h2 className="text-sm font-semibold text-fg-primary">
           Booking summary
         </h2>
-        <Badge variant="neutral">Sample Pricing</Badge>
+        <span className="text-[11px] font-medium text-fg-muted">
+          Demo Estimate
+        </span>
       </div>
       {summaryBody}
     </aside>

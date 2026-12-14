@@ -3,7 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import {
-  Clock,
   EnvelopeSimple,
   MapPin,
   Phone,
@@ -204,17 +203,19 @@ export function PublicFooter() {
                     : NEARFIX_SUPPORT_CONTACT.location}
                 </span>
               </li>
-              <li className="flex items-start gap-2.5">
-                <Clock
-                  size={16}
-                  className="mt-0.5 shrink-0 text-fg-muted"
-                  aria-hidden={true}
-                />
-                <span className="text-xs leading-relaxed text-fg-muted">
-                  {locale === "bn"
-                    ? NEARFIX_SUPPORT_CONTACT.hoursBn
-                    : NEARFIX_SUPPORT_CONTACT.hoursEn}
-                </span>
+              <li className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border-subtle pt-3 text-xs font-medium">
+                <Link
+                  href="/support"
+                  className="text-brand-ink transition-colors duration-150 hover:underline underline-offset-4"
+                >
+                  {pick("Help Center", "হেল্প সেন্টার")}
+                </Link>
+                <Link
+                  href="/contact"
+                  className="text-brand-ink transition-colors duration-150 hover:underline underline-offset-4"
+                >
+                  {pick("Contact Page", "যোগাযোগ পেজ")}
+                </Link>
               </li>
             </ul>
           </div>

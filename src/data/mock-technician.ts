@@ -111,8 +111,8 @@ export const INITIAL_TECHNICIAN_JOBS: TechnicianJobRecord[] = [
     maskedPhone: "+880 1712-***882",
     problemDescription:
       "Bedroom 1.5 ton inverter AC making light rattling sound on high fan speed and overdue for coil and filter wash.",
-    baseEstimateMinBDT: 1600,
-    baseEstimateMaxBDT: 2150,
+    baseEstimateMinBDT: 1550,
+    baseEstimateMaxBDT: 1550,
     additionalQuotes: [],
     photos: [],
     checklist: [
@@ -146,7 +146,7 @@ export const INITIAL_TECHNICIAN_JOBS: TechnicianJobRecord[] = [
     problemDescription:
       "Routine seasonal servicing for two dining and bedroom split units before family visit.",
     baseEstimateMinBDT: 2200,
-    baseEstimateMaxBDT: 2950,
+    baseEstimateMaxBDT: 2200,
     additionalQuotes: [],
     photos: [],
     checklist: [
@@ -177,8 +177,8 @@ export const INITIAL_TECHNICIAN_JOBS: TechnicianJobRecord[] = [
     maskedPhone: "+880 1819-***405",
     problemDescription:
       "2 ton living room split AC blows warm air after 10 minutes; outdoor unit clicks and shuts off.",
-    baseEstimateMinBDT: 600,
-    baseEstimateMaxBDT: 1000,
+    baseEstimateMinBDT: 500,
+    baseEstimateMaxBDT: 500,
     additionalQuotes: [],
     photos: [],
     checklist: [
@@ -211,7 +211,7 @@ export const INITIAL_TECHNICIAN_JOBS: TechnicianJobRecord[] = [
     problemDescription:
       "Water dripping steadily from indoor unit right corner whenever running over 45 minutes.",
     baseEstimateMinBDT: 500,
-    baseEstimateMaxBDT: 700,
+    baseEstimateMaxBDT: 500,
     additionalQuotes: [],
     photos: [],
     checklist: [
@@ -242,8 +242,8 @@ export const INITIAL_TECHNICIAN_JOBS: TechnicianJobRecord[] = [
     maskedPhone: "+880 1716-***774",
     problemDescription:
       "Replace two noisy wall regulators and install one new LED panel light in the study.",
-    baseEstimateMinBDT: 700,
-    baseEstimateMaxBDT: 1050,
+    baseEstimateMinBDT: 650,
+    baseEstimateMaxBDT: 900,
     additionalQuotes: [],
     photos: [],
     checklist: [
@@ -275,7 +275,7 @@ export const INITIAL_TECHNICIAN_JOBS: TechnicianJobRecord[] = [
     problemDescription:
       "Master bedroom and study 1.5 ton split units need seasonal foam wash and condensate drain flush.",
     baseEstimateMinBDT: 2200,
-    baseEstimateMaxBDT: 2950,
+    baseEstimateMaxBDT: 2200,
     additionalQuotes: [
       {
         id: "q-1",
@@ -324,8 +324,8 @@ export const INITIAL_TECHNICIAN_JOBS: TechnicianJobRecord[] = [
     maskedPhone: "+880 1817-***530",
     problemDescription:
       "30L bathroom storage geyser thermostat trips early and takes very long to heat water.",
-    baseEstimateMinBDT: 800,
-    baseEstimateMaxBDT: 1200,
+    baseEstimateMinBDT: 500,
+    baseEstimateMaxBDT: 900,
     additionalQuotes: [
       {
         id: "q-139",
@@ -424,8 +424,8 @@ export const INITIAL_TECHNICIAN_JOBS: TechnicianJobRecord[] = [
     customerShortName: "Imran N.",
     maskedPhone: "+880 1711-***672",
     problemDescription: "Outdoor compressor failing to start on cooling mode.",
-    baseEstimateMinBDT: 600,
-    baseEstimateMaxBDT: 1000,
+    baseEstimateMinBDT: 500,
+    baseEstimateMaxBDT: 500,
     settledLaborBDT: 900,
     additionalQuotes: [
       {
@@ -671,34 +671,34 @@ export const INITIAL_PROVIDER_NOTIFICATIONS: ProviderNotificationRecord[] = [
 export const INITIAL_PROVIDER_RATES: Record<string, ProviderServiceRate> = {
   "svc-ac-master-wash": {
     serviceId: "svc-ac-master-wash",
-    minBDT: 1100,
-    maxBDT: 1650,
+    minBDT: 1200,
+    maxBDT: 1200,
     inspectionFeeBDT: 300,
-    note: "Includes indoor jet-wash cover & condensate drain flush per split unit.",
-    updatedLabel: "Sample rate · Sylhet",
+    note: "Fixed demo estimate (৳1,200) per split unit; inspection included, parts/gas extra upon approval.",
+    updatedLabel: "Starter demo rate · Sylhet",
   },
   "svc-ac-cooling-check": {
     serviceId: "svc-ac-cooling-check",
-    minBDT: 550,
-    maxBDT: 950,
-    inspectionFeeBDT: 400,
-    note: "Amp draw, capacitor, and flare-joint check; gas/parts quoted on site.",
-    updatedLabel: "Sample rate · Sylhet",
+    minBDT: 500,
+    maxBDT: 500,
+    inspectionFeeBDT: 300,
+    note: "Fixed AC diagnosis (৳500); not charged twice if folded into approved repair.",
+    updatedLabel: "Starter demo rate · Sylhet",
   },
   "svc-elec-fan-light": {
     serviceId: "svc-elec-fan-light",
-    minBDT: 450,
-    maxBDT: 850,
+    minBDT: 350,
+    maxBDT: 500,
     inspectionFeeBDT: 300,
-    note: "Per-point fan/regulator or LED fixture mounting (hardware extra).",
-    updatedLabel: "Sample rate · Sylhet",
+    note: "Ceiling fan installation labor (৳350–৳500); fan, regulator, and capacitors excluded.",
+    updatedLabel: "Starter demo rate · Sylhet",
   },
   "svc-appliance-geyser": {
     serviceId: "svc-appliance-geyser",
-    minBDT: 750,
-    maxBDT: 1250,
-    inspectionFeeBDT: 350,
-    note: "Tank descaling, element test, and thermostat check.",
-    updatedLabel: "Sample rate · Sylhet",
+    minBDT: 500,
+    maxBDT: 900,
+    inspectionFeeBDT: 300,
+    note: "Starting estimate from ৳500; replacement elements or thermostats quoted for approval.",
+    updatedLabel: "Starter demo rate · Sylhet",
   },
 };

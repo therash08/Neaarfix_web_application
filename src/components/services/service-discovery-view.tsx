@@ -12,7 +12,6 @@ import {
 import { useLanguage } from "@/components/i18n/language-provider";
 import { usePublicShell } from "@/components/layout/public-shell-context";
 import {
-  Badge,
   Button,
   Checkbox,
   Drawer,
@@ -41,9 +40,15 @@ import {
   MOCK_SAMPLE_SERVICES,
   MOCK_SERVICE_CATEGORIES,
 } from "@/data/mock-services";
+import {
+  PRICING_MODEL_LABELS,
+  STANDARD_INSPECTION_FEE_BDT,
+} from "@/data/service-pricing";
+import { formatBDT } from "@/lib/format";
 import type {
   ServiceAvailabilityTier,
   ServiceCategorySlug,
+  ServicePricingModel,
 } from "@/types/domain";
 import { ServiceCard } from "./service-card";
 
@@ -55,13 +60,21 @@ const AVAILABILITY_TIERS: ServiceAvailabilityTier[] = [
   "scheduled",
 ];
 
+const PRICING_MODELS: ServicePricingModel[] = [
+  "fixed",
+  "range",
+  "starting",
+  "inspection",
+  "quote",
+];
+
 const SUGGESTED_SEARCHES = [
-  "Split AC",
-  "Switchboard",
-  "Sink leak",
-  "Deep cleaning",
-  "Carpentry",
-  "Pest control",
+  "AC basic",
+  "Switch",
+  "Water tap",
+  "Bathroom cleaning",
+  "Refrigerator",
+  "Furniture",
 ];
 
 export interface ServiceDiscoveryViewProps {
@@ -100,10 +113,12 @@ export function ServiceDiscoveryView({
   const [availabilityFilters, setAvailabilityFilters] = React.useState<
     ServiceAvailabilityTier[]
   >([]);
+  const [pricingFilters, setPricingFilters] = React.useState<
+    ServicePricingModel[]
+  >([]);
   const [sortBy, setSortBy] = React.useState<SortOption>("recommended");
   const [isRefreshing, setIsRefreshing] = React.useState(false);
 
-  // Sync URL query updates
   React.useEffect(() => {
     setSearchQuery(initialQuery);
   }, [initialQuery]);
@@ -125,7 +140,7 @@ export function ServiceDiscoveryView({
 
   const triggerBriefSkeleton = React.useCallback(() => {
     setIsRefreshing(true);
-    window.setTimeout(() => setIsRefreshing(false), 150);
+    window.setTimeout(() => setIsRefreshing(false), 140);
   }, []);
 
   const sortOptions = React.useMemo(
@@ -176,6 +191,15 @@ export function ServiceDiscoveryView({
     );
   };
 
+  const togglePricingModel = (model: ServicePricingModel) => {
+    triggerBriefSkeleton();
+    setPricingFilters((prev) =>
+      prev.includes(model)
+        ? prev.filter((item) => item !== model)
+        : [...prev, model],
+    );
+  };
+
   const handleAreaFilterChange = (nextArea: string) => {
     triggerBriefSkeleton();
     setAreaFilter(nextArea);
@@ -190,6 +214,7 @@ export function ServiceDiscoveryView({
     if (!lockedCategory) setSelectedCategory("all");
     setAreaFilter("all");
     setAvailabilityFilters([]);
+    setPricingFilters([]);
     setSortBy("recommended");
   };
 
@@ -219,6 +244,13 @@ export function ServiceDiscoveryView({
         return false;
       }
 
+      if (
+        pricingFilters.length > 0 &&
+        !pricingFilters.includes(service.pricingModel)
+      ) {
+        return false;
+      }
+
       if (query) {
         const haystack = [
           service.title,
@@ -238,7 +270,12 @@ export function ServiceDiscoveryView({
 
     const sorted = [...list];
     if (sortBy === "price-asc") {
-      sorted.sort((a, b) => a.estimatedMinBDT - b.estimatedMinBDT);
+      // Keep quote-based services (estimatedMinBDT = 0) after priced items
+      sorted.sort((a, b) => {
+        const aVal = a.pricingModel === "quote" ? Number.MAX_SAFE_INTEGER : a.estimatedMinBDT;
+        const bVal = b.pricingModel === "quote" ? Number.MAX_SAFE_INTEGER : b.estimatedMinBDT;
+        return aVal - bVal;
+      });
     } else if (sortBy === "price-desc") {
       sorted.sort((a, b) => b.estimatedMaxBDT - a.estimatedMaxBDT);
     } else if (sortBy === "duration-asc") {
@@ -254,6 +291,7 @@ export function ServiceDiscoveryView({
     selectedCategory,
     areaFilter,
     availabilityFilters,
+    pricingFilters,
     searchQuery,
     sortBy,
   ]);
@@ -261,6 +299,7 @@ export function ServiceDiscoveryView({
   const activeFilterCount =
     (areaFilter !== "all" ? 1 : 0) +
     availabilityFilters.length +
+    pricingFilters.length +
     (!lockedCategory && selectedCategory !== "all" ? 1 : 0) +
     (searchQuery.trim().length > 0 ? 1 : 0);
 
@@ -308,21 +347,35 @@ export function ServiceDiscoveryView({
             </span>
           </button>
         ) : null}
-        <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-relaxed text-fg-muted">
-          <Info size={13} className="mt-0.5 shrink-0" aria-hidden={true} />
-          <span>
-            {pick(
-              "Sample Sylhet location choices — not verified live technician coverage.",
-              "সিলেটের নমুনা এলাকা — তাৎক্ষণিক টেকনিশিয়ান উপস্থিতি নিশ্চিত করে না।",
-            )}
-          </span>
+        <p className="mt-2 text-[11px] leading-relaxed text-fg-muted">
+          {pick(
+            "Sample Sylhet location choices — does not confirm live technician coverage.",
+            "সিলেটের নমুনা এলাকা — তাৎক্ষণিক টেকনিশিয়ান উপস্থিতি নিশ্চিত করে না।",
+          )}
         </p>
       </div>
 
-      {/* Scheduling Tier Filter (Mock Data Supported Only) */}
+      {/* Pricing Type Filter */}
       <fieldset className="border-t border-border-subtle pt-5">
-        <legend className="text-sm font-medium text-fg-primary">
-          {pick("Sample scheduling tier", "নমুনা সময়সূচি")}
+        <legend className="text-xs font-semibold uppercase tracking-[0.07em] text-fg-primary">
+          {pick("Pricing type", "মূল্যের ধরন")}
+        </legend>
+        <div className="mt-3 space-y-2.5">
+          {PRICING_MODELS.map((model) => (
+            <Checkbox
+              key={model}
+              label={PRICING_MODEL_LABELS[model][locale]}
+              checked={pricingFilters.includes(model)}
+              onCheckedChange={() => togglePricingModel(model)}
+            />
+          ))}
+        </div>
+      </fieldset>
+
+      {/* Scheduling Tier Filter */}
+      <fieldset className="border-t border-border-subtle pt-5">
+        <legend className="text-xs font-semibold uppercase tracking-[0.07em] text-fg-primary">
+          {pick("Scheduling tier", "সময়সূচির ধরন")}
         </legend>
         <div className="mt-3 space-y-2.5">
           {AVAILABILITY_TIERS.map((tier) => (
@@ -339,10 +392,10 @@ export function ServiceDiscoveryView({
       {/* Category Filter */}
       {!lockedCategory ? (
         <div className="border-t border-border-subtle pt-5">
-          <p className="text-sm font-medium text-fg-primary">
+          <p className="text-xs font-semibold uppercase tracking-[0.07em] text-fg-primary">
             {pick("Categories", "ক্যাটাগরি")}
           </p>
-          <div className="mt-2.5 flex flex-col gap-1">
+          <div className="mt-2.5 flex flex-col gap-0.5">
             <button
               type="button"
               onClick={() => {
@@ -408,18 +461,18 @@ export function ServiceDiscoveryView({
   );
 
   return (
-    <div className="space-y-7">
-      {/* Category Quick-Navigation Strip (All 8 Categories) */}
+    <div className="space-y-8">
+      {/* Editorial Category Tab Rail (Borderless Hairline Underline — No Boxed Pills) */}
       <nav
         aria-label={pick("Service categories", "সার্ভিস ক্যাটাগরি")}
-        className="flex items-center gap-2 overflow-x-auto border-b border-border-subtle pb-4"
+        className="-mb-px flex items-center gap-6 overflow-x-auto border-b border-border-subtle"
       >
         <Link
           href="/services"
-          className={`shrink-0 rounded-[var(--radius-md)] border px-3 py-1.5 text-sm font-medium transition-colors duration-150 ${
+          className={`shrink-0 border-b-2 pb-3 text-sm font-medium transition-colors duration-150 ${
             !lockedCategory
-              ? "border-brand bg-brand-subtle text-brand-ink"
-              : "border-border-subtle bg-surface text-fg-secondary hover:border-border-strong hover:text-fg-primary"
+              ? "border-brand text-fg-primary"
+              : "border-transparent text-fg-secondary hover:text-fg-primary"
           }`}
         >
           {pick("All Services", "সকল সার্ভিস")}
@@ -430,10 +483,10 @@ export function ServiceDiscoveryView({
             <Link
               key={cat.slug}
               href={`/services/category/${cat.slug}`}
-              className={`shrink-0 rounded-[var(--radius-md)] border px-3 py-1.5 text-sm font-medium transition-colors duration-150 ${
+              className={`shrink-0 border-b-2 pb-3 text-sm font-medium transition-colors duration-150 ${
                 isCurrentPage
-                  ? "border-brand bg-brand-subtle text-brand-ink"
-                  : "border-border-subtle bg-surface text-fg-secondary hover:border-border-strong hover:text-fg-primary"
+                  ? "border-brand text-fg-primary"
+                  : "border-transparent text-fg-secondary hover:text-fg-primary"
               }`}
             >
               {locale === "bn" ? cat.nameBn : cat.name}
@@ -442,25 +495,43 @@ export function ServiceDiscoveryView({
         })}
       </nav>
 
+      {/* Transparent Demonstration Pricing Notice (Quiet Hairline Strip) */}
+      <div className="flex items-start gap-3 border-l-2 border-brand bg-subtle/75 py-3 pr-4 pl-4 text-xs leading-relaxed text-fg-secondary">
+        <Info
+          size={15}
+          className="mt-0.5 shrink-0 text-brand-ink"
+          aria-hidden={true}
+        />
+        <p>
+          <strong className="font-semibold text-fg-primary">
+            {pick(
+              "Starter demonstration estimates (BDT):",
+              "প্রাথমিক নমুনা মূল্য (৳):",
+            )}
+          </strong>{" "}
+          {pick(
+            `Materials and replacement parts are excluded unless noted. Standard inspection is ${formatBDT(STANDARD_INSPECTION_FEE_BDT)} and is never charged twice when included in an approved service. Any additional work requires your approval first.`,
+            `উল্লেখ না থাকলে যন্ত্রাংশ ও উপকরণ আলাদা। সাধারণ পরিদর্শন ফি ${formatBDT(STANDARD_INSPECTION_FEE_BDT)}, যা অনুমোদিত সার্ভিসে অন্তর্ভুক্ত থাকলে দুইবার নেওয়া হয় না। অতিরিক্ত যেকোনো কাজে আপনার সম্মতি প্রয়োজন।`,
+          )}
+        </p>
+      </div>
+
       {/* Main Split: Desktop Sidebar Filters + Results */}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Desktop Filter Sidebar */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+        {/* Desktop Filter Sidebar (Warm Cream Surface, Borderless) */}
         <aside
           aria-label={pick("Service filters", "সার্ভিস ফিল্টার")}
           className="hidden lg:col-span-3 lg:block"
         >
-          <div className="sticky top-24 rounded-[var(--radius-lg)] border border-border-subtle bg-surface p-5">
-            <div className="mb-4 flex items-center justify-between border-b border-border-subtle pb-3">
+          <div className="sticky top-24 rounded-[var(--radius-lg)] bg-surface p-6">
+            <div className="mb-5 flex items-center justify-between border-b border-border-subtle pb-3">
               <h2 className="text-sm font-semibold text-fg-primary">
-                {pick("Filters", "ফিল্টার")}
+                {pick("Refine services", "ফিল্টার করুন")}
               </h2>
               {activeFilterCount > 0 ? (
-                <Badge variant="brand">
-                  {pick(
-                    `${activeFilterCount} active`,
-                    `${activeFilterCount}টি সক্রিয়`,
-                  )}
-                </Badge>
+                <span className="font-mono text-xs font-medium text-brand-ink">
+                  {activeFilterCount}
+                </span>
               ) : null}
             </div>
             {renderFilterControls()}
@@ -468,7 +539,7 @@ export function ServiceDiscoveryView({
         </aside>
 
         {/* Results Column */}
-        <div className="space-y-5 lg:col-span-9">
+        <div className="space-y-6 lg:col-span-9">
           {/* Search + Mobile Filter Trigger + Sort Bar */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="flex-1">
@@ -478,8 +549,8 @@ export function ServiceDiscoveryView({
                   "কীওয়ার্ড দিয়ে সার্ভিস খুঁজুন",
                 )}
                 placeholder={pick(
-                  "Search AC servicing, carpentry, pest control, switchboard...",
-                  "এসি সার্ভিসিং, কার্পেন্ট্রি, পেস্ট কন্ট্রোল, সুইচবোর্ড খুঁজুন...",
+                  "Search AC servicing, water tap, switch repair, cleaning...",
+                  "এসি সার্ভিসিং, পানির কল, সুইচ মেরামত, ক্লিনিং খুঁজুন...",
                 )}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -488,7 +559,7 @@ export function ServiceDiscoveryView({
             </div>
 
             <div className="flex items-center gap-2.5">
-              {/* Mobile Filter Drawer */}
+              {/* Improved Mobile Filter Drawer */}
               <div className="lg:hidden">
                 <Drawer>
                   <DrawerTrigger asChild>
@@ -505,11 +576,23 @@ export function ServiceDiscoveryView({
                   <DrawerContent side="right">
                     <DrawerHeader>
                       <DrawerTitle>
-                        {pick("Filter Sylhet services", "সিলেটের সার্ভিস ফিল্টার")}
+                        {pick(
+                          "Refine Sylhet services",
+                          "সিলেটের সার্ভিস ফিল্টার",
+                        )}
                       </DrawerTitle>
                     </DrawerHeader>
                     <DrawerBody>{renderFilterControls()}</DrawerBody>
-                    <DrawerFooter>
+                    <DrawerFooter className="flex items-center gap-2">
+                      {activeFilterCount > 0 ? (
+                        <Button
+                          variant="outline"
+                          onClick={handleResetFilters}
+                          className="shrink-0"
+                        >
+                          {pick("Reset", "রিসেট")}
+                        </Button>
+                      ) : null}
                       <DrawerClose asChild>
                         <Button className="w-full">
                           {pick(
@@ -523,7 +606,7 @@ export function ServiceDiscoveryView({
                 </Drawer>
               </div>
 
-              <div className="min-w-0 flex-1 sm:min-w-[196px] sm:flex-none">
+              <div className="min-w-0 flex-1 sm:min-w-[200px] sm:flex-none">
                 <Select
                   aria-label={pick("Sort services", "সার্ভিস সাজান")}
                   value={sortBy}
@@ -538,7 +621,7 @@ export function ServiceDiscoveryView({
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-fg-muted">
             <p role="status" aria-live="polite">
               {pick("Showing", "দেখানো হচ্ছে")}{" "}
-              <span className="font-medium text-fg-primary">
+              <span className="font-semibold text-fg-primary">
                 {filteredServices.length}
               </span>{" "}
               {pick(
@@ -565,7 +648,7 @@ export function ServiceDiscoveryView({
                   <button
                     type="button"
                     onClick={() => handleAreaFilterChange("all")}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-sm)] border border-border-default bg-surface px-2 py-1 text-xs text-fg-primary hover:border-border-strong"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-sm)] bg-subtle px-2.5 py-1 text-xs text-fg-primary hover:bg-muted"
                   >
                     <span>
                       {pick("Area:", "এলাকা:")} {currentAreaLabel}
@@ -574,12 +657,24 @@ export function ServiceDiscoveryView({
                   </button>
                 ) : null}
 
+                {pricingFilters.map((model) => (
+                  <button
+                    key={model}
+                    type="button"
+                    onClick={() => togglePricingModel(model)}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-sm)] bg-subtle px-2.5 py-1 text-xs text-fg-primary hover:bg-muted"
+                  >
+                    <span>{PRICING_MODEL_LABELS[model][locale]}</span>
+                    <X size={12} aria-hidden={true} />
+                  </button>
+                ))}
+
                 {availabilityFilters.map((tier) => (
                   <button
                     key={tier}
                     type="button"
                     onClick={() => toggleAvailability(tier)}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-sm)] border border-border-default bg-surface px-2 py-1 text-xs text-fg-primary hover:border-border-strong"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-sm)] bg-subtle px-2.5 py-1 text-xs text-fg-primary hover:bg-muted"
                   >
                     <span>{getAvailabilityText(tier)}</span>
                     <X size={12} aria-hidden={true} />
@@ -597,7 +692,7 @@ export function ServiceDiscoveryView({
             ) : null}
           </div>
 
-          {/* Accessible Loading Skeletons / Service Grid / Empty State */}
+          {/* Loading Skeletons / Service Grid / Empty State */}
           {isRefreshing ? (
             <div
               aria-busy="true"
@@ -605,7 +700,7 @@ export function ServiceDiscoveryView({
                 "Updating service results",
                 "সার্ভিস তালিকা হালনাগাদ হচ্ছে",
               )}
-              className="grid grid-cols-1 gap-5 sm:grid-cols-2"
+              className="grid grid-cols-1 gap-6 sm:grid-cols-2"
             >
               <SkeletonCard />
               <SkeletonCard />
@@ -613,7 +708,7 @@ export function ServiceDiscoveryView({
               <SkeletonCard />
             </div>
           ) : filteredServices.length > 0 ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               {filteredServices.map((service) => (
                 <ServiceCard key={service.id} service={service} />
               ))}
@@ -626,7 +721,7 @@ export function ServiceDiscoveryView({
                 "কোনো মিল থাকা সার্ভিস পাওয়া যায়নি",
               )}
               description={pick(
-                "Try a broader keyword, clear a scheduling filter, or pick one of the common Sylhet service searches below.",
+                "Try a broader keyword, clear a filter, or pick one of the common Sylhet service searches below.",
                 "অন্য কীওয়ার্ড চেষ্টা করুন, ফিল্টার মুছুন অথবা নিচের সাধারণ সার্ভিসগুলো থেকে একটি বেছে নিন।",
               )}
               action={
@@ -653,9 +748,10 @@ export function ServiceDiscoveryView({
                         onClick={() => {
                           setAreaFilter("all");
                           setAvailabilityFilters([]);
+                          setPricingFilters([]);
                           setSearchQuery(term);
                         }}
-                        className="cursor-pointer rounded-[var(--radius-sm)] border border-border-subtle bg-subtle px-2.5 py-1 text-fg-secondary transition-colors duration-150 hover:border-border-strong hover:text-fg-primary"
+                        className="cursor-pointer rounded-[var(--radius-sm)] bg-subtle px-2.5 py-1 text-fg-secondary transition-colors duration-150 hover:bg-muted hover:text-fg-primary"
                       >
                         {term}
                       </button>

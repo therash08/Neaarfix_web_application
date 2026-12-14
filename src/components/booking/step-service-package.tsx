@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { CheckCircle, Minus, Plus, ShieldCheck } from "@phosphor-icons/react";
-import { Badge, IconButton } from "@/components/ui";
+import { IconButton } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import {
   calculateEstimatedRange,
@@ -12,7 +12,11 @@ import {
   MOCK_SAMPLE_SERVICES,
   MOCK_SERVICE_CATEGORIES,
 } from "@/data/mock-services";
-import { formatBDTRange, formatDurationMinutes } from "@/lib/format";
+import {
+  formatServiceItemPrice,
+  PRICING_MODEL_LABELS,
+} from "@/data/service-pricing";
+import { formatDurationMinutes } from "@/lib/format";
 import type { BookingDraft, ServicePackageId } from "@/types/booking";
 import type { ServiceCategorySlug, ServiceItem } from "@/types/domain";
 
@@ -45,6 +49,8 @@ export function StepServicePackage({
     onChange(nextPatch);
   };
 
+  const isQuoteService = selectedService.pricingModel === "quote";
+
   return (
     <div className="space-y-8">
       <div>
@@ -52,14 +58,16 @@ export function StepServicePackage({
           Choose your service and scope
         </h2>
         <p className="mt-1.5 text-sm leading-relaxed text-fg-secondary">
-          Select the household service you need and the package depth that fits
-          your visit.
+          Select the household service you need and review its starter BDT
+          demonstration estimate before scheduling.
         </p>
       </div>
 
       {/* Category Filter Strip */}
       <div>
-        <p className="text-xs font-medium text-fg-muted">Filter by trade</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.07em] text-fg-muted">
+          Filter by trade
+        </p>
         <div
           role="group"
           aria-label="Filter services by category"
@@ -70,10 +78,10 @@ export function StepServicePackage({
             aria-pressed={draft.categoryFilter === "all"}
             onClick={() => handleCategoryPick("all")}
             className={cn(
-              "cursor-pointer rounded-[var(--radius-md)] border px-3 py-1.5 text-xs font-medium transition-colors duration-150",
+              "cursor-pointer rounded-[var(--radius-md)] px-3 py-1.5 text-xs font-medium transition-colors duration-150",
               draft.categoryFilter === "all"
-                ? "border-brand bg-brand-subtle text-brand-ink"
-                : "border-border-default bg-surface text-fg-secondary hover:border-border-strong hover:text-fg-primary",
+                ? "bg-brand text-on-brand"
+                : "bg-subtle text-fg-secondary hover:bg-muted hover:text-fg-primary",
             )}
           >
             All ({MOCK_SAMPLE_SERVICES.length})
@@ -87,10 +95,10 @@ export function StepServicePackage({
                 aria-pressed={active}
                 onClick={() => handleCategoryPick(category.slug)}
                 className={cn(
-                  "cursor-pointer rounded-[var(--radius-md)] border px-3 py-1.5 text-xs font-medium transition-colors duration-150",
+                  "cursor-pointer rounded-[var(--radius-md)] px-3 py-1.5 text-xs font-medium transition-colors duration-150",
                   active
-                    ? "border-brand bg-brand-subtle text-brand-ink"
-                    : "border-border-default bg-surface text-fg-secondary hover:border-border-strong hover:text-fg-primary",
+                    ? "bg-brand text-on-brand"
+                    : "bg-subtle text-fg-secondary hover:bg-muted hover:text-fg-primary",
                 )}
               >
                 {category.name}
@@ -123,7 +131,7 @@ export function StepServicePackage({
                   "flex cursor-pointer flex-col justify-between rounded-[var(--radius-lg)] border p-4 text-left transition-colors duration-150",
                   isSelected
                     ? "border-brand bg-brand-subtle/40"
-                    : "border-border-subtle bg-surface hover:border-border-strong",
+                    : "border-border-subtle bg-canvas/50 hover:border-border-strong hover:bg-canvas",
                 )}
               >
                 <div>
@@ -150,13 +158,11 @@ export function StepServicePackage({
 
                 <div className="mt-3 flex items-center justify-between border-t border-border-subtle pt-2.5 text-xs">
                   <span className="text-fg-muted">
+                    {PRICING_MODEL_LABELS[service.pricingModel].shortEn} ·{" "}
                     {formatDurationMinutes(service.durationMinutes)}
                   </span>
-                  <span className="font-mono font-medium tabular-nums text-fg-primary">
-                    {formatBDTRange(
-                      service.estimatedMinBDT,
-                      service.estimatedMaxBDT,
-                    )}
+                  <span className="font-mono font-semibold tabular-nums text-fg-primary">
+                    {formatServiceItemPrice(service, "en")}
                   </span>
                 </div>
               </button>
@@ -199,7 +205,7 @@ export function StepServicePackage({
                   "flex w-full cursor-pointer flex-col justify-between gap-3 rounded-[var(--radius-lg)] border p-4 text-left transition-colors duration-150 sm:flex-row sm:items-center",
                   isSelected
                     ? "border-brand bg-brand-subtle/40"
-                    : "border-border-subtle bg-surface hover:border-border-strong",
+                    : "border-border-subtle bg-canvas/50 hover:border-border-strong hover:bg-canvas",
                 )}
               >
                 <div className="max-w-lg">
@@ -207,9 +213,9 @@ export function StepServicePackage({
                     <span className="text-sm font-semibold text-fg-primary">
                       {pkg.name}
                     </span>
-                    <Badge variant={isSelected ? "brand" : "neutral"}>
-                      {pkg.tagline}
-                    </Badge>
+                    <span className="text-[11px] font-medium text-brand-ink">
+                      · {pkg.tagline}
+                    </span>
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-fg-secondary">
                     {pkg.description}
@@ -218,10 +224,7 @@ export function StepServicePackage({
 
                 <div className="shrink-0 sm:text-right">
                   <span className="block font-mono text-sm font-semibold tabular-nums text-fg-primary">
-                    {formatBDTRange(
-                      previewEstimate.minBDT,
-                      previewEstimate.maxBDT,
-                    )}
+                    {previewEstimate.displayPrice}
                   </span>
                   <span className="text-[11px] text-fg-muted">
                     ~{formatDurationMinutes(previewEstimate.durationMinutes)}
@@ -233,16 +236,16 @@ export function StepServicePackage({
         </div>
       </fieldset>
 
-      {/* Quantity Selector (for multi-unit visits) */}
-      {draft.packageId !== "inspection" ? (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-lg)] border border-border-subtle bg-surface p-4">
+      {/* Quantity Selector (for multi-unit non-inspection, non-quote visits) */}
+      {draft.packageId !== "inspection" && !isQuoteService ? (
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-lg)] bg-subtle/70 p-4">
           <div>
             <p className="text-sm font-medium text-fg-primary">
-              Number of units / rooms
+              Number of units / points / rooms
             </p>
             <p className="text-xs text-fg-muted">
-              Optional — adjust if servicing multiple ACs, bathrooms, or rooms
-              in one visit.
+              Adjust if servicing multiple ACs, taps, fans, or bathrooms in one
+              visit.
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -279,19 +282,19 @@ export function StepServicePackage({
       ) : null}
 
       {/* Managed Assignment Reassurance */}
-      <div className="flex items-start gap-3 rounded-[var(--radius-md)] border border-border-subtle bg-subtle/70 p-4 text-xs leading-relaxed text-fg-secondary">
+      <div className="flex items-start gap-3 border-l-2 border-brand bg-subtle/70 py-3.5 pr-4 pl-4 text-xs leading-relaxed text-fg-secondary">
         <ShieldCheck
           size={18}
-          className="mt-0.5 shrink-0 text-brand"
+          className="mt-0.5 shrink-0 text-brand-ink"
           aria-hidden={true}
         />
         <p>
-          <strong className="font-medium text-fg-primary">
+          <strong className="font-semibold text-fg-primary">
             Managed dispatch:
           </strong>{" "}
-          You do not need to compare or select an individual technician. Once
-          your request is submitted, Nearfix assigns an appropriate specialist
-          for your trade and Sylhet area.
+          You do not need to pick an individual technician. Nearfix assigns a
+          suitable specialist for your trade and Sylhet area, and any extra
+          parts or work require your approval on site.
         </p>
       </div>
     </div>

@@ -1,6 +1,13 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
+import {
+  EnvelopeSimple,
+  MapPin,
+  Phone,
+  UserCircle,
+} from "@phosphor-icons/react";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { useTechnicianPortal } from "@/components/technician/technician-portal-context";
@@ -14,10 +21,11 @@ import {
   Select,
   useToast,
 } from "@/components/ui";
+import { NEARFIX_SUPPORT_CONTACT } from "@/data/support-contact";
 import type { TechnicianProfileState } from "@/types/technician";
 
 export default function ProviderSettingsPage() {
-  const { pick } = useLanguage();
+  const { locale, pick } = useLanguage();
   const { profile, updateProfile } = useTechnicianPortal();
   const { toast } = useToast();
 
@@ -189,6 +197,69 @@ export default function ProviderSettingsPage() {
               </LinkButton>
             </div>
           </Card>
+
+          {/* Centralized Provider Support Contact */}
+          <div className="space-y-3 rounded-[var(--radius-xl)] bg-subtle/75 p-5">
+            <h2 className="text-sm font-semibold text-fg-primary">
+              {pick("Provider Support Contact", "প্রোভাইডার সাপোর্ট যোগাযোগ")}
+            </h2>
+            <p className="text-xs leading-relaxed text-fg-secondary">
+              {pick(
+                "Need assistance with verification documents, schedule changes, or Sylhet job coordination?",
+                "ভেরিফিকেশন ডকুমেন্ট, সময়সূচি পরিবর্তন বা সিলেট জব সমন্বয়ে সহায়তা প্রয়োজন?",
+              )}
+            </p>
+            <ul className="space-y-2.5 border-t border-border-subtle pt-3 text-xs text-fg-secondary">
+              <li className="flex items-center gap-2 text-fg-primary">
+                <UserCircle size={15} className="shrink-0 text-brand-ink" aria-hidden={true} />
+                <span className="font-medium">
+                  {locale === "bn"
+                    ? NEARFIX_SUPPORT_CONTACT.contactPersonBn
+                    : NEARFIX_SUPPORT_CONTACT.contactPerson}
+                </span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Phone size={15} className="shrink-0 text-brand-ink" aria-hidden={true} />
+                <a
+                  href={NEARFIX_SUPPORT_CONTACT.phoneHref}
+                  className="font-mono font-medium text-fg-primary hover:text-brand-ink hover:underline"
+                >
+                  {NEARFIX_SUPPORT_CONTACT.phone}
+                </a>
+              </li>
+              <li className="flex items-center gap-2">
+                <EnvelopeSimple size={15} className="shrink-0 text-brand-ink" aria-hidden={true} />
+                <a
+                  href={NEARFIX_SUPPORT_CONTACT.emailHref}
+                  className="break-all font-medium text-fg-primary hover:text-brand-ink hover:underline"
+                >
+                  {NEARFIX_SUPPORT_CONTACT.email}
+                </a>
+              </li>
+              <li className="flex items-center gap-2">
+                <MapPin size={15} className="shrink-0 text-brand-ink" aria-hidden={true} />
+                <span>
+                  {locale === "bn"
+                    ? NEARFIX_SUPPORT_CONTACT.locationBn
+                    : NEARFIX_SUPPORT_CONTACT.location}
+                </span>
+              </li>
+            </ul>
+            <div className="flex flex-wrap gap-3 border-t border-border-subtle pt-3 text-xs font-medium">
+              <Link
+                href="/support#provider-assistance"
+                className="text-brand-ink underline-offset-4 hover:underline"
+              >
+                {pick("Provider help guide", "প্রোভাইডার সহায়তা নির্দেশিকা")}
+              </Link>
+              <Link
+                href="/contact"
+                className="text-brand-ink underline-offset-4 hover:underline"
+              >
+                {pick("Contact page", "যোগাযোগ পেজ")}
+              </Link>
+            </div>
+          </div>
         </div>
       </form>
     </div>

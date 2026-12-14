@@ -183,9 +183,9 @@ export function StepSchedule({
           aria-hidden={true}
         />
         <p>
-          Standard dispatch runs Saturday–Thursday, 8:00 AM – 9:00 PM (limited
-          afternoon slots on Fridays). Nearfix will assign a technician and
-          confirm arrival timing ahead of your two-hour window.
+          These arrival windows are sample scheduling options for the booking
+          preview. Nearfix coordinates a technician and confirms timing ahead of
+          your requested two-hour window.
         </p>
       </div>
     </div>

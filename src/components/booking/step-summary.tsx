@@ -2,14 +2,15 @@
 
 import * as React from "react";
 import { Info, PencilSimple } from "@phosphor-icons/react";
-import { Badge, Button } from "@/components/ui";
+import { Button } from "@/components/ui";
 import { MOCK_SERVICE_AREAS } from "@/data/mock-areas";
 import {
   calculateEstimatedRange,
   CANCELLATION_POLICY_POINTS,
   SERVICE_PACKAGES,
 } from "@/data/mock-booking";
-import { formatBDTRange, formatDurationMinutes } from "@/lib/format";
+import { PRICING_MODEL_LABELS } from "@/data/service-pricing";
+import { formatDurationMinutes } from "@/lib/format";
 import type {
   BookingDateOption,
   BookingDraft,
@@ -47,15 +48,16 @@ export function StepSummary({
           Review your booking details
         </h2>
         <p className="mt-1.5 text-sm leading-relaxed text-fg-secondary">
-          Check your service scope, Sylhet address, time slot, and sample cost
-          estimate before choosing your demo payment preference.
+          Verify your service scope, Sylhet address, arrival slot, and
+          transparent starter cost breakdown before selecting a demo payment
+          preference.
         </p>
       </div>
 
       {/* Review Blocks with Quick Edit */}
-      <div className="divide-y divide-border-subtle rounded-[var(--radius-lg)] border border-border-subtle bg-surface">
+      <div className="divide-y divide-border-subtle border-y border-border-subtle">
         {/* Service & Package */}
-        <div className="flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-start">
+        <div className="flex flex-col justify-between gap-3 py-5 sm:flex-row sm:items-start">
           <div>
             <p className="text-xs font-medium text-fg-muted">
               Service &amp; scope
@@ -65,13 +67,13 @@ export function StepSummary({
             </p>
             <p className="mt-0.5 text-sm text-fg-secondary">
               {pkg.name}
-              {draft.packageId !== "inspection"
+              {draft.packageId !== "inspection" && !estimate.isQuoteBased
                 ? ` · Quantity: ${draft.quantity}`
                 : ""}{" "}
               · ~{formatDurationMinutes(estimate.durationMinutes)}
             </p>
             <p className="mt-1 text-xs text-fg-muted">
-              Technician: Assigned automatically by Nearfix dispatch
+              Technician: Assigned automatically by Nearfix Sylhet coordination
             </p>
           </div>
           <Button
@@ -85,7 +87,7 @@ export function StepSummary({
         </div>
 
         {/* Problem & Photos */}
-        <div className="flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-start">
+        <div className="flex flex-col justify-between gap-3 py-5 sm:flex-row sm:items-start">
           <div className="max-w-xl">
             <p className="text-xs font-medium text-fg-muted">
               Problem notes &amp; photos
@@ -110,7 +112,7 @@ export function StepSummary({
         </div>
 
         {/* Contact & Address */}
-        <div className="flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-start">
+        <div className="flex flex-col justify-between gap-3 py-5 sm:flex-row sm:items-start">
           <div>
             <p className="text-xs font-medium text-fg-muted">
               Contact &amp; Sylhet address
@@ -142,7 +144,7 @@ export function StepSummary({
         </div>
 
         {/* Schedule */}
-        <div className="flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-start">
+        <div className="flex flex-col justify-between gap-3 py-5 sm:flex-row sm:items-start">
           <div>
             <p className="text-xs font-medium text-fg-muted">
               Preferred arrival window
@@ -165,13 +167,15 @@ export function StepSummary({
         </div>
       </div>
 
-      {/* Detailed Sample Pricing Breakdown */}
-      <div className="rounded-[var(--radius-lg)] border border-border-default bg-surface p-5">
+      {/* Detailed Transparent Cost Breakdown */}
+      <div className="rounded-[var(--radius-lg)] bg-subtle/80 p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-sm font-semibold text-fg-primary">
             Estimated cost breakdown
           </h3>
-          <Badge variant="neutral">Sample Estimate (BDT)</Badge>
+          <span className="text-xs font-medium text-brand-ink">
+            {PRICING_MODEL_LABELS[estimate.pricingModel].en} · Demo BDT
+          </span>
         </div>
 
         <dl className="mt-4 space-y-2.5 text-sm">
@@ -180,15 +184,23 @@ export function StepSummary({
               {service.title} ({pkg.name})
             </dt>
             <dd className="font-mono font-medium tabular-nums text-fg-primary">
-              {formatBDTRange(estimate.minBDT, estimate.maxBDT)}
+              {estimate.displayPrice}
             </dd>
           </div>
-          {draft.packageId !== "inspection" && draft.quantity > 1 ? (
+          {draft.packageId !== "inspection" &&
+          !estimate.isQuoteBased &&
+          draft.quantity > 1 ? (
             <div className="flex justify-between gap-4 text-xs text-fg-muted">
               <dt>Quantity adjustment ({draft.quantity} units/rooms)</dt>
-              <dd>Included in range above</dd>
+              <dd>Included in estimate above</dd>
             </div>
           ) : null}
+          <div className="flex justify-between gap-4 text-xs">
+            <dt className="text-fg-secondary">Inspection fee policy</dt>
+            <dd className="text-right font-medium text-fg-primary">
+              {estimate.inspectionFeeStatus}
+            </dd>
+          </div>
           <div className="flex justify-between gap-4">
             <dt className="text-fg-secondary">Nearfix dispatch coordination</dt>
             <dd className="font-mono font-medium tabular-nums text-success-fg">
@@ -196,25 +208,31 @@ export function StepSummary({
             </dd>
           </div>
           <div className="flex justify-between gap-4 text-xs text-fg-muted">
-            <dt>Replacement spare parts / refrigerant</dt>
-            <dd>Confirmed on site if required</dd>
+            <dt>Materials, replacement parts &amp; additional work</dt>
+            <dd className="text-right">
+              {service.materialsExcluded
+                ? "Excluded — requires your approval on site"
+                : "Basic supplies included; extras require approval"}
+            </dd>
           </div>
           <div className="flex items-baseline justify-between gap-4 border-t border-border-subtle pt-3">
             <dt className="font-semibold text-fg-primary">
-              Estimated total (sample)
+              {estimate.isQuoteBased
+                ? "Custom quote total"
+                : "Estimated total (demo)"}
             </dt>
             <dd className="font-mono text-lg font-semibold tabular-nums text-fg-primary">
-              {formatBDTRange(estimate.minBDT, estimate.maxBDT)}
+              {estimate.displayPrice}
             </dd>
           </div>
         </dl>
       </div>
 
-      {/* Cancellation Information */}
-      <div className="rounded-[var(--radius-lg)] border border-border-subtle bg-subtle/60 p-5">
+      {/* Cancellation & Pricing Policy */}
+      <div className="border-l-2 border-brand bg-subtle/60 py-4 pr-5 pl-5">
         <div className="flex items-center gap-2 text-sm font-semibold text-fg-primary">
-          <Info size={16} className="text-brand" aria-hidden={true} />
-          <h3>Cancellation &amp; rescheduling policy</h3>
+          <Info size={16} className="text-brand-ink" aria-hidden={true} />
+          <h3>Cancellation, rescheduling &amp; pricing rules</h3>
         </div>
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-fg-secondary">
           {CANCELLATION_POLICY_POINTS.map((point) => (

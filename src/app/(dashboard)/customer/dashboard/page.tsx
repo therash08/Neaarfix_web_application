@@ -8,14 +8,10 @@ import {
   ArrowRight,
   Bell,
   CalendarBlank,
-  CheckCircle,
-  Clock,
-  Heart,
-  Lifebuoy,
   MapPin,
   Path,
+  PencilSimple,
   Plus,
-  Receipt,
   Star,
   UserCircle,
 } from "@phosphor-icons/react";
@@ -26,18 +22,32 @@ import {
 import { BookingStatusBadge } from "@/components/dashboard/booking-status-badge";
 import { useCustomerPortal } from "@/components/dashboard/customer-portal-context";
 import { useLanguage } from "@/components/i18n/language-provider";
-import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  EmptyState,
-  LinkButton,
-} from "@/components/ui";
+import { Button, EmptyState, LinkButton } from "@/components/ui";
+import { getAreaById } from "@/data/mock-areas";
 import { MOCK_SAMPLE_SERVICES } from "@/data/mock-services";
+import { formatServiceItemPrice } from "@/data/service-pricing";
 import { formatBDT, formatBDTRange } from "@/lib/format";
+import { formatBDPhoneDisplay } from "@/lib/phone";
+
+function getInitials(fullName: string): string {
+  const parts = fullName.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "NF";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+const QUICK_BOOK_IDS = [
+  "svc-ac-basic-wash",
+  "svc-elec-switch-socket",
+  "svc-plumb-leak",
+  "svc-tech-inspection",
+];
+
+const RECOMMENDED_IDS = [
+  "svc-clean-bathroom",
+  "svc-appliance-fridge",
+  "svc-paint-touchup",
+];
 
 export default function CustomerDashboardOverviewPage() {
   const { locale, pick } = useLanguage();
@@ -55,6 +65,7 @@ export default function CustomerDashboardOverviewPage() {
 
   const defaultAddress =
     addresses.find((a) => a.isDefault) ?? addresses[0] ?? null;
+  const defaultArea = getAreaById(profile.defaultAreaId);
 
   const upcomingBookings = React.useMemo(
     () =>
@@ -88,7 +99,6 @@ export default function CustomerDashboardOverviewPage() {
     [bookings],
   );
 
-  // Synthesize recent activity from latest timeline events across bookings
   const recentActivities = React.useMemo(() => {
     return bookings
       .flatMap((b) =>
@@ -108,6 +118,22 @@ export default function CustomerDashboardOverviewPage() {
       .slice(0, 4);
   }, [bookings, locale]);
 
+  const quickBookServices = React.useMemo(
+    () =>
+      QUICK_BOOK_IDS.map((id) =>
+        MOCK_SAMPLE_SERVICES.find((s) => s.id === id),
+      ).filter((s): s is NonNullable<typeof s> => Boolean(s)),
+    [],
+  );
+
+  const recommendedServices = React.useMemo(
+    () =>
+      RECOMMENDED_IDS.map((id) =>
+        MOCK_SAMPLE_SERVICES.find((s) => s.id === id),
+      ).filter((s): s is NonNullable<typeof s> => Boolean(s)),
+    [],
+  );
+
   const nextVisit = upcomingBookings[0] ?? null;
   const nextVisitService = nextVisit
     ? MOCK_SAMPLE_SERVICES.find((s) => s.id === nextVisit.serviceId)
@@ -119,39 +145,54 @@ export default function CustomerDashboardOverviewPage() {
 
   const rescheduleTarget = bookings.find((b) => b.reference === rescheduleRef);
   const cancelTarget = bookings.find((b) => b.reference === cancelRef);
+  const firstName = profile.name.trim().split(/\s+/)[0] || profile.name;
 
   return (
-    <div className="space-y-8">
-      {/* Welcome Header & Quick Booking Action */}
-      <header className="flex flex-col justify-between gap-4 border-b border-border-subtle pb-6 sm:flex-row sm:items-end">
-        <div>
-          <p className="text-xs font-medium text-brand-ink">
-            {pick("Sylhet Customer Portal · Demo", "সিলেট কাস্টমার পোর্টাল · ডেমো")}
-          </p>
-          <h1 className="mt-1 font-display text-3xl font-medium leading-tight text-fg-primary sm:text-4xl">
-            {pick(
-              `Welcome back, ${profile.name.split(" ")[0]}`,
-              `স্বাগতম, ${profile.name.split(" ")[0]}`,
+    <div className="space-y-10">
+      {/* Personalized Welcome + Profile Summary Band */}
+      <header className="flex flex-col justify-between gap-6 border-b border-border-subtle pb-7 lg:flex-row lg:items-end">
+        <div className="flex items-start gap-4">
+          <div className="inline-flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-subtle font-display text-lg font-semibold text-brand-ink">
+            {profile.avatarPreviewUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={profile.avatarPreviewUrl}
+                alt={profile.name}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              getInitials(profile.name)
             )}
-          </h1>
-          <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg-secondary">
-            {defaultAddress ? (
-              <>
-                <span className="inline-flex items-center gap-1">
-                  <MapPin size={15} className="text-brand" aria-hidden={true} />
-                  {defaultAddress.label}: {defaultAddress.flatFloor},{" "}
-                  {defaultAddress.areaName}, Sylhet
-                </span>
-                <span aria-hidden="true">·</span>
-              </>
-            ) : null}
-            <span>
-              {pick(
-                `${upcomingBookings.length} upcoming ${upcomingBookings.length === 1 ? "visit" : "visits"}`,
-                `${upcomingBookings.length}টি আসন্ন ভিজিট`,
-              )}
-            </span>
-          </p>
+          </div>
+
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.09em] text-brand-ink">
+              {pick("Customer Home · Sylhet", "কাস্টমার হোম · সিলেট")}
+            </p>
+            <h1 className="mt-1 font-display text-3xl font-medium leading-tight text-fg-primary sm:text-[2.25rem]">
+              {pick(`Welcome back, ${firstName}`, `স্বাগতম, ${firstName}`)}
+            </h1>
+            <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-fg-secondary sm:text-sm">
+              <span className="font-medium text-fg-primary">{profile.name}</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono text-xs">
+                {formatBDPhoneDisplay(profile.phone)}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>
+                {defaultAddress
+                  ? `${defaultAddress.areaName}, Sylhet`
+                  : `${locale === "bn" ? defaultArea.nameBn : defaultArea.name}, Sylhet`}
+              </span>
+              <Link
+                href="/customer/profile"
+                className="inline-flex items-center gap-1 text-xs font-medium text-brand-ink hover:underline"
+              >
+                <PencilSimple size={12} aria-hidden={true} />
+                {pick("Edit profile", "প্রোফাইল সম্পাদনা")}
+              </Link>
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -173,10 +214,10 @@ export default function CustomerDashboardOverviewPage() {
         </div>
       </header>
 
-      {/* Booking Status Overview */}
+      {/* Open 4-Column Status Ledger (No Repetitive Boxed KPI Cards) */}
       <section
         aria-label={pick("Booking status overview", "বুকিং অবস্থার সারসংক্ষেপ")}
-        className="grid grid-cols-2 gap-3.5 lg:grid-cols-4"
+        className="grid grid-cols-2 divide-y divide-border-subtle rounded-[var(--radius-lg)] bg-surface lg:grid-cols-4 lg:divide-x lg:divide-y-0"
       >
         {[
           {
@@ -184,74 +225,75 @@ export default function CustomerDashboardOverviewPage() {
             value: upcomingBookings.length,
             note: pick("Scheduled & requested", "নির্ধারিত ও অনুরোধকৃত"),
             href: "/customer/bookings",
-            Icon: CalendarBlank,
           },
           {
-            label: pick("Assigned / active", "নির্ধারিত / চলমান"),
+            label: pick("Active / assigned", "চলমান / নির্ধারিত"),
             value: activeInProgressCount,
             note: pick("With technician details", "টেকনিশিয়ান তথ্যসহ"),
             href: "/customer/tracking",
-            Icon: Clock,
           },
           {
             label: pick("Completed visits", "সম্পন্ন ভিজিট"),
             value: completedCount,
-            note: pick("Ready to rebook or review", "পুনরায় বুক বা রিভিউ করুন"),
+            note: pick("Ready to rebook or review", "পুনরায় বুক বা রিভিউ"),
             href: "/customer/bookings",
-            Icon: CheckCircle,
           },
           {
             label: pick("Saved favorites", "পছন্দের সার্ভিস"),
             value: favoriteServiceIds.length,
-            note: pick("Quick 1-click booking", "দ্রুত বুকিংয়ের জন্য"),
+            note: pick("Quick booking list", "দ্রুত বুকিং তালিকা"),
             href: "/customer/favorites",
-            Icon: Heart,
           },
-        ].map(({ label, value, note, href, Icon }) => (
+        ].map(({ label, value, note, href }) => (
           <Link
             key={label}
             href={href}
-            className="rounded-[var(--radius-lg)] border border-border-subtle bg-surface p-4 transition-colors duration-150 hover:border-border-strong"
+            className="block p-5 transition-colors duration-150 hover:bg-subtle/50"
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-fg-secondary">
-                {label}
-              </span>
-              <Icon size={16} className="text-brand" aria-hidden={true} />
-            </div>
-            <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-fg-primary">
+            <span className="text-xs font-medium text-fg-secondary">
+              {label}
+            </span>
+            <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-fg-primary">
               {value}
             </p>
-            <p className="mt-0.5 truncate text-[11px] text-fg-muted">{note}</p>
+            <p className="mt-0.5 text-[11px] text-fg-muted">{note}</p>
           </Link>
         ))}
       </section>
 
-      {/* Upcoming Bookings Spotlight */}
-      <section aria-labelledby="next-visit-heading" className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <h2
-            id="next-visit-heading"
-            className="text-sm font-semibold text-fg-primary"
-          >
-            {pick("Upcoming bookings", "আসন্ন বুকিংসমূহ")}
-          </h2>
+      {/* Upcoming Bookings Spotlight + Booking Progress */}
+      <section aria-labelledby="next-visit-heading" className="space-y-4">
+        <div className="flex items-baseline justify-between gap-2">
+          <div>
+            <h2
+              id="next-visit-heading"
+              className="font-display text-2xl font-medium text-fg-primary"
+            >
+              {pick("Upcoming bookings", "আসন্ন বুকিংসমূহ")}
+            </h2>
+            <p className="text-xs text-fg-secondary">
+              {pick(
+                "Track visit progress, assigned specialist details, or adjust your arrival window.",
+                "ভিজিটের অগ্রগতি, নির্ধারিত টেকনিশিয়ান এবং সময়সূচি এখান থেকে পরিচালনা করুন।",
+              )}
+            </p>
+          </div>
           <Link
             href="/customer/bookings"
-            className="text-xs font-medium text-brand-ink hover:underline"
+            className="shrink-0 text-xs font-semibold text-brand-ink hover:underline"
           >
             {pick(
-              `View all (${upcomingBookings.length} upcoming)`,
-              `সব দেখুন (${upcomingBookings.length}টি আসন্ন)`,
+              `View all (${upcomingBookings.length})`,
+              `সব দেখুন (${upcomingBookings.length})`,
             )}
           </Link>
         </div>
 
         {nextVisit ? (
-          <Card className="overflow-hidden">
+          <div className="overflow-hidden rounded-[var(--radius-lg)] border-l-2 border-brand bg-surface">
             <div className="grid grid-cols-1 divide-y divide-border-subtle lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-              {/* Visit Core Details */}
-              <div className="p-5 sm:p-6 lg:col-span-7">
+              {/* Visit Details & Progress Timeline */}
+              <div className="p-6 lg:col-span-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-xs text-fg-muted">
                     {nextVisit.reference}
@@ -259,14 +301,14 @@ export default function CustomerDashboardOverviewPage() {
                   <BookingStatusBadge status={nextVisit.status} />
                 </div>
 
-                <div className="mt-3 flex items-start gap-4">
+                <div className="mt-3.5 flex items-start gap-4">
                   {nextVisitService ? (
-                    <div className="relative hidden h-16 w-20 shrink-0 overflow-hidden rounded-[var(--radius-md)] border border-border-subtle bg-subtle sm:block">
+                    <div className="relative hidden h-16 w-22 shrink-0 overflow-hidden rounded-[var(--radius-md)] bg-subtle sm:block">
                       <Image
                         src={nextVisitService.imageSrc}
                         alt={nextVisitService.imageAlt}
                         fill
-                        sizes="80px"
+                        sizes="88px"
                         className="object-cover"
                       />
                     </div>
@@ -293,11 +335,48 @@ export default function CustomerDashboardOverviewPage() {
                   </div>
                 </div>
 
+                {/* Inline Booking Progress Track */}
+                <ol
+                  aria-label={pick("Booking progress", "বুকিংয়ের অগ্রগতি")}
+                  className="mt-5 grid grid-cols-2 gap-3 border-y border-border-subtle py-4 sm:grid-cols-4"
+                >
+                  {nextVisit.timeline.map((step, idx) => (
+                    <li key={step.id} className="space-y-1">
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`inline-block h-2 w-2 rounded-full ${
+                            step.state === "completed"
+                              ? "bg-success-solid"
+                              : step.state === "current"
+                                ? "bg-brand"
+                                : "bg-border-strong"
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span className="font-mono text-[10px] text-fg-muted">
+                          0{idx + 1}
+                        </span>
+                      </div>
+                      <p
+                        className={`text-xs leading-snug ${
+                          step.state === "current"
+                            ? "font-semibold text-fg-primary"
+                            : step.state === "completed"
+                              ? "font-medium text-fg-secondary"
+                              : "text-fg-muted"
+                        }`}
+                      >
+                        {step.label}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+
                 <dl className="mt-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
                   <div className="flex items-start gap-2">
                     <CalendarBlank
                       size={16}
-                      className="mt-0.5 shrink-0 text-brand"
+                      className="mt-0.5 shrink-0 text-brand-ink"
                       aria-hidden={true}
                     />
                     <div>
@@ -330,20 +409,13 @@ export default function CustomerDashboardOverviewPage() {
                   </div>
                 </dl>
 
-                <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-border-subtle pt-4">
+                <div className="mt-5 flex flex-wrap items-center gap-2.5 pt-2">
                   <LinkButton
                     href={`/customer/bookings/${nextVisit.reference}`}
                     size="sm"
                     rightIcon={<ArrowRight size={14} aria-hidden={true} />}
                   >
                     {pick("Details & timeline", "বিস্তারিত ও টাইমলাইন")}
-                  </LinkButton>
-                  <LinkButton
-                    href={`/customer/tracking?ref=${encodeURIComponent(nextVisit.reference)}`}
-                    variant="outline"
-                    size="sm"
-                  >
-                    {pick("Track status", "স্ট্যাটাস দেখুন")}
                   </LinkButton>
                   {nextVisit.canReschedule ? (
                     <Button
@@ -366,15 +438,15 @@ export default function CustomerDashboardOverviewPage() {
                 </div>
               </div>
 
-              {/* Assigned Technician & Estimate Column */}
-              <div className="flex flex-col justify-between bg-subtle/40 p-5 sm:p-6 lg:col-span-5">
+              {/* Assigned Technician & Estimate */}
+              <div className="flex flex-col justify-between bg-subtle/60 p-6 lg:col-span-5">
                 <div>
-                  <p className="text-xs font-medium text-fg-muted">
+                  <p className="text-xs font-semibold uppercase tracking-[0.07em] text-fg-muted">
                     {pick("Assigned technician", "নির্ধারিত টেকনিশিয়ান")}
                   </p>
                   {nextVisit.technician ? (
-                    <div className="mt-2.5 flex items-start gap-3">
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-default bg-surface text-brand-ink">
+                    <div className="mt-3 flex items-start gap-3">
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface text-brand-ink">
                         <UserCircle size={22} aria-hidden={true} />
                       </span>
                       <div>
@@ -393,7 +465,7 @@ export default function CustomerDashboardOverviewPage() {
                       </div>
                     </div>
                   ) : (
-                    <p className="mt-2 text-xs leading-relaxed text-fg-secondary">
+                    <p className="mt-2.5 text-xs leading-relaxed text-fg-secondary">
                       {pick(
                         "Nearfix Sylhet coordination is matching a specialist for this visit.",
                         "Nearfix সিলেট ডেস্ক এই ভিজিটের জন্য উপযুক্ত টেকনিশিয়ান নির্ধারণ করছে।",
@@ -402,9 +474,9 @@ export default function CustomerDashboardOverviewPage() {
                   )}
                 </div>
 
-                <div className="mt-5 flex items-baseline justify-between border-t border-border-subtle pt-4">
+                <div className="mt-6 flex items-baseline justify-between border-t border-border-subtle pt-4">
                   <span className="text-xs text-fg-muted">
-                    {pick("Sample estimate", "আনুমানিক খরচ")} ({nextVisit.paymentMethod})
+                    {pick("Demo estimate", "আনুমানিক খরচ")} ({nextVisit.paymentMethod})
                   </span>
                   <span className="font-mono text-base font-semibold tabular-nums text-fg-primary">
                     {formatBDTRange(
@@ -415,7 +487,7 @@ export default function CustomerDashboardOverviewPage() {
                 </div>
               </div>
             </div>
-          </Card>
+          </div>
         ) : (
           <EmptyState
             title={pick("No upcoming visits scheduled", "কোনো আসন্ন ভিজিট নেই")}
@@ -431,45 +503,55 @@ export default function CustomerDashboardOverviewPage() {
           />
         )}
 
-        {/* Secondary Upcoming Visits Compact List */}
+        {/* Secondary Upcoming Visits (Clean Hairline Rows) */}
         {upcomingBookings.length > 1 ? (
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          <div className="divide-y divide-border-subtle border-y border-border-subtle">
             {upcomingBookings.slice(1, 3).map((item) => (
-              <Card key={item.reference} variant="interactive" className="p-4">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
+              <div
+                key={item.reference}
+                className="flex flex-wrap items-center justify-between gap-3 py-3.5"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      href={`/customer/bookings/${item.reference}`}
+                      className="text-sm font-semibold text-fg-primary hover:text-brand-ink"
+                    >
+                      {locale === "bn" ? item.serviceTitleBn : item.serviceTitle}
+                    </Link>
                     <span className="font-mono text-[11px] text-fg-muted">
                       {item.reference}
                     </span>
-                    <h3 className="mt-0.5 text-sm font-semibold text-fg-primary">
-                      <Link
-                        href={`/customer/bookings/${item.reference}`}
-                        className="hover:text-brand-ink"
-                      >
-                        {locale === "bn"
-                          ? item.serviceTitleBn
-                          : item.serviceTitle}
-                      </Link>
-                    </h3>
-                    <p className="mt-1 text-xs text-fg-secondary">
-                      {item.scheduledDateLabel} · {item.areaName}, Sylhet
-                    </p>
                   </div>
-                  <BookingStatusBadge status={item.status} />
+                  <p className="mt-0.5 text-xs text-fg-secondary">
+                    {item.scheduledDateLabel} · {item.scheduledSlot} ·{" "}
+                    {item.areaName}, Sylhet
+                  </p>
                 </div>
-              </Card>
+                <div className="flex items-center gap-3">
+                  <BookingStatusBadge status={item.status} />
+                  <Link
+                    href={`/customer/bookings/${item.reference}`}
+                    className="text-xs font-medium text-brand-ink hover:underline"
+                  >
+                    {pick("Details", "বিস্তারিত")}
+                  </Link>
+                </div>
+              </div>
             ))}
           </div>
         ) : null}
       </section>
 
-      {/* Pending Review Prompt */}
+      {/* Pending Review Prompt (Quiet Left Accent Strip) */}
       {pendingReviewBooking ? (
-        <div className="flex flex-col items-start justify-between gap-4 rounded-[var(--radius-lg)] border border-brand-border bg-brand-subtle/50 p-4 sm:flex-row sm:items-center sm:px-5">
+        <div className="flex flex-col items-start justify-between gap-4 border-l-2 border-brand bg-surface px-5 py-4 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
-            <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-brand-border bg-surface text-brand-ink">
-              <Star size={18} aria-hidden={true} />
-            </span>
+            <Star
+              size={18}
+              className="mt-0.5 shrink-0 text-brand-ink"
+              aria-hidden={true}
+            />
             <div>
               <p className="text-sm font-semibold text-fg-primary">
                 {pick(
@@ -485,89 +567,141 @@ export default function CustomerDashboardOverviewPage() {
               </p>
             </div>
           </div>
-          <LinkButton
-            href="/customer/reviews"
-            className="shrink-0"
-            size="sm"
-            variant="primary"
-          >
+          <LinkButton href="/customer/reviews" className="shrink-0" size="sm">
             {pick("Leave review", "রিভিউ দিন")}
           </LinkButton>
         </div>
       ) : null}
 
-      {/* Account Quick Shortcuts */}
-      <section
-        aria-label={pick("Account quick links", "অ্যাকাউন্ট শর্টকাট")}
-        className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4"
-      >
-        {[
-          {
-            title: pick("Saved addresses", "সংরক্ষিত ঠিকানা"),
-            meta: pick(
-              `${addresses.length} Sylhet locations`,
-              `${addresses.length}টি সিলেটের ঠিকানা`,
-            ),
-            href: "/customer/addresses",
-            Icon: MapPin,
-          },
-          {
-            title: pick("Payment history", "পেমেন্ট ইতিহাস"),
-            meta: pick("Itemized demo receipts", "বিস্তারিত ডেমো রসিদ"),
-            href: "/customer/payments",
-            Icon: Receipt,
-          },
-          {
-            title: pick("Notifications", "বিজ্ঞপ্তি"),
-            meta:
-              unreadCount > 0
-                ? pick(
-                    `${unreadCount} unread updates`,
-                    `${unreadCount}টি অপঠিত আপডেট`,
-                  )
-                : pick("All caught up", "সব আপডেট দেখা হয়েছে"),
-            href: "/customer/notifications",
-            Icon: Bell,
-          },
-          {
-            title: pick("Customer support", "কাস্টমার সাপোর্ট"),
-            meta: pick(
-              "Reschedule or report issue",
-              "সময় পরিবর্তন বা সহায়তা",
-            ),
-            href: "/customer/support",
-            Icon: Lifebuoy,
-          },
-        ].map(({ title, meta, href, Icon }) => (
-          <Link
-            key={href}
-            href={href}
-            className="flex items-center gap-3.5 rounded-[var(--radius-lg)] border border-border-subtle bg-surface p-4 transition-colors duration-150 hover:border-border-strong"
+      {/* Quick Service Booking Actions (Centralized Affordable Prices) */}
+      <section aria-labelledby="quick-book-heading" className="space-y-4">
+        <div className="flex items-baseline justify-between gap-2">
+          <h2
+            id="quick-book-heading"
+            className="font-display text-2xl font-medium text-fg-primary"
           >
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-border-subtle bg-subtle text-brand-ink">
-              <Icon size={18} aria-hidden={true} />
-            </span>
-            <div className="min-w-0">
-              <p className="text-sm font-semibold text-fg-primary">{title}</p>
-              <p className="truncate text-xs text-fg-muted">{meta}</p>
-            </div>
+            {pick("Quick service booking", "দ্রুত সার্ভিস বুকিং")}
+          </h2>
+          <Link
+            href="/services"
+            className="text-xs font-semibold text-brand-ink hover:underline"
+          >
+            {pick("Browse all 25 services", "সকল সার্ভিস দেখুন")}
           </Link>
-        ))}
+        </div>
+
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          {quickBookServices.map((svc) => (
+            <Link
+              key={svc.id}
+              href={`/book?service=${svc.slug}&area=${profile.defaultAreaId}`}
+              className="group flex flex-col justify-between rounded-[var(--radius-lg)] bg-surface p-4 transition-shadow duration-150 hover:shadow-[var(--shadow-sm)]"
+            >
+              <div>
+                <p className="text-sm font-semibold text-fg-primary group-hover:text-brand-ink">
+                  {locale === "bn" ? svc.titleBn : svc.title}
+                </p>
+                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-fg-secondary">
+                  {svc.summary}
+                </p>
+              </div>
+              <div className="mt-4 flex items-center justify-between border-t border-border-subtle pt-3">
+                <span className="font-mono text-xs font-semibold text-fg-primary">
+                  {formatServiceItemPrice(svc, locale)}
+                </span>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-ink">
+                  {pick("Book", "বুক করুন")}
+                  <ArrowRight size={12} aria-hidden={true} />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
       </section>
 
-      {/* Previous Bookings + Recent Activity + Notifications */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <Card className="lg:col-span-6">
-          <CardHeader className="flex-row items-center justify-between border-b border-border-subtle pb-4">
-            <CardTitle>{pick("Previous bookings", "পূর্ববর্তী বুকিং")}</CardTitle>
+      {/* Relevant Service Recommendations (Image-Led Editorial Strip) */}
+      <section aria-labelledby="recommended-heading" className="space-y-4">
+        <div className="flex items-baseline justify-between gap-2">
+          <div>
+            <h2
+              id="recommended-heading"
+              className="font-display text-2xl font-medium text-fg-primary"
+            >
+              {pick("Recommended for Sylhet homes", "সিলেটের বাসার জন্য প্রস্তাবিত")}
+            </h2>
+            <p className="text-xs text-fg-secondary">
+              {pick(
+                "Everyday maintenance services with transparent starter BDT estimates.",
+                "স্পষ্ট প্রাথমিক নমুনা মূল্যসহ দৈনন্দিন রক্ষণাবেক্ষণ সেবা।",
+              )}
+            </p>
+          </div>
+          <Link
+            href="/customer/favorites"
+            className="text-xs font-semibold text-brand-ink hover:underline"
+          >
+            {pick("Saved favorites", "পছন্দের তালিকা")}
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {recommendedServices.map((svc) => (
+            <article key={svc.id} className="group flex flex-col">
+              <Link
+                href={`/services/${svc.slug}`}
+                className="relative block aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-md)] bg-subtle"
+              >
+                <Image
+                  src={svc.imageSrc}
+                  alt={svc.imageAlt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </Link>
+              <h3 className="mt-3 font-display text-lg font-medium text-fg-primary">
+                <Link
+                  href={`/services/${svc.slug}`}
+                  className="hover:text-brand-ink"
+                >
+                  {locale === "bn" ? svc.titleBn : svc.title}
+                </Link>
+              </h3>
+              <p className="mt-1 line-clamp-2 flex-1 text-xs leading-relaxed text-fg-secondary">
+                {svc.summary}
+              </p>
+              <div className="mt-3 flex items-center justify-between border-t border-border-subtle pt-2.5 text-xs">
+                <span className="font-mono font-semibold text-fg-primary">
+                  {formatServiceItemPrice(svc, locale)}
+                </span>
+                <Link
+                  href={`/book?service=${svc.slug}&area=${profile.defaultAreaId}`}
+                  className="font-semibold text-brand-ink hover:underline"
+                >
+                  {pick("Request visit →", "বুক করুন →")}
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Previous Bookings + Recent Service Activity + Notifications (Open Split Surface) */}
+      <div className="grid grid-cols-1 gap-8 border-t border-border-subtle pt-8 lg:grid-cols-12">
+        {/* Previous Bookings */}
+        <section className="lg:col-span-6">
+          <div className="flex items-center justify-between pb-3">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.07em] text-fg-primary">
+              {pick("Previous bookings", "পূর্ববর্তী বুকিং")}
+            </h2>
             <Link
               href="/customer/bookings"
               className="text-xs font-medium text-brand-ink hover:underline"
             >
               {pick("See all", "সব দেখুন")}
             </Link>
-          </CardHeader>
-          <CardContent className="divide-y divide-border-subtle p-0">
+          </div>
+          <div className="divide-y divide-border-subtle rounded-[var(--radius-lg)] bg-surface">
             {previousBookings.map((booking) => (
               <div
                 key={booking.reference}
@@ -610,17 +744,19 @@ export default function CustomerDashboardOverviewPage() {
                 </div>
               </div>
             ))}
-          </CardContent>
-        </Card>
+          </div>
+        </section>
 
-        {/* Recent Activity */}
-        <Card className="lg:col-span-3">
-          <CardHeader className="border-b border-border-subtle pb-4">
-            <CardTitle>{pick("Recent activity", "সাম্প্রতিক কার্যক্রম")}</CardTitle>
-          </CardHeader>
-          <CardContent className="divide-y divide-border-subtle p-0">
+        {/* Recent Service Activity */}
+        <section className="lg:col-span-3">
+          <div className="flex items-center justify-between pb-3">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.07em] text-fg-primary">
+              {pick("Recent activity", "সাম্প্রতিক কার্যক্রম")}
+            </h2>
+          </div>
+          <div className="divide-y divide-border-subtle rounded-[var(--radius-lg)] bg-surface">
             {recentActivities.map((act) => (
-              <div key={act.id} className="px-5 py-3.5">
+              <div key={act.id} className="px-4 py-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <Link
                     href={`/customer/tracking?ref=${encodeURIComponent(act.reference)}`}
@@ -640,28 +776,31 @@ export default function CustomerDashboardOverviewPage() {
                 </p>
               </div>
             ))}
-          </CardContent>
-        </Card>
+          </div>
+        </section>
 
         {/* Notifications Preview */}
-        <Card className="lg:col-span-3">
-          <CardHeader className="flex-row items-center justify-between border-b border-border-subtle pb-4">
-            <div className="flex items-center gap-2">
-              <CardTitle>{pick("Notifications", "বিজ্ঞপ্তি")}</CardTitle>
+        <section className="lg:col-span-3">
+          <div className="flex items-center justify-between pb-3">
+            <h2 className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-[0.07em] text-fg-primary">
+              <Bell size={14} className="text-brand-ink" aria-hidden={true} />
+              {pick("Notifications", "বিজ্ঞপ্তি")}
               {unreadCount > 0 ? (
-                <Badge variant="brand">{unreadCount}</Badge>
+                <span className="font-mono text-xs text-brand-ink">
+                  ({unreadCount})
+                </span>
               ) : null}
-            </div>
+            </h2>
             <Link
               href="/customer/notifications"
               className="text-xs font-medium text-brand-ink hover:underline"
             >
               {pick("View all", "সব")}
             </Link>
-          </CardHeader>
-          <CardContent className="divide-y divide-border-subtle p-0">
+          </div>
+          <div className="divide-y divide-border-subtle rounded-[var(--radius-lg)] bg-surface">
             {notifications.slice(0, 3).map((item) => (
-              <div key={item.id} className="px-5 py-3.5">
+              <div key={item.id} className="px-4 py-3.5">
                 <div className="flex items-start justify-between gap-2">
                   <p className="text-xs font-semibold text-fg-primary">
                     {item.title}
@@ -679,8 +818,8 @@ export default function CustomerDashboardOverviewPage() {
                 <p className="mt-1 text-[11px] text-fg-muted">{item.timeAgo}</p>
               </div>
             ))}
-          </CardContent>
-        </Card>
+          </div>
+        </section>
       </div>
 
       {/* Shared Action Dialogs */}

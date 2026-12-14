@@ -55,7 +55,7 @@ export function PublicHeader() {
       { label: pick("About", "আমাদের সম্পর্কে"), href: "/#why-nearfix" },
       {
         label: pick("Support & Contact", "সহায়তা ও যোগাযোগ"),
-        href: "/#support-contact",
+        href: "/support",
       },
     ],
     [pick],
@@ -99,7 +99,9 @@ export function PublicHeader() {
           >
             {navLinks.map((item) => {
               const isActive =
-                item.href === "/services" && pathname.startsWith("/services");
+                (item.href === "/services" && pathname.startsWith("/services")) ||
+                (item.href === "/support" &&
+                  (pathname === "/support" || pathname === "/contact"));
 
               return (
                 <Link
@@ -260,6 +262,14 @@ export function PublicHeader() {
                       </Link>
                     </DrawerClose>
                   ))}
+                  <DrawerClose asChild>
+                    <Link
+                      href="/contact"
+                      className="rounded-[var(--radius-md)] px-3 py-2.5 text-base font-medium text-fg-primary hover:bg-subtle"
+                    >
+                      {pick("Contact Details", "যোগাযোগের তথ্য")}
+                    </Link>
+                  </DrawerClose>
                   <DrawerClose asChild>
                     <Link
                       href="/#faq"

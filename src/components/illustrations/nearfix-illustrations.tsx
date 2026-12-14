@@ -758,3 +758,302 @@ export function PlatformOverviewIllustration({ className }: IllustrationProps) {
     </svg>
   );
 }
+
+/**
+ * Custom editorial illustration for the Nearfix Help & Support page.
+ * Depicts calm human coordination in Sylhet: support coordinator, phone/message care, and home roofline.
+ */
+export function CustomerSupportIllustration({ className }: IllustrationProps) {
+  return (
+    <svg
+      viewBox="0 0 380 230"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn("h-auto w-full", className)}
+      aria-hidden="true"
+    >
+      {/* Warm architectural backdrop */}
+      <rect
+        x="1"
+        y="1"
+        width="378"
+        height="228"
+        rx="12"
+        fill="var(--bg-subtle)"
+        stroke="var(--border-subtle)"
+      />
+
+      {/* Subtle architectural baseline & soft horizon */}
+      <path
+        d="M20 184C92 172 162 192 238 180C292 172 332 178 360 182"
+        stroke="var(--border-default)"
+        strokeWidth="1.25"
+        strokeDasharray="4 4"
+      />
+      <line
+        x1="28"
+        y1="194"
+        x2="352"
+        y2="194"
+        stroke="var(--border-strong)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+
+      {/* Left: Sylhet Home & Service Note */}
+      <g transform="translate(34 86)">
+        <path
+          d="M12 44L56 12L100 44V108H12V44Z"
+          fill="var(--bg-surface)"
+          stroke="var(--fg-primary)"
+          strokeWidth="1.65"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M4 48L56 9L108 48"
+          stroke="var(--brand-primary)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Sunlit window */}
+        <rect
+          x="26"
+          y="54"
+          width="26"
+          height="22"
+          rx="3"
+          fill="var(--brand-subtle)"
+          stroke="var(--brand-primary)"
+          strokeWidth="1.4"
+        />
+        <line
+          x1="39"
+          y1="54"
+          x2="39"
+          y2="76"
+          stroke="var(--brand-primary)"
+          strokeWidth="1.2"
+        />
+        <line
+          x1="26"
+          y1="65"
+          x2="52"
+          y2="65"
+          stroke="var(--brand-primary)"
+          strokeWidth="1.2"
+        />
+        {/* Home door */}
+        <rect
+          x="64"
+          y="64"
+          width="24"
+          height="44"
+          rx="2"
+          fill="var(--accent-warm-subtle)"
+          stroke="var(--fg-primary)"
+          strokeWidth="1.5"
+        />
+        <circle cx="82" cy="86" r="1.75" fill="var(--accent-warm)" />
+      </g>
+
+      {/* Connecting message arc between home and support coordinator */}
+      <path
+        d="M124 88C152 54 198 46 234 62"
+        stroke="var(--brand-primary)"
+        strokeWidth="1.65"
+        strokeDasharray="4 4"
+        strokeLinecap="round"
+      />
+
+      {/* Floating dialogue card above center */}
+      <g transform="translate(136 28)">
+        <rect
+          x="0"
+          y="0"
+          width="104"
+          height="52"
+          rx="8"
+          fill="var(--bg-surface)"
+          stroke="var(--brand-primary)"
+          strokeWidth="1.6"
+        />
+        <path
+          d="M24 52L18 62L36 52"
+          fill="var(--bg-surface)"
+          stroke="var(--brand-primary)"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <line
+          x1="14"
+          y1="18"
+          x2="66"
+          y2="18"
+          stroke="var(--brand-primary)"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <line
+          x1="14"
+          y1="29"
+          x2="86"
+          y2="29"
+          stroke="var(--fg-muted)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        <line
+          x1="14"
+          y1="38"
+          x2="58"
+          y2="38"
+          stroke="var(--fg-muted)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        <circle
+          cx="86"
+          cy="18"
+          r="6.5"
+          fill="var(--success-bg)"
+          stroke="var(--success-solid)"
+          strokeWidth="1.4"
+        />
+        <path
+          d="M83.3 18L85.3 20L89 16"
+          stroke="var(--success-solid)"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+
+      {/* Right: Friendly Support Coordinator at Desk */}
+      <g transform="translate(212 72)">
+        {/* Desk surface */}
+        <rect
+          x="8"
+          y="96"
+          width="124"
+          height="26"
+          rx="4"
+          fill="var(--bg-surface)"
+          stroke="var(--border-strong)"
+          strokeWidth="1.5"
+        />
+
+        {/* Coordinator figure */}
+        <circle
+          cx="70"
+          cy="34"
+          r="15"
+          fill="var(--bg-surface)"
+          stroke="var(--fg-primary)"
+          strokeWidth="1.75"
+        />
+        {/* Headset arc & mic */}
+        <path
+          d="M53 33C53 22 60.5 15 70 15C79.5 15 87 22 87 33"
+          stroke="var(--brand-primary)"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <rect
+          x="50"
+          y="29"
+          width="5"
+          height="10"
+          rx="2.5"
+          fill="var(--brand-primary)"
+        />
+        <rect
+          x="85"
+          y="29"
+          width="5"
+          height="10"
+          rx="2.5"
+          fill="var(--brand-primary)"
+        />
+        <path
+          d="M86 38C84 44 79 46 73 46"
+          stroke="var(--brand-primary)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        {/* Calm smile */}
+        <path
+          d="M65.5 38.5C67.5 40.5 72.5 40.5 74.5 38.5"
+          stroke="var(--fg-primary)"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        {/* Shoulders / attire */}
+        <path
+          d="M42 78C42 62 53 54 70 54C87 54 98 62 98 78V96H42V78Z"
+          fill="var(--brand-subtle)"
+          stroke="var(--fg-primary)"
+          strokeWidth="1.75"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M63 54.5L70 62L77 54.5"
+          stroke="var(--brand-primary)"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+
+        {/* Open desk notebook / call log */}
+        <rect
+          x="22"
+          y="78"
+          width="36"
+          height="24"
+          rx="3"
+          fill="var(--bg-surface)"
+          stroke="var(--accent-secondary)"
+          strokeWidth="1.5"
+        />
+        <line
+          x1="28"
+          y1="86"
+          x2="51"
+          y2="86"
+          stroke="var(--accent-secondary)"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <line
+          x1="28"
+          y1="93"
+          x2="45"
+          y2="93"
+          stroke="var(--fg-muted)"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+
+        {/* Phone handset icon badge beside coordinator */}
+        <g transform="translate(102 64)">
+          <rect
+            x="0"
+            y="0"
+            width="28"
+            height="28"
+            rx="7"
+            fill="var(--accent-warm-subtle)"
+            stroke="var(--accent-warm)"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M10.5 9.5C10.5 14.8 14.7 19 20 19L21 17.5L18.2 15.8L17 17C15 16.2 13.3 14.5 12.5 12.5L13.7 11.3L12 8.5L10.5 9.5Z"
+            stroke="var(--accent-warm)"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+        </g>
+      </g>
+    </svg>
+  );
+}

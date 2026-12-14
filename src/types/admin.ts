@@ -2,6 +2,7 @@ import type {
   BookingStatus,
   ServiceAvailabilityTier,
   ServiceCategorySlug,
+  ServicePricingModel,
 } from "./domain";
 
 export interface AdminBookingItem {
@@ -75,6 +76,7 @@ export interface AdminServicePricingItem {
   title: string;
   titleBn: string;
   category: ServiceCategorySlug;
+  pricingModel: ServicePricingModel;
   minBDT: number;
   maxBDT: number;
   durationMinutes: number;

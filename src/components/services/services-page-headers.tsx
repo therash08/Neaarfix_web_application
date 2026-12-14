@@ -40,33 +40,30 @@ export function AllServicesHeader() {
         ]}
       />
 
-      <header className="mt-5 flex flex-col justify-between gap-6 border-b border-border-subtle pb-8 lg:flex-row lg:items-end">
+      <header className="mt-6 flex flex-col justify-between gap-6 border-b border-border-subtle pb-8 lg:flex-row lg:items-end">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-1.5 rounded-[var(--radius-md)] border border-border-subtle bg-surface px-2.5 py-1 text-xs font-medium text-fg-secondary">
-            <MapPin size={13} weight="fill" className="text-brand" aria-hidden={true} />
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.09em] text-brand-ink">
+            <MapPin size={13} weight="fill" aria-hidden={true} />
             <span>
               {locale === "bn"
-                ? `${city.nameBn}, ${city.districtBn} জেলা`
-                : `${city.name}, ${city.district} District`}
+                ? `${city.nameBn}, ${city.districtBn}`
+                : `${city.name}, ${city.district}`}
             </span>
-          </div>
+          </p>
 
-          <h1 className="mt-3 font-display text-3xl font-medium leading-tight text-fg-primary sm:text-4xl lg:text-[2.75rem]">
-            {pick(
-              "Home services in Sylhet",
-              "সিলেটের হোম সার্ভিসসমূহ",
-            )}
+          <h1 className="mt-2.5 font-display text-3xl font-medium leading-[1.1] text-fg-primary sm:text-4xl lg:text-[2.85rem]">
+            {pick("Home services in Sylhet", "সিলেটের হোম সার্ভিসসমূহ")}
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-fg-secondary">
+          <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-fg-secondary">
             {pick(
-              "Compare service scope, typical visit duration, and clearly labeled sample BDT (৳) estimates across eight categories—no account required to browse.",
-              "আটটি ক্যাটাগরিতে কাজের পরিধি, আনুমানিক সময় এবং টাকা (৳)-এ নমুনা খরচের ধারণা দেখে নিন—কোনো অ্যাকাউন্ট ছাড়াই।",
+              "Browse clear service scopes and affordable starter demonstration estimates in BDT (৳)—with no account required to explore.",
+              "স্পষ্ট কাজের পরিধি ও সাশ্রয়ী প্রাথমিক নমুনা মূল্য (৳) দেখে আপনার প্রয়োজনীয় সার্ভিস বেছে নিন—কোনো অ্যাকাউন্ট ছাড়াই।",
             )}
           </p>
         </div>
 
-        {/* Editable Sylhet Location Selector */}
-        <div className="w-full max-w-xs shrink-0 rounded-[var(--radius-lg)] border border-border-subtle bg-surface p-3.5">
+        {/* Quiet Sylhet Neighborhood Selector (No Boxed Card) */}
+        <div className="w-full max-w-xs shrink-0">
           <Select
             label={pick(
               "Preferred Sylhet area (sample)",
@@ -103,11 +100,11 @@ export function CategoryPageHeader({
         <div className="lg:col-span-7">
           <p
             lang={locale === "bn" ? "en" : "bn"}
-            className="text-sm font-medium text-brand-ink"
+            className="text-xs font-semibold uppercase tracking-[0.09em] text-brand-ink"
           >
             {locale === "bn" ? category.name : category.nameBn}
           </p>
-          <h1 className="mt-1.5 font-display text-3xl font-medium leading-tight text-fg-primary sm:text-4xl lg:text-[2.75rem]">
+          <h1 className="mt-2 font-display text-3xl font-medium leading-[1.1] text-fg-primary sm:text-4xl lg:text-[2.75rem]">
             {locale === "bn"
               ? `${category.nameBn} — সিলেট`
               : `${category.name} services in Sylhet`}
@@ -115,14 +112,14 @@ export function CategoryPageHeader({
           <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-fg-secondary">
             {category.shortDescription}{" "}
             {pick(
-              "Every listing clearly outlines what is included, exclusions, and illustrative BDT sample estimates.",
-              "প্রতিটি সার্ভিসে কী অন্তর্ভুক্ত, কী নয় এবং আনুমানিক নমুনা খরচ স্পষ্টভাবে উল্লেখ আছে।",
+              "Every listing outlines what is included, what is excluded, and transparent starter BDT demonstration estimates.",
+              "প্রতিটি সার্ভিসে কী অন্তর্ভুক্ত, কী নয় এবং স্পষ্ট প্রাথমিক নমুনা খরচ উল্লেখ আছে।",
             )}
           </p>
         </div>
 
         <div className="lg:col-span-5">
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[var(--radius-lg)] border border-border-subtle bg-subtle">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-lg)] bg-subtle">
             <Image
               src={category.imageSrc}
               alt={category.imageAlt}
@@ -157,8 +154,8 @@ export function SearchPageHeader() {
         </h1>
         <p className="mt-2.5 text-base leading-relaxed text-fg-secondary">
           {pick(
-            "Filter across all eight Sylhet home service categories by keyword, sample neighborhood, scheduling tier, or illustrative BDT estimate.",
-            "কীওয়ার্ড, নমুনা এলাকা, সময়সূচি বা আনুমানিক খরচের ভিত্তিতে সিলেটের আটটি সার্ভিস ক্যাটাগরি ফিল্টার করুন।",
+            "Filter across all eight Sylhet home service categories by keyword, sample neighborhood, pricing type, or estimated duration.",
+            "কীওয়ার্ড, নমুনা এলাকা, মূল্যের ধরন বা আনুমানিক সময়ের ভিত্তিতে সিলেটের আটটি সার্ভিস ক্যাটাগরি ফিল্টার করুন।",
           )}
         </p>
       </header>

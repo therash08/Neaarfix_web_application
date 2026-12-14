@@ -15,7 +15,11 @@ import {
   Wind,
 } from "@phosphor-icons/react";
 import { useLanguage } from "@/components/i18n/language-provider";
-import { MOCK_SERVICE_CATEGORIES } from "@/data/mock-services";
+import {
+  MOCK_SAMPLE_SERVICES,
+  MOCK_SERVICE_CATEGORIES,
+} from "@/data/mock-services";
+import { getCategoryStartingPriceLabel } from "@/data/service-pricing";
 import type { ServiceCategory, ServiceCategorySlug } from "@/types/domain";
 
 const CATEGORY_ICONS: Record<
@@ -85,6 +89,11 @@ export function PopularServicesSection() {
       locale === "bn"
         ? CATEGORY_DESCRIPTIONS_BN[category.slug]
         : category.shortDescription,
+    startingLabel: getCategoryStartingPriceLabel(
+      category.slug,
+      MOCK_SAMPLE_SERVICES,
+      locale,
+    ),
   });
 
   const acCopy = getCopy(acRepair);
@@ -171,13 +180,18 @@ export function PopularServicesSection() {
                   {acCopy.description}
                 </p>
               </div>
-              <Link
-                href={`/services/category/${acRepair.slug}`}
-                className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary sm:mt-2"
-              >
-                <span>{pick("Explore AC care", "বিস্তারিত দেখুন")}</span>
-                <ArrowUpRight size={14} aria-hidden={true} />
-              </Link>
+              <div className="shrink-0 sm:mt-2 sm:text-right">
+                <p className="font-mono text-xs font-medium text-fg-primary">
+                  {acCopy.startingLabel}
+                </p>
+                <Link
+                  href={`/services/category/${acRepair.slug}`}
+                  className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary"
+                >
+                  <span>{pick("Explore AC care", "বিস্তারিত দেখুন")}</span>
+                  <ArrowUpRight size={14} aria-hidden={true} />
+                </Link>
+              </div>
             </div>
           </article>
 
@@ -223,13 +237,16 @@ export function PopularServicesSection() {
               </p>
             </div>
 
-            <div className="mt-5 border-t border-border-subtle pt-4">
+            <div className="mt-5 flex items-center justify-between gap-2 border-t border-border-subtle pt-4">
+              <span className="font-mono text-xs font-medium text-fg-primary">
+                {elCopy.startingLabel}
+              </span>
               <Link
                 href={`/services/category/${electrical.slug}`}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary"
               >
                 <span>
-                  {pick("Explore electrical services", "ইলেকট্রিক্যাল দেখুন")}
+                  {pick("Explore electrical", "ইলেকট্রিক্যাল দেখুন")}
                 </span>
                 <ArrowUpRight size={14} aria-hidden={true} />
               </Link>
@@ -280,16 +297,16 @@ export function PopularServicesSection() {
                 <p className="mt-1.5 flex-1 text-sm leading-relaxed text-fg-secondary">
                   {copy.description}
                 </p>
-                <div className="mt-3 pt-1">
+                <div className="mt-3 flex items-center justify-between gap-2 border-t border-border-subtle pt-3">
+                  <span className="font-mono text-xs font-medium text-fg-primary">
+                    {copy.startingLabel}
+                  </span>
                   <Link
                     href={`/services/category/${category.slug}`}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary"
                   >
                     <span>
-                      {pick(
-                        `Explore ${category.name.toLowerCase()}`,
-                        "বিস্তারিত দেখুন",
-                      )}
+                      {pick("Explore", "বিস্তারিত")}
                     </span>
                     <ArrowUpRight size={13} aria-hidden={true} />
                   </Link>
@@ -353,13 +370,18 @@ export function PopularServicesSection() {
                     <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-fg-secondary">
                       {copy.description}
                     </p>
-                    <Link
-                      href={`/services/category/${category.slug}`}
-                      className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary"
-                    >
-                      <span>{pick("View scope", "বিবরণ দেখুন")}</span>
-                      <ArrowUpRight size={12} aria-hidden={true} />
-                    </Link>
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] font-medium text-fg-primary">
+                        {copy.startingLabel}
+                      </span>
+                      <Link
+                        href={`/services/category/${category.slug}`}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary"
+                      >
+                        <span>{pick("View scope", "বিবরণ দেখুন")}</span>
+                        <ArrowUpRight size={12} aria-hidden={true} />
+                      </Link>
+                    </div>
                   </div>
                 </article>
               );
