@@ -45,6 +45,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
     <article className="group flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border-subtle bg-surface transition-colors duration-150 hover:border-border-strong">
       <Link
         href={`/services/${service.slug}`}
+        aria-label={locale === "bn" ? service.titleBn : service.title}
         className="relative block aspect-[16/10] w-full overflow-hidden border-b border-border-subtle bg-subtle"
       >
         <Image

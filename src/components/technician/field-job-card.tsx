@@ -66,7 +66,7 @@ export function FieldJobCard({
   };
 
   return (
-    <Card variant="interactive" className="border-border-default p-5">
+    <Card variant="interactive" className="min-w-0 border-border-default p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-mono text-xs font-medium text-fg-muted">
           {job.bookingRef}
@@ -174,11 +174,11 @@ export function FieldJobCard({
       </dl>
 
       {/* Large Touch-Target Field Controls */}
-      <div className="mt-5 flex flex-col gap-2.5 border-t border-border-subtle pt-4 sm:flex-row">
+      <div className="mt-5 flex flex-col gap-2.5 border-t border-border-subtle pt-4 sm:flex-row sm:flex-wrap">
         {showQuickAdvance && hasNextAction ? (
           <Button
             size="lg"
-            className="h-12 flex-1 text-sm font-semibold"
+            className="h-12 min-w-[150px] flex-1 text-sm font-semibold"
             onClick={handleQuickAdvance}
           >
             {nextActionLabel}
@@ -189,7 +189,7 @@ export function FieldJobCard({
           <Button
             variant="outline"
             size="lg"
-            className="h-12 w-full sm:w-auto"
+            className="h-12 w-full shrink-0 sm:w-auto"
             leftIcon={<XCircle size={16} aria-hidden={true} />}
             onClick={() => onDecline(job)}
           >
@@ -203,7 +203,7 @@ export function FieldJobCard({
           size="lg"
           className={
             showQuickAdvance && hasNextAction
-              ? "h-12 w-full sm:w-auto"
+              ? "h-12 w-full shrink-0 sm:w-auto"
               : "h-12 w-full"
           }
           rightIcon={<ArrowRight size={15} aria-hidden={true} />}

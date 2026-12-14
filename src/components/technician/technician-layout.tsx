@@ -584,4 +584,23 @@ export function TechnicianLayout({ children }: { children: React.ReactNode }) {
                     <span className="relative">
                       <Icon size={20} aria-hidden={true} />
                       {count > 0 ? (
-                        <span cla
+                        <span className="absolute -top-1 -right-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 font-mono text-[10px] font-semibold text-on-brand">
+                          {count}
+                        </span>
+                      ) : null}
+                    </span>
+                    <span className="truncate">
+                      {pick(shortLabel ?? label, shortLabelBn ?? labelBn)}
+                    </span>
+                  </Link>
+                </li>
+              );
+            },
+          )}
+        </ul>
+      </nav>
+    </div>
+  );
+}
+
+export { CalendarBlank };

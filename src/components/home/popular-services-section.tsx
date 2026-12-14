@@ -106,6 +106,10 @@ export function PopularServicesSection() {
             <article key={category.slug} className="group flex flex-col">
               <Link
                 href={`/services/category/${category.slug}`}
+                aria-label={pick(
+                  `Explore ${category.name} services`,
+                  `${category.nameBn} দেখুন`,
+                )}
                 className="relative block aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-md)] border border-border-subtle bg-subtle"
               >
                 <Image
