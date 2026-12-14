@@ -39,8 +39,6 @@ import { MOCK_SERVICE_AREAS } from "@/data/mock-areas";
 import { cn } from "@/lib/cn";
 import { usePublicShell } from "./public-shell-context";
 
-const IS_DEV = process.env.NODE_ENV !== "production";
-
 export function PublicHeader() {
   const pathname = usePathname();
   const { locale, pick } = useLanguage();
@@ -48,13 +46,17 @@ export function PublicHeader() {
 
   const navLinks = React.useMemo(
     () => [
-      { label: pick("Home", "হোম"), href: "/" },
+      { label: pick("Overview", "পরিচিতি"), href: "/#overview" },
       { label: pick("Services", "সার্ভিস"), href: "/services" },
       {
         label: pick("How It Works", "কীভাবে কাজ করে"),
         href: "/#how-it-works",
       },
       { label: pick("About", "আমাদের সম্পর্কে"), href: "/#why-nearfix" },
+      {
+        label: pick("Support & Contact", "সহায়তা ও যোগাযোগ"),
+        href: "/#support-contact",
+      },
     ],
     [pick],
   );
@@ -80,9 +82,9 @@ export function PublicHeader() {
         {pick("Skip to main content", "মূল অংশে যান")}
       </a>
 
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        {/* Left: Brand + Primary Navigation */}
-        <div className="flex min-w-0 items-center gap-5 xl:gap-8">
+      <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-6 xl:px-8">
+        {/* Left: Brand + Editorial Primary Navigation */}
+        <div className="flex min-w-0 items-center gap-4 xl:gap-8">
           <Link
             href="/"
             aria-label={pick("Nearfix home", "Nearfix হোম")}
@@ -93,14 +95,11 @@ export function PublicHeader() {
 
           <nav
             aria-label={pick("Primary navigation", "প্রধান নেভিগেশন")}
-            className="hidden items-center gap-5 lg:flex xl:gap-6"
+            className="hidden items-center gap-3.5 lg:flex xl:gap-6"
           >
             {navLinks.map((item) => {
               const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : item.href.startsWith("/services") &&
-                    pathname.startsWith("/services");
+                item.href === "/services" && pathname.startsWith("/services");
 
               return (
                 <Link
@@ -108,9 +107,9 @@ export function PublicHeader() {
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "whitespace-nowrap text-sm font-medium transition-colors duration-150",
+                    "whitespace-nowrap text-[13px] font-medium transition-colors duration-150 xl:text-sm",
                     isActive
-                      ? "text-fg-primary"
+                      ? "text-fg-primary underline decoration-brand decoration-2 underline-offset-[6px]"
                       : "text-fg-secondary hover:text-fg-primary",
                   )}
                 >
@@ -118,20 +117,12 @@ export function PublicHeader() {
                 </Link>
               );
             })}
-            {IS_DEV ? (
-              <Link
-                href="/dev/ui"
-                className="hidden whitespace-nowrap rounded-[var(--radius-sm)] border border-border-default px-2 py-0.5 text-xs font-medium text-fg-muted transition-colors duration-150 hover:border-border-strong hover:text-fg-primary xl:inline-flex"
-              >
-                UI Kit
-              </Link>
-            ) : null}
           </nav>
         </div>
 
-        {/* Right: Sylhet Location Indicator + Language + Theme + Sign In */}
-        <div className="hidden items-center gap-2 lg:flex xl:gap-2.5">
-          <div className="flex items-center gap-1.5 rounded-[var(--radius-md)] border border-border-subtle bg-surface pl-2.5">
+        {/* Right: Sylhet Location Selector + Language + Theme + Login */}
+        <div className="hidden shrink-0 items-center gap-1.5 lg:flex xl:gap-2.5">
+          <div className="flex items-center gap-1 rounded-[var(--radius-md)] border border-border-subtle bg-surface pl-2 xl:gap-1.5 xl:pl-2.5">
             <MapPin
               size={14}
               weight="fill"
@@ -146,7 +137,7 @@ export function PublicHeader() {
               value={selectedAreaId}
               onValueChange={setSelectedAreaId}
               options={areaOptions}
-              className="h-8 min-w-[144px] border-0 bg-transparent pl-1 pr-2 text-xs font-medium shadow-none focus-visible:outline-none xl:min-w-[162px]"
+              className="h-8 w-[112px] border-0 bg-transparent pl-1 pr-1.5 text-xs font-medium shadow-none focus-visible:outline-none xl:w-[154px] xl:pr-2"
             />
           </div>
 
@@ -160,36 +151,53 @@ export function PublicHeader() {
                 size="sm"
                 rightIcon={<CaretDown size={13} aria-hidden={true} />}
               >
-                {pick("Sign In", "সাইন ইন")}
+                {pick("Login", "লগইন")}
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56">
+            <DropdownMenuContent align="end" className="w-60">
               <DropdownMenuLabel>
-                {pick("Choose portal", "পোর্টাল নির্বাচন করুন")}
+                {pick("Select your portal", "আপনার পোর্টাল বেছে নিন")}
               </DropdownMenuLabel>
               <DropdownMenuItem asChild>
                 <Link href="/login/customer" className="flex items-center gap-2">
-                  <User size={15} className="text-role-customer-fg" aria-hidden={true} />
+                  <User
+                    size={15}
+                    className="text-role-customer-fg"
+                    aria-hidden={true}
+                  />
                   <span>{pick("Customer Login", "কাস্টমার লগইন")}</span>
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href="/login/provider" className="flex items-center gap-2">
-                  <Wrench size={15} className="text-role-provider-fg" aria-hidden={true} />
-                  <span>{pick("Provider Login", "প্রোভাইডার লগইন")}</span>
+                  <Wrench
+                    size={15}
+                    className="text-role-provider-fg"
+                    aria-hidden={true}
+                  />
+                  <span>
+                    {pick("Service Provider Login", "প্রোভাইডার লগইন")}
+                  </span>
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
                 <Link href="/login/admin" className="flex items-center gap-2">
-                  <ShieldCheck size={15} className="text-role-admin-fg" aria-hidden={true} />
+                  <ShieldCheck
+                    size={15}
+                    className="text-role-admin-fg"
+                    aria-hidden={true}
+                  />
                   <span>{pick("Admin Login", "অ্যাডমিন লগইন")}</span>
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
                 <Link href="/services" className="text-fg-secondary">
-                  {pick("Browse without signing in", "সাইন ইন ছাড়াই সার্ভিস দেখুন")}
+                  {pick(
+                    "Browse services without signing in",
+                    "লগইন ছাড়াই সার্ভিস দেখুন",
+                  )}
                 </Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -198,8 +206,13 @@ export function PublicHeader() {
 
         {/* Tablet & Mobile Compact Controls + Navigation Drawer */}
         <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
-          <span className="hidden items-center gap-1 rounded-[var(--radius-md)] border border-border-subtle bg-surface px-2.5 py-1 text-xs font-medium text-fg-secondary sm:inline-flex">
-            <MapPin size={13} weight="fill" className="text-brand" aria-hidden={true} />
+          <span className="hidden items-center gap-1 rounded-[var(--radius-md)] bg-subtle px-2.5 py-1 text-xs font-medium text-fg-secondary sm:inline-flex">
+            <MapPin
+              size={13}
+              weight="fill"
+              className="text-brand"
+              aria-hidden={true}
+            />
             <span>{pick("Sylhet", "সিলেট")}</span>
           </span>
 
@@ -229,6 +242,14 @@ export function PublicHeader() {
                   aria-label={pick("Mobile navigation", "মোবাইল নেভিগেশন")}
                   className="flex flex-col gap-1"
                 >
+                  <DrawerClose asChild>
+                    <Link
+                      href="/"
+                      className="rounded-[var(--radius-md)] px-3 py-2.5 text-base font-medium text-fg-primary hover:bg-subtle"
+                    >
+                      {pick("Home", "হোম")}
+                    </Link>
+                  </DrawerClose>
                   {navLinks.map((item) => (
                     <DrawerClose asChild key={item.href}>
                       <Link
@@ -239,14 +260,6 @@ export function PublicHeader() {
                       </Link>
                     </DrawerClose>
                   ))}
-                  <DrawerClose asChild>
-                    <Link
-                      href="/#sylhet"
-                      className="rounded-[var(--radius-md)] px-3 py-2.5 text-base font-medium text-fg-primary hover:bg-subtle"
-                    >
-                      {pick("Sylhet Launch City", "সিলেট লঞ্চ সিটি")}
-                    </Link>
-                  </DrawerClose>
                   <DrawerClose asChild>
                     <Link
                       href="/#faq"

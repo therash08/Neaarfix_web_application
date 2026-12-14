@@ -12,13 +12,13 @@ export function WhyChooseSection() {
     <section
       id="why-nearfix"
       aria-labelledby="why-nearfix-heading"
-      className="bg-canvas"
+      className="scroll-mt-20 border-b border-border-subtle bg-canvas"
     >
       <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Editorial Craft Photography */}
           <figure className="lg:col-span-5">
-            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[var(--radius-lg)] border border-border-subtle bg-subtle">
+            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[var(--radius-lg)] bg-subtle">
               <Image
                 src="/images/home/why-nearfix-craft.jpg"
                 alt={pick(

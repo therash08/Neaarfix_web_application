@@ -22,7 +22,7 @@ export const TabsList = React.forwardRef<
       className={cn(
         variant === "underline"
           ? "inline-flex w-full items-center gap-6 overflow-x-auto border-b border-border-subtle"
-          : "inline-flex items-center gap-1 rounded-[var(--radius-md)] border border-border-default bg-subtle p-1",
+          : "inline-flex items-center gap-1 rounded-[var(--radius-md)] bg-subtle p-1",
         className,
       )}
       {...props}

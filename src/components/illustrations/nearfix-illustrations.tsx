@@ -601,3 +601,160 @@ export function BenefitSpotIllustration({
     </svg>
   );
 }
+
+/**
+ * Editorial coordination diagram for the Platform Overview section:
+ * Homeowner Request <-> Nearfix Sylhet Desk <-> Skilled Provider Visit.
+ */
+export function PlatformOverviewIllustration({ className }: IllustrationProps) {
+  return (
+    <svg
+      viewBox="0 0 420 168"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn("h-auto w-full", className)}
+      aria-hidden="true"
+    >
+      <rect
+        x="1"
+        y="1"
+        width="418"
+        height="166"
+        rx="10"
+        fill="var(--bg-subtle)"
+        stroke="var(--border-subtle)"
+      />
+      {/* Connecting dotted architectural rail */}
+      <path
+        d="M114 84H168M252 84H306"
+        stroke="var(--brand-primary)"
+        strokeWidth="1.75"
+        strokeDasharray="4 4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M162 79L169 84L162 89M300 79L307 84L300 89"
+        stroke="var(--brand-primary)"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Node 1: Sylhet Home */}
+      <g>
+        <rect
+          x="24"
+          y="42"
+          width="90"
+          height="84"
+          rx="8"
+          fill="var(--bg-surface)"
+          stroke="var(--border-default)"
+        />
+        <path
+          d="M46 78L69 60L92 78V104H46V78Z"
+          fill="var(--brand-subtle)"
+          stroke="var(--brand-primary)"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+        <rect
+          x="63"
+          y="85"
+          width="12"
+          height="19"
+          rx="1.5"
+          fill="var(--bg-surface)"
+          stroke="var(--fg-primary)"
+          strokeWidth="1.4"
+        />
+        <circle cx="88" cy="56" r="5" fill="var(--accent-warm)" />
+      </g>
+
+      {/* Node 2: Nearfix Sylhet Coordination */}
+      <g>
+        <rect
+          x="168"
+          y="34"
+          width="84"
+          height="100"
+          rx="10"
+          fill="var(--bg-surface)"
+          stroke="var(--brand-primary)"
+          strokeWidth="1.75"
+        />
+        <circle
+          cx="210"
+          cy="66"
+          r="15"
+          fill="var(--brand-subtle)"
+          stroke="var(--brand-primary)"
+          strokeWidth="1.6"
+        />
+        <path
+          d="M204 66L208.5 70.5L217 61.5"
+          stroke="var(--brand-primary)"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <line
+          x1="186"
+          y1="96"
+          x2="234"
+          y2="96"
+          stroke="var(--fg-primary)"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <line
+          x1="194"
+          y1="108"
+          x2="226"
+          y2="108"
+          stroke="var(--fg-muted)"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </g>
+
+      {/* Node 3: Skilled Provider */}
+      <g>
+        <rect
+          x="306"
+          y="42"
+          width="90"
+          height="84"
+          rx="8"
+          fill="var(--bg-surface)"
+          stroke="var(--border-default)"
+        />
+        <circle
+          cx="351"
+          cy="66"
+          r="10"
+          fill="var(--accent-secondary-subtle)"
+          stroke="var(--accent-secondary)"
+          strokeWidth="1.6"
+        />
+        <path
+          d="M333 104C333 92 340 86 351 86C362 86 369 92 369 104"
+          fill="var(--accent-secondary-subtle)"
+          stroke="var(--accent-secondary)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        <rect
+          x="364"
+          y="88"
+          width="18"
+          height="14"
+          rx="2.5"
+          fill="var(--accent-warm-subtle)"
+          stroke="var(--accent-warm)"
+          strokeWidth="1.4"
+        />
+      </g>
+    </svg>
+  );
+}

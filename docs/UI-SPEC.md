@@ -1,19 +1,19 @@
 # Nearfix — Frontend UI & Design System Specification (`docs/UI-SPEC.md`)
 
-**Status:** Phase 01 Approved Baseline  
-**Brand:** Nearfix (Managed local home services & repair booking platform — Bangladesh)  
-**Design Direction:** Premium editorial minimalism paired with a warm, approachable local-service brand.  
-**Reference:** Generated and adapted from UI/UX Pro Max (`design-system/nearfix/MASTER.md`) and calibrated against Frontend Design anti-cliché principles.
+**Status:** Approved Warm Editorial Redesign System  
+**Brand:** Nearfix (Sylhet-first local home services & repair booking platform — Bangladesh)  
+**Design Direction:** Warm ivory editorial minimalism with soft cream & beige surfaces, refined royal blue accents, natural whitespace, and open layouts.  
+**Reference:** Calibrated with UI/UX Pro Max and Frontend Design anti-cliché principles.
 
 ---
 
 ## 1. Visual Identity & Design Principles
 
-1. **Editorial Calm, Local Trust:** Warm stone-paper surfaces, crisp ink typography, and deliberate structural borders establish dependability for Dhaka homeowners booking electrical, plumbing, AC, appliance, and cleaning services.
-2. **Restrained Architectural Blue:** Cobalt-slate blue (`#1B4F9C` in Light / `#4F8FF7` in Dark) carries primary actions and active states—avoiding generic bright SaaS blue or purple-blue gradients.
-3. **Typography Leads the Hierarchy:** Optical serif editorial headings (`Newsreader`) pair with a warm humanist UI sans (`Figtree`) and a crisp native Bangla companion (`Hind Siliguri`). Avoid all-caps eyebrow clutter above every heading and avoid decorative single-word color/italic gimmicks.
-4. **Honest Chrome & Restraint:** Every hairline border, badge, and 150–200ms state transition communicates structure or status. Never use decorative blobs, neon glows, unnecessary glassmorphism, emoji icons, or fabricated counts/reviews/guarantees.
-5. **Independent Dark Theme:** Dark mode uses deep warm obsidian-slate surfaces (`#0D1117` / `#141A22`) with independently tuned brand, border, and semantic tones—never naive light-color inversion.
+1. **Editorial Calm, Sylhet Trust:** Warm ivory (`#F7F3EB`), soft cream (`#FFFCF7`), and beige (`#EFEAE1`) surfaces with crisp charcoal ink (`#252B32`) establish calm dependability for Sylhet households booking electrical, plumbing, AC, appliance, cleaning, painting, carpentry, and pest services. Never use pure `#FFFFFF` as the primary light-mode background.
+2. **Refined Royal Blue:** Royal blue (`#244F91` in Light / `#9CB9EE` in Dark) carries primary actions and active states—avoiding generic bright SaaS blue or purple-blue gradients.
+3. **Open Sections Over Boxed Cards:** Replace repetitive bordered cards and nested boxes with open editorial compositions, subtle hairline separators (`#E0D9CE`), varied photography proportions, and tonal surface contrast.
+4. **Honest Chrome & Restraint:** Quiet borderless tonal status badges, selective shadows on floating overlays only, zero emoji UI icons, zero development-phase wording in customer-facing UI, and zero fabricated statistics or reviews.
+5. **Independent Dark Theme:** Dark mode uses warm charcoal slate (`#171A20` / `#22262D` / `#2B3038`) with ivory ink (`#F2EFE8`) and soft royal accent (`#9CB9EE`)—designed independently rather than inverted.
 
 ---
 
@@ -23,25 +23,24 @@ All components consume semantic tokens defined in `src/app/globals.css`. Hardcod
 
 | Semantic Token | Light Mode | Dark Mode | Usage |
 |---|---|---|---|
-| `--bg-canvas` | `#FAF8F5` | `#0D1117` | Page background canvas |
-| `--bg-surface` | `#FFFFFF` | `#141A22` | Cards, dialogs, inputs, panels |
-| `--bg-subtle` | `#F2EFEA` | `#1B232E` | Secondary sections, sidebars, subtle fills |
-| `--bg-muted` | `#E7E2DA` | `#242E3C` | Skeletons, disabled tracks, inset wells |
-| `--fg-primary` | `#141A21` | `#F0F3F7` | Primary text & headings (`>14:1` contrast) |
-| `--fg-secondary` | `#475261` | `#B4C0CE` | Body copy & descriptions (`>7.5:1`) |
-| `--fg-muted` | `#626E7E` | `#8B98A9` | Captions, metadata, placeholders (`≥4.8:1` AA) |
-| `--brand-primary` | `#1B4F9C` | `#4F8FF7` | Primary CTA buttons, active rings/tabs |
-| `--brand-hover` | `#153E7C` | `#6BA2F9` | Primary CTA hover state |
-| `--fg-on-brand` | `#FFFFFF` | `#09111E` | Foreground on `--brand-primary` (`≥6.2:1`) |
-| `--brand-subtle` | `#EAF0FA` | `#13233D` | Selected backgrounds, soft brand badges |
-| `--brand-border` | `#C3D5F0` | `#264373` | Brand-tinted callout/badge borders |
-| `--brand-ink` | `#164080` | `#8AB8FF` | Brand text links & accents (`>8:1`) |
-| `--accent-secondary` | `#2B5B6C` | `#5FA8BE` | Secondary editorial highlights & category markers |
-| `--border-subtle` | `#E6E0D7` | `#222B38` | Hairline rules & section dividers |
-| `--border-default` | `#CFC7BB` | `#313E50` | Card & form control borders |
-| `--border-strong` | `#999084` | `#4C5D74` | Hover borders & emphasized outlines |
-| `--focus-ring` | `#1B4F9C` | `#7FB2FF` | Keyboard focus indicator (`2px solid`, `2px` offset) |
-| `--scrim` | `rgba(20, 26, 33, 0.48)` | `rgba(4, 7, 12, 0.72)` | Modal & drawer backdrop scrim |
+| `--bg-canvas` | `#F7F3EB` | `#171A20` | Primary page background (warm ivory / warm charcoal) |
+| `--bg-surface` | `#FFFCF7` | `#22262D` | Primary elevated surfaces, forms, inputs, panels |
+| `--bg-subtle` | `#EFEAE1` | `#2B3038` | Secondary beige / slate bands, sidebars, tonal pills |
+| `--bg-muted` | `#E5DDD0` | `#343A45` | Skeletons, disabled tracks, inset wells |
+| `--fg-primary` | `#252B32` | `#F2EFE8` | Primary text & headings (`>12.9:1` contrast) |
+| `--fg-secondary` | `#68665F` | `#B2B7C0` | Body copy & descriptions (`≥4.78:1` AA on all surfaces) |
+| `--fg-muted` | `#6E6B63` | `#9299A5` | Captions, metadata, placeholders (`≥4.55:1` AA) |
+| `--brand-primary` | `#244F91` | `#9CB9EE` | Primary CTA buttons, active indicators |
+| `--brand-hover` | `#1B3E75` | `#B2CAF3` | Primary CTA hover state |
+| `--fg-on-brand` | `#FFFCF7` | `#121720` | Foreground on `--brand-primary` (`>7.9:1` AAA) |
+| `--brand-subtle` | `#E9EFF8` | `#202A3B` | Selected backgrounds, soft brand highlights |
+| `--brand-border` | `#C5D4EC` | `#384966` | Brand-tinted structural outlines |
+| `--brand-ink` | `#1E437D` | `#9CB9EE` | Brand text links & accents (`>8.5:1`) |
+| `--border-subtle` | `#E0D9CE` | `#363D48` | Hairline rules & section dividers |
+| `--border-default` | `#CFC6B8` | `#454E5C` | Interactive control borders |
+| `--border-strong` | `#A89E8E` | `#5E697A` | Hover borders & emphasized outlines |
+| `--focus-ring` | `#244F91` | `#9CB9EE` | Keyboard focus indicator (`2px solid`, `2px` offset) |
+| `--scrim` | `rgba(37, 43, 50, 0.44)` | `rgba(10, 12, 16, 0.72)` | Modal & drawer backdrop scrim |
 
 ### Semantic Status Tokens
 - **Success:** Light (`#166534` text / `#ECFDF3` bg / `#BBF7D0` border / `#15803D` solid) | Dark (`#6EE7B7` text / `#0E291C` bg / `#1F5139` border / `#34D399` solid)
@@ -53,7 +52,7 @@ All components consume semantic tokens defined in `src/app/globals.css`. Hardcod
 
 ## 3. Typography (English + Bangla)
 
-Loaded via `next/font/google` in `src/app/layout.tsx`:
+Loaded via self-hosted `next/font/local` (`src/app/fonts/`) in `src/app/layout.tsx`:
 
 | Role | Font Family | CSS Variable | Usage & Guidelines |
 |---|---|---|---|

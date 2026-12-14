@@ -87,69 +87,69 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
 
 export const NEARFIX_BENEFITS: NearfixBenefitItem[] = [
   {
-    id: "discovery",
-    title: {
-      en: "Convenient service discovery",
-      bn: "সহজে সার্ভিস খোঁজার সুবিধা",
-    },
-    description: {
-      en: "Find everyday home maintenance categories in one organized place without searching scattered phone numbers.",
-      bn: "বিচ্ছিন্ন ফোন নম্বর না খুঁজে এক জায়গাতেই বাসার দৈনন্দিন মেরামত ও মেইনটেন্যান্স সার্ভিস খুঁজে নিন।",
-    },
-  },
-  {
     id: "booking",
     title: {
-      en: "Easy booking experience",
-      bn: "সহজ ও ঝামেলাহীন বুকিং",
+      en: "Convenient service booking",
+      bn: "সহজ ও সুবিধাজনক বুকিং",
     },
     description: {
-      en: "Request a visit step by step—share your issue, preferred window, and address clearly in under a couple of minutes.",
-      bn: "ধাপে ধাপে সমস্যা, সময় ও ঠিকানা জানিয়ে কয়েক মিনিটেই সার্ভিস রিকোয়েস্ট করুন।",
+      en: "Request a visit step by step—share your issue, preferred arrival window, and Sylhet address clearly in just a few minutes.",
+      bn: "ধাপে ধাপে সমস্যা, পছন্দের সময় ও সিলেটের ঠিকানা জানিয়ে কয়েক মিনিটেই সার্ভিস রিকোয়েস্ট করুন।",
     },
   },
   {
     id: "sylhet",
     title: {
-      en: "Sylhet-focused service experience",
-      bn: "সিলেট-কেন্দ্রিক স্থানীয় অভিজ্ঞতা",
+      en: "Sylhet-focused service discovery",
+      bn: "সিলেট-কেন্দ্রিক সার্ভিস খোঁজা",
     },
     description: {
-      en: "Built from the ground up around Sylhet City neighborhoods, local address formats, and English or Bangla communication.",
-      bn: "সিলেট শহরের এলাকা, স্থানীয় ঠিকানার ধরন এবং বাংলা ও ইংরেজি ভাষার সুবিধার কথা মাথায় রেখে তৈরি।",
+      en: "Built around Sylhet City neighborhoods, local address conventions, and natural English or Bangla browsing.",
+      bn: "সিলেট শহরের এলাকা, স্থানীয় ঠিকানার ধরন এবং বাংলা ও ইংরেজি ভাষার সুবিধার কথা ভেবে তৈরি।",
     },
   },
   {
     id: "clarity",
     title: {
-      en: "Clear service information",
-      bn: "স্পষ্ট কাজের বিবরণ ও তথ্য",
+      en: "Clear descriptions & pricing estimates",
+      bn: "স্পষ্ট বিবরণ ও আনুমানিক খরচ",
     },
     description: {
-      en: "Read what is typically included, what is outside scope, and illustrative BDT ranges before you decide to book.",
-      bn: "বুক করার আগেই কাজে কী অন্তর্ভুক্ত, কী নয় এবং আনুমানিক খরচ সম্পর্কে পরিষ্কার ধারণা নিন।",
+      en: "Review what is typically included, what is outside scope, and illustrative BDT (৳) ranges before you decide to book.",
+      bn: "বুক করার আগেই কাজে কী অন্তর্ভুক্ত, কী নয় এবং টাকা (৳)-এ আনুমানিক খরচের পরিষ্কার ধারণা নিন।",
+    },
+  },
+  {
+    id: "discovery",
+    title: {
+      en: "Easy booking management",
+      bn: "সহজ বুকিং পরিচালনা",
+    },
+    description: {
+      en: "Keep upcoming visits, saved Sylhet addresses, and past household service records organized in one calm customer account.",
+      bn: "আসন্ন ভিজিট, সংরক্ষিত ঠিকানা ও পূর্ববর্তী কাজের তালিকা এক অ্যাকাউন্টেই গুছিয়ে রাখুন।",
     },
   },
   {
     id: "updates",
     title: {
-      en: "Booking updates",
-      bn: "বুকিংয়ের ধারাবাহিক আপডেট",
+      en: "Service progress updates",
+      bn: "সার্ভিসের ধারাবাহিক আপডেট",
     },
     description: {
-      en: "Follow your request status from submission through assignment and completion inside your customer account.",
-      bn: "সার্ভিস রিকোয়েস্ট থেকে শুরু করে টেকনিশিয়ান নির্ধারণ ও কাজ সম্পন্ন হওয়া পর্যন্ত প্রতিটি ধাপের আপডেট দেখুন।",
+      en: "Follow your request status from submission through technician assignment, arrival, and visit completion.",
+      bn: "রিকোয়েস্ট জমা দেওয়া থেকে টেকনিশিয়ান নির্ধারণ, আগমন ও কাজ সম্পন্ন হওয়া পর্যন্ত প্রতিটি ধাপের আপডেট দেখুন।",
     },
   },
   {
     id: "support",
     title: {
-      en: "Customer assistance",
-      bn: "সহযোগী কাস্টমার সাপোর্ট",
+      en: "Accessible customer assistance",
+      bn: "সহজলভ্য কাস্টমার সহায়তা",
     },
     description: {
-      en: "Reach our Sylhet coordination desk whenever you need help rescheduling, clarifying scope, or raising a concern.",
-      bn: "সময় পরিবর্তন, কাজের বিবরণ বোঝা বা যেকোনো প্রশ্নে আমাদের সিলেট কোঅর্ডিনেশন ডেস্কের সহায়তা নিন।",
+      en: "Reach our Sylhet support contact directly whenever you need help adjusting a time slot, clarifying scope, or raising a concern.",
+      bn: "সময় পরিবর্তন, কাজের বিবরণ বোঝা বা যেকোনো প্রশ্নে সরাসরি আমাদের সিলেট সাপোর্টে যোগাযোগ করুন।",
     },
   },
 ];

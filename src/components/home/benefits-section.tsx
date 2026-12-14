@@ -1,10 +1,12 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { BenefitSpotIllustration } from "@/components/illustrations/nearfix-illustrations";
 import { NEARFIX_BENEFITS } from "@/data/mock-homepage";
+import { NEARFIX_SUPPORT_CONTACT } from "@/data/support-contact";
 
 export function BenefitsSection() {
   const { locale, pick } = useLanguage();
@@ -17,11 +19,14 @@ export function BenefitsSection() {
     >
       <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left Editorial Summary + Lifestyle Photography */}
-          <div className="lg:col-span-5">
+          {/* Left Sticky Editorial Introduction */}
+          <div className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-brand-ink">
+              {pick("Built For Real Homes", "বাস্তব প্রয়োজনের জন্য")}
+            </p>
             <h2
               id="benefits-heading"
-              className="font-display text-3xl font-medium leading-[1.14] text-fg-primary sm:text-4xl"
+              className="mt-2.5 font-display text-3xl font-medium leading-[1.13] text-fg-primary sm:text-4xl"
             >
               {pick(
                 "Designed around how households actually arrange repairs.",
@@ -29,42 +34,48 @@ export function BenefitsSection() {
               )}
             </h2>
 
-            <p className="mt-3.5 text-sm leading-relaxed text-fg-secondary sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-fg-secondary sm:text-base">
               {pick(
                 "Clear service scope, simple scheduling, and local Sylhet coordination—without overpromising or confusing menus.",
                 "স্পষ্ট কাজের বিবরণ, সহজ সময় নির্ধারণ এবং সিলেটের স্থানীয় সমন্বয়—অপ্রয়োজনীয় জটিলতা ছাড়াই।",
               )}
             </p>
 
-            <figure className="mt-7 overflow-hidden rounded-[var(--radius-lg)] border border-border-subtle bg-surface">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-subtle">
-                <Image
-                  src="/images/home/service-cleaning.jpg"
-                  alt={pick(
-                    "Bright contemporary kitchen counter organized with clean microfiber detailing tools",
-                    "পরিচ্ছন্ন রান্নাঘরের কাউন্টার ও হোম ক্লিনিং সরঞ্জাম",
-                  )}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="border-t border-border-subtle px-4 py-2.5 text-xs text-fg-muted">
+            {/* Quiet Direct Support Note */}
+            <div className="mt-8 border-t border-border-subtle pt-5">
+              <p className="text-xs font-semibold text-fg-primary">
+                {pick("Sylhet Assistance", "সিলেট সহায়তা")}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-fg-secondary">
                 {pick(
-                  "Practical home care — from routine maintenance to seasonal upkeep.",
-                  "নিয়মিত মেরামত থেকে মৌসুমি রক্ষণাবেক্ষণ—সবকিছু এক জায়গায়।",
+                  `Questions before booking? Reach ${NEARFIX_SUPPORT_CONTACT.contactPerson} at `,
+                  `বুকিংয়ের আগে কোনো প্রশ্ন আছে? যোগাযোগ করুন ${NEARFIX_SUPPORT_CONTACT.contactPersonBn}-এর সাথে: `,
                 )}
-              </figcaption>
-            </figure>
+                <a
+                  href={NEARFIX_SUPPORT_CONTACT.phoneHref}
+                  className="font-mono font-medium text-fg-primary hover:text-brand-ink hover:underline"
+                >
+                  {NEARFIX_SUPPORT_CONTACT.phone}
+                </a>
+                .
+              </p>
+              <Link
+                href="/services"
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary hover:underline"
+              >
+                <span>{pick("Explore all services", "সব সার্ভিস দেখুন")}</span>
+                <ArrowRight size={13} aria-hidden={true} />
+              </Link>
+            </div>
           </div>
 
-          {/* Right 2-Column Editorial List (Hairline-Divided, Not Boxed Cards) */}
-          <div className="lg:col-span-7">
-            <ul className="grid grid-cols-1 gap-x-8 gap-y-8 border-t border-border-subtle pt-7 sm:grid-cols-2 lg:border-t-0 lg:pt-1">
+          {/* Right 2-Column Hairline-Divided Vector Editorial Grid */}
+          <div className="lg:col-span-8">
+            <ul className="grid grid-cols-1 gap-x-10 gap-y-8 border-t border-border-subtle pt-7 sm:grid-cols-2 lg:border-t-0 lg:pt-0">
               {NEARFIX_BENEFITS.map((item) => (
                 <li
                   key={item.id}
-                  className="flex items-start gap-3.5 border-b border-border-subtle pb-7 last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0 sm:[&:nth-last-child(-n+2)]:pb-0"
+                  className="flex items-start gap-4 border-b border-border-subtle pb-7 last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0 sm:[&:nth-last-child(-n+2)]:pb-0"
                 >
                   <BenefitSpotIllustration variant={item.id} />
                   <div>

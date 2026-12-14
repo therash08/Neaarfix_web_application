@@ -1,8 +1,9 @@
 import * as React from "react";
 import { HeroSection } from "@/components/home/hero-section";
 import { RoleSelectionSection } from "@/components/home/role-selection-section";
-import { BenefitsSection } from "@/components/home/benefits-section";
+import { PlatformOverviewSection } from "@/components/home/platform-overview-section";
 import { PopularServicesSection } from "@/components/home/popular-services-section";
+import { BenefitsSection } from "@/components/home/benefits-section";
 import { HowItWorksSection } from "@/components/home/how-it-works-section";
 import { SylhetSection } from "@/components/home/sylhet-section";
 import { WhyChooseSection } from "@/components/home/why-choose-section";
@@ -15,8 +16,9 @@ export default function HomePage() {
     <>
       <HeroSection />
       <RoleSelectionSection />
-      <BenefitsSection />
+      <PlatformOverviewSection />
       <PopularServicesSection />
+      <BenefitsSection />
       <HowItWorksSection />
       <SylhetSection />
       <WhyChooseSection />

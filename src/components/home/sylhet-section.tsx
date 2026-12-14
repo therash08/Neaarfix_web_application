@@ -4,7 +4,7 @@ import * as React from "react";
 import { ArrowRight, Info, MapPin } from "@phosphor-icons/react";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { usePublicShell } from "@/components/layout/public-shell-context";
-import { Badge, Button, LinkButton } from "@/components/ui";
+import { Button, LinkButton } from "@/components/ui";
 import { getAreaById, MOCK_SERVICE_AREAS } from "@/data/mock-areas";
 import { cn } from "@/lib/cn";
 
@@ -17,21 +17,19 @@ export function SylhetSection() {
     <section
       id="sylhet"
       aria-labelledby="sylhet-heading"
-      className="border-b border-border-subtle bg-canvas"
+      className="scroll-mt-20 border-b border-border-subtle bg-canvas"
     >
       <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Launch City Story */}
           <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2">
-              <Badge variant="brand" dot>
-                {pick("Launch City · Bangladesh", "লঞ্চ সিটি · বাংলাদেশ")}
-              </Badge>
-            </div>
+            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-brand-ink">
+              {pick("Launch City · Bangladesh", "লঞ্চ সিটি · বাংলাদেশ")}
+            </p>
 
             <h2
               id="sylhet-heading"
-              className="mt-4 font-display text-3xl font-medium leading-[1.14] text-fg-primary sm:text-4xl"
+              className="mt-2.5 font-display text-3xl font-medium leading-[1.14] text-fg-primary sm:text-4xl"
             >
               {pick(
                 "Starting in Sylhet City, built to grow thoughtfully.",
@@ -46,8 +44,8 @@ export function SylhetSection() {
               )}
             </p>
 
-            {/* Honest Non-Coverage Disclaimer */}
-            <div className="mt-6 flex items-start gap-2.5 rounded-[var(--radius-md)] border border-border-default bg-subtle/80 p-4 text-xs leading-relaxed text-fg-secondary">
+            {/* Quiet Non-Coverage Note (Left Hairline Accent, No Boxed Card) */}
+            <div className="mt-6 flex items-start gap-3 border-l-2 border-accent-secondary bg-subtle/70 py-3.5 pr-4 pl-4 text-xs leading-relaxed text-fg-secondary">
               <Info
                 size={16}
                 className="mt-0.5 shrink-0 text-accent-secondary"
@@ -65,9 +63,9 @@ export function SylhetSection() {
             </div>
           </div>
 
-          {/* Right Interactive Sample Neighborhood Picker */}
+          {/* Right Interactive Sample Neighborhood Picker (Warm Cream Surface) */}
           <div className="lg:col-span-7">
-            <div className="rounded-[var(--radius-lg)] border border-border-default bg-surface p-5 sm:p-7">
+            <div className="rounded-[var(--radius-lg)] bg-surface p-5 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-4">
                 <div className="flex items-center gap-2">
                   <MapPin
@@ -109,7 +107,7 @@ export function SylhetSection() {
                         "flex cursor-pointer flex-col items-start rounded-[var(--radius-md)] border px-3.5 py-2.5 text-left transition-colors duration-150",
                         isSelected
                           ? "border-brand bg-brand-subtle text-brand-ink"
-                          : "border-border-subtle bg-canvas/70 text-fg-primary hover:border-border-strong hover:bg-subtle",
+                          : "border-border-subtle bg-canvas/60 text-fg-primary hover:border-border-strong hover:bg-subtle",
                       )}
                     >
                       <span className="text-sm font-medium leading-snug">

@@ -1,14 +1,20 @@
 import * as React from "react";
 import { cn } from "@/lib/cn";
 
-export type CardVariant = "default" | "subtle" | "interactive" | "outline";
+export type CardVariant =
+  | "default"
+  | "subtle"
+  | "interactive"
+  | "outline"
+  | "plain";
 
 const CARD_VARIANTS: Record<CardVariant, string> = {
-  default: "bg-surface border border-border-subtle",
-  subtle: "bg-subtle border border-border-subtle",
+  default: "bg-surface border border-border-subtle/80",
+  subtle: "bg-subtle/80",
   outline: "bg-transparent border border-border-default",
   interactive:
-    "bg-surface border border-border-subtle transition-colors duration-150 hover:border-border-strong",
+    "bg-surface border border-border-subtle/80 transition-colors duration-150 hover:border-border-strong",
+  plain: "bg-surface",
 };
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {

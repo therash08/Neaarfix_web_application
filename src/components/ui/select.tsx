@@ -79,7 +79,7 @@ export function Select({
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           className={cn(
-            "inline-flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--radius-md)] border bg-surface px-3 text-left text-sm text-fg-primary transition-colors duration-150",
+            "inline-flex h-10 w-full cursor-pointer items-center justify-between gap-2 whitespace-nowrap rounded-[var(--radius-md)] border bg-surface px-3 text-left text-sm text-fg-primary transition-colors duration-150 [&>span]:truncate",
             "hover:border-border-strong data-[placeholder]:text-fg-muted",
             "disabled:cursor-not-allowed disabled:bg-subtle disabled:text-fg-muted disabled:opacity-70",
             error ? "border-danger-solid" : "border-border-default",

@@ -293,7 +293,7 @@ export default function CustomerProfileSettingsPage() {
               </div>
               <CardDescription>
                 {pick(
-                  "Preview phone verification or password reset via the Phase 05 auth flows.",
+                  "Preview phone verification or password reset via the simulated authentication pages.",
                   "ফোন যাচাই বা পাসওয়ার্ড রিসেট প্রিভিউ পেজ দেখুন।",
                 )}
               </CardDescription>

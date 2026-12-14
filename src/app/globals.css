@@ -3,78 +3,78 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  /* Surfaces — Light Mode (Warm Alabaster Paper) */
-  --bg-canvas: #faf8f5;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f2efea;
-  --bg-muted: #e7e2da;
+  /* Surfaces — Light Mode (Warm Ivory, Soft Cream & Beige Editorial Palette) */
+  --bg-canvas: #f7f3eb;
+  --bg-surface: #fffcf7;
+  --bg-subtle: #efeae1;
+  --bg-muted: #e5ddd0;
 
   /* Foreground Ink */
-  --fg-primary: #141a21;
-  --fg-secondary: #475261;
-  --fg-muted: #626e7e;
+  --fg-primary: #252b32;
+  --fg-secondary: #68665f;
+  --fg-muted: #6e6b63;
 
-  /* Brand — Restrained Architectural Cobalt */
-  --brand-primary: #1b4f9c;
-  --brand-hover: #153e7c;
-  --fg-on-brand: #ffffff;
-  --brand-subtle: #eaf0fa;
-  --brand-border: #c3d5f0;
-  --brand-ink: #164080;
+  /* Brand — Refined Royal Blue */
+  --brand-primary: #244f91;
+  --brand-hover: #1b3e75;
+  --fg-on-brand: #fffcf7;
+  --brand-subtle: #e9eff8;
+  --brand-border: #c5d4ec;
+  --brand-ink: #1e437d;
 
   /* Secondary Editorial Accent — Harbor Slate */
-  --accent-secondary: #2b5b6c;
-  --accent-secondary-subtle: #eaf2f5;
-  --accent-secondary-border: #bdd6df;
+  --accent-secondary: #2d5968;
+  --accent-secondary-subtle: #e7f0f2;
+  --accent-secondary-border: #bfd4db;
 
-  /* Warm Craft Accent — Restrained Brass */
-  --accent-warm: #8f5314;
-  --accent-warm-subtle: #faf2e6;
-  --accent-warm-border: #e6cca6;
+  /* Warm Craft Accent — Restrained Ochre Brass */
+  --accent-warm: #8a541a;
+  --accent-warm-subtle: #f6ede0;
+  --accent-warm-border: #e1ccb0;
 
   /* Role Portal Accents — Light */
-  --role-customer-fg: #164080;
-  --role-customer-bg: #eaf0fa;
-  --role-customer-border: #c3d5f0;
+  --role-customer-fg: #1e437d;
+  --role-customer-bg: #e9eff8;
+  --role-customer-border: #c5d4ec;
 
-  --role-provider-fg: #1e4d5c;
-  --role-provider-bg: #e7f2f5;
-  --role-provider-border: #b8d5de;
+  --role-provider-fg: #244e5c;
+  --role-provider-bg: #e5eff2;
+  --role-provider-border: #bad0d8;
 
-  --role-admin-fg: #4b3d2a;
-  --role-admin-bg: #f4efe6;
-  --role-admin-border: #d9ccb8;
+  --role-admin-fg: #4e402f;
+  --role-admin-bg: #f1eae0;
+  --role-admin-border: #d7c9b6;
 
-  /* Borders */
-  --border-subtle: #e6e0d7;
-  --border-default: #cfc7bb;
-  --border-strong: #999084;
+  /* Borders — Restrained Warm Hairlines */
+  --border-subtle: #e0d9ce;
+  --border-default: #cfc6b8;
+  --border-strong: #a89e8e;
 
   /* Focus & Scrim */
-  --focus-ring: #1b4f9c;
-  --scrim: rgba(20, 26, 33, 0.48);
+  --focus-ring: #244f91;
+  --scrim: rgba(37, 43, 50, 0.44);
 
-  /* Semantic Status — Light */
-  --success-fg: #166534;
-  --success-bg: #ecfdf3;
-  --success-border: #bbf7d0;
-  --success-solid: #15803d;
+  /* Semantic Status — Light (Tuned for Warm Ivory/Cream Surfaces) */
+  --success-fg: #1f5c3a;
+  --success-bg: #eaf5ee;
+  --success-border: #c3e1cf;
+  --success-solid: #237045;
 
-  --warning-fg: #92400e;
-  --warning-bg: #fef7e6;
-  --warning-border: #f2d08a;
-  --warning-solid: #b45309;
+  --warning-fg: #874712;
+  --warning-bg: #f9f0df;
+  --warning-border: #e7cda0;
+  --warning-solid: #ad5e16;
 
-  --danger-fg: #b91c1c;
-  --danger-bg: #fef2f2;
-  --danger-border: #fecaca;
-  --danger-solid: #dc2626;
-  --fg-on-danger: #ffffff;
+  --danger-fg: #a62626;
+  --danger-bg: #faecec;
+  --danger-border: #ebc3c3;
+  --danger-solid: #c43030;
+  --fg-on-danger: #fffcf7;
 
-  --info-fg: #164080;
-  --info-bg: #eaf0fa;
-  --info-border: #c3d5f0;
-  --info-solid: #1b4f9c;
+  --info-fg: #1e437d;
+  --info-bg: #e9eff8;
+  --info-border: #c5d4ec;
+  --info-solid: #244f91;
 
   /* Radii — Restrained Architectural Scale */
   --radius-sm: 4px;
@@ -82,93 +82,96 @@
   --radius-lg: 10px;
   --radius-xl: 14px;
 
-  /* Elevation — Reserved for Popovers/Dialogs */
-  --shadow-xs: 0 1px 2px rgba(20, 26, 33, 0.05);
-  --shadow-sm: 0 2px 8px rgba(20, 26, 33, 0.07), 0 1px 2px rgba(20, 26, 33, 0.04);
-  --shadow-md: 0 8px 24px rgba(20, 26, 33, 0.1), 0 2px 6px rgba(20, 26, 33, 0.05);
-  --shadow-lg: 0 18px 42px rgba(20, 26, 33, 0.16), 0 4px 12px rgba(20, 26, 33, 0.08);
+  /* Elevation — Selective Warm Depth for Floating Overlays Only */
+  --shadow-xs: 0 1px 2px rgba(37, 43, 50, 0.04);
+  --shadow-sm: 0 2px 8px rgba(37, 43, 50, 0.06), 0 1px 2px rgba(37, 43, 50, 0.03);
+  --shadow-md: 0 10px 26px rgba(37, 43, 50, 0.09), 0 2px 6px rgba(37, 43, 50, 0.04);
+  --shadow-lg: 0 20px 44px rgba(37, 43, 50, 0.14), 0 4px 12px rgba(37, 43, 50, 0.06);
+
+  /* Motion */
+  --ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root[data-theme="dark"],
 .dark {
-  /* Surfaces — Independently Designed Warm Obsidian Slate */
-  --bg-canvas: #0d1117;
-  --bg-surface: #141a22;
-  --bg-subtle: #1b232e;
-  --bg-muted: #242e3c;
+  /* Surfaces — Independently Designed Warm Charcoal Slate */
+  --bg-canvas: #171a20;
+  --bg-surface: #22262d;
+  --bg-subtle: #2b3038;
+  --bg-muted: #343a45;
 
-  /* Foreground Ink */
-  --fg-primary: #f0f3f7;
-  --fg-secondary: #b4c0ce;
-  --fg-muted: #8b98a9;
+  /* Foreground Ink — Warm Ivory & Soft Slate */
+  --fg-primary: #f2efe8;
+  --fg-secondary: #b2b7c0;
+  --fg-muted: #9299a5;
 
-  /* Brand — Luminous Cobalt Tuned for Dark Surfaces */
-  --brand-primary: #4f8ff7;
-  --brand-hover: #6ba2f9;
-  --fg-on-brand: #09111e;
-  --brand-subtle: #13233d;
-  --brand-border: #264373;
-  --brand-ink: #8ab8ff;
+  /* Brand — Soft Royal Periwinkle Accent Tuned for Dark Surfaces */
+  --brand-primary: #9cb9ee;
+  --brand-hover: #b2caf3;
+  --fg-on-brand: #121720;
+  --brand-subtle: #202a3b;
+  --brand-border: #384966;
+  --brand-ink: #9cb9ee;
 
   /* Secondary Editorial Accent */
-  --accent-secondary: #5fa8be;
-  --accent-secondary-subtle: #132730;
-  --accent-secondary-border: #234957;
+  --accent-secondary: #83bccd;
+  --accent-secondary-subtle: #1d2d34;
+  --accent-secondary-border: #304b56;
 
   /* Warm Craft Accent — Restrained Brass (Dark) */
-  --accent-warm: #e2a856;
-  --accent-warm-subtle: #281e10;
-  --accent-warm-border: #523d1e;
+  --accent-warm: #e0b272;
+  --accent-warm-subtle: #2d2419;
+  --accent-warm-border: #51402b;
 
   /* Role Portal Accents — Dark */
-  --role-customer-fg: #8ab8ff;
-  --role-customer-bg: #13233d;
-  --role-customer-border: #264373;
+  --role-customer-fg: #9cb9ee;
+  --role-customer-bg: #202a3b;
+  --role-customer-border: #384966;
 
-  --role-provider-fg: #7bc4d9;
-  --role-provider-bg: #11262f;
-  --role-provider-border: #234957;
+  --role-provider-fg: #8bc4d6;
+  --role-provider-bg: #1c2c33;
+  --role-provider-border: #304b56;
 
-  --role-admin-fg: #dfc192;
-  --role-admin-bg: #221d15;
-  --role-admin-border: #443928;
+  --role-admin-fg: #dec59c;
+  --role-admin-bg: #29241d;
+  --role-admin-border: #493f31;
 
   /* Borders */
-  --border-subtle: #222b38;
-  --border-default: #313e50;
-  --border-strong: #4c5d74;
+  --border-subtle: #363d48;
+  --border-default: #454e5c;
+  --border-strong: #5e697a;
 
   /* Focus & Scrim */
-  --focus-ring: #7fb2ff;
-  --scrim: rgba(4, 7, 12, 0.72);
+  --focus-ring: #9cb9ee;
+  --scrim: rgba(10, 12, 16, 0.72);
 
   /* Semantic Status — Dark */
-  --success-fg: #6ee7b7;
-  --success-bg: #0e291c;
-  --success-border: #1f5139;
-  --success-solid: #34d399;
+  --success-fg: #82d9ab;
+  --success-bg: #182d23;
+  --success-border: #2a523e;
+  --success-solid: #4aba7f;
 
-  --warning-fg: #fcd34d;
-  --warning-bg: #2b1f0b;
-  --warning-border: #594014;
-  --warning-solid: #fbbf24;
+  --warning-fg: #f1ca78;
+  --warning-bg: #2f2616;
+  --warning-border: #594726;
+  --warning-solid: #e3ae49;
 
-  --danger-fg: #fca5a5;
-  --danger-bg: #2d1215;
-  --danger-border: #66252b;
-  --danger-solid: #ef4444;
-  --fg-on-danger: #ffffff;
+  --danger-fg: #f3a6a6;
+  --danger-bg: #321d20;
+  --danger-border: #61343a;
+  --danger-solid: #e05a5a;
+  --fg-on-danger: #fffcf7;
 
-  --info-fg: #93c5fd;
-  --info-bg: #10223d;
-  --info-border: #264373;
-  --info-solid: #60a5fa;
+  --info-fg: #9cb9ee;
+  --info-bg: #202a3b;
+  --info-border: #384966;
+  --info-solid: #9cb9ee;
 
   /* Elevation — Crisp Dark Rim + Deep Shadow */
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
-  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.36);
-  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.48);
-  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.62);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.34);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.44);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.58);
 }
 
 @theme inline {
@@ -255,7 +258,7 @@
 }
 
 html {
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -265,7 +268,7 @@ body {
   background-color: var(--bg-canvas);
   color: var(--fg-primary);
   font-family: var(--font-sans);
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
 /* Bangla typography tuning to prevent ascender / matra clipping */
@@ -276,10 +279,11 @@ body {
   letter-spacing: 0;
 }
 
-/* Editorial serif headings */
+/* Editorial serif headings — reserved for primary editorial headlines */
 .font-display {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 /* Accessible keyboard focus indicator */
@@ -293,21 +297,37 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Subtle editorial entrance (used sparingly) */
+@keyframes nearfix-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nearfix-reveal {
+  animation: nearfix-fade-up 360ms var(--ease-quiet) both;
+}
+
 /* Skeleton shimmer */
 @keyframes nearfix-shimmer {
   0% {
-    opacity: 0.55;
+    opacity: 0.52;
   }
   50% {
-    opacity: 1;
+    opacity: 0.94;
   }
   100% {
-    opacity: 0.55;
+    opacity: 0.52;
   }
 }
 
 .nearfix-skeleton {
-  animation: nearfix-shimmer 1.6s ease-in-out infinite;
+  animation: nearfix-shimmer 1.7s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -320,7 +340,10 @@ body {
     scroll-behavior: auto !important;
   }
 
-  .nearfix-skeleton {
+  .nearfix-skeleton,
+  .nearfix-reveal {
     animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
   }
 }

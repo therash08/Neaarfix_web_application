@@ -16,7 +16,7 @@ import {
 } from "@phosphor-icons/react";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { MOCK_SERVICE_CATEGORIES } from "@/data/mock-services";
-import type { ServiceCategorySlug } from "@/types/domain";
+import type { ServiceCategory, ServiceCategorySlug } from "@/types/domain";
 
 const CATEGORY_ICONS: Record<
   ServiceCategorySlug,
@@ -55,115 +55,317 @@ const CATEGORY_DESCRIPTIONS_BN: Record<ServiceCategorySlug, string> = {
     "রান্নাঘরের ক্যাবিনেটে লো-অডর জেল ট্রিটমেন্ট এবং তেলাপোকা-পিঁপড়া দমন সেবা।",
 };
 
+function findCategory(slug: ServiceCategorySlug): ServiceCategory {
+  return (
+    MOCK_SERVICE_CATEGORIES.find((c) => c.slug === slug) ??
+    MOCK_SERVICE_CATEGORIES[0]
+  );
+}
+
 export function PopularServicesSection() {
   const { locale, pick } = useLanguage();
+
+  const acRepair = findCategory("ac-repair");
+  const electrical = findCategory("electrical");
+  const triptych: ServiceCategory[] = [
+    findCategory("plumbing"),
+    findCategory("home-cleaning"),
+    findCategory("appliance-repair"),
+  ];
+  const craftStrip: ServiceCategory[] = [
+    findCategory("painting"),
+    findCategory("carpentry"),
+    findCategory("pest-control"),
+  ];
+
+  const getCopy = (category: ServiceCategory) => ({
+    primaryName: locale === "bn" ? category.nameBn : category.name,
+    secondaryName: locale === "bn" ? category.name : category.nameBn,
+    description:
+      locale === "bn"
+        ? CATEGORY_DESCRIPTIONS_BN[category.slug]
+        : category.shortDescription,
+  });
+
+  const acCopy = getCopy(acRepair);
+  const elCopy = getCopy(electrical);
+  const AcIcon = CATEGORY_ICONS["ac-repair"];
+  const ElIcon = CATEGORY_ICONS.electrical;
 
   return (
     <section
       id="services"
       aria-labelledby="popular-services-heading"
-      className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
+      className="border-b border-border-subtle bg-canvas"
     >
-      <div className="flex flex-col justify-between gap-4 border-b border-border-subtle pb-6 md:flex-row md:items-end">
-        <div className="max-w-2xl">
-          <h2
-            id="popular-services-heading"
-            className="font-display text-3xl font-medium leading-tight text-fg-primary sm:text-4xl"
+      <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        {/* Section Header */}
+        <div className="flex flex-col justify-between gap-4 border-b border-border-subtle pb-6 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-brand-ink">
+              {pick("Service Directory", "সার্ভিস ক্যাটালগ")}
+            </p>
+            <h2
+              id="popular-services-heading"
+              className="mt-2 font-display text-3xl font-medium leading-tight text-fg-primary sm:text-4xl"
+            >
+              {pick("Popular home services", "জনপ্রিয় হোম সার্ভিসসমূহ")}
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-fg-secondary sm:text-base">
+              {pick(
+                "Explore everyday household categories—each with clear scope notes, preparation tips, and sample BDT estimates before booking.",
+                "বাসার দৈনন্দিন প্রয়োজনীয় সার্ভিস ক্যাটাগরিগুলো দেখুন—বুক করার আগেই কাজের পরিধি ও আনুমানিক খরচ জেনে নিন।",
+              )}
+            </p>
+          </div>
+
+          <Link
+            href="/services"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-ink transition-colors duration-150 hover:text-fg-primary hover:underline"
           >
-            {pick("Popular home services", "জনপ্রিয় হোম সার্ভিসসমূহ")}
-          </h2>
-          <p className="mt-2.5 text-sm leading-relaxed text-fg-secondary sm:text-base">
-            {pick(
-              "Eight everyday household maintenance categories—review typical scope notes and sample BDT estimates before booking.",
-              "বাসার দৈনন্দিন আটটি প্রয়োজনীয় সার্ভিস ক্যাটাগরি—বুক করার আগেই কাজের বিবরণ ও আনুমানিক খরচ দেখে নিন।",
-            )}
-          </p>
+            <span>{pick("View all services", "সকল সার্ভিস দেখুন")}</span>
+            <ArrowUpRight size={15} aria-hidden={true} />
+          </Link>
         </div>
 
-        <Link
-          href="/services"
-          className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-ink transition-colors duration-150 hover:underline"
-        >
-          <span>{pick("View all services", "সকল সার্ভিস দেখুন")}</span>
-          <ArrowUpRight size={15} aria-hidden={true} />
-        </Link>
-      </div>
-
-      {/* Editorial 4-Column Photographic Grid (Borderless Bottom Typography) */}
-      <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        {MOCK_SERVICE_CATEGORIES.map((category) => {
-          const Icon = CATEGORY_ICONS[category.slug];
-          const primaryName =
-            locale === "bn" ? category.nameBn : category.name;
-          const secondaryName =
-            locale === "bn" ? category.name : category.nameBn;
-          const description =
-            locale === "bn"
-              ? CATEGORY_DESCRIPTIONS_BN[category.slug]
-              : category.shortDescription;
-
-          return (
-            <article key={category.slug} className="group flex flex-col">
+        {/* TIER 1: Asymmetric Lead Feature Duo (7 cols + 5 cols) */}
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Lead Spread: AC Repair */}
+          <article className="group flex flex-col lg:col-span-7">
+            <Link
+              href={`/services/category/${acRepair.slug}`}
+              aria-label={pick(
+                `Explore ${acRepair.name}`,
+                `${acRepair.nameBn} দেখুন`,
+              )}
+              className="relative block aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-lg)] bg-subtle"
+            >
+              <Image
+                src={acRepair.imageSrc}
+                alt={acRepair.imageAlt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+            </Link>
+            <div className="mt-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+              <div className="max-w-lg">
+                <div className="flex items-center gap-2 text-brand-ink">
+                  <AcIcon size={17} weight="regular" aria-hidden={true} />
+                  <span
+                    lang={locale === "bn" ? "en" : "bn"}
+                    className="text-xs font-medium text-fg-muted"
+                  >
+                    {acCopy.secondaryName}
+                  </span>
+                </div>
+                <h3 className="mt-1 font-display text-2xl font-medium text-fg-primary">
+                  <Link
+                    href={`/services/category/${acRepair.slug}`}
+                    className="transition-colors duration-150 hover:text-brand-ink"
+                  >
+                    {acCopy.primaryName}
+                  </Link>
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-fg-secondary">
+                  {acCopy.description}
+                </p>
+              </div>
               <Link
-                href={`/services/category/${category.slug}`}
+                href={`/services/category/${acRepair.slug}`}
+                className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary sm:mt-2"
+              >
+                <span>{pick("Explore AC care", "বিস্তারিত দেখুন")}</span>
+                <ArrowUpRight size={14} aria-hidden={true} />
+              </Link>
+            </div>
+          </article>
+
+          {/* Companion Feature: Electrical (Warm Cream Editorial Block) */}
+          <article className="group flex flex-col justify-between rounded-[var(--radius-lg)] bg-surface p-5 sm:p-6 lg:col-span-5">
+            <div>
+              <Link
+                href={`/services/category/${electrical.slug}`}
                 aria-label={pick(
-                  `Explore ${category.name} services`,
-                  `${category.nameBn} দেখুন`,
+                  `Explore ${electrical.name}`,
+                  `${electrical.nameBn} দেখুন`,
                 )}
-                className="relative block aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-md)] border border-border-subtle bg-subtle"
+                className="relative block aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-md)] bg-subtle"
               >
                 <Image
-                  src={category.imageSrc}
-                  alt={category.imageAlt}
+                  src={electrical.imageSrc}
+                  alt={electrical.imageAlt}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                 />
               </Link>
 
-              <div className="mt-3.5 flex items-start gap-2.5">
-                <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-border-subtle bg-subtle text-brand-ink">
-                  <Icon size={17} weight="regular" aria-hidden={true} />
+              <div className="mt-4 flex items-center gap-2 text-brand-ink">
+                <ElIcon size={17} weight="regular" aria-hidden={true} />
+                <span
+                  lang={locale === "bn" ? "en" : "bn"}
+                  className="text-xs font-medium text-fg-muted"
+                >
+                  {elCopy.secondaryName}
                 </span>
-                <div className="min-w-0">
-                  <h3 className="text-base font-semibold leading-snug text-fg-primary">
-                    <Link
-                      href={`/services/category/${category.slug}`}
-                      className="transition-colors duration-150 hover:text-brand-ink"
-                    >
-                      {primaryName}
-                    </Link>
-                  </h3>
-                  <p
-                    lang={locale === "bn" ? "en" : "bn"}
-                    className="truncate text-xs text-fg-muted"
-                  >
-                    {secondaryName}
-                  </p>
-                </div>
               </div>
-
-              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-fg-secondary">
-                {description}
+              <h3 className="mt-1 font-display text-2xl font-medium text-fg-primary">
+                <Link
+                  href={`/services/category/${electrical.slug}`}
+                  className="transition-colors duration-150 hover:text-brand-ink"
+                >
+                  {elCopy.primaryName}
+                </Link>
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-fg-secondary">
+                {elCopy.description}
               </p>
+            </div>
 
-              <div className="mt-3 pt-1">
+            <div className="mt-5 border-t border-border-subtle pt-4">
+              <Link
+                href={`/services/category/${electrical.slug}`}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary"
+              >
+                <span>
+                  {pick("Explore electrical services", "ইলেকট্রিক্যাল দেখুন")}
+                </span>
+                <ArrowUpRight size={14} aria-hidden={true} />
+              </Link>
+            </div>
+          </article>
+        </div>
+
+        {/* TIER 2: 3-Column Open Photographic Triptych (Plumbing, Home Cleaning, Appliance Repair) */}
+        <div className="mt-12 grid grid-cols-1 gap-x-7 gap-y-10 border-t border-border-subtle pt-12 md:grid-cols-3">
+          {triptych.map((category) => {
+            const Icon = CATEGORY_ICONS[category.slug];
+            const copy = getCopy(category);
+            return (
+              <article key={category.slug} className="group flex flex-col">
                 <Link
                   href={`/services/category/${category.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary"
+                  aria-label={pick(
+                    `Explore ${category.name}`,
+                    `${category.nameBn} দেখুন`,
+                  )}
+                  className="relative block aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-md)] bg-subtle"
                 >
-                  <span>
-                    {pick(
-                      `Explore ${category.name.toLowerCase()}`,
-                      "বিস্তারিত দেখুন",
-                    )}
-                  </span>
-                  <ArrowUpRight size={13} aria-hidden={true} />
+                  <Image
+                    src={category.imageSrc}
+                    alt={category.imageAlt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
                 </Link>
-              </div>
-            </article>
-          );
-        })}
+                <div className="mt-4 flex items-center gap-2 text-brand-ink">
+                  <Icon size={16} weight="regular" aria-hidden={true} />
+                  <span
+                    lang={locale === "bn" ? "en" : "bn"}
+                    className="text-xs text-fg-muted"
+                  >
+                    {copy.secondaryName}
+                  </span>
+                </div>
+                <h3 className="mt-1 font-display text-xl font-medium text-fg-primary">
+                  <Link
+                    href={`/services/category/${category.slug}`}
+                    className="transition-colors duration-150 hover:text-brand-ink"
+                  >
+                    {copy.primaryName}
+                  </Link>
+                </h3>
+                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-fg-secondary">
+                  {copy.description}
+                </p>
+                <div className="mt-3 pt-1">
+                  <Link
+                    href={`/services/category/${category.slug}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary"
+                  >
+                    <span>
+                      {pick(
+                        `Explore ${category.name.toLowerCase()}`,
+                        "বিস্তারিত দেখুন",
+                      )}
+                    </span>
+                    <ArrowUpRight size={13} aria-hidden={true} />
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* TIER 3: Warm Beige Horizontal Editorial Strip (Painting, Carpentry, Pest Control) */}
+        <div className="mt-12 rounded-[var(--radius-lg)] bg-subtle p-5 sm:p-7">
+          <div className="grid grid-cols-1 divide-y divide-border-subtle lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+            {craftStrip.map((category, idx) => {
+              const Icon = CATEGORY_ICONS[category.slug];
+              const copy = getCopy(category);
+              return (
+                <article
+                  key={category.slug}
+                  className={
+                    idx === 0
+                      ? "group flex items-start gap-4 pb-5 lg:pr-6 lg:pb-0"
+                      : idx === 1
+                        ? "group flex items-start gap-4 py-5 lg:px-6 lg:py-0"
+                        : "group flex items-start gap-4 pt-5 lg:pt-0 lg:pl-6"
+                  }
+                >
+                  <Link
+                    href={`/services/category/${category.slug}`}
+                    aria-label={pick(
+                      `Explore ${category.name}`,
+                      `${category.nameBn} দেখুন`,
+                    )}
+                    className="relative h-20 w-24 shrink-0 overflow-hidden rounded-[var(--radius-md)] bg-canvas sm:h-24 sm:w-28"
+                  >
+                    <Image
+                      src={category.imageSrc}
+                      alt={category.imageAlt}
+                      fill
+                      sizes="120px"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </Link>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 text-brand-ink">
+                      <Icon size={15} weight="regular" aria-hidden={true} />
+                      <span
+                        lang={locale === "bn" ? "en" : "bn"}
+                        className="truncate text-[11px] text-fg-muted"
+                      >
+                        {copy.secondaryName}
+                      </span>
+                    </div>
+                    <h3 className="mt-1 text-base font-semibold leading-snug text-fg-primary">
+                      <Link
+                        href={`/services/category/${category.slug}`}
+                        className="transition-colors duration-150 hover:text-brand-ink"
+                      >
+                        {copy.primaryName}
+                      </Link>
+                    </h3>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-fg-secondary">
+                      {copy.description}
+                    </p>
+                    <Link
+                      href={`/services/category/${category.slug}`}
+                      className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary"
+                    >
+                      <span>{pick("View scope", "বিবরণ দেখুন")}</span>
+                      <ArrowUpRight size={12} aria-hidden={true} />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );

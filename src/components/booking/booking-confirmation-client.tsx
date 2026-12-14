@@ -116,7 +116,7 @@ export function BookingConfirmationClient() {
         <div className="mt-6 flex items-start gap-2.5 rounded-[var(--radius-md)] border border-info-border bg-info-bg p-3.5 text-xs leading-relaxed text-info-fg">
           <Info size={16} className="mt-0.5 shrink-0" aria-hidden={true} />
           <span>
-            This reference is generated locally in your browser for Phase 04
+            This reference is generated locally in your browser for interactive
             prototype testing. No live dispatch, SMS, or payment charge was
             created.
           </span>

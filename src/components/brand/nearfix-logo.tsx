@@ -65,23 +65,23 @@ export function NearfixLogo({
 
   const boxTone =
     tone === "light"
-      ? "bg-[#4F8FF7] text-[#09111E]"
+      ? "bg-[#9CB9EE] text-[#171A20]"
       : tone === "dark"
-        ? "bg-[#1B4F9C] text-[#FFFFFF]"
+        ? "bg-[#244F91] text-[#FFFCF7]"
         : "bg-brand text-on-brand";
 
   const textTone =
     tone === "light"
-      ? "text-[#F0F3F7]"
+      ? "text-[#F2EFE8]"
       : tone === "dark"
-        ? "text-[#141A21]"
+        ? "text-[#252B32]"
         : "text-fg-primary";
 
   const subTone =
     tone === "light"
-      ? "text-[#9BA8B8]"
+      ? "text-[#B2B7C0]"
       : tone === "dark"
-        ? "text-[#5B6675]"
+        ? "text-[#68665F]"
         : "text-fg-muted";
 
   return (

@@ -2,10 +2,17 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Clock, EnvelopeSimple, MapPin, Phone } from "@phosphor-icons/react";
+import {
+  Clock,
+  EnvelopeSimple,
+  MapPin,
+  Phone,
+  UserCircle,
+} from "@phosphor-icons/react";
 import { NearfixLogo } from "@/components/brand/nearfix-logo";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { MOCK_SERVICE_CATEGORIES } from "@/data/mock-services";
+import { NEARFIX_SUPPORT_CONTACT } from "@/data/support-contact";
 import { usePublicShell } from "./public-shell-context";
 
 export function PublicFooter() {
@@ -13,9 +20,12 @@ export function PublicFooter() {
   const { openLegalDoc } = usePublicShell();
 
   return (
-    <footer className="border-t border-border-subtle bg-subtle/60 text-fg-secondary">
-      <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+    <footer
+      id="support-contact"
+      className="scroll-mt-16 border-t border-border-subtle bg-subtle text-fg-secondary"
+    >
+      <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 lg:gap-12">
           {/* Brand Column */}
           <div className="md:col-span-4">
             <NearfixLogo size="md" showBanglaSub />
@@ -25,7 +35,7 @@ export function PublicFooter() {
                 "সিলেটের বাসাবাড়ির ইলেকট্রিক্যাল, প্লাম্বিং, এসি, ক্লিনিং, কার্পেন্ট্রি ও অ্যাপ্লায়েন্স সার্ভিসের জন্য একটি সমন্বিত প্ল্যাটফর্ম।",
               )}
             </p>
-            <p className="mt-3 text-xs text-fg-muted">
+            <p className="mt-4 text-xs text-fg-muted">
               {pick(
                 "Launch city: Sylhet City, Bangladesh · Currency: BDT (৳)",
                 "লঞ্চ সিটি: সিলেট সিটি, বাংলাদেশ · মুদ্রা: টাকা (৳)",
@@ -35,7 +45,7 @@ export function PublicFooter() {
 
           {/* Service Navigation */}
           <div className="md:col-span-3">
-            <h2 className="text-sm font-semibold text-fg-primary">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-fg-primary">
               {pick("Services", "সার্ভিসসমূহ")}
             </h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm md:grid-cols-1">
@@ -60,12 +70,44 @@ export function PublicFooter() {
             </ul>
           </div>
 
-          {/* Portals & Platform */}
+          {/* Platform & Portals */}
           <div className="md:col-span-2">
-            <h2 className="text-sm font-semibold text-fg-primary">
-              {pick("Portals & Platform", "পোর্টাল ও প্ল্যাটফর্ম")}
+            <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-fg-primary">
+              {pick("Platform", "প্ল্যাটফর্ম")}
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
+                <Link
+                  href="/#overview"
+                  className="transition-colors duration-150 hover:text-fg-primary"
+                >
+                  {pick("Overview", "পরিচিতি")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#how-it-works"
+                  className="transition-colors duration-150 hover:text-fg-primary"
+                >
+                  {pick("How It Works", "কীভাবে কাজ করে")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#why-nearfix"
+                  className="transition-colors duration-150 hover:text-fg-primary"
+                >
+                  {pick("About Nearfix", "আমাদের সম্পর্কে")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#sylhet"
+                  className="transition-colors duration-150 hover:text-fg-primary"
+                >
+                  {pick("Sylhet Areas (Sample)", "সিলেটের এলাকা (নমুনা)")}
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/login/customer"
@@ -98,50 +140,30 @@ export function PublicFooter() {
                   {pick("Apply as a Provider", "প্রোভাইডার আবেদন")}
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/#how-it-works"
-                  className="transition-colors duration-150 hover:text-fg-primary"
-                >
-                  {pick("How It Works", "কীভাবে কাজ করে")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#sylhet"
-                  className="transition-colors duration-150 hover:text-fg-primary"
-                >
-                  {pick("Sylhet Areas (Sample)", "সিলেটের এলাকা (নমুনা)")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#faq"
-                  className="transition-colors duration-150 hover:text-fg-primary"
-                >
-                  {pick("FAQ", "সাধারণ প্রশ্ন")}
-                </Link>
-              </li>
             </ul>
           </div>
 
-          {/* Support & Contact */}
+          {/* Support & Contact (Centralized Approved Contact) */}
           <div className="md:col-span-3">
-            <h2 className="text-sm font-semibold text-fg-primary">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-fg-primary">
               {pick("Support & Contact", "সহায়তা ও যোগাযোগ")}
             </h2>
             <ul className="mt-4 space-y-3 text-sm text-fg-secondary">
               <li className="flex items-start gap-2.5">
-                <Clock
+                <UserCircle
                   size={16}
-                  className="mt-0.5 shrink-0 text-fg-muted"
+                  className="mt-0.5 shrink-0 text-brand-ink"
                   aria-hidden={true}
                 />
                 <span>
-                  {pick(
-                    "Sat – Thu, 8:00 AM – 9:00 PM (Sylhet)",
-                    "শনি – বৃহস্পতি, সকাল ৮টা – রাত ৯টা (সিলেট)",
-                  )}
+                  <span className="font-medium text-fg-primary">
+                    {locale === "bn"
+                      ? NEARFIX_SUPPORT_CONTACT.contactPersonBn
+                      : NEARFIX_SUPPORT_CONTACT.contactPerson}
+                  </span>
+                  <span className="block text-xs text-fg-muted">
+                    {pick("Sylhet Support Contact", "সিলেট সাপোর্ট যোগাযোগ")}
+                  </span>
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
@@ -150,9 +172,12 @@ export function PublicFooter() {
                   className="mt-0.5 shrink-0 text-fg-muted"
                   aria-hidden={true}
                 />
-                <span className="font-mono text-xs sm:text-sm">
-                  +880 9600-000000 ({pick("Sample", "নমুনা")})
-                </span>
+                <a
+                  href={NEARFIX_SUPPORT_CONTACT.phoneHref}
+                  className="font-mono text-xs text-fg-primary transition-colors duration-150 hover:text-brand-ink hover:underline sm:text-sm"
+                >
+                  {NEARFIX_SUPPORT_CONTACT.phone}
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <EnvelopeSimple
@@ -160,7 +185,12 @@ export function PublicFooter() {
                   className="mt-0.5 shrink-0 text-fg-muted"
                   aria-hidden={true}
                 />
-                <span>support@nearfix.local</span>
+                <a
+                  href={NEARFIX_SUPPORT_CONTACT.emailHref}
+                  className="break-all text-fg-primary transition-colors duration-150 hover:text-brand-ink hover:underline"
+                >
+                  {NEARFIX_SUPPORT_CONTACT.email}
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin
@@ -169,10 +199,21 @@ export function PublicFooter() {
                   aria-hidden={true}
                 />
                 <span>
-                  {pick(
-                    "Sylhet City, Sylhet 3100, Bangladesh",
-                    "সিলেট সিটি, সিলেট ৩১০০, বাংলাদেশ",
-                  )}
+                  {locale === "bn"
+                    ? NEARFIX_SUPPORT_CONTACT.locationBn
+                    : NEARFIX_SUPPORT_CONTACT.location}
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Clock
+                  size={16}
+                  className="mt-0.5 shrink-0 text-fg-muted"
+                  aria-hidden={true}
+                />
+                <span className="text-xs leading-relaxed text-fg-muted">
+                  {locale === "bn"
+                    ? NEARFIX_SUPPORT_CONTACT.hoursBn
+                    : NEARFIX_SUPPORT_CONTACT.hoursEn}
                 </span>
               </li>
             </ul>
@@ -183,7 +224,9 @@ export function PublicFooter() {
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border-subtle pt-6 text-xs text-fg-muted sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} Nearfix ·{" "}
-            {pick("Sylhet, Bangladesh", "সিলেট, বাংলাদেশ")}
+            {locale === "bn"
+              ? NEARFIX_SUPPORT_CONTACT.locationBn
+              : NEARFIX_SUPPORT_CONTACT.location}
           </p>
           <div className="flex flex-wrap items-center gap-5">
             <button
