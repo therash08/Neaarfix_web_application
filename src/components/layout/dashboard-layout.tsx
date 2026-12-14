@@ -1,0 +1,586 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  Bell,
+  CalendarCheck,
+  CaretDown,
+  GearSix,
+  Heart,
+  House,
+  Lifebuoy,
+  List,
+  MapPin,
+  Path,
+  Plus,
+  Receipt,
+  SidebarSimple,
+  SignOut,
+  Star,
+  Swatches,
+  UserCircle,
+} from "@phosphor-icons/react";
+import { NearfixLogo } from "@/components/brand/nearfix-logo";
+import { useCustomerPortal } from "@/components/dashboard/customer-portal-context";
+import { useLanguage } from "@/components/i18n/language-provider";
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
+import { ThemeSwitcher } from "@/components/theme/theme-switcher";
+import {
+  Badge,
+  Breadcrumbs,
+  type BreadcrumbItem,
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  IconButton,
+  LinkButton,
+  useToast,
+} from "@/components/ui";
+import { cn } from "@/lib/cn";
+
+const IS_DEV = process.env.NODE_ENV !== "production";
+
+interface CustomerNavItem {
+  labelEn: string;
+  labelBn: string;
+  shortEn?: string;
+  shortBn?: string;
+  href: string;
+  matchPrefix?: string;
+  Icon: React.ComponentType<{ size?: number; "aria-hidden"?: boolean }>;
+  badgeType?: "upcoming" | "unread" | "favorites";
+}
+
+const CUSTOMER_NAV_ITEMS: CustomerNavItem[] = [
+  {
+    labelEn: "Overview",
+    labelBn: "সংক্ষিপ্ত বিবরণ",
+    shortEn: "Home",
+    shortBn: "হোম",
+    href: "/customer/dashboard",
+    Icon: House,
+  },
+  {
+    labelEn: "My Bookings",
+    labelBn: "আমার বুকিং",
+    shortEn: "Bookings",
+    shortBn: "বুকিং",
+    href: "/customer/bookings",
+    matchPrefix: "/customer/bookings",
+    Icon: CalendarCheck,
+    badgeType: "upcoming",
+  },
+  {
+    labelEn: "Booking Tracking",
+    labelBn: "বুকিং ট্র্যাকিং",
+    shortEn: "Track",
+    shortBn: "ট্র্যাক",
+    href: "/customer/tracking",
+    Icon: Path,
+  },
+  {
+    labelEn: "Saved Addresses",
+    labelBn: "সংরক্ষিত ঠিকানা",
+    href: "/customer/addresses",
+    Icon: MapPin,
+  },
+  {
+    labelEn: "Payment History",
+    labelBn: "পেমেন্ট ইতিহাস",
+    href: "/customer/payments",
+    Icon: Receipt,
+  },
+  {
+    labelEn: "Notifications",
+    labelBn: "বিজ্ঞপ্তি",
+    href: "/customer/notifications",
+    Icon: Bell,
+    badgeType: "unread",
+  },
+  {
+    labelEn: "Favorites",
+    labelBn: "পছন্দের তালিকা",
+    shortEn: "Favorites",
+    shortBn: "পছন্দ",
+    href: "/customer/favorites",
+    Icon: Heart,
+    badgeType: "favorites",
+  },
+  {
+    labelEn: "Reviews",
+    labelBn: "রিভিউ ও মতামত",
+    href: "/customer/reviews",
+    Icon: Star,
+  },
+  {
+    labelEn: "Customer Support",
+    labelBn: "কাস্টমার সাপোর্ট",
+    href: "/customer/support",
+    Icon: Lifebuoy,
+  },
+  {
+    labelEn: "Profile Settings",
+    labelBn: "প্রোফাইল সেটিংস",
+    href: "/customer/profile",
+    Icon: GearSix,
+  },
+];
+
+const MOBILE_BOTTOM_TABS = [
+  {
+    href: "/customer/dashboard",
+    en: "Overview",
+    bn: "হোম",
+    Icon: House,
+    badgeType: undefined,
+  },
+  {
+    href: "/customer/bookings",
+    en: "Bookings",
+    bn: "বুকিং",
+    Icon: CalendarCheck,
+    badgeType: "upcoming" as const,
+  },
+  {
+    href: "/customer/tracking",
+    en: "Track",
+    bn: "ট্র্যাক",
+    Icon: Path,
+    badgeType: undefined,
+  },
+  {
+    href: "/customer/favorites",
+    en: "Favorites",
+    bn: "পছন্দ",
+    Icon: Heart,
+    badgeType: "favorites" as const,
+  },
+  {
+    href: "/book",
+    en: "Book",
+    bn: "বুক করুন",
+    Icon: Plus,
+    badgeType: undefined,
+  },
+];
+
+function buildCustomerBreadcrumbs(
+  pathname: string,
+  pick: <T,>(en: T, bn: T) => T,
+): BreadcrumbItem[] {
+  const base: BreadcrumbItem[] = [
+    { label: "Nearfix", href: "/" },
+    {
+      label: pick("Customer", "কাস্টমার"),
+      href: pathname === "/customer/dashboard" ? undefined : "/customer/dashboard",
+    },
+  ];
+
+  if (pathname === "/customer/dashboard") return base;
+
+  const segments = pathname
+    .replace(/^\/customer\/?/, "")
+    .split("/")
+    .filter(Boolean);
+
+  const labelMap: Record<string, string> = {
+    dashboard: pick("Dashboard", "ড্যাশবোর্ড"),
+    bookings: pick("My Bookings", "আমার বুকিং"),
+    tracking: pick("Booking Tracking", "বুকিং ট্র্যাকিং"),
+    addresses: pick("Saved Addresses", "সংরক্ষিত ঠিকানা"),
+    payments: pick("Payment History", "পেমেন্ট ইতিহাস"),
+    notifications: pick("Notifications", "বিজ্ঞপ্তি"),
+    favorites: pick("Favorites", "পছন্দের তালিকা"),
+    reviews: pick("Reviews", "রিভিউ ও মতামত"),
+    support: pick("Support", "সাপোর্ট"),
+    profile: pick("Profile Settings", "প্রোফাইল সেটিংস"),
+  };
+
+  segments.forEach((seg, idx) => {
+    const isLast = idx === segments.length - 1;
+    const href = isLast
+      ? undefined
+      : `/customer/${segments.slice(0, idx + 1).join("/")}`;
+    base.push({
+      label: labelMap[seg] ?? decodeURIComponent(seg),
+      href,
+    });
+  });
+
+  return base;
+}
+
+export function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const [collapsed, setCollapsed] = React.useState(false);
+  const { pick } = useLanguage();
+  const { toast } = useToast();
+  const { profile, bookings, unreadCount, favoriteServiceIds } =
+    useCustomerPortal();
+
+  const upcomingCount = React.useMemo(
+    () =>
+      bookings.filter(
+        (b) =>
+          b.status === "requested" ||
+          b.status === "assigned" ||
+          b.status === "in-progress",
+      ).length,
+    [bookings],
+  );
+
+  const breadcrumbs = React.useMemo(
+    () => buildCustomerBreadcrumbs(pathname, pick),
+    [pathname, pick],
+  );
+
+  const getBadgeCount = (badgeType?: CustomerNavItem["badgeType"]) => {
+    if (badgeType === "unread") return unreadCount;
+    if (badgeType === "upcoming") return upcomingCount;
+    if (badgeType === "favorites") return favoriteServiceIds.length;
+    return 0;
+  };
+
+  const renderNavLinks = (isCompact: boolean, closeOnClick = false) => (
+    <nav
+      aria-label={pick(
+        "Customer portal navigation",
+        "কাস্টমার পোর্টাল নেভিগেশন",
+      )}
+      className="flex flex-col gap-1"
+    >
+      {CUSTOMER_NAV_ITEMS.map(
+        ({ labelEn, labelBn, href, matchPrefix, Icon, badgeType }) => {
+          const label = pick(labelEn, labelBn);
+          const isActive = matchPrefix
+            ? pathname === href || pathname.startsWith(`${matchPrefix}/`)
+            : pathname === href;
+
+          const badgeCount = getBadgeCount(badgeType);
+
+          const linkEl = (
+            <Link
+              key={href}
+              href={href}
+              aria-current={isActive ? "page" : undefined}
+              title={isCompact ? label : undefined}
+              className={cn(
+                "flex items-center gap-3 rounded-[var(--radius-md)] px-3 py-2 text-sm font-medium transition-colors duration-150",
+                isActive
+                  ? "bg-brand-subtle text-brand-ink"
+                  : "text-fg-secondary hover:bg-muted/70 hover:text-fg-primary",
+                isCompact && "justify-center px-2",
+              )}
+            >
+              <span className="relative shrink-0">
+                <Icon size={18} aria-hidden={true} />
+                {isCompact && badgeType === "unread" && badgeCount > 0 ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-brand"
+                  />
+                ) : null}
+              </span>
+              {!isCompact ? (
+                <>
+                  <span className="flex-1 truncate">{label}</span>
+                  {badgeCount > 0 ? (
+                    <Badge variant={badgeType === "unread" ? "brand" : "neutral"}>
+                      {badgeCount}
+                    </Badge>
+                  ) : null}
+                </>
+              ) : null}
+            </Link>
+          );
+
+          return closeOnClick ? (
+            <DrawerClose asChild key={href}>
+              {linkEl}
+            </DrawerClose>
+          ) : (
+            linkEl
+          );
+        },
+      )}
+
+      {IS_DEV ? (
+        <Link
+          href="/dev/ui"
+          title={isCompact ? "UI Showcase" : undefined}
+          className={cn(
+            "mt-4 flex items-center gap-3 rounded-[var(--radius-md)] border border-border-subtle px-3 py-2 text-xs font-medium text-fg-muted transition-colors duration-150 hover:bg-muted/70 hover:text-fg-primary",
+            isCompact && "justify-center px-2",
+          )}
+        >
+          <Swatches size={16} aria-hidden={true} />
+          {!isCompact ? (
+            <span className="truncate">UI Showcase (Dev)</span>
+          ) : null}
+        </Link>
+      ) : null}
+    </nav>
+  );
+
+  return (
+    <div className="flex min-h-screen bg-canvas text-fg-primary">
+      <a
+        href="#dashboard-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-[var(--radius-md)] focus:bg-brand focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-on-brand"
+      >
+        {pick("Skip to customer portal", "কাস্টমার পোর্টালে যান")}
+      </a>
+
+      {/* Desktop Sidebar */}
+      <aside
+        className={cn(
+          "hidden shrink-0 flex-col border-r border-border-subtle bg-subtle/60 transition-[width] duration-150 lg:flex",
+          collapsed ? "w-[72px]" : "w-64",
+        )}
+      >
+        <div className="flex h-16 items-center justify-between border-b border-border-subtle px-4">
+          <Link href="/" aria-label="Nearfix home">
+            <NearfixLogo size="sm" layout="compact" showMarkOnly={collapsed} />
+          </Link>
+          <IconButton
+            aria-label={
+              collapsed
+                ? pick("Expand sidebar", "সাইডবার প্রসারিত করুন")
+                : pick("Collapse sidebar", "সাইডবার সংকুচিত করুন")
+            }
+            variant="ghost"
+            size="sm"
+            onClick={() => setCollapsed((prev) => !prev)}
+          >
+            <SidebarSimple size={17} aria-hidden={true} />
+          </IconButton>
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-3">
+          {renderNavLinks(collapsed)}
+        </div>
+
+        {!collapsed ? (
+          <div className="border-t border-border-subtle p-4">
+            <p className="text-xs font-medium text-fg-primary">
+              {pick("Customer Portal · Sylhet", "কাস্টমার পোর্টাল · সিলেট")}
+            </p>
+            <p className="mt-0.5 text-xs text-fg-muted">
+              {pick(
+                "Simulated frontend records only. Changes stay in local browser state.",
+                "কেবল লোকাল ডেমো তথ্য। পরিবর্তনগুলো ব্রাউজার সেশনে থাকে।",
+              )}
+            </p>
+          </div>
+        ) : null}
+      </aside>
+
+      {/* Main Column */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border-subtle bg-canvas/95 px-4 backdrop-blur-sm sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
+            {/* Mobile Sidebar Drawer */}
+            <div className="lg:hidden">
+              <Drawer>
+                <DrawerTrigger asChild>
+                  <IconButton
+                    aria-label={pick(
+                      "Open customer navigation",
+                      "কাস্টমার মেনু খুলুন",
+                    )}
+                    variant="outline"
+                    size="sm"
+                  >
+                    <List size={18} aria-hidden={true} />
+                  </IconButton>
+                </DrawerTrigger>
+                <DrawerContent side="left">
+                  <DrawerHeader>
+                    <DrawerTitle>
+                      <NearfixLogo size="sm" layout="compact" />
+                    </DrawerTitle>
+                  </DrawerHeader>
+                  <DrawerBody className="space-y-5">
+                    {renderNavLinks(false, true)}
+                    <div className="border-t border-border-subtle pt-4">
+                      <DrawerClose asChild>
+                        <LinkButton
+                          href="/book"
+                          size="md"
+                          className="w-full"
+                          leftIcon={<Plus size={15} aria-hidden={true} />}
+                        >
+                          {pick("Book a service", "সার্ভিস বুক করুন")}
+                        </LinkButton>
+                      </DrawerClose>
+                    </div>
+                  </DrawerBody>
+                </DrawerContent>
+              </Drawer>
+            </div>
+
+            <div className="hidden sm:block">
+              <Breadcrumbs items={breadcrumbs} />
+            </div>
+            <div className="sm:hidden">
+              <span className="font-display text-base font-semibold text-fg-primary">
+                {pick("Nearfix Customer", "Nearfix কাস্টমার")}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <LinkButton
+              href="/book"
+              className="hidden sm:inline-flex"
+              size="sm"
+              leftIcon={<Plus size={14} aria-hidden={true} />}
+            >
+              {pick("Book service", "সার্ভিস বুক করুন")}
+            </LinkButton>
+
+            <LanguageSwitcher />
+            <ThemeSwitcher variant="compact" />
+
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  aria-label={pick("Customer account menu", "অ্যাকাউন্ট মেনু")}
+                  className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-[var(--radius-md)] border border-border-default bg-surface px-2.5 text-sm font-medium text-fg-primary transition-colors duration-150 hover:bg-subtle"
+                >
+                  <UserCircle
+                    size={18}
+                    className="text-fg-muted"
+                    aria-hidden={true}
+                  />
+                  <span className="hidden max-w-[120px] truncate sm:inline">
+                    {profile.name}
+                  </span>
+                  <CaretDown
+                    size={14}
+                    className="text-fg-muted"
+                    aria-hidden={true}
+                  />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>
+                  <div className="flex flex-col">
+                    <span className="text-sm font-medium text-fg-primary">
+                      {profile.name}
+                    </span>
+                    <span className="text-xs font-normal text-fg-muted">
+                      {profile.email}
+                    </span>
+                  </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link href="/customer/profile">
+                    {pick("Profile settings", "প্রোফাইল সেটিংস")}
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/customer/addresses">
+                    {pick("Saved addresses", "সংরক্ষিত ঠিকানা")}
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/customer/favorites">
+                    {pick("Favorites", "পছন্দের তালিকা")}
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/">
+                    {pick("Return to public site", "হোমপেজে ফিরুন")}
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  destructive
+                  onSelect={() =>
+                    toast({
+                      title: pick(
+                        "Simulated sign out",
+                        "সিমুলেটেড সাইন আউট",
+                      ),
+                      description: pick(
+                        "No live auth session exists in this frontend prototype.",
+                        "এই ফ্রন্টএন্ড প্রোটোটাইপে কোনো লাইভ সেশন নেই।",
+                      ),
+                      variant: "info",
+                    })
+                  }
+                >
+                  <SignOut size={15} aria-hidden={true} />
+                  <span>{pick("Sign out (demo)", "সাইন আউট (ডেমো)")}</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </header>
+
+        <main
+          id="dashboard-main"
+          className="mx-auto w-full max-w-[1200px] flex-1 px-4 pt-6 pb-24 sm:px-6 lg:px-8 lg:py-8"
+        >
+          {children}
+        </main>
+      </div>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <nav
+        aria-label={pick("Quick customer navigation", "মোবাইল নেভিগেশন")}
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-border-default bg-surface/95 backdrop-blur-sm lg:hidden"
+      >
+        <ul className="grid grid-cols-5">
+          {MOBILE_BOTTOM_TABS.map(({ href, en, bn, Icon, badgeType }) => {
+            const isActive =
+              href === "/customer/dashboard"
+                ? pathname === "/customer/dashboard"
+                : pathname === href || pathname.startsWith(`${href}/`);
+            const count = getBadgeCount(badgeType);
+
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={cn(
+                    "relative flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors duration-150",
+                    isActive
+                      ? "text-brand-ink"
+                      : "text-fg-muted hover:text-fg-primary",
+                  )}
+                >
+                  <span className="relative">
+                    <Icon size={20} aria-hidden={true} />
+                    {count > 0 ? (
+                      <span className="absolute -top-1 -right-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 font-mono text-[10px] font-semibold text-on-brand">
+                        {count}
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="truncate">{pick(en, bn)}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </div>
+  );
+}

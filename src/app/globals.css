@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  /* Surfaces — Light Mode (Warm Alabaster Paper) */
+  --bg-canvas: #faf8f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2efea;
+  --bg-muted: #e7e2da;
+
+  /* Foreground Ink */
+  --fg-primary: #141a21;
+  --fg-secondary: #475261;
+  --fg-muted: #626e7e;
+
+  /* Brand — Restrained Architectural Cobalt */
+  --brand-primary: #1b4f9c;
+  --brand-hover: #153e7c;
+  --fg-on-brand: #ffffff;
+  --brand-subtle: #eaf0fa;
+  --brand-border: #c3d5f0;
+  --brand-ink: #164080;
+
+  /* Secondary Editorial Accent — Harbor Slate */
+  --accent-secondary: #2b5b6c;
+  --accent-secondary-subtle: #eaf2f5;
+  --accent-secondary-border: #bdd6df;
+
+  /* Warm Craft Accent — Restrained Brass */
+  --accent-warm: #8f5314;
+  --accent-warm-subtle: #faf2e6;
+  --accent-warm-border: #e6cca6;
+
+  /* Role Portal Accents — Light */
+  --role-customer-fg: #164080;
+  --role-customer-bg: #eaf0fa;
+  --role-customer-border: #c3d5f0;
+
+  --role-provider-fg: #1e4d5c;
+  --role-provider-bg: #e7f2f5;
+  --role-provider-border: #b8d5de;
+
+  --role-admin-fg: #4b3d2a;
+  --role-admin-bg: #f4efe6;
+  --role-admin-border: #d9ccb8;
+
+  /* Borders */
+  --border-subtle: #e6e0d7;
+  --border-default: #cfc7bb;
+  --border-strong: #999084;
+
+  /* Focus & Scrim */
+  --focus-ring: #1b4f9c;
+  --scrim: rgba(20, 26, 33, 0.48);
+
+  /* Semantic Status — Light */
+  --success-fg: #166534;
+  --success-bg: #ecfdf3;
+  --success-border: #bbf7d0;
+  --success-solid: #15803d;
+
+  --warning-fg: #92400e;
+  --warning-bg: #fef7e6;
+  --warning-border: #f2d08a;
+  --warning-solid: #b45309;
+
+  --danger-fg: #b91c1c;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-solid: #dc2626;
+  --fg-on-danger: #ffffff;
+
+  --info-fg: #164080;
+  --info-bg: #eaf0fa;
+  --info-border: #c3d5f0;
+  --info-solid: #1b4f9c;
+
+  /* Radii — Restrained Architectural Scale */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  /* Elevation — Reserved for Popovers/Dialogs */
+  --shadow-xs: 0 1px 2px rgba(20, 26, 33, 0.05);
+  --shadow-sm: 0 2px 8px rgba(20, 26, 33, 0.07), 0 1px 2px rgba(20, 26, 33, 0.04);
+  --shadow-md: 0 8px 24px rgba(20, 26, 33, 0.1), 0 2px 6px rgba(20, 26, 33, 0.05);
+  --shadow-lg: 0 18px 42px rgba(20, 26, 33, 0.16), 0 4px 12px rgba(20, 26, 33, 0.08);
+}
+
+:root[data-theme="dark"],
+.dark {
+  /* Surfaces — Independently Designed Warm Obsidian Slate */
+  --bg-canvas: #0d1117;
+  --bg-surface: #141a22;
+  --bg-subtle: #1b232e;
+  --bg-muted: #242e3c;
+
+  /* Foreground Ink */
+  --fg-primary: #f0f3f7;
+  --fg-secondary: #b4c0ce;
+  --fg-muted: #8b98a9;
+
+  /* Brand — Luminous Cobalt Tuned for Dark Surfaces */
+  --brand-primary: #4f8ff7;
+  --brand-hover: #6ba2f9;
+  --fg-on-brand: #09111e;
+  --brand-subtle: #13233d;
+  --brand-border: #264373;
+  --brand-ink: #8ab8ff;
+
+  /* Secondary Editorial Accent */
+  --accent-secondary: #5fa8be;
+  --accent-secondary-subtle: #132730;
+  --accent-secondary-border: #234957;
+
+  /* Warm Craft Accent — Restrained Brass (Dark) */
+  --accent-warm: #e2a856;
+  --accent-warm-subtle: #281e10;
+  --accent-warm-border: #523d1e;
+
+  /* Role Portal Accents — Dark */
+  --role-customer-fg: #8ab8ff;
+  --role-customer-bg: #13233d;
+  --role-customer-border: #264373;
+
+  --role-provider-fg: #7bc4d9;
+  --role-provider-bg: #11262f;
+  --role-provider-border: #234957;
+
+  --role-admin-fg: #dfc192;
+  --role-admin-bg: #221d15;
+  --role-admin-border: #443928;
+
+  /* Borders */
+  --border-subtle: #222b38;
+  --border-default: #313e50;
+  --border-strong: #4c5d74;
+
+  /* Focus & Scrim */
+  --focus-ring: #7fb2ff;
+  --scrim: rgba(4, 7, 12, 0.72);
+
+  /* Semantic Status — Dark */
+  --success-fg: #6ee7b7;
+  --success-bg: #0e291c;
+  --success-border: #1f5139;
+  --success-solid: #34d399;
+
+  --warning-fg: #fcd34d;
+  --warning-bg: #2b1f0b;
+  --warning-border: #594014;
+  --warning-solid: #fbbf24;
+
+  --danger-fg: #fca5a5;
+  --danger-bg: #2d1215;
+  --danger-border: #66252b;
+  --danger-solid: #ef4444;
+  --fg-on-danger: #ffffff;
+
+  --info-fg: #93c5fd;
+  --info-bg: #10223d;
+  --info-border: #264373;
+  --info-solid: #60a5fa;
+
+  /* Elevation — Crisp Dark Rim + Deep Shadow */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.62);
+}
+
+@theme inline {
+  /* Colors */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-muted: var(--bg-muted);
+
+  --color-fg-primary: var(--fg-primary);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-hover);
+  --color-on-brand: var(--fg-on-brand);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-brand-border: var(--brand-border);
+  --color-brand-ink: var(--brand-ink);
+
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-secondary-subtle: var(--accent-secondary-subtle);
+  --color-accent-secondary-border: var(--accent-secondary-border);
+
+  --color-accent-warm: var(--accent-warm);
+  --color-accent-warm-subtle: var(--accent-warm-subtle);
+  --color-accent-warm-border: var(--accent-warm-border);
+
+  --color-role-customer-fg: var(--role-customer-fg);
+  --color-role-customer-bg: var(--role-customer-bg);
+  --color-role-customer-border: var(--role-customer-border);
+
+  --color-role-provider-fg: var(--role-provider-fg);
+  --color-role-provider-bg: var(--role-provider-bg);
+  --color-role-provider-border: var(--role-provider-border);
+
+  --color-role-admin-fg: var(--role-admin-fg);
+  --color-role-admin-bg: var(--role-admin-bg);
+  --color-role-admin-border: var(--role-admin-border);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-focus-ring: var(--focus-ring);
+
+  --color-success-fg: var(--success-fg);
+  --color-success-bg: var(--success-bg);
+  --color-success-border: var(--success-border);
+  --color-success-solid: var(--success-solid);
+
+  --color-warning-fg: var(--warning-fg);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-border: var(--warning-border);
+  --color-warning-solid: var(--warning-solid);
+
+  --color-danger-fg: var(--danger-fg);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-border: var(--danger-border);
+  --color-danger-solid: var(--danger-solid);
+  --color-on-danger: var(--fg-on-danger);
+
+  --color-info-fg: var(--info-fg);
+  --color-info-bg: var(--info-bg);
+  --color-info-border: var(--info-border);
+  --color-info-solid: var(--info-solid);
+
+  /* Typography */
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-figtree), var(--font-hind-siliguri), "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  --font-bangla: var(--font-hind-siliguri), "Noto Sans Bengali", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  /* Shadows */
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+}
+
+html {
+  scroll-padding-top: 5rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+/* Bangla typography tuning to prevent ascender / matra clipping */
+:lang(bn),
+.font-bangla {
+  font-family: var(--font-bangla);
+  line-height: 1.72;
+  letter-spacing: 0;
+}
+
+/* Editorial serif headings */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Accessible keyboard focus indicator */
+:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Tabular figures for BDT pricing & booking references */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skeleton shimmer */
+@keyframes nearfix-shimmer {
+  0% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.55;
+  }
+}
+
+.nearfix-skeleton {
+  animation: nearfix-shimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .nearfix-skeleton {
+    animation: none !important;
+  }
+}

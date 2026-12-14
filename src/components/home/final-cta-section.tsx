@@ -1,0 +1,92 @@
+"use client";
+
+import * as React from "react";
+import { ArrowRight, Wrench } from "@phosphor-icons/react";
+import { useLanguage } from "@/components/i18n/language-provider";
+import { usePublicShell } from "@/components/layout/public-shell-context";
+import { Button, LinkButton } from "@/components/ui";
+import { getAreaById } from "@/data/mock-areas";
+
+export function FinalCtaSection() {
+  const { locale, pick } = useLanguage();
+  const { openBooking, selectedAreaId } = usePublicShell();
+  const activeArea = getAreaById(selectedAreaId);
+
+  return (
+    <section className="mx-auto max-w-[1280px] space-y-6 px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
+      {/* Become a Provider CTA Band */}
+      <div className="rounded-[var(--radius-xl)] border border-role-provider-border bg-role-provider-bg/60 px-6 py-9 sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:px-12">
+        <div className="max-w-2xl">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-role-provider-fg">
+            <Wrench size={14} aria-hidden={true} />
+            {pick("For Skilled Technicians in Sylhet", "সিলেটের দক্ষ টেকনিশিয়ানদের জন্য")}
+          </span>
+          <h2 className="mt-2 font-display text-2xl font-medium leading-tight text-fg-primary sm:text-3xl">
+            {pick(
+              "Interested in working with Nearfix as a Service Provider?",
+              "সার্ভিস প্রোভাইডার হিসেবে Nearfix-এর সাথে কাজ করতে চান?",
+            )}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-fg-secondary">
+            {pick(
+              "Electricians, plumbers, AC mechanics, carpenters, appliance technicians, and cleaning specialists can submit an onboarding application or sign in to the provider portal.",
+              "ইলেকট্রিশিয়ান, প্লাম্বার, এসি মেকানিক, কার্পেন্টার, অ্যাপ্লায়েন্স টেকনিশিয়ান ও ক্লিনিং কর্মীরা অনবোর্ডিং আবেদন জমা দিতে বা প্রোভাইডার পোর্টালে লগইন করতে পারেন।",
+            )}
+          </p>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center gap-3 lg:mt-0 lg:shrink-0">
+          <LinkButton
+            href="/technician/apply"
+            variant="secondary"
+            size="md"
+            className="border-role-provider-border bg-surface text-role-provider-fg hover:bg-role-provider-bg"
+            rightIcon={<ArrowRight size={15} aria-hidden={true} />}
+          >
+            {pick("Apply as a Provider", "প্রোভাইডার আবেদন")}
+          </LinkButton>
+          <LinkButton href="/login/provider" variant="ghost" size="md">
+            {pick("Provider Login", "প্রোভাইডার লগইন")}
+          </LinkButton>
+        </div>
+      </div>
+
+      {/* Final Customer Booking CTA */}
+      <div className="rounded-[var(--radius-xl)] border border-border-default bg-subtle px-6 py-11 sm:px-10 sm:py-14 lg:flex lg:items-end lg:justify-between lg:gap-10 lg:px-14">
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs text-brand-ink">
+            {pick(
+              `Sylhet City · Sample area: ${activeArea.name}`,
+              `সিলেট সিটি · নমুনা এলাকা: ${activeArea.nameBn}`,
+            )}
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-medium leading-tight text-fg-primary sm:text-4xl">
+            {pick(
+              "Ready to explore or request a home service?",
+              "বাসার সার্ভিস দেখতে বা বুক করতে প্রস্তুত?",
+            )}
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-fg-secondary sm:text-base">
+            {pick(
+              "Browse service details with illustrative BDT estimates or try the step-by-step booking preview for your Sylhet home.",
+              "টাকা (৳)-এ আনুমানিক খরচসহ সার্ভিসের বিবরণ দেখুন অথবা আপনার সিলেটের বাসার জন্য ধাপে ধাপে বুকিং প্রিভিউ শুরু করুন।",
+            )}
+          </p>
+        </div>
+
+        <div className="mt-7 flex flex-wrap items-center gap-3 lg:mt-0 lg:shrink-0">
+          <Button
+            size="lg"
+            rightIcon={<ArrowRight size={16} aria-hidden={true} />}
+            onClick={() => openBooking()}
+          >
+            {pick("Book a Service", "সার্ভিস বুক করুন")}
+          </Button>
+          <LinkButton href="/services" variant="outline" size="lg">
+            {locale === "bn" ? "সব সার্ভিস দেখুন" : "Explore Services"}
+          </LinkButton>
+        </div>
+      </div>
+    </section>
+  );
+}
