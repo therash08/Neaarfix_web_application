@@ -3,98 +3,110 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  /* Surfaces — Light Mode (Rich Warm Linen, Sand Parchment & Soft Cream) */
-  --bg-canvas: #f3ede3;
-  --bg-surface: #fbf7ef;
-  --bg-subtle: #eae2d5;
-  --bg-muted: #dfd5c5;
+  /* =========================================================================
+     NEARFIX OFFICIAL BRAND DESIGN SYSTEM — LIGHT THEME
+     Derived from official NearFix brand palette (#123B67 / #2D6CDF / #8DB6FF)
+     ========================================================================= */
 
-  /* Foreground Ink — Deep Warm Charcoal-Olive & Stone */
-  --fg-primary: #242820;
-  --fg-secondary: #68665e;
-  --fg-muted: #706d64;
+  /* Brand Palette */
+  --brand-navy: #123b67;
+  --brand-primary: #2d6cdf;
+  --brand-hover: #2158bf;
+  --brand-secondary: #5b9bff;
+  --brand-sky: #8db6ff;
+  --brand-deep: #123b67;
+  --fg-on-brand: #ffffff;
+  --brand-subtle: #d6e4fa;
+  --brand-wash: #eef4fe;
+  --brand-border: #b6cff7;
+  --brand-ink: #123b67;
 
-  /* Brand — Refined Royal Blue */
-  --brand-primary: #244f91;
-  --brand-hover: #1a3d73;
-  --brand-deep: #1b3664;
-  --fg-on-brand: #fbf7ef;
-  --brand-subtle: #e4ebf6;
-  --brand-border: #bdcee8;
-  --brand-ink: #1e437d;
+  /* Surfaces — Clean Modern Marketplace */
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-muted: #e2e8f0;
 
-  /* Secondary Editorial Accent — Harbor Slate */
-  --accent-secondary: #2b5563;
-  --accent-secondary-subtle: #e1ecee;
-  --accent-secondary-border: #b6ccd4;
+  /* Foreground Ink */
+  --fg-primary: #0f172a;
+  --fg-secondary: #4a5e78;
+  --fg-muted: #64748b;
 
-  /* Warm Craft Accent — Restrained Ochre Brass */
-  --accent-warm: #875118;
-  --accent-warm-subtle: #f2e6d5;
-  --accent-warm-border: #dac1a0;
+  /* Secondary & Warm Marketplace Accents */
+  --accent-secondary: #123b67;
+  --accent-secondary-subtle: #e6effb;
+  --accent-secondary-border: #bdd4f6;
+
+  --accent-warm: #f59e0b;
+  --accent-warm-subtle: #fef3c7;
+  --accent-warm-border: #fcd34d;
 
   /* Role Portal Accents — Light */
-  --role-customer-fg: #1e437d;
-  --role-customer-bg: #e4ebf6;
-  --role-customer-border: #bdcee8;
+  --role-customer-fg: #123b67;
+  --role-customer-bg: #eef4fe;
+  --role-customer-border: #c2d8fa;
 
-  --role-provider-fg: #224a57;
-  --role-provider-bg: #e0ebee;
-  --role-provider-border: #b3cad2;
+  --role-provider-fg: #0f5132;
+  --role-provider-bg: #ecfdf5;
+  --role-provider-border: #a7f3d0;
 
-  --role-admin-fg: #4b3d2c;
-  --role-admin-bg: #ece3d6;
-  --role-admin-border: #d1c1ab;
+  --role-admin-fg: #92400e;
+  --role-admin-bg: #fffbeb;
+  --role-admin-border: #fde68a;
 
-  /* Borders — Restrained Warm Parchment Hairlines */
-  --border-subtle: #dcd3c5;
-  --border-default: #cbc0ae;
-  --border-strong: #9f9380;
+  /* Borders */
+  --border-subtle: #e2e8f0;
+  --border-default: #cbd5e1;
+  --border-strong: #94a3b8;
 
   /* Focus & Scrim */
-  --focus-ring: #244f91;
-  --scrim: rgba(36, 40, 32, 0.46);
+  --focus-ring: #2d6cdf;
+  --scrim: rgba(15, 23, 42, 0.48);
 
-  /* Semantic Status — Light (Tuned for Warm Linen Surfaces) */
-  --success-fg: #1d5737;
-  --success-bg: #e4f1e8;
-  --success-border: #bad9c5;
-  --success-solid: #226b42;
+  /* Semantic Status — Exact Official Tokens */
+  --success-fg: #047857;
+  --success-bg: #ecfdf5;
+  --success-border: #a7f3d0;
+  --success-solid: #10b981;
 
-  --warning-fg: #824410;
-  --warning-bg: #f5ead6;
-  --warning-border: #e1c493;
-  --warning-solid: #a65914;
+  --warning-fg: #b45309;
+  --warning-bg: #fffbeb;
+  --warning-border: #fde68a;
+  --warning-solid: #f59e0b;
 
-  --danger-fg: #a12525;
-  --danger-bg: #f6e6e6;
-  --danger-border: #e5baba;
-  --danger-solid: #be2e2e;
-  --fg-on-danger: #fbf7ef;
+  --danger-fg: #b91c1c;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-solid: #dc2626;
+  --fg-on-danger: #ffffff;
 
-  --info-fg: #1e437d;
-  --info-bg: #e4ebf6;
-  --info-border: #bdcee8;
-  --info-solid: #244f91;
+  --info-fg: #123b67;
+  --info-bg: #eef4fe;
+  --info-border: #c2d8fa;
+  --info-solid: #2d6cdf;
 
-  /* Radii — Restrained Architectural Scale */
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
-  --radius-xl: 14px;
+  /* Deep Navy Editorial Feature Band & Footer Tokens */
+  --band-dark-bg: #123b67;
+  --band-dark-surface: #18497d;
+  --band-dark-border: rgba(214, 228, 250, 0.2);
+  --band-dark-fg: #ffffff;
+  --band-dark-muted: #d6e4fa;
 
-  /* Elevation — Selective Warm Depth for Floating Overlays Only */
-  --shadow-xs: 0 1px 2px rgba(36, 40, 32, 0.05);
-  --shadow-sm: 0 2px 8px rgba(36, 40, 32, 0.07), 0 1px 2px rgba(36, 40, 32, 0.03);
-  --shadow-md: 0 10px 26px rgba(36, 40, 32, 0.1), 0 2px 6px rgba(36, 40, 32, 0.04);
-  --shadow-lg: 0 22px 48px rgba(36, 40, 32, 0.16), 0 4px 12px rgba(36, 40, 32, 0.06);
+  /* Radii — Modern Marketplace Geometry */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
 
-  /* Editorial Feature Band — Deep Royal Navy on Light */
-  --band-dark-bg: #1c355e;
-  --band-dark-surface: #254374;
-  --band-dark-border: rgba(251, 247, 239, 0.18);
-  --band-dark-fg: #fbf7ef;
-  --band-dark-muted: rgba(251, 247, 239, 0.74);
+  /* Natural Layered Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 26px rgba(18, 59, 103, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 22px 48px rgba(18, 59, 103, 0.14), 0 6px 14px rgba(15, 23, 42, 0.06);
+
+  /* Soft Blue Gradients */
+  --gradient-brand: linear-gradient(135deg, #2d6cdf 0%, #123b67 100%);
+  --gradient-surface-blue: linear-gradient(180deg, #ffffff 0%, #f1f6fe 100%);
 
   /* Motion System Tokens */
   --ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
@@ -102,98 +114,104 @@
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --dur-micro: 160ms;
   --dur-component: 240ms;
-  --dur-reveal: 460ms;
-  --dur-hero: 560ms;
+  --dur-reveal: 420ms;
+  --dur-hero: 500ms;
 }
 
 :root[data-theme="dark"],
 .dark {
-  /* Surfaces — Independently Designed Warm Charcoal Slate */
-  --bg-canvas: #16191f;
-  --bg-surface: #20242c;
-  --bg-subtle: #282d37;
-  --bg-muted: #323844;
+  /* Surfaces — Independently Crafted Deep Slate-Navy Dark Mode */
+  --bg-canvas: #0b1220;
+  --bg-surface: #111b2e;
+  --bg-subtle: #16233b;
+  --bg-muted: #1e2f4d;
 
-  /* Foreground Ink — Warm Ivory & Soft Slate */
-  --fg-primary: #f2efe8;
-  --fg-secondary: #b5bac3;
-  --fg-muted: #939aa6;
+  /* Foreground Ink */
+  --fg-primary: #f8fafc;
+  --fg-secondary: #b6c4d8;
+  --fg-muted: #8ea2be;
 
-  /* Brand — Soft Royal Periwinkle Accent Tuned for Dark Surfaces */
-  --brand-primary: #9cb9ee;
-  --brand-hover: #b4cbf4;
-  --brand-deep: #121d30;
-  --fg-on-brand: #11161f;
-  --brand-subtle: #1f2a3c;
-  --brand-border: #374a69;
-  --brand-ink: #a2bef0;
+  /* Brand — Sky & Secondary Blue Tuned for Dark Readability */
+  --brand-navy: #0e2c4f;
+  --brand-primary: #5b9bff;
+  --brand-hover: #7cb0ff;
+  --brand-secondary: #8db6ff;
+  --brand-sky: #8db6ff;
+  --brand-deep: #0b1b33;
+  --fg-on-brand: #0b1220;
+  --brand-subtle: #172b4d;
+  --brand-wash: #13223b;
+  --brand-border: #2a4673;
+  --brand-ink: #8db6ff;
 
-  /* Secondary Editorial Accent */
-  --accent-secondary: #85bfd0;
-  --accent-secondary-subtle: #1c2d34;
-  --accent-secondary-border: #304b57;
+  /* Secondary & Warm Accents */
+  --accent-secondary: #8db6ff;
+  --accent-secondary-subtle: #152845;
+  --accent-secondary-border: #2a4673;
 
-  /* Warm Craft Accent — Restrained Brass (Dark) */
-  --accent-warm: #e2b574;
-  --accent-warm-subtle: #2c2318;
-  --accent-warm-border: #52402b;
+  --accent-warm: #fbbf24;
+  --accent-warm-subtle: #2b2210;
+  --accent-warm-border: #614918;
 
   /* Role Portal Accents — Dark */
-  --role-customer-fg: #9cb9ee;
-  --role-customer-bg: #1f2a3c;
-  --role-customer-border: #374a69;
+  --role-customer-fg: #8db6ff;
+  --role-customer-bg: #152845;
+  --role-customer-border: #2a4673;
 
-  --role-provider-fg: #8bc4d6;
-  --role-provider-bg: #1b2b32;
-  --role-provider-border: #304b56;
+  --role-provider-fg: #6ee7b7;
+  --role-provider-bg: #0f2c24;
+  --role-provider-border: #1e5645;
 
-  --role-admin-fg: #dfc79e;
-  --role-admin-bg: #29231c;
-  --role-admin-border: #4a3f30;
+  --role-admin-fg: #fcd34d;
+  --role-admin-bg: #2a2110;
+  --role-admin-border: #5c4516;
 
   /* Borders */
-  --border-subtle: #323945;
-  --border-default: #424b5a;
-  --border-strong: #5d687b;
+  --border-subtle: #1f2e47;
+  --border-default: #2b3e5e;
+  --border-strong: #425a82;
 
   /* Focus & Scrim */
-  --focus-ring: #9cb9ee;
-  --scrim: rgba(8, 10, 14, 0.74);
+  --focus-ring: #8db6ff;
+  --scrim: rgba(4, 9, 18, 0.76);
 
   /* Semantic Status — Dark */
-  --success-fg: #82d9ab;
-  --success-bg: #182d23;
-  --success-border: #2a523e;
-  --success-solid: #4aba7f;
+  --success-fg: #6ee7b7;
+  --success-bg: #0f2c24;
+  --success-border: #1e5645;
+  --success-solid: #10b981;
 
-  --warning-fg: #f1ca78;
-  --warning-bg: #2f2616;
-  --warning-border: #594726;
-  --warning-solid: #e3ae49;
+  --warning-fg: #fcd34d;
+  --warning-bg: #2b2210;
+  --warning-border: #614918;
+  --warning-solid: #f59e0b;
 
-  --danger-fg: #f3a6a6;
-  --danger-bg: #321d20;
-  --danger-border: #61343a;
-  --danger-solid: #e05a5a;
-  --fg-on-danger: #fbf7ef;
+  --danger-fg: #fca5a5;
+  --danger-bg: #31171b;
+  --danger-border: #632b32;
+  --danger-solid: #ef4444;
+  --fg-on-danger: #ffffff;
 
-  --info-fg: #9cb9ee;
-  --info-bg: #1f2a3c;
-  --info-border: #374a69;
-  --info-solid: #9cb9ee;
+  --info-fg: #8db6ff;
+  --info-bg: #152845;
+  --info-border: #2a4673;
+  --info-solid: #5b9bff;
 
-  /* Editorial Feature Band — Deep Midnight Slate on Dark */
-  --band-dark-bg: #10141c;
-  --band-dark-surface: #1a212e;
-  --band-dark-border: rgba(242, 239, 232, 0.14);
-  --band-dark-fg: #f2efe8;
-  --band-dark-muted: rgba(242, 239, 232, 0.7);
+  /* Deep Navy Feature Band */
+  --band-dark-bg: #081326;
+  --band-dark-surface: #11223f;
+  --band-dark-border: rgba(141, 182, 255, 0.18);
+  --band-dark-fg: #f8fafc;
+  --band-dark-muted: #b6c4d8;
 
-  /* Elevation — Crisp Dark Rim + Deep Shadow */
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.36);
-  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.46);
-  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.6);
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.62);
+
+  --gradient-brand: linear-gradient(135deg, #5b9bff 0%, #2d6cdf 100%);
+  --gradient-surface-blue: linear-gradient(180deg, #111b2e 0%, #162540 100%);
 }
 
 @theme inline {
@@ -207,11 +225,15 @@
   --color-fg-secondary: var(--fg-secondary);
   --color-fg-muted: var(--fg-muted);
 
+  --color-brand-navy: var(--brand-navy);
   --color-brand: var(--brand-primary);
   --color-brand-hover: var(--brand-hover);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-sky: var(--brand-sky);
   --color-brand-deep: var(--brand-deep);
   --color-on-brand: var(--fg-on-brand);
   --color-brand-subtle: var(--brand-subtle);
+  --color-brand-wash: var(--brand-wash);
   --color-brand-border: var(--brand-border);
   --color-brand-ink: var(--brand-ink);
 
@@ -261,9 +283,9 @@
   --color-info-border: var(--info-border);
   --color-info-solid: var(--info-solid);
 
-  /* Typography */
-  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-figtree), var(--font-hind-siliguri), "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  /* Typography — Plus Jakarta Sans (English) + Hind Siliguri (Bengali) */
+  --font-display: var(--font-plus-jakarta), var(--font-hind-siliguri), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-plus-jakarta), var(--font-hind-siliguri), "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
   --font-bangla: var(--font-hind-siliguri), "Noto Sans Bengali", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -281,7 +303,7 @@
 }
 
 html {
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 5.75rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -304,7 +326,7 @@ html.nearfix-theme-transition *::after {
   transition-timing-function: var(--ease-quiet) !important;
 }
 
-/* Bangla typography tuning to prevent ascender / matra clipping */
+/* Bengali Typography Scale & Rendering Tuning (Prevents Matra / Ascender Clipping) */
 :lang(bn),
 .font-bangla {
   font-family: var(--font-bangla);
@@ -312,11 +334,48 @@ html.nearfix-theme-transition *::after {
   letter-spacing: 0;
 }
 
-/* Editorial serif headings — reserved for primary editorial headlines */
+/* Responsive NearFix Typography Scale */
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.022em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
+}
+
+.nf-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.nf-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+
+.nf-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+.nf-service-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.nf-price {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 
 /* Accessible keyboard focus indicator */
@@ -473,9 +532,8 @@ html.nearfix-theme-transition *::after {
   }
 }
 
-/* Hero staged entrances (400-560ms, non-blocking) */
 .nearfix-reveal {
-  animation: nearfix-fade-up 440ms var(--ease-quiet) both;
+  animation: nearfix-fade-up 400ms var(--ease-quiet) both;
 }
 
 .nearfix-hero-1 {
@@ -483,22 +541,21 @@ html.nearfix-theme-transition *::after {
 }
 
 .nearfix-hero-2 {
-  animation: nearfix-fade-up var(--dur-hero) var(--ease-quiet) 75ms both;
+  animation: nearfix-fade-up var(--dur-hero) var(--ease-quiet) 70ms both;
 }
 
 .nearfix-hero-3 {
-  animation: nearfix-fade-up var(--dur-hero) var(--ease-quiet) 145ms both;
+  animation: nearfix-fade-up var(--dur-hero) var(--ease-quiet) 135ms both;
 }
 
 .nearfix-hero-4 {
-  animation: nearfix-fade-up var(--dur-hero) var(--ease-quiet) 210ms both;
+  animation: nearfix-fade-up var(--dur-hero) var(--ease-quiet) 195ms both;
 }
 
 .nearfix-hero-photo {
-  animation: nearfix-hero-image-settle 620ms var(--ease-quiet) 110ms both;
+  animation: nearfix-hero-image-settle 560ms var(--ease-quiet) 100ms both;
 }
 
-/* Scroll-triggered reveals (paired with ScrollReveal IntersectionObserver) */
 .nearfix-scroll-reveal {
   opacity: 0;
   transform: translateY(14px);
@@ -518,7 +575,6 @@ html.nearfix-theme-transition *::after {
   will-change: auto;
 }
 
-/* Radix & Component Transitions */
 .nearfix-overlay[data-state="open"] {
   animation: nearfix-overlay-in 200ms var(--ease-quiet) both;
 }
@@ -563,7 +619,7 @@ html.nearfix-theme-transition *::after {
   animation: nearfix-check-pop 160ms var(--ease-tactile) both;
 }
 
-/* Animated Navigation Hairline Underline */
+/* Smooth Animated Nav Underline */
 .nearfix-nav-link {
   position: relative;
 }
@@ -574,8 +630,9 @@ html.nearfix-theme-transition *::after {
   left: 0;
   right: 0;
   bottom: -4px;
-  height: 1.5px;
-  background-color: var(--brand-primary);
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 200ms var(--ease-quiet);
@@ -586,7 +643,6 @@ html.nearfix-theme-transition *::after {
   transform: scaleX(1);
 }
 
-/* Skeleton shimmer */
 @keyframes nearfix-shimmer {
   0% {
     opacity: 0.52;
