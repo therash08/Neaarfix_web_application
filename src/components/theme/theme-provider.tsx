@@ -33,13 +33,13 @@ function applyThemeToDOM(mode: ThemeMode): ResolvedTheme {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = React.useState<ThemeMode>("system");
+  const [theme, setThemeState] = React.useState<ThemeMode>("light");
   const [resolvedTheme, setResolvedTheme] =
     React.useState<ResolvedTheme>("light");
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
-    let initialMode: ThemeMode = "system";
+    let initialMode: ThemeMode = "light";
     try {
       const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
       if (stored === "light" || stored === "dark" || stored === "system") {

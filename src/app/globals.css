@@ -4,236 +4,238 @@
 
 :root {
   /* =========================================================================
-     NEARFIX OFFICIAL BRAND DESIGN SYSTEM — LIGHT THEME
-     Derived from official NearFix brand palette (#123B67 / #2D6CDF / #8DB6FF)
+     NEARFIX REDESIGN R01 — WARM MINIMAL EDITORIAL DESIGN SYSTEM (LIGHT)
+     Warm ivory canvas (#F7F3EA), refined serif headings, restrained blue (#244E87)
      ========================================================================= */
 
-  /* Brand Palette */
-  --brand-navy: #123b67;
-  --brand-primary: #2d6cdf;
-  --brand-hover: #2158bf;
-  --brand-secondary: #5b9bff;
-  --brand-sky: #8db6ff;
-  --brand-deep: #123b67;
+  /* Brand Palette — Restrained Royal Slate Blue */
+  --brand-navy: #1e3a5f;
+  --brand-primary: #244e87;
+  --brand-hover: #193e70;
+  --brand-secondary: #3a68a8;
+  --brand-sky: #7ba1d4;
+  --brand-deep: #183254;
   --fg-on-brand: #ffffff;
-  --brand-subtle: #d6e4fa;
-  --brand-wash: #eef4fe;
-  --brand-border: #b6cff7;
-  --brand-ink: #123b67;
+  --brand-subtle: #e1eaf4;
+  --brand-wash: #eef3f9;
+  --brand-border: #c4d3e5;
+  --brand-ink: #1e4273;
 
-  /* Surfaces — Clean Modern Marketplace */
-  --bg-canvas: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --bg-muted: #e2e8f0;
+  /* Surfaces — Warm Ivory & Cream Editorial Palette */
+  --bg-canvas: #f7f3ea;
+  --bg-surface: #fffcf7;
+  --bg-subtle: #f1ede4;
+  --bg-nav: #f8f4ec;
+  --bg-muted: #efeae0;
 
-  /* Foreground Ink */
-  --fg-primary: #0f172a;
-  --fg-secondary: #4a5e78;
-  --fg-muted: #64748b;
+  /* Foreground Ink — High-Readability Warm Charcoal */
+  --fg-primary: #1e293b;
+  --fg-secondary: #55554f;
+  --fg-muted: #686760;
 
-  /* Secondary & Warm Marketplace Accents */
-  --accent-secondary: #123b67;
-  --accent-secondary-subtle: #e6effb;
-  --accent-secondary-border: #bdd4f6;
+  /* Secondary & Warm Accents (Restrained) */
+  --accent-secondary: #1e3a5f;
+  --accent-secondary-subtle: #edf2f8;
+  --accent-secondary-border: #c9d6e6;
 
-  --accent-warm: #f59e0b;
-  --accent-warm-subtle: #fef3c7;
-  --accent-warm-border: #fcd34d;
+  --accent-warm: #a66d21;
+  --accent-warm-subtle: #f8f1e2;
+  --accent-warm-border: #e4d3b4;
 
-  /* Role Portal Accents — Light */
-  --role-customer-fg: #123b67;
-  --role-customer-bg: #eef4fe;
-  --role-customer-border: #c2d8fa;
+  /* Role Portal Accents — Light (Calm & Cohesive) */
+  --role-customer-fg: #244e87;
+  --role-customer-bg: #eef3f9;
+  --role-customer-border: #c4d3e5;
 
-  --role-provider-fg: #0f5132;
-  --role-provider-bg: #ecfdf5;
-  --role-provider-border: #a7f3d0;
+  --role-provider-fg: #2f6549;
+  --role-provider-bg: #edf4f0;
+  --role-provider-border: #c4dccf;
 
-  --role-admin-fg: #92400e;
-  --role-admin-bg: #fffbeb;
-  --role-admin-border: #fde68a;
+  --role-admin-fg: #7b5322;
+  --role-admin-bg: #f8f1e5;
+  --role-admin-border: #e4d3b6;
 
-  /* Borders */
-  --border-subtle: #e2e8f0;
-  --border-default: #cbd5e1;
-  --border-strong: #94a3b8;
+  /* Borders — Soft Warm Beige Hairlines */
+  --border-subtle: #ded9ce;
+  --border-default: #ded9ce;
+  --border-strong: #c6bfb1;
 
   /* Focus & Scrim */
-  --focus-ring: #2d6cdf;
-  --scrim: rgba(15, 23, 42, 0.48);
+  --focus-ring: #244e87;
+  --scrim: rgba(30, 41, 59, 0.42);
 
-  /* Semantic Status — Exact Official Tokens */
-  --success-fg: #047857;
-  --success-bg: #ecfdf5;
-  --success-border: #a7f3d0;
-  --success-solid: #10b981;
+  /* Semantic Status — Muted Editorial Tones */
+  --success-fg: #397455;
+  --success-bg: #edf5f0;
+  --success-border: #c5decf;
+  --success-solid: #397455;
 
-  --warning-fg: #b45309;
-  --warning-bg: #fffbeb;
-  --warning-border: #fde68a;
-  --warning-solid: #f59e0b;
+  --warning-fg: #8c5a1b;
+  --warning-bg: #faf3e6;
+  --warning-border: #e6d4b3;
+  --warning-solid: #b27627;
 
-  --danger-fg: #b91c1c;
-  --danger-bg: #fef2f2;
-  --danger-border: #fecaca;
-  --danger-solid: #dc2626;
+  --danger-fg: #b44343;
+  --danger-bg: #fbf0f0;
+  --danger-border: #e7c5c5;
+  --danger-solid: #b44343;
   --fg-on-danger: #ffffff;
 
-  --info-fg: #123b67;
-  --info-bg: #eef4fe;
-  --info-border: #c2d8fa;
-  --info-solid: #2d6cdf;
+  --info-fg: #244e87;
+  --info-bg: #eef3f9;
+  --info-border: #c4d3e5;
+  --info-solid: #244e87;
 
-  /* Deep Navy Editorial Feature Band & Footer Tokens */
-  --band-dark-bg: #123b67;
-  --band-dark-surface: #18497d;
-  --band-dark-border: rgba(214, 228, 250, 0.2);
-  --band-dark-fg: #ffffff;
-  --band-dark-muted: #d6e4fa;
+  /* Restrained Deep Navy Editorial Band & Footer Tokens */
+  --band-dark-bg: #1e3352;
+  --band-dark-surface: #253d61;
+  --band-dark-border: rgba(247, 243, 234, 0.14);
+  --band-dark-fg: #f7f3ea;
+  --band-dark-muted: #d4dbe4;
 
-  /* Radii — Modern Marketplace Geometry */
+  /* Radii — Refined Editorial Geometry (6px–12px) */
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
 
-  /* Natural Layered Shadows */
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 10px 26px rgba(18, 59, 103, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 22px 48px rgba(18, 59, 103, 0.14), 0 6px 14px rgba(15, 23, 42, 0.06);
+  /* Minimal Hairline Shadows */
+  --shadow-xs: 0 1px 2px rgba(30, 41, 59, 0.04);
+  --shadow-sm: 0 2px 6px rgba(30, 41, 59, 0.05);
+  --shadow-md: 0 6px 16px rgba(30, 41, 59, 0.07);
+  --shadow-lg: 0 12px 28px rgba(30, 41, 59, 0.1);
 
-  /* Soft Blue Gradients */
-  --gradient-brand: linear-gradient(135deg, #2d6cdf 0%, #123b67 100%);
-  --gradient-surface-blue: linear-gradient(180deg, #ffffff 0%, #f1f6fe 100%);
+  /* Flat Warm Surfaces (No Bright Decorative Gradients) */
+  --gradient-brand: linear-gradient(180deg, #244e87 0%, #244e87 100%);
+  --gradient-surface-blue: linear-gradient(180deg, #f7f3ea 0%, #f1ede4 100%);
 
-  /* Controlled Category-Specific Accents (Phase 03) */
-  --cat-ac-accent: #0ea5e9;
-  --cat-ac-bg: #e0f2fe;
-  --cat-electrical-accent: #d97706;
-  --cat-electrical-bg: #fef3c7;
-  --cat-plumbing-accent: #0891b2;
-  --cat-plumbing-bg: #cffafe;
-  --cat-cleaning-accent: #059669;
-  --cat-cleaning-bg: #d1fae5;
-  --cat-kitchen-accent: #ea580c;
-  --cat-kitchen-bg: #ffedd5;
-  --cat-bathroom-accent: #0d9488;
-  --cat-bathroom-bg: #ccfbf1;
-  --cat-furniture-accent: #92400e;
-  --cat-furniture-bg: #fef3c7;
-  --cat-painting-accent: #7c3aed;
-  --cat-painting-bg: #ede9fe;
-  --cat-shifting-accent: #e11d48;
-  --cat-shifting-bg: #ffe4e6;
-  --cat-pest-accent: #65a30d;
-  --cat-pest-bg: #ecfccb;
+  /* Restrained Category Accents (Warm-Compatible Tones) */
+  --cat-ac-accent: #244e87;
+  --cat-ac-bg: #edf2f8;
+  --cat-electrical-accent: #8c5a1b;
+  --cat-electrical-bg: #f6efe1;
+  --cat-plumbing-accent: #235f6e;
+  --cat-plumbing-bg: #eaf3f5;
+  --cat-cleaning-accent: #397455;
+  --cat-cleaning-bg: #edf5f0;
+  --cat-kitchen-accent: #944b24;
+  --cat-kitchen-bg: #f8eee7;
+  --cat-bathroom-accent: #286660;
+  --cat-bathroom-bg: #ebf4f2;
+  --cat-furniture-accent: #74512b;
+  --cat-furniture-bg: #f5eee4;
+  --cat-painting-accent: #56457d;
+  --cat-painting-bg: #f1eef7;
+  --cat-shifting-accent: #8f3d4c;
+  --cat-shifting-bg: #f8edef;
+  --cat-pest-accent: #4c6b2d;
+  --cat-pest-bg: #f0f4e9;
 
-  /* Motion System Tokens */
+  /* Minimal Motion System Tokens (150ms–250ms) */
   --ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-tactile: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --dur-micro: 160ms;
-  --dur-component: 240ms;
-  --dur-reveal: 420ms;
-  --dur-hero: 500ms;
+  --dur-micro: 150ms;
+  --dur-component: 200ms;
+  --dur-reveal: 240ms;
+  --dur-hero: 250ms;
 }
 
 :root[data-theme="dark"],
 .dark {
-  /* Surfaces — Independently Crafted Deep Slate-Navy Dark Mode */
-  --bg-canvas: #0b1220;
-  --bg-surface: #111b2e;
-  --bg-subtle: #16233b;
-  --bg-muted: #1e2f4d;
+  /* Surfaces — Independently Tuned Warm Charcoal Dark Mode */
+  --bg-canvas: #16181d;
+  --bg-surface: #1e2128;
+  --bg-subtle: #252931;
+  --bg-nav: #1a1d23;
+  --bg-muted: #2c313b;
 
   /* Foreground Ink */
-  --fg-primary: #f8fafc;
-  --fg-secondary: #b6c4d8;
-  --fg-muted: #8ea2be;
+  --fg-primary: #f3efe6;
+  --fg-secondary: #b8b5ac;
+  --fg-muted: #939087;
 
-  /* Brand — Sky & Secondary Blue Tuned for Dark Readability */
-  --brand-navy: #0e2c4f;
-  --brand-primary: #5b9bff;
-  --brand-hover: #7cb0ff;
-  --brand-secondary: #8db6ff;
-  --brand-sky: #8db6ff;
-  --brand-deep: #0b1b33;
-  --fg-on-brand: #0b1220;
-  --brand-subtle: #172b4d;
-  --brand-wash: #13223b;
-  --brand-border: #2a4673;
-  --brand-ink: #8db6ff;
+  /* Brand — Calm Muted Slate-Blue Tuned for Dark Readability */
+  --brand-navy: #1c2f4a;
+  --brand-primary: #7fa7df;
+  --brand-hover: #97b9e8;
+  --brand-secondary: #9ab9e6;
+  --brand-sky: #aac6ee;
+  --brand-deep: #142236;
+  --fg-on-brand: #131820;
+  --brand-subtle: #243349;
+  --brand-wash: #1e2a3c;
+  --brand-border: #354a69;
+  --brand-ink: #a3c2ec;
 
   /* Secondary & Warm Accents */
-  --accent-secondary: #8db6ff;
-  --accent-secondary-subtle: #152845;
-  --accent-secondary-border: #2a4673;
+  --accent-secondary: #9ab9e6;
+  --accent-secondary-subtle: #1e2a3c;
+  --accent-secondary-border: #354a69;
 
-  --accent-warm: #fbbf24;
-  --accent-warm-subtle: #2b2210;
-  --accent-warm-border: #614918;
+  --accent-warm: #d4a65a;
+  --accent-warm-subtle: #2b2418;
+  --accent-warm-border: #554528;
 
   /* Role Portal Accents — Dark */
-  --role-customer-fg: #8db6ff;
-  --role-customer-bg: #152845;
-  --role-customer-border: #2a4673;
+  --role-customer-fg: #a3c2ec;
+  --role-customer-bg: #1e2a3c;
+  --role-customer-border: #354a69;
 
-  --role-provider-fg: #6ee7b7;
-  --role-provider-bg: #0f2c24;
-  --role-provider-border: #1e5645;
+  --role-provider-fg: #82c4a1;
+  --role-provider-bg: #182a22;
+  --role-provider-border: #2c4e3e;
 
-  --role-admin-fg: #fcd34d;
-  --role-admin-bg: #2a2110;
-  --role-admin-border: #5c4516;
+  --role-admin-fg: #dec084;
+  --role-admin-bg: #2a2318;
+  --role-admin-border: #524228;
 
   /* Borders */
-  --border-subtle: #1f2e47;
-  --border-default: #2b3e5e;
-  --border-strong: #425a82;
+  --border-subtle: #2e333d;
+  --border-default: #373d49;
+  --border-strong: #4c5463;
 
   /* Focus & Scrim */
-  --focus-ring: #8db6ff;
-  --scrim: rgba(4, 9, 18, 0.76);
+  --focus-ring: #97b9e8;
+  --scrim: rgba(10, 12, 16, 0.72);
 
   /* Semantic Status — Dark */
-  --success-fg: #6ee7b7;
-  --success-bg: #0f2c24;
-  --success-border: #1e5645;
-  --success-solid: #10b981;
+  --success-fg: #7bc29b;
+  --success-bg: #182a22;
+  --success-border: #2c4e3e;
+  --success-solid: #4e936d;
 
-  --warning-fg: #fcd34d;
-  --warning-bg: #2b2210;
-  --warning-border: #614918;
-  --warning-solid: #f59e0b;
+  --warning-fg: #e2be7c;
+  --warning-bg: #2b2418;
+  --warning-border: #554528;
+  --warning-solid: #c49240;
 
-  --danger-fg: #fca5a5;
-  --danger-bg: #31171b;
-  --danger-border: #632b32;
-  --danger-solid: #ef4444;
+  --danger-fg: #e58c8c;
+  --danger-bg: #311d1f;
+  --danger-border: #5d3337;
+  --danger-solid: #c95b5b;
   --fg-on-danger: #ffffff;
 
-  --info-fg: #8db6ff;
-  --info-bg: #152845;
-  --info-border: #2a4673;
-  --info-solid: #5b9bff;
+  --info-fg: #a3c2ec;
+  --info-bg: #1e2a3c;
+  --info-border: #354a69;
+  --info-solid: #7fa7df;
 
   /* Deep Navy Feature Band */
-  --band-dark-bg: #081326;
-  --band-dark-surface: #11223f;
-  --band-dark-border: rgba(141, 182, 255, 0.18);
-  --band-dark-fg: #f8fafc;
-  --band-dark-muted: #b6c4d8;
+  --band-dark-bg: #131b28;
+  --band-dark-surface: #1b2638;
+  --band-dark-border: rgba(243, 239, 230, 0.12);
+  --band-dark-fg: #f3efe6;
+  --band-dark-muted: #b8b5ac;
 
-  /* Elevation */
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
-  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.38);
-  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.48);
-  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.62);
+  /* Minimal Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.45);
 
-  --gradient-brand: linear-gradient(135deg, #5b9bff 0%, #2d6cdf 100%);
-  --gradient-surface-blue: linear-gradient(180deg, #111b2e 0%, #162540 100%);
+  --gradient-brand: linear-gradient(180deg, #7fa7df 0%, #7fa7df 100%);
+  --gradient-surface-blue: linear-gradient(180deg, #16181d 0%, #1e2128 100%);
 }
 
 @theme inline {
@@ -241,6 +243,7 @@
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
   --color-subtle: var(--bg-subtle);
+  --color-nav: var(--bg-nav);
   --color-muted: var(--bg-muted);
 
   --color-fg-primary: var(--fg-primary);
@@ -254,6 +257,7 @@
   --color-brand-sky: var(--brand-sky);
   --color-brand-deep: var(--brand-deep);
   --color-on-brand: var(--fg-on-brand);
+  --color-fg-on-brand: var(--fg-on-brand);
   --color-brand-subtle: var(--brand-subtle);
   --color-brand-wash: var(--brand-wash);
   --color-brand-border: var(--brand-border);
@@ -305,10 +309,11 @@
   --color-info-border: var(--info-border);
   --color-info-solid: var(--info-solid);
 
-  /* Typography — Plus Jakarta Sans (English) + Hind Siliguri (Bengali) */
-  --font-display: var(--font-plus-jakarta), var(--font-hind-siliguri), system-ui, -apple-system, sans-serif;
-  --font-sans: var(--font-plus-jakarta), var(--font-hind-siliguri), "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
-  --font-bangla: var(--font-hind-siliguri), "Noto Sans Bengali", system-ui, sans-serif;
+  /* Typography — Lora + Noto Serif Bengali (Headings) & DM Sans + Hind Siliguri (Body) */
+  --font-display: var(--font-lora), var(--font-noto-serif-bengali), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), var(--font-hind-siliguri), system-ui, -apple-system, sans-serif;
+  --font-bangla-serif: var(--font-noto-serif-bengali), var(--font-hind-siliguri), Georgia, serif;
+  --font-bangla: var(--font-hind-siliguri), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Radii */
@@ -325,7 +330,7 @@
 }
 
 html {
-  scroll-padding-top: 5.75rem;
+  scroll-padding-top: 5.5rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -335,7 +340,8 @@ body {
   background-color: var(--bg-canvas);
   color: var(--fg-primary);
   font-family: var(--font-sans);
-  line-height: 1.62;
+  font-size: 1rem;
+  line-height: 1.65;
 }
 
 /* Smooth theme surface cross-fade applied briefly on explicit user theme toggle */
@@ -344,7 +350,7 @@ html.nearfix-theme-transition *,
 html.nearfix-theme-transition *::before,
 html.nearfix-theme-transition *::after {
   transition-property: background-color, border-color, color, fill, stroke !important;
-  transition-duration: 220ms !important;
+  transition-duration: 200ms !important;
   transition-timing-function: var(--ease-quiet) !important;
 }
 
@@ -356,42 +362,60 @@ html.nearfix-theme-transition *::after {
   letter-spacing: 0;
 }
 
-/* Responsive NearFix Typography Scale */
+/* Refined Editorial Bengali Serif for Headings */
+h1 :lang(bn),
+h2 :lang(bn),
+h3 :lang(bn),
+h1:lang(bn),
+h2:lang(bn),
+h3:lang(bn),
+.font-display :lang(bn),
+.nf-display :lang(bn),
+.nf-h1 :lang(bn),
+.nf-h2 :lang(bn),
+.nf-service-title :lang(bn) {
+  font-family: var(--font-bangla-serif);
+  letter-spacing: 0;
+  line-height: 1.38;
+}
+
+/* Responsive NearFix Editorial Typography Scale (Regular/Medium Serif Headings) */
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 .nf-display {
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
 }
 
 .nf-h1 {
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.16;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
 }
 
 .nf-h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
-  font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.375rem, 2.2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.012em;
 }
 
 .nf-service-title {
   font-family: var(--font-display);
-  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
-  font-weight: 700;
-  line-height: 1.3;
+  font-size: clamp(1.125rem, 1.3vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.008em;
 }
 
 .nf-price {
@@ -412,13 +436,13 @@ html.nearfix-theme-transition *::after {
 }
 
 /* ============================================================================
-   NEARFIX MOTION SYSTEM (Compositor-Only Opacity & Transform)
+   NEARFIX MINIMAL MOTION SYSTEM (150ms–250ms Subtle Transitions Only)
    ============================================================================ */
 
 @keyframes nearfix-fade-up {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -429,11 +453,9 @@ html.nearfix-theme-transition *::after {
 @keyframes nearfix-hero-image-settle {
   from {
     opacity: 0;
-    transform: translateY(12px) scale(1.018);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
   }
 }
 
@@ -458,28 +480,28 @@ html.nearfix-theme-transition *::after {
 @keyframes nearfix-dialog-in {
   from {
     opacity: 0;
-    transform: translate(-50%, calc(-50% + 8px)) scale(0.975);
+    transform: translate(-50%, calc(-50% + 4px));
   }
   to {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%);
   }
 }
 
 @keyframes nearfix-dialog-out {
   from {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%);
   }
   to {
     opacity: 0;
-    transform: translate(-50%, calc(-50% + 6px)) scale(0.985);
+    transform: translate(-50%, calc(-50% + 4px));
   }
 }
 
 @keyframes nearfix-drawer-right-in {
   from {
-    opacity: 0.4;
+    opacity: 0.6;
     transform: translateX(100%);
   }
   to {
@@ -490,7 +512,7 @@ html.nearfix-theme-transition *::after {
 
 @keyframes nearfix-drawer-left-in {
   from {
-    opacity: 0.4;
+    opacity: 0.6;
     transform: translateX(-100%);
   }
   to {
@@ -501,7 +523,7 @@ html.nearfix-theme-transition *::after {
 
 @keyframes nearfix-drawer-bottom-in {
   from {
-    opacity: 0.4;
+    opacity: 0.6;
     transform: translateY(100%);
   }
   to {
@@ -513,26 +535,15 @@ html.nearfix-theme-transition *::after {
 @keyframes nearfix-dropdown-in {
   from {
     opacity: 0;
-    transform: translateY(-4px) scale(0.975);
+    transform: translateY(-2px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 @keyframes nearfix-toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes nearfix-step-in {
   from {
     opacity: 0;
     transform: translateY(6px);
@@ -543,10 +554,21 @@ html.nearfix-theme-transition *::after {
   }
 }
 
+@keyframes nearfix-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes nearfix-check-pop {
   from {
     opacity: 0;
-    transform: scale(0.65);
+    transform: scale(0.85);
   }
   to {
     opacity: 1;
@@ -555,7 +577,7 @@ html.nearfix-theme-transition *::after {
 }
 
 .nearfix-reveal {
-  animation: nearfix-fade-up 400ms var(--ease-quiet) both;
+  animation: nearfix-fade-up 220ms var(--ease-quiet) both;
 }
 
 .nearfix-hero-1 {
@@ -563,85 +585,83 @@ html.nearfix-theme-transition *::after {
 }
 
 .nearfix-hero-2 {
-  animation: nearfix-fade-up var(--dur-hero) var(--ease-quiet) 70ms both;
+  animation: nearfix-fade-up var(--dur-hero) var(--ease-quiet) 40ms both;
 }
 
 .nearfix-hero-3 {
-  animation: nearfix-fade-up var(--dur-hero) var(--ease-quiet) 135ms both;
+  animation: nearfix-fade-up var(--dur-hero) var(--ease-quiet) 80ms both;
 }
 
 .nearfix-hero-4 {
-  animation: nearfix-fade-up var(--dur-hero) var(--ease-quiet) 195ms both;
+  animation: nearfix-fade-up var(--dur-hero) var(--ease-quiet) 110ms both;
 }
 
 .nearfix-hero-photo {
-  animation: nearfix-hero-image-settle 560ms var(--ease-quiet) 100ms both;
+  animation: nearfix-hero-image-settle 250ms var(--ease-quiet) 50ms both;
 }
 
 .nearfix-scroll-reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(6px);
   transition-property: opacity, transform;
   transition-duration: var(--dur-reveal);
   transition-timing-function: var(--ease-quiet);
-  will-change: opacity, transform;
 }
 
 .nearfix-scroll-reveal[data-distance="sm"] {
-  transform: translateY(8px);
+  transform: translateY(4px);
 }
 
 .nearfix-scroll-reveal[data-revealed="true"] {
   opacity: 1;
   transform: translateY(0);
-  will-change: auto;
 }
 
 .nearfix-overlay[data-state="open"] {
-  animation: nearfix-overlay-in 200ms var(--ease-quiet) both;
+  animation: nearfix-overlay-in 180ms var(--ease-quiet) both;
 }
 .nearfix-overlay[data-state="closed"] {
-  animation: nearfix-overlay-out 160ms var(--ease-exit) both;
+  animation: nearfix-overlay-out 150ms var(--ease-exit) both;
 }
 
 .nearfix-dialog[data-state="open"] {
-  animation: nearfix-dialog-in 240ms var(--ease-quiet) both;
+  animation: nearfix-dialog-in 200ms var(--ease-quiet) both;
 }
 .nearfix-dialog[data-state="closed"] {
-  animation: nearfix-dialog-out 160ms var(--ease-exit) both;
+  animation: nearfix-dialog-out 150ms var(--ease-exit) both;
 }
 
 .nearfix-drawer-right[data-state="open"] {
-  animation: nearfix-drawer-right-in 260ms var(--ease-quiet) both;
+  animation: nearfix-drawer-right-in 220ms var(--ease-quiet) both;
 }
 .nearfix-drawer-left[data-state="open"] {
-  animation: nearfix-drawer-left-in 260ms var(--ease-quiet) both;
+  animation: nearfix-drawer-left-in 220ms var(--ease-quiet) both;
 }
 .nearfix-drawer-bottom[data-state="open"] {
-  animation: nearfix-drawer-bottom-in 260ms var(--ease-quiet) both;
+  animation: nearfix-drawer-bottom-in 220ms var(--ease-quiet) both;
 }
 
 .nearfix-dropdown[data-state="open"] {
-  animation: nearfix-dropdown-in 175ms var(--ease-quiet) both;
+  animation: nearfix-dropdown-in 150ms var(--ease-quiet) both;
 }
 
 .nearfix-toast-enter {
-  animation: nearfix-toast-in 240ms var(--ease-quiet) both;
+  animation: nearfix-toast-in 200ms var(--ease-quiet) both;
 }
 
 .nearfix-step-enter {
-  animation: nearfix-step-in 220ms var(--ease-quiet) both;
+  animation: nearfix-step-in 180ms var(--ease-quiet) both;
 }
 
 .nearfix-tab-enter[data-state="active"] {
-  animation: nearfix-step-in 200ms var(--ease-quiet) both;
+  animation: nearfix-step-in 180ms var(--ease-quiet) both;
 }
 
 .nearfix-check-pop {
-  animation: nearfix-check-pop 160ms var(--ease-tactile) both;
+  animation: nearfix-check-pop 150ms var(--ease-tactile) both;
 }
 
-/* Smooth Animated Nav Underline */
+/* Subtle Nav Underline */
 .nearfix-nav-link {
   position: relative;
 }
@@ -651,13 +671,13 @@ html.nearfix-theme-transition *::after {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -4px;
-  height: 2px;
+  bottom: -2px;
+  height: 1.5px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
+  background-color: var(--brand-primary);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 200ms var(--ease-quiet);
+  transition: transform 180ms var(--ease-quiet);
 }
 
 .nearfix-nav-link:hover::after,
@@ -667,13 +687,13 @@ html.nearfix-theme-transition *::after {
 
 @keyframes nearfix-shimmer {
   0% {
-    opacity: 0.52;
+    opacity: 0.58;
   }
   50% {
-    opacity: 0.94;
+    opacity: 0.9;
   }
   100% {
-    opacity: 0.52;
+    opacity: 0.58;
   }
 }
 
@@ -681,50 +701,27 @@ html.nearfix-theme-transition *::after {
   animation: nearfix-shimmer 1.7s ease-in-out infinite;
 }
 
-/* Restrained Magic UI Animated Border Beam & Subtle Blueprint Dot Grid */
-@keyframes nearfix-border-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
+/* R01 Simplification: Calm static border wrapper (replaces animated gradient beam) */
 .nearfix-magic-border {
   position: relative;
-  background: linear-gradient(
-    120deg,
-    rgba(45, 108, 223, 0.35),
-    rgba(14, 165, 233, 0.28),
-    rgba(18, 59, 103, 0.3),
-    rgba(91, 155, 255, 0.42)
-  );
-  background-size: 240% 240%;
-  animation: nearfix-border-flow 8s ease infinite;
+  background-color: var(--border-subtle);
 }
 
 .nearfix-dot-pattern {
-  background-image: radial-gradient(
-    rgba(18, 59, 103, 0.1) 1px,
-    transparent 1px
-  );
-  background-size: 22px 22px;
+  background-image: none;
 }
 
+/* Centered Editorial Container (1180px max-width) */
 .nf-container {
   width: 100%;
-  max-width: 80rem;
+  max-width: 1180px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding-left: 1.125rem;
+  padding-right: 1.125rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .nf-container {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
@@ -733,17 +730,9 @@ html.nearfix-theme-transition *::after {
 
 @media (min-width: 1024px) {
   .nf-container {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-left: 2.25rem;
+    padding-right: 2.25rem;
   }
-}
-
-:root[data-theme="dark"] .nearfix-dot-pattern,
-.dark .nearfix-dot-pattern {
-  background-image: radial-gradient(
-    rgba(141, 182, 255, 0.1) 1px,
-    transparent 1px
-  );
 }
 
 @media (prefers-reduced-motion: reduce) {
