@@ -4,9 +4,11 @@
  * (and optional +880 / 880 prefixes).
  */
 
-/** Extracts up to 10 local subscriber digits after the leading 0 (e.g., "1711234567"). */
+import { normalizeDigits } from "@/lib/format";
+
+/** Extracts up to 10 local subscriber digits after the leading 0 (e.g., "1711234567"). Supports Bengali digits (০-৯). */
 export function normalizeBDLocalDigits(raw: string): string {
-  let digits = raw.replace(/\D/g, "");
+  let digits = normalizeDigits(raw).replace(/\D/g, "");
   if (digits.startsWith("880")) {
     digits = digits.slice(3);
   }
