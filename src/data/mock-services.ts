@@ -46,30 +46,36 @@ export const AVAILABILITY_LABELS_BN: Record<ServiceAvailabilityTier, string> = {
 export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
   {
     slug: "electrical",
-    name: "Electrical",
-    nameBn: "ইলেকট্রিক্যাল সার্ভিস",
+    name: "Electrical Services",
+    nameBn: "বৈদ্যুতিক সেবা",
     shortDescription:
       "Switch and socket repairs, ceiling fan and light fitting, and safe switchboard inspection.",
+    shortDescriptionBn:
+      "সুইচ ও সকেট মেরামত, সিলিং ফ্যান ও লাইট স্থাপন এবং নিরাপদ সুইচবোর্ড পরিদর্শন।",
     imageSrc: "/images/home/service-electrical.jpg",
     imageAlt:
       "Technician testing and aligning a wall-mounted electrical switchboard with insulated tools",
   },
   {
     slug: "plumbing",
-    name: "Plumbing",
-    nameBn: "প্লাম্বিং সার্ভিস",
+    name: "Plumbing Services",
+    nameBn: "প্লাম্বিং সেবা",
     shortDescription:
       "Water tap repairs, minor pipe leaks, drain clearing, and bathroom fixture servicing.",
+    shortDescriptionBn:
+      "পানির ট্যাপ মেরামত, পাইপ লিক ঠিক করা, ড্রেন পরিষ্কার এবং বাথরুম ফিটিংস সার্ভিসিং।",
     imageSrc: "/images/home/service-plumbing.jpg",
     imageAlt:
       "Technician adjusting a brushed-steel kitchen sink mixer faucet with a wrench",
   },
   {
     slug: "ac-repair",
-    name: "AC Repair",
+    name: "AC Servicing & Repair",
     nameBn: "এসি সার্ভিসিং ও মেরামত",
     shortDescription:
       "Basic and master AC servicing, cooling diagnosis, and clean split AC installation.",
+    shortDescriptionBn:
+      "বেসিক ও মাস্টার এসি সার্ভিসিং, কুলিং সমস্যা নির্ণয় এবং নিখুঁত স্প্লিট এসি স্থাপন।",
     imageSrc: "/images/home/service-ac-repair.jpg",
     imageAlt:
       "Wall-mounted split air conditioner unit undergoing indoor coil servicing",
@@ -77,9 +83,11 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
   {
     slug: "home-cleaning",
     name: "Home Cleaning",
-    nameBn: "হোম ক্লিনিং",
+    nameBn: "বাসাবাড়ি পরিষ্কার",
     shortDescription:
       "Practical bathroom cleaning, kitchen degreasing, and custom full-home cleaning quotes.",
+    shortDescriptionBn:
+      "বাথরুম পরিষ্কার, রান্নাঘরের তেলচিটে দূর করা এবং সম্পূর্ণ বাসাবাড়ি পরিষ্কারের কোটেশন।",
     imageSrc: "/images/home/service-cleaning.jpg",
     imageAlt:
       "Sunlit apartment kitchen counter detailed with clean microfiber cloths and tidy tools",
@@ -90,26 +98,32 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
     nameBn: "অ্যাপ্লায়েন্স মেরামত",
     shortDescription:
       "At-home diagnosis for refrigerators, washing machines, water geysers, and microwaves.",
+    shortDescriptionBn:
+      "ফ্রিজ, ওয়াশিং মেশিন, গিজার এবং মাইক্রোওয়েভ ওভেনের বাসায় গিয়ে সমস্যা নির্ণয় ও মেরামত।",
     imageSrc: "/images/home/service-appliance.jpg",
     imageAlt:
       "Technician inspecting a front-loading washing machine in an apartment utility area",
   },
   {
     slug: "painting",
-    name: "Painting",
-    nameBn: "ইন্টারিয়র পেইন্টিং",
+    name: "Painting Services",
+    nameBn: "রং করার সেবা",
     shortDescription:
       "Targeted wall paint touch-ups, damp-patch prep, and room repainting quotes.",
+    shortDescriptionBn:
+      "দেয়ালের রং টাচ-আপ, ড্যাম্প বা স্যাঁতসেঁতে অংশ মেরামত এবং রুম রং করার কোটেশন।",
     imageSrc: "/images/home/service-painting.jpg",
     imageAlt:
       "Freshly rolled warm-alabaster apartment wall with masked trim and canvas drop cloth",
   },
   {
     slug: "carpentry",
-    name: "Carpentry",
-    nameBn: "কার্পেন্ট্রি ও ফার্নিচার কাজ",
+    name: "Carpentry Services",
+    nameBn: "কাঠমিস্ত্রির সেবা",
     shortDescription:
       "Minor furniture repairs, door and cabinet hinges, locks, and shelf or curtain mounting.",
+    shortDescriptionBn:
+      "ছোটখাটো আসবাবপত্র মেরামত, দরজা ও কেবিনেটের কব্জা, তালা এবং শেলফ বা পর্দা স্থাপন।",
     imageSrc: "/images/home/service-carpentry.jpg",
     imageAlt:
       "Carpenter adjusting a concealed metal hinge on a solid teak wooden cabinet door inside a bright home",
@@ -117,9 +131,11 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
   {
     slug: "pest-control",
     name: "Pest Control",
-    nameBn: "পেস্ট কন্ট্রোল",
+    nameBn: "পোকামাকড় দমন",
     shortDescription:
       "Low-odor kitchen gel treatments and full-home ant and cockroach prevention quotes.",
+    shortDescriptionBn:
+      "কম গন্ধযুক্ত কিচেন জেল ট্রিটমেন্ট এবং সম্পূর্ণ বাসাবাড়িতে পিঁপড়া ও তেলাপোকা দমন।",
     imageSrc: "/images/home/service-pest-control.jpg",
     imageAlt:
       "Technician in protective gloves applying precision gel treatment along a clean kitchen cabinet corner",

@@ -44,6 +44,10 @@ import {
   PRICING_MODEL_LABELS,
   STANDARD_INSPECTION_FEE_BDT,
 } from "@/data/service-pricing";
+import {
+  matchesServiceMultilingualQuery,
+  SEARCH_ALIAS_RULES,
+} from "@/i18n/search-aliases";
 import { formatBDT } from "@/lib/format";
 import type {
   ServiceAvailabilityTier,
@@ -68,14 +72,13 @@ const PRICING_MODELS: ServicePricingModel[] = [
   "quote",
 ];
 
-const SUGGESTED_SEARCHES = [
-  "AC basic",
-  "Switch",
-  "Water tap",
-  "Bathroom cleaning",
-  "Refrigerator",
-  "Furniture",
-];
+const SUGGESTED_SEARCHES = SEARCH_ALIAS_RULES.slice(0, 6).map((rule) => ({
+  id: rule.id,
+  en: rule.suggestion.en,
+  bn: rule.suggestion.bn,
+  queryEn: rule.aliases[1] ?? rule.aliases[0],
+  queryBn: rule.aliases.find((a) => /[\u0980-\u09FF]/.test(a)) ?? rule.aliases[0],
+}));
 
 export interface ServiceDiscoveryViewProps {
   /** When set, scopes the discovery list to a single category page. */
@@ -252,17 +255,17 @@ export function ServiceDiscoveryView({
       }
 
       if (query) {
-        const haystack = [
-          service.title,
-          service.titleBn,
-          service.summary,
-          service.detailedDescription,
-          service.category,
-          ...service.included,
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (!haystack.includes(query)) return false;
+        const cat = MOCK_SERVICE_CATEGORIES.find(
+          (c) => c.slug === service.category,
+        );
+        if (
+          !matchesServiceMultilingualQuery(service, searchQuery, {
+            en: cat?.name ?? "",
+            bn: cat?.nameBn ?? "",
+          })
+        ) {
+          return false;
+        }
       }
 
       return true;
@@ -545,12 +548,12 @@ export function ServiceDiscoveryView({
             <div className="flex-1">
               <SearchField
                 aria-label={pick(
-                  "Filter services by keyword",
-                  "কীওয়ার্ড দিয়ে সার্ভিস খুঁজুন",
+                  "Search services in English, Bengali, or Banglish",
+                  "ইংরেজি, বাংলা বা বাংলিশে সেবা খুঁজুন",
                 )}
                 placeholder={pick(
-                  "Search AC servicing, water tap, switch repair, cleaning...",
-                  "এসি সার্ভিসিং, পানির কল, সুইচ মেরামত, ক্লিনিং খুঁজুন...",
+                  "Search AC service, ফ্যান চলে না, pani mistiri, bathroom cleaning...",
+                  "এসি সার্ভিসিং, ফ্যান ঘুরে না, পানির মিস্ত্রি, বাথরুম পরিষ্কার...",
                 )}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -692,6 +695,27 @@ export function ServiceDiscoveryView({
             ) : null}
           </div>
 
+          {/* Quick Multilingual Search Suggestions */}
+          {!searchQuery ? (
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+              <span className="font-medium text-fg-muted">
+                {pick("Try searching:", "জনপ্রিয় অনুসন্ধান:")}
+              </span>
+              {SUGGESTED_SEARCHES.map((term) => (
+                <button
+                  key={term.id}
+                  type="button"
+                  onClick={() =>
+                    setSearchQuery(locale === "bn" ? term.queryBn : term.queryEn)
+                  }
+                  className="cursor-pointer rounded-full border border-border-subtle bg-surface px-2.5 py-1 text-fg-secondary transition-colors duration-150 hover:border-brand-border hover:bg-brand-wash hover:text-brand-ink"
+                >
+                  {locale === "bn" ? term.bn : term.en}
+                </button>
+              ))}
+            </div>
+          ) : null}
+
           {/* Loading Skeletons / Service Grid / Empty State */}
           {isRefreshing ? (
             <div
@@ -717,12 +741,12 @@ export function ServiceDiscoveryView({
             <EmptyState
               icon={<MagnifyingGlass size={22} aria-hidden={true} />}
               title={pick(
-                "No matching home services found",
-                "কোনো মিল থাকা সার্ভিস পাওয়া যায়নি",
+                "No services found.",
+                "কোনো সেবা পাওয়া যায়নি।",
               )}
               description={pick(
-                "Try a broader keyword, clear a filter, or pick one of the common Sylhet service searches below.",
-                "অন্য কীওয়ার্ড চেষ্টা করুন, ফিল্টার মুছুন অথবা নিচের সাধারণ সার্ভিসগুলো থেকে একটি বেছে নিন।",
+                "Try another keyword in English, বাংলা, or Banglish (e.g. fan ghure na, pani mistiri), or reset your filters.",
+                "ইংরেজি, বাংলা বা বাংলিশে অন্য শব্দ লিখে খুঁজুন অথবা নিচের সাধারণ সেবাগুলো বেছে নিন।",
               )}
               action={
                 <div className="flex flex-col items-center gap-4">
@@ -732,28 +756,30 @@ export function ServiceDiscoveryView({
                       size="sm"
                       onClick={handleResetFilters}
                     >
-                      {pick("Reset filters", "ফিল্টার রিসেট করুন")}
+                      {pick("Reset Filters", "ফিল্টার রিসেট করুন")}
                     </Button>
                     {lockedCategory ? (
                       <LinkButton href="/services" variant="outline" size="sm">
-                        {pick("Browse all services", "সকল সার্ভিস দেখুন")}
+                        {pick("All Services", "সকল সেবা")}
                       </LinkButton>
                     ) : null}
                   </div>
                   <div className="flex flex-wrap justify-center gap-1.5 text-xs">
                     {SUGGESTED_SEARCHES.map((term) => (
                       <button
-                        key={term}
+                        key={term.id}
                         type="button"
                         onClick={() => {
                           setAreaFilter("all");
                           setAvailabilityFilters([]);
                           setPricingFilters([]);
-                          setSearchQuery(term);
+                          setSearchQuery(
+                            locale === "bn" ? term.queryBn : term.queryEn,
+                          );
                         }}
                         className="cursor-pointer rounded-[var(--radius-sm)] bg-subtle px-2.5 py-1 text-fg-secondary transition-colors duration-150 hover:bg-muted hover:text-fg-primary"
                       >
-                        {term}
+                        {locale === "bn" ? term.bn : term.en}
                       </button>
                     ))}
                   </div>

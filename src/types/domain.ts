@@ -38,6 +38,7 @@ export interface ServiceCategory {
   name: string;
   nameBn: string;
   shortDescription: string;
+  shortDescriptionBn?: string;
   imageSrc: string;
   imageAlt: string;
 }

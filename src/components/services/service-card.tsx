@@ -3,19 +3,17 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock } from "@phosphor-icons/react";
+import { ArrowRight, Clock } from "lucide-react";
+import { BilingualText } from "@/components/i18n/bilingual-text";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { usePublicShell } from "@/components/layout/public-shell-context";
+import { LocalizedPrice } from "@/components/shared/localized-price";
 import { Button, LinkButton } from "@/components/ui";
 import {
   AVAILABILITY_LABELS,
   AVAILABILITY_LABELS_BN,
   getCategoryBySlug,
 } from "@/data/mock-services";
-import {
-  formatServiceItemPrice,
-  PRICING_MODEL_LABELS,
-} from "@/data/service-pricing";
 import { formatDurationMinutes } from "@/lib/format";
 import type { ServiceItem } from "@/types/domain";
 
@@ -24,7 +22,7 @@ export interface ServiceCardProps {
 }
 
 export function ServiceCard({ service }: ServiceCardProps) {
-  const { locale, pick } = useLanguage();
+  const { mode, locale, pick } = useLanguage();
   const { openBooking } = usePublicShell();
   const category = getCategoryBySlug(service.category);
   const categoryLabel = category
@@ -38,15 +36,13 @@ export function ServiceCard({ service }: ServiceCardProps) {
       ? AVAILABILITY_LABELS_BN[service.availabilityTier]
       : AVAILABILITY_LABELS[service.availabilityTier];
 
-  const pricingTypeLabel = PRICING_MODEL_LABELS[service.pricingModel][locale];
-  const priceDisplay = formatServiceItemPrice(service, locale);
   const isQuote = service.pricingModel === "quote";
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-[var(--radius-lg)] bg-surface transition-shadow duration-200 hover:shadow-[var(--shadow-sm)]">
+    <article className="group flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border-subtle bg-surface shadow-[var(--shadow-xs)] transition-[box-shadow,transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-brand-border hover:shadow-[var(--shadow-md)]">
       <Link
         href={`/services/${service.slug}`}
-        aria-label={locale === "bn" ? service.titleBn : service.title}
+        aria-label={mode === "bn" ? service.titleBn : service.title}
         className="relative block aspect-[16/10] w-full overflow-hidden bg-subtle"
       >
         <Image
@@ -54,12 +50,12 @@ export function ServiceCard({ service }: ServiceCardProps) {
           alt={service.imageAlt}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          className="object-cover transition-transform duration-300 ease-[var(--ease-quiet)] group-hover:scale-[1.03]"
         />
       </Link>
 
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        {/* Quiet Metadata Line (No Repetitive Badges) */}
+      <div className="flex flex-1 flex-col p-5">
+        {/* Clean Metadata Strip */}
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-fg-muted">
           <Link
             href={`/services/category/${service.category}`}
@@ -69,47 +65,40 @@ export function ServiceCard({ service }: ServiceCardProps) {
           </Link>
           <span aria-hidden="true">·</span>
           <span className="inline-flex items-center gap-1">
-            <Clock size={12} aria-hidden={true} />
-            {formatDurationMinutes(service.durationMinutes)}
+            <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
+            {formatDurationMinutes(service.durationMinutes, mode)}
           </span>
           <span aria-hidden="true">·</span>
           <span>{availabilityLabel}</span>
         </div>
 
-        {/* Refined Editorial Title Hierarchy */}
-        <h3 className="mt-2.5 font-display text-[1.3rem] font-medium leading-snug text-fg-primary">
+        {/* Single Semantic Bilingual Title Supporting All 3 Modes */}
+        <h3 className="nf-service-title mt-2.5 text-fg-primary">
           <Link
             href={`/services/${service.slug}`}
-            className="transition-colors duration-150 hover:text-brand-ink"
+            className="block transition-colors duration-150 hover:text-brand"
           >
-            {locale === "bn" ? service.titleBn : service.title}
+            <BilingualText
+              en={service.title}
+              bn={service.titleBn}
+              bothLayout="stacked"
+              bnClassName="mt-0.5 text-xs font-medium text-fg-secondary"
+            />
           </Link>
         </h3>
-
-        <p
-          lang={locale === "bn" ? "en" : "bn"}
-          className="mt-0.5 text-xs text-fg-muted"
-        >
-          {locale === "bn" ? service.title : service.titleBn}
-        </p>
 
         <p className="mt-2.5 flex-1 text-sm leading-relaxed text-fg-secondary">
           {service.summary}
         </p>
 
-        {/* Scannable Pricing & Clear Actions */}
+        {/* Localized Price & Consistent Action Row */}
         <div className="mt-5 flex flex-wrap items-end justify-between gap-3 border-t border-border-subtle pt-4">
-          <div className="min-w-0">
-            <span className="block text-[11px] font-medium text-fg-muted">
-              {pricingTypeLabel}
-              {service.materialsExcluded
-                ? pick(" · Parts excl.", " · পার্টস আলাদা")
-                : ""}
-            </span>
-            <span className="mt-0.5 block font-mono text-[1.0625rem] font-semibold tabular-nums text-fg-primary">
-              {priceDisplay}
-            </span>
-          </div>
+          <LocalizedPrice
+            minBDT={service.estimatedMinBDT}
+            maxBDT={service.estimatedMaxBDT}
+            pricingModel={service.pricingModel}
+            materialsExcluded={service.materialsExcluded}
+          />
 
           <div className="flex items-center gap-1.5">
             <LinkButton
@@ -117,17 +106,21 @@ export function ServiceCard({ service }: ServiceCardProps) {
               variant="ghost"
               size="sm"
             >
-              {pick("Details", "বিস্তারিত")}
+              <BilingualText
+                en="Details"
+                bn="বিস্তারিত"
+                bothLayout="primary-only"
+              />
             </LinkButton>
             <Button
               variant={isQuote ? "outline" : "primary"}
               size="sm"
-              rightIcon={<ArrowRight size={14} aria-hidden={true} />}
+              rightIcon={<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />}
               onClick={() => openBooking({ serviceId: service.id })}
             >
               {isQuote
-                ? pick("Get quote", "কোটেশন")
-                : pick("Book", "বুক করুন")}
+                ? pick("Get Quote", "কোটেশন")
+                : pick("Book Now", "এখনই বুক করুন")}
             </Button>
           </div>
         </div>

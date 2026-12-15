@@ -110,15 +110,15 @@ export function formatServicePrice(
 
   if (pricingModel === "starting") {
     return locale === "bn"
-      ? `${formatBDT(minBDT)} থেকে`
-      : `From ${formatBDT(minBDT)}`;
+      ? `শুরু ${formatBDT(minBDT, "bn")} থেকে`
+      : `Starting from ${formatBDT(minBDT, "en")}`;
   }
 
   if (pricingModel === "fixed" || minBDT === maxBDT) {
-    return formatBDT(minBDT);
+    return formatBDT(minBDT, locale);
   }
 
-  return `${formatBDT(minBDT)}–${formatBDT(maxBDT)}`;
+  return `${formatBDT(minBDT, locale)}–${formatBDT(maxBDT, locale)}`;
 }
 
 export function formatServiceItemPrice(
@@ -158,6 +158,6 @@ export function getCategoryStartingPriceLabel(
 
   const lowest = Math.min(...priced.map((s) => s.estimatedMinBDT));
   return locale === "bn"
-    ? `${formatBDT(lowest)} থেকে (নমুনা)`
-    : `From ${formatBDT(lowest)} (demo)`;
+    ? `শুরু ${formatBDT(lowest, "bn")} থেকে`
+    : `Starting from ${formatBDT(lowest, "en")}`;
 }
