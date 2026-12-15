@@ -1,0 +1,328 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  AlertCircle,
+  Eye,
+  EyeOff,
+  KeyRound,
+  Loader2,
+  LogIn,
+} from "lucide-react";
+import { useAuth } from "@/components/auth/auth-provider";
+import { BilingualText } from "@/components/i18n/bilingual-text";
+import { useLanguage } from "@/components/i18n/language-provider";
+import { buttonClasses } from "@/components/ui";
+import { UserRole } from "@/lib/auth/types";
+import type { TranslationKey } from "@/i18n";
+import { cn } from "@/lib/cn";
+
+export interface RoleLoginFormProps {
+  role: "customer" | "provider" | "admin";
+}
+
+export function RoleLoginForm({ role }: RoleLoginFormProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const { t } = useLanguage();
+  const { capabilities, refreshSession } = useAuth();
+
+  const nextParam = searchParams.get("next");
+  const oauthError = searchParams.get("error");
+
+  const [email, setEmail] = React.useState("");
+  const [password, setPassword] = React.useState("");
+  const [rememberMe, setRememberMe] = React.useState(false);
+  const [showPassword, setShowPassword] = React.useState(false);
+  const [mfaStep, setMfaStep] = React.useState(false);
+  const [totpCode, setTotpCode] = React.useState("");
+  const [submitting, setSubmitting] = React.useState(false);
+  const [errorMsg, setErrorMsg] = React.useState<string | null>(
+    oauthError ? "Google sign-in could not be completed. Please try again." : null,
+  );
+
+  const intendedRole: UserRole =
+    role === "admin"
+      ? UserRole.ADMIN
+      : role === "provider"
+        ? UserRole.PROVIDER
+        : UserRole.CUSTOMER;
+
+  const headingKey: TranslationKey =
+    role === "admin"
+      ? "auth.adminPortalTitle"
+      : role === "provider"
+        ? "auth.welcomeBackProvider"
+        : "auth.welcomeBack";
+
+  const subtitleKey: TranslationKey =
+    role === "admin"
+      ? "auth.adminPortalSubtitle"
+      : role === "provider"
+        ? "auth.providerLoginSubtitle"
+        : "auth.customerLoginSubtitle";
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (submitting) return;
+    setErrorMsg(null);
+    setSubmitting(true);
+
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          email,
+          password,
+          rememberMe: role === "admin" ? false : rememberMe,
+          intendedRole,
+          totpCode: mfaStep ? totpCode : undefined,
+          next: nextParam ?? undefined,
+        }),
+      });
+
+      const data = (await res.json()) as {
+        error?: string;
+        mfaRequired?: boolean;
+        destination?: string;
+      };
+
+      if (data.mfaRequired && !res.ok) {
+        setMfaStep(true);
+        setErrorMsg(data.error ?? "Invalid 6-digit authenticator code.");
+        return;
+      }
+
+      if (data.mfaRequired && res.ok) {
+        setMfaStep(true);
+        return;
+      }
+
+      if (!res.ok) {
+        setErrorMsg(data.error ?? "Unable to sign in. Please check your credentials.");
+        return;
+      }
+
+      await refreshSession();
+      router.push(data.destination ?? "/");
+      router.refresh();
+    } catch {
+      setErrorMsg("Network error. Please check your connection and try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="rounded-[var(--radius-xl)] border border-border-subtle bg-surface p-6 shadow-[var(--shadow-sm)] sm:p-8">
+      <BilingualText
+        as="h1"
+        tKey={headingKey}
+        bothLayout="stacked"
+        className="text-2xl font-extrabold tracking-[-0.02em] text-fg-primary"
+        bnClassName="mt-0.5 text-base font-semibold text-fg-secondary"
+      />
+      <BilingualText
+        as="p"
+        tKey={subtitleKey}
+        bothLayout="stacked"
+        className="mt-2 text-sm text-fg-secondary"
+        bnClassName="mt-0.5 text-xs text-fg-muted"
+      />
+
+      {errorMsg ? (
+        <div
+          role="alert"
+          className="mt-5 flex items-start gap-2.5 rounded-[var(--radius-md)] border border-danger-border bg-danger-bg px-3.5 py-3 text-sm text-danger-fg"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{errorMsg}</span>
+        </div>
+      ) : null}
+
+      <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+        <div>
+          <label
+            htmlFor="auth-email"
+            className="mb-1.5 block text-sm font-semibold text-fg-primary"
+          >
+            <BilingualText tKey="auth.emailAddress" bothLayout="inline" />
+          </label>
+          <input
+            id="auth-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            disabled={submitting}
+            placeholder="name@example.com"
+            className="min-h-11 w-full rounded-[var(--radius-md)] border border-border-default bg-canvas px-3.5 text-sm text-fg-primary placeholder:text-fg-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+          />
+        </div>
+
+        <div>
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <label
+              htmlFor="auth-password"
+              className="text-sm font-semibold text-fg-primary"
+            >
+              <BilingualText tKey="auth.password" bothLayout="inline" />
+            </label>
+            <Link
+              href="/forgot-password"
+              className="text-xs font-semibold text-brand hover:underline"
+            >
+              <BilingualText tKey="auth.forgotPassword" bothLayout="primary-only" />
+            </Link>
+          </div>
+
+          <div className="relative">
+            <input
+              id="auth-password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              autoComplete="current-password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              disabled={submitting}
+              className="min-h-11 w-full rounded-[var(--radius-md)] border border-border-default bg-canvas pl-3.5 pr-11 text-sm text-fg-primary focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-[var(--radius-sm)] text-fg-muted hover:bg-subtle hover:text-fg-primary"
+            >
+              {showPassword ? (
+                <EyeOff className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Eye className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Dynamic MFA 2nd Factor Input when enabled on account */}
+        {mfaStep ? (
+          <div className="rounded-[var(--radius-md)] border border-violet-300/70 bg-[#F5F3FF] p-4 dark:border-violet-800 dark:bg-violet-950/40">
+            <label
+              htmlFor="auth-mfa"
+              className="flex items-center gap-1.5 text-sm font-semibold text-fg-primary"
+            >
+              <KeyRound className="h-4 w-4 text-[#6D28D9] dark:text-violet-300" aria-hidden="true" />
+              <BilingualText tKey="auth.mfaCodeLabel" bothLayout="inline" />
+            </label>
+            <p className="mt-1 text-xs text-fg-muted">
+              <BilingualText tKey="auth.mfaPromptHint" bothLayout="primary-only" />
+            </p>
+            <input
+              id="auth-mfa"
+              name="totpCode"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              autoFocus
+              required
+              value={totpCode}
+              onChange={(e) => setTotpCode(e.target.value)}
+              placeholder="123456"
+              className="mt-2.5 min-h-11 w-full rounded-[var(--radius-md)] border border-border-default bg-surface px-3.5 font-mono text-base tracking-[0.2em] text-fg-primary focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+            />
+          </div>
+        ) : null}
+
+        {role !== "admin" ? (
+          <label className="flex cursor-pointer items-center gap-2.5 text-sm text-fg-secondary">
+            <input
+              type="checkbox"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+              className="h-4 w-4 rounded border-border-default accent-brand"
+            />
+            <BilingualText tKey="auth.rememberMe" bothLayout="inline" />
+          </label>
+        ) : null}
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className={cn(
+            buttonClasses({ size: "lg", className: "min-h-12 w-full" }),
+            role === "provider" &&
+              "from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46]",
+            role === "admin" &&
+              "from-[#6D28D9] to-[#123B67] hover:from-[#5B21B6] hover:to-[#0F2F52]",
+          )}
+        >
+          {submitting ? (
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+          ) : (
+            <LogIn className="h-4 w-4" aria-hidden="true" />
+          )}
+          <span>{t("auth.login")}</span>
+        </button>
+      </form>
+
+      {/* Google OAuth shown ONLY when real GOOGLE_CLIENT_ID is configured & never for Admin */}
+      {role !== "admin" && capabilities.googleOAuthConfigured ? (
+        <div className="mt-4">
+          <div className="relative my-4 flex items-center">
+            <div className="flex-1 border-t border-border-subtle" />
+            <span className="px-3 text-xs text-fg-muted">or</span>
+            <div className="flex-1 border-t border-border-subtle" />
+          </div>
+          <a
+            href={`/api/auth/google?role=${intendedRole}${nextParam ? `&next=${encodeURIComponent(nextParam)}` : ""}`}
+            className={buttonClasses({
+              variant: "outline",
+              size: "md",
+              className: "min-h-11 w-full",
+            })}
+          >
+            <BilingualText tKey="auth.continueWithGoogle" bothLayout="inline" />
+          </a>
+        </div>
+      ) : null}
+
+      {/* Account Switching / Creation Footer Links */}
+      <div className="mt-6 space-y-2.5 border-t border-border-subtle pt-5 text-center text-sm">
+        {role === "customer" ? (
+          <p className="text-fg-secondary">
+            <Link
+              href={`/register/customer${nextParam ? `?next=${encodeURIComponent(nextParam)}` : ""}`}
+              className="font-semibold text-brand hover:underline"
+            >
+              <BilingualText tKey="auth.createAccount" bothLayout="inline" />
+            </Link>
+          </p>
+        ) : role === "provider" ? (
+          <p className="text-fg-secondary">
+            <Link
+              href="/register/provider"
+              className="font-semibold text-[#059669] hover:underline dark:text-emerald-300"
+            >
+              <BilingualText tKey="auth.becomeProfessional" bothLayout="inline" />
+            </Link>
+          </p>
+        ) : (
+          <p className="text-xs text-fg-muted">
+            <BilingualText tKey="auth.adminInviteOnlyNote" bothLayout="primary-only" />
+          </p>
+        )}
+
+        <p className="text-xs text-fg-muted">
+          <Link href="/services" className="hover:text-fg-primary hover:underline">
+            <BilingualText tKey="auth.browseAsGuest" bothLayout="inline" />
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}
