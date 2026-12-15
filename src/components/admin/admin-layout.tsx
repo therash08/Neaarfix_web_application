@@ -121,6 +121,7 @@ const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     items: [
       { label: "Manage Categories", labelBn: "বিভাগ পরিচালনা", href: "/admin/categories", Icon: SquaresFour },
       { label: "Manage Services", labelBn: "সেবা পরিচালনা", href: "/admin/services", Icon: Tag },
+      { label: "Service Enquiries", labelBn: "সেবার অনুরোধ", href: "/admin/enquiries", Icon: ClipboardText },
       { label: "Sylhet Service Areas", labelBn: "সিলেট সেবার এলাকা", href: "/admin/areas", Icon: MapPin },
     ],
   },
@@ -180,6 +181,7 @@ const ROUTE_LABELS: Record<string, { en: string; bn: string }> = {
   verification: { en: "Provider Verification", bn: "সেবাদাতা যাচাইকরণ" },
   categories: { en: "Manage Categories", bn: "বিভাগ পরিচালনা" },
   services: { en: "Manage Services", bn: "সেবা পরিচালনা" },
+  enquiries: { en: "Service Enquiries", bn: "সেবার অনুরোধ" },
   areas: { en: "Sylhet Service Areas", bn: "সিলেট সেবার এলাকা" },
   payments: { en: "Payments", bn: "পেমেন্ট" },
   commissions: { en: "Commissions", bn: "কমিশন" },

@@ -67,6 +67,7 @@ export function ProviderOnboardingWizard() {
 
   // Step 3 & 4 — Categories & Working areas
   const [serviceCategories, setServiceCategories] = React.useState<string[]>([]);
+  const [categorySearch, setCategorySearch] = React.useState("");
   const [workingAreas, setWorkingAreas] = React.useState<string[]>([]);
 
   // Step 5 — Profile details
@@ -541,14 +542,32 @@ export function ProviderOnboardingWizard() {
           </>
         ) : null}
 
-        {/* STEP 3 — Service Categories from real catalog */}
+        {/* STEP 3 — Service Categories from real 30-category catalog */}
         {step === 3 ? (
-          <div>
-            <p className="mb-3 text-sm text-fg-secondary">
-              Select all service categories you are qualified to perform:
-            </p>
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              {MOCK_SERVICE_CATEGORIES.map((cat) => {
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm text-fg-secondary">
+                Select all household service categories you are qualified to perform ({serviceCategories.length} selected):
+              </p>
+            </div>
+            <input
+              type="search"
+              value={categorySearch}
+              onChange={(e) => setCategorySearch(e.target.value)}
+              placeholder="Filter 30 categories (e.g. Fan, AC, Plumbing, CCTV, ফ্যান, এসি)..."
+              aria-label="Filter service categories"
+              className="min-h-11 w-full rounded-[var(--radius-md)] border border-border-default bg-canvas px-3.5 text-sm text-fg-primary focus:border-brand focus:outline-none"
+            />
+            <div className="grid max-h-80 grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
+              {MOCK_SERVICE_CATEGORIES.filter((cat) => {
+                const q = categorySearch.trim().toLowerCase();
+                if (!q) return true;
+                return (
+                  cat.name.toLowerCase().includes(q) ||
+                  cat.nameBn.toLowerCase().includes(q) ||
+                  cat.slug.includes(q)
+                );
+              }).map((cat) => {
                 const selected = serviceCategories.includes(cat.slug);
                 return (
                   <button
@@ -559,7 +578,7 @@ export function ProviderOnboardingWizard() {
                       toggleItem(serviceCategories, cat.slug, setServiceCategories)
                     }
                     className={cn(
-                      "flex min-h-12 cursor-pointer items-center justify-between gap-2 rounded-[var(--radius-md)] border px-3.5 py-2.5 text-left text-sm font-medium transition-colors",
+                      "flex min-h-12 cursor-pointer items-center justify-between gap-2 rounded-[var(--radius-md)] border px-3.5 py-2 text-left text-xs font-medium transition-colors sm:text-sm",
                       selected
                         ? "border-[#059669] bg-[#ECFDF5] text-[#047857] dark:bg-emerald-950/70 dark:text-emerald-300"
                         : "border-border-subtle bg-canvas text-fg-primary hover:border-border-strong",
@@ -577,6 +596,9 @@ export function ProviderOnboardingWizard() {
                 );
               })}
             </div>
+            <p className="text-[11px] text-fg-muted">
+              Note: Selected skills remain pending until administrator approval—unapproved applications never appear in live customer availability.
+            </p>
           </div>
         ) : null}
 

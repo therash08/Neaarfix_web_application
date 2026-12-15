@@ -3,9 +3,14 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, Heart, Plus } from "@phosphor-icons/react";
-import { useCustomerPortal } from "@/components/dashboard/customer-portal-context";
+import { ArrowRight, Clock, Heart, Loader2, Plus } from "lucide-react";
+import { BilingualText } from "@/components/i18n/bilingual-text";
 import { useLanguage } from "@/components/i18n/language-provider";
+import {
+  broadcastFavouritesUpdate,
+  useSavedFavourites,
+} from "@/components/services/favourite-button";
+import { LocalizedPrice } from "@/components/shared/localized-price";
 import {
   Badge,
   Button,
@@ -18,73 +23,127 @@ import {
   getCategoryBySlug,
   MOCK_SAMPLE_SERVICES,
 } from "@/data/mock-services";
-import { formatBDTRange, formatDurationMinutes } from "@/lib/format";
+import { formatDurationMinutes } from "@/lib/format";
+
+interface CustomerEnquiry {
+  id: string;
+  referenceCode: string;
+  problemDescription: string;
+  areaId: string;
+  status: string;
+  createdAt: string;
+}
 
 export default function CustomerFavoritesPage() {
-  const { locale, pick } = useLanguage();
-  const { favoriteServiceIds, toggleFavoriteService, profile } =
-    useCustomerPortal();
+  const { mode, locale, pick } = useLanguage();
+  const { favouriteIds, loading, user } = useSavedFavourites();
   const { toast } = useToast();
+  const [busyId, setBusyId] = React.useState<string | null>(null);
+  const [enquiries, setEnquiries] = React.useState<CustomerEnquiry[]>([]);
+
+  React.useEffect(() => {
+    if (!user) return;
+    fetch("/api/enquiries", { credentials: "include" })
+      .then(async (res) => {
+        if (!res.ok) return;
+        const data = (await res.json()) as { enquiries?: CustomerEnquiry[] };
+        setEnquiries(data.enquiries ?? []);
+      })
+      .catch(() => {});
+  }, [user]);
 
   const favoriteServices = React.useMemo(
-    () =>
-      MOCK_SAMPLE_SERVICES.filter((svc) => favoriteServiceIds.includes(svc.id)),
-    [favoriteServiceIds],
+    () => MOCK_SAMPLE_SERVICES.filter((svc) => favouriteIds.includes(svc.id)),
+    [favouriteIds],
   );
 
   const suggestedServices = React.useMemo(
     () =>
       MOCK_SAMPLE_SERVICES.filter(
-        (svc) => !favoriteServiceIds.includes(svc.id),
-      ).slice(0, 4),
-    [favoriteServiceIds],
+        (svc) => svc.featured && !favouriteIds.includes(svc.id),
+      ).slice(0, 6),
+    [favouriteIds],
   );
 
-  const handleToggle = (serviceId: string, title: string, isSaved: boolean) => {
-    toggleFavoriteService(serviceId);
-    toast({
-      title: isSaved
-        ? pick("Removed from favorites", "পছন্দের তালিকা থেকে সরানো হয়েছে")
-        : pick("Added to favorites", "পছন্দের তালিকায় যোগ হয়েছে"),
-      description: title,
-      variant: "info",
-    });
+  const handleToggle = async (
+    serviceId: string,
+    title: string,
+    isSaved: boolean,
+  ) => {
+    if (!user || busyId) return;
+    setBusyId(serviceId);
+    try {
+      const res = await fetch(
+        isSaved
+          ? `/api/favourites?serviceId=${encodeURIComponent(serviceId)}`
+          : "/api/favourites",
+        {
+          method: isSaved ? "DELETE" : "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: isSaved ? undefined : JSON.stringify({ serviceId }),
+        },
+      );
+      if (res.ok) {
+        const data = (await res.json()) as { serviceIds?: string[] };
+        if (data.serviceIds) {
+          broadcastFavouritesUpdate(data.serviceIds, user.id);
+        }
+        toast({
+          title: isSaved
+            ? pick("Removed from favourites", "পছন্দের তালিকা থেকে সরানো হয়েছে")
+            : pick("Added to favourites", "পছন্দের তালিকায় যোগ হয়েছে"),
+          description: title,
+          variant: "info",
+        });
+      }
+    } finally {
+      setBusyId(null);
+    }
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <header className="flex flex-col justify-between gap-4 border-b border-border-subtle pb-5 sm:flex-row sm:items-end">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-display text-3xl font-medium text-fg-primary">
-              {pick("Saved favorites", "পছন্দের সার্ভিসসমূহ")}
-            </h1>
+            <BilingualText
+              as="h1"
+              en="Saved Favourites"
+              bn="পছন্দের সেবাসমূহ"
+              bothLayout="inline"
+              className="font-display text-3xl font-bold text-fg-primary"
+            />
             <Badge variant="neutral">{favoriteServices.length}</Badge>
           </div>
           <p className="mt-1 text-sm text-fg-secondary">
             {pick(
-              "Keep frequently needed Sylhet home services ready for quick rebooking.",
-              "সিলেটে আপনার বাসার নিয়মিত প্রয়োজনীয় সার্ভিসগুলো দ্রুত বুকিংয়ের জন্য সংরক্ষণ করুন।",
+              "Your saved Sylhet home services are persisted to your account for quick access.",
+              "সিলেটে আপনার বাসার নিয়মিত প্রয়োজনীয় সেবাগুলো অ্যাকাউন্টে সংরক্ষিত থাকে।",
             )}
           </p>
         </div>
 
         <LinkButton href="/services" variant="outline" size="md">
-          {pick("Browse all services", "সকল সার্ভিস দেখুন")}
+          {pick("Browse all services", "সকল সেবা দেখুন")}
         </LinkButton>
       </header>
 
-      {favoriteServices.length === 0 ? (
+      {loading ? (
+        <div className="flex min-h-40 items-center justify-center">
+          <Loader2 className="h-6 w-6 animate-spin text-brand" />
+        </div>
+      ) : favoriteServices.length === 0 ? (
         <EmptyState
-          icon={<Heart size={22} aria-hidden={true} />}
-          title={pick("No favorite services saved", "কোনো পছন্দের সার্ভিস সংরক্ষিত নেই")}
+          icon={<Heart className="h-5 w-5" aria-hidden="true" />}
+          title={pick("No favourite services saved yet", "কোনো পছন্দের সেবা সংরক্ষিত নেই")}
           description={pick(
-            "Save electrical, AC, plumbing, or cleaning services from the suggestions below or the public catalog.",
-            "নিচের তালিকা বা সার্ভিস পেজ থেকে আপনার প্রয়োজনীয় সার্ভিস পছন্দের তালিকায় যুক্ত করুন।",
+            "Save electrical, fan, AC, plumbing, cleaning, or any of the 30 category services below or from the marketplace.",
+            "নিচের তালিকা বা মার্কেটপ্লেস থেকে আপনার প্রয়োজনীয় সেবা পছন্দের তালিকায় যুক্ত করুন।",
           )}
           action={
             <LinkButton href="/services" size="sm">
-              {pick("Explore Sylhet services", "সিলেটের সার্ভিস দেখুন")}
+              {pick("Explore Sylhet Marketplace", "সিলেট মার্কেটপ্লেস দেখুন")}
             </LinkButton>
           }
         />
@@ -94,10 +153,7 @@ export default function CustomerFavoritesPage() {
             const category = getCategoryBySlug(service.category);
             const title = locale === "bn" ? service.titleBn : service.title;
             return (
-              <Card
-                key={service.id}
-                className="flex flex-col overflow-hidden"
-              >
+              <Card key={service.id} className="flex flex-col overflow-hidden">
                 <Link
                   href={`/services/${service.slug}`}
                   className="relative block aspect-[16/10] w-full overflow-hidden border-b border-border-subtle bg-subtle"
@@ -113,7 +169,7 @@ export default function CustomerFavoritesPage() {
 
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-brand-ink">
+                    <span className="text-xs font-semibold text-brand-ink">
                       {category
                         ? locale === "bn"
                           ? category.nameBn
@@ -122,60 +178,46 @@ export default function CustomerFavoritesPage() {
                     </span>
                     <button
                       type="button"
-                      aria-label={pick(
-                        `Remove ${service.title} from favorites`,
-                        `${service.titleBn} তালিকা থেকে সরান`,
-                      )}
+                      disabled={busyId === service.id}
                       onClick={() => handleToggle(service.id, title, true)}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-sm)] border border-border-subtle bg-subtle px-2 py-1 text-xs font-medium text-fg-secondary transition-colors hover:border-border-strong hover:text-danger-fg"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-sm)] border border-border-subtle bg-subtle px-2 py-1 text-xs font-semibold text-rose-600 transition-colors hover:border-rose-300"
                     >
-                      <Heart
-                        size={13}
-                        weight="fill"
-                        className="text-danger-solid"
-                        aria-hidden={true}
-                      />
+                      <Heart className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                       <span>{pick("Saved", "সংরক্ষিত")}</span>
                     </button>
                   </div>
 
-                  <h2 className="mt-2 text-base font-semibold text-fg-primary">
+                  <h2 className="mt-2 text-base font-bold text-fg-primary">
                     <Link
                       href={`/services/${service.slug}`}
-                      className="hover:text-brand-ink"
+                      className="hover:text-brand"
                     >
-                      {title}
+                      <BilingualText
+                        en={service.title}
+                        bn={service.titleBn}
+                        bothLayout="stacked"
+                        bnClassName="mt-0.5 text-xs font-medium text-fg-secondary"
+                      />
                     </Link>
                   </h2>
 
-                  <p className="mt-1.5 flex-1 text-xs leading-relaxed text-fg-secondary">
-                    {service.summary}
-                  </p>
-
-                  <div className="mt-3 flex items-center gap-2 text-xs text-fg-muted">
-                    <Clock size={13} aria-hidden={true} />
-                    <span>{formatDurationMinutes(service.durationMinutes)}</span>
+                  <div className="mt-2.5 flex items-center gap-1.5 text-xs text-fg-muted">
+                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{formatDurationMinutes(service.durationMinutes, mode)}</span>
                   </div>
 
                   <div className="mt-4 flex items-end justify-between gap-2 border-t border-border-subtle pt-4">
-                    <div>
-                      <span className="block text-[11px] text-fg-muted">
-                        {pick("Sample estimate", "নমুনা খরচ")}
-                      </span>
-                      <span className="font-mono text-sm font-semibold tabular-nums text-fg-primary">
-                        {formatBDTRange(
-                          service.estimatedMinBDT,
-                          service.estimatedMaxBDT,
-                        )}
-                      </span>
-                    </div>
-
+                    <LocalizedPrice
+                      minBDT={service.estimatedMinBDT}
+                      maxBDT={service.estimatedMaxBDT}
+                      pricingModel={service.pricingModel}
+                    />
                     <LinkButton
-                      href={`/book?service=${service.slug}&area=${profile.defaultAreaId}`}
+                      href={`/services/${service.slug}`}
                       size="sm"
-                      rightIcon={<ArrowRight size={14} aria-hidden={true} />}
+                      rightIcon={<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />}
                     >
-                      {pick("Book", "বুক করুন")}
+                      {pick("View", "দেখুন")}
                     </LinkButton>
                   </div>
                 </div>
@@ -185,19 +227,44 @@ export default function CustomerFavoritesPage() {
         </div>
       )}
 
+      {/* Customer's Own Custom Service Enquiries */}
+      {enquiries.length > 0 ? (
+        <section className="border-t border-border-subtle pt-8">
+          <BilingualText
+            as="h2"
+            en="My Custom Service Enquiries"
+            bn="আমার কাস্টম সেবার অনুরোধসমূহ"
+            bothLayout="inline"
+            className="text-base font-bold text-fg-primary"
+          />
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {enquiries.map((enq) => (
+              <Card key={enq.id} className="p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-bold text-brand-ink">
+                    {enq.referenceCode}
+                  </span>
+                  <Badge variant="neutral">{enq.status}</Badge>
+                </div>
+                <p className="mt-2 text-sm text-fg-primary">
+                  {enq.problemDescription}
+                </p>
+                <p className="mt-1 text-[11px] text-fg-muted">
+                  Area: {enq.areaId}, Sylhet · {new Date(enq.createdAt).toLocaleDateString()}
+                </p>
+              </Card>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       {/* Quick Add Suggestions */}
       {suggestedServices.length > 0 ? (
-        <section
-          aria-labelledby="add-fav-heading"
-          className="border-t border-border-subtle pt-8"
-        >
-          <h2
-            id="add-fav-heading"
-            className="text-sm font-semibold text-fg-primary"
-          >
+        <section className="border-t border-border-subtle pt-8">
+          <h2 className="text-sm font-bold text-fg-primary">
             {pick(
-              "Add other Sylhet services to your favorites",
-              "আরও সার্ভিস পছন্দের তালিকায় যুক্ত করুন",
+              "Quick-save popular Sylhet services",
+              "জনপ্রিয় সেবাগুলো পছন্দের তালিকায় যুক্ত করুন",
             )}
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
@@ -211,21 +278,23 @@ export default function CustomerFavoritesPage() {
                   <div className="min-w-0">
                     <Link
                       href={`/services/${svc.slug}`}
-                      className="block truncate text-sm font-semibold text-fg-primary hover:text-brand-ink"
+                      className="block truncate text-sm font-bold text-fg-primary hover:text-brand"
                     >
                       {title}
                     </Link>
-                    <p className="mt-0.5 font-mono text-xs text-fg-muted">
-                      {formatBDTRange(
-                        svc.estimatedMinBDT,
-                        svc.estimatedMaxBDT,
-                      )}
-                    </p>
+                    <div className="mt-1">
+                      <LocalizedPrice
+                        minBDT={svc.estimatedMinBDT}
+                        maxBDT={svc.estimatedMaxBDT}
+                        pricingModel={svc.pricingModel}
+                      />
+                    </div>
                   </div>
                   <Button
                     variant="outline"
                     size="sm"
-                    leftIcon={<Plus size={14} aria-hidden={true} />}
+                    disabled={busyId === svc.id}
+                    leftIcon={<Plus className="h-3.5 w-3.5" aria-hidden="true" />}
                     onClick={() => handleToggle(svc.id, title, false)}
                   >
                     {pick("Save", "সংরক্ষণ")}
