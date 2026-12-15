@@ -15,6 +15,7 @@ import {
   Wind,
 } from "@phosphor-icons/react";
 import { useLanguage } from "@/components/i18n/language-provider";
+import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import {
   MOCK_SAMPLE_SERVICES,
   MOCK_SERVICE_CATEGORIES,
@@ -105,59 +106,65 @@ export function PopularServicesSection() {
     <section
       id="services"
       aria-labelledby="popular-services-heading"
-      className="border-b border-border-subtle bg-canvas"
+      className="border-b border-border-default bg-subtle"
     >
-      <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        {/* Section Header */}
-        <div className="flex flex-col justify-between gap-4 border-b border-border-subtle pb-6 md:flex-row md:items-end">
+      <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
+        {/* Editorial Section Header */}
+        <ScrollReveal className="flex flex-col justify-between gap-4 border-b border-border-default pb-7 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-brand-ink">
-              {pick("Service Directory", "সার্ভিস ক্যাটালগ")}
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-ink">
+              {pick("03 — Service Directory", "০৩ — সার্ভিস ক্যাটালগ")}
             </p>
             <h2
               id="popular-services-heading"
-              className="mt-2 font-display text-3xl font-medium leading-tight text-fg-primary sm:text-4xl"
+              className="mt-2.5 font-display text-3xl font-medium leading-[1.1] text-fg-primary sm:text-[2.65rem]"
             >
               {pick("Popular home services", "জনপ্রিয় হোম সার্ভিসসমূহ")}
             </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-fg-secondary sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-fg-secondary sm:text-base">
               {pick(
-                "Explore everyday household categories—each with clear scope notes, preparation tips, and sample BDT estimates before booking.",
-                "বাসার দৈনন্দিন প্রয়োজনীয় সার্ভিস ক্যাটাগরিগুলো দেখুন—বুক করার আগেই কাজের পরিধি ও আনুমানিক খরচ জেনে নিন।",
+                "Explore everyday household trades in Sylhet—each with transparent scope notes, preparation guidance, and starter BDT estimates.",
+                "সিলেটের বাসাবাড়ির দৈনন্দিন প্রয়োজনীয় সার্ভিসগুলো দেখুন—বুক করার আগেই কাজের পরিধি ও আনুমানিক খরচ জেনে নিন।",
               )}
             </p>
           </div>
 
           <Link
             href="/services"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-ink transition-colors duration-150 hover:text-fg-primary hover:underline"
+            className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-ink transition-colors duration-150 hover:text-fg-primary"
           >
-            <span>{pick("View all services", "সকল সার্ভিস দেখুন")}</span>
-            <ArrowUpRight size={15} aria-hidden={true} />
+            <span className="underline decoration-brand/40 underline-offset-4 group-hover:decoration-fg-primary">
+              {pick("View all 25 services", "সকল সার্ভিস দেখুন")}
+            </span>
+            <ArrowUpRight
+              size={15}
+              className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden={true}
+            />
           </Link>
-        </div>
+        </ScrollReveal>
 
-        {/* TIER 1: Asymmetric Lead Feature Duo (7 cols + 5 cols) */}
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Lead Spread: AC Repair */}
-          <article className="group flex flex-col lg:col-span-7">
+        {/* TIER 1: Unboxed Asymmetric Magazine Spread (7 cols + 5 cols) */}
+        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Lead Editorial Spread: AC Repair */}
+          <ScrollReveal as="article" className="group flex flex-col lg:col-span-7">
             <Link
               href={`/services/category/${acRepair.slug}`}
               aria-label={pick(
                 `Explore ${acRepair.name}`,
                 `${acRepair.nameBn} দেখুন`,
               )}
-              className="relative block aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-lg)] bg-subtle"
+              className="relative block aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-lg)] bg-muted"
             >
               <Image
                 src={acRepair.imageSrc}
                 alt={acRepair.imageAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                className="object-cover transition-transform duration-300 ease-[var(--ease-quiet)] group-hover:scale-[1.035]"
               />
             </Link>
-            <div className="mt-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+            <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
               <div className="max-w-lg">
                 <div className="flex items-center gap-2 text-brand-ink">
                   <AcIcon size={17} weight="regular" aria-hidden={true} />
@@ -168,7 +175,7 @@ export function PopularServicesSection() {
                     {acCopy.secondaryName}
                   </span>
                 </div>
-                <h3 className="mt-1 font-display text-2xl font-medium text-fg-primary">
+                <h3 className="mt-1.5 font-display text-3xl font-medium text-fg-primary">
                   <Link
                     href={`/services/category/${acRepair.slug}`}
                     className="transition-colors duration-150 hover:text-brand-ink"
@@ -176,27 +183,35 @@ export function PopularServicesSection() {
                     {acCopy.primaryName}
                   </Link>
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-fg-secondary">
+                <p className="mt-2 text-sm leading-relaxed text-fg-secondary">
                   {acCopy.description}
                 </p>
               </div>
               <div className="shrink-0 sm:mt-2 sm:text-right">
-                <p className="font-mono text-xs font-medium text-fg-primary">
+                <p className="font-mono text-sm font-semibold tabular-nums text-fg-primary">
                   {acCopy.startingLabel}
                 </p>
                 <Link
                   href={`/services/category/${acRepair.slug}`}
-                  className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary"
+                  className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary"
                 >
                   <span>{pick("Explore AC care", "বিস্তারিত দেখুন")}</span>
-                  <ArrowUpRight size={14} aria-hidden={true} />
+                  <ArrowUpRight
+                    size={14}
+                    className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden={true}
+                  />
                 </Link>
               </div>
             </div>
-          </article>
+          </ScrollReveal>
 
-          {/* Companion Feature: Electrical (Warm Cream Editorial Block) */}
-          <article className="group flex flex-col justify-between rounded-[var(--radius-lg)] bg-surface p-5 sm:p-6 lg:col-span-5">
+          {/* Companion Unboxed Feature: Electrical */}
+          <ScrollReveal
+            as="article"
+            delayMs={90}
+            className="group flex flex-col justify-between border-t border-border-default pt-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10"
+          >
             <div>
               <Link
                 href={`/services/category/${electrical.slug}`}
@@ -204,18 +219,18 @@ export function PopularServicesSection() {
                   `Explore ${electrical.name}`,
                   `${electrical.nameBn} দেখুন`,
                 )}
-                className="relative block aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-md)] bg-subtle"
+                className="relative block aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-lg)] bg-muted"
               >
                 <Image
                   src={electrical.imageSrc}
                   alt={electrical.imageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="object-cover transition-transform duration-300 ease-[var(--ease-quiet)] group-hover:scale-[1.035]"
                 />
               </Link>
 
-              <div className="mt-4 flex items-center gap-2 text-brand-ink">
+              <div className="mt-5 flex items-center gap-2 text-brand-ink">
                 <ElIcon size={17} weight="regular" aria-hidden={true} />
                 <span
                   lang={locale === "bn" ? "en" : "bn"}
@@ -224,7 +239,7 @@ export function PopularServicesSection() {
                   {elCopy.secondaryName}
                 </span>
               </div>
-              <h3 className="mt-1 font-display text-2xl font-medium text-fg-primary">
+              <h3 className="mt-1.5 font-display text-2xl font-medium text-fg-primary sm:text-[1.75rem]">
                 <Link
                   href={`/services/category/${electrical.slug}`}
                   className="transition-colors duration-150 hover:text-brand-ink"
@@ -232,18 +247,18 @@ export function PopularServicesSection() {
                   {elCopy.primaryName}
                 </Link>
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-fg-secondary">
+              <p className="mt-2 text-sm leading-relaxed text-fg-secondary">
                 {elCopy.description}
               </p>
             </div>
 
-            <div className="mt-5 flex items-center justify-between gap-2 border-t border-border-subtle pt-4">
-              <span className="font-mono text-xs font-medium text-fg-primary">
+            <div className="mt-6 flex items-center justify-between gap-2 border-t border-border-default pt-4">
+              <span className="font-mono text-sm font-semibold tabular-nums text-fg-primary">
                 {elCopy.startingLabel}
               </span>
               <Link
                 href={`/services/category/${electrical.slug}`}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary"
               >
                 <span>
                   {pick("Explore electrical", "ইলেকট্রিক্যাল দেখুন")}
@@ -251,30 +266,35 @@ export function PopularServicesSection() {
                 <ArrowUpRight size={14} aria-hidden={true} />
               </Link>
             </div>
-          </article>
+          </ScrollReveal>
         </div>
 
-        {/* TIER 2: 3-Column Open Photographic Triptych (Plumbing, Home Cleaning, Appliance Repair) */}
-        <div className="mt-12 grid grid-cols-1 gap-x-7 gap-y-10 border-t border-border-subtle pt-12 md:grid-cols-3">
-          {triptych.map((category) => {
+        {/* TIER 2: 3-Column Open Photographic Triptych */}
+        <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 border-t border-border-default pt-12 md:grid-cols-3">
+          {triptych.map((category, idx) => {
             const Icon = CATEGORY_ICONS[category.slug];
             const copy = getCopy(category);
             return (
-              <article key={category.slug} className="group flex flex-col">
+              <ScrollReveal
+                key={category.slug}
+                as="article"
+                delayMs={idx * 70}
+                className="group flex flex-col"
+              >
                 <Link
                   href={`/services/category/${category.slug}`}
                   aria-label={pick(
                     `Explore ${category.name}`,
                     `${category.nameBn} দেখুন`,
                   )}
-                  className="relative block aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-md)] bg-subtle"
+                  className="relative block aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-lg)] bg-muted"
                 >
                   <Image
                     src={category.imageSrc}
                     alt={category.imageAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    className="object-cover transition-transform duration-300 ease-[var(--ease-quiet)] group-hover:scale-[1.035]"
                   />
                 </Link>
                 <div className="mt-4 flex items-center gap-2 text-brand-ink">
@@ -286,7 +306,7 @@ export function PopularServicesSection() {
                     {copy.secondaryName}
                   </span>
                 </div>
-                <h3 className="mt-1 font-display text-xl font-medium text-fg-primary">
+                <h3 className="mt-1 font-display text-2xl font-medium text-fg-primary">
                   <Link
                     href={`/services/category/${category.slug}`}
                     className="transition-colors duration-150 hover:text-brand-ink"
@@ -297,28 +317,26 @@ export function PopularServicesSection() {
                 <p className="mt-1.5 flex-1 text-sm leading-relaxed text-fg-secondary">
                   {copy.description}
                 </p>
-                <div className="mt-3 flex items-center justify-between gap-2 border-t border-border-subtle pt-3">
-                  <span className="font-mono text-xs font-medium text-fg-primary">
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-border-default pt-3">
+                  <span className="font-mono text-xs font-semibold tabular-nums text-fg-primary">
                     {copy.startingLabel}
                   </span>
                   <Link
                     href={`/services/category/${category.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary"
                   >
-                    <span>
-                      {pick("Explore", "বিস্তারিত")}
-                    </span>
+                    <span>{pick("Explore", "বিস্তারিত")}</span>
                     <ArrowUpRight size={13} aria-hidden={true} />
                   </Link>
                 </div>
-              </article>
+              </ScrollReveal>
             );
           })}
         </div>
 
-        {/* TIER 3: Warm Beige Horizontal Editorial Strip (Painting, Carpentry, Pest Control) */}
-        <div className="mt-12 rounded-[var(--radius-lg)] bg-subtle p-5 sm:p-7">
-          <div className="grid grid-cols-1 divide-y divide-border-subtle lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+        {/* TIER 3: Open Hairline-Divided Specialty Trade Strip (No Outer Box) */}
+        <ScrollReveal className="mt-14 border-t border-border-default pt-10">
+          <div className="grid grid-cols-1 divide-y divide-border-default lg:grid-cols-3 lg:divide-x lg:divide-y-0">
             {craftStrip.map((category, idx) => {
               const Icon = CATEGORY_ICONS[category.slug];
               const copy = getCopy(category);
@@ -327,10 +345,10 @@ export function PopularServicesSection() {
                   key={category.slug}
                   className={
                     idx === 0
-                      ? "group flex items-start gap-4 pb-5 lg:pr-6 lg:pb-0"
+                      ? "group flex items-start gap-4 pb-6 lg:pr-7 lg:pb-0"
                       : idx === 1
-                        ? "group flex items-start gap-4 py-5 lg:px-6 lg:py-0"
-                        : "group flex items-start gap-4 pt-5 lg:pt-0 lg:pl-6"
+                        ? "group flex items-start gap-4 py-6 lg:px-7 lg:py-0"
+                        : "group flex items-start gap-4 pt-6 lg:pt-0 lg:pl-7"
                   }
                 >
                   <Link
@@ -339,14 +357,14 @@ export function PopularServicesSection() {
                       `Explore ${category.name}`,
                       `${category.nameBn} দেখুন`,
                     )}
-                    className="relative h-20 w-24 shrink-0 overflow-hidden rounded-[var(--radius-md)] bg-canvas sm:h-24 sm:w-28"
+                    className="relative h-20 w-24 shrink-0 overflow-hidden rounded-[var(--radius-md)] bg-muted sm:h-24 sm:w-28"
                   >
                     <Image
                       src={category.imageSrc}
                       alt={category.imageAlt}
                       fill
                       sizes="120px"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="object-cover transition-transform duration-300 ease-[var(--ease-quiet)] group-hover:scale-[1.04]"
                     />
                   </Link>
                   <div className="min-w-0 flex-1">
@@ -359,7 +377,7 @@ export function PopularServicesSection() {
                         {copy.secondaryName}
                       </span>
                     </div>
-                    <h3 className="mt-1 text-base font-semibold leading-snug text-fg-primary">
+                    <h3 className="mt-1 font-display text-xl font-medium leading-snug text-fg-primary">
                       <Link
                         href={`/services/category/${category.slug}`}
                         className="transition-colors duration-150 hover:text-brand-ink"
@@ -370,8 +388,8 @@ export function PopularServicesSection() {
                     <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-fg-secondary">
                       {copy.description}
                     </p>
-                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-medium text-fg-primary">
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-medium tabular-nums text-fg-primary">
                         {copy.startingLabel}
                       </span>
                       <Link
@@ -387,7 +405,7 @@ export function PopularServicesSection() {
               );
             })}
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

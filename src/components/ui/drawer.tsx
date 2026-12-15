@@ -32,13 +32,21 @@ export const DrawerContent = React.forwardRef<
   { className, children, side = "right", hideCloseButton = false, ...props },
   ref,
 ) {
+  const drawerAnimClass =
+    side === "left"
+      ? "nearfix-drawer-left"
+      : side === "bottom"
+        ? "nearfix-drawer-bottom"
+        : "nearfix-drawer-right";
+
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[var(--scrim)] backdrop-blur-[1px]" />
+      <DialogPrimitive.Overlay className="nearfix-overlay fixed inset-0 z-50 bg-[var(--scrim)] backdrop-blur-[1px]" />
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
           "fixed z-50 flex flex-col bg-surface text-fg-primary shadow-[var(--shadow-lg)] focus:outline-none",
+          drawerAnimClass,
           SIDE_CLASSES[side],
           className,
         )}

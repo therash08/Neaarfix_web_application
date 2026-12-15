@@ -3,77 +3,78 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  /* Surfaces — Light Mode (Warm Ivory, Soft Cream & Beige Editorial Palette) */
-  --bg-canvas: #f7f3eb;
-  --bg-surface: #fffcf7;
-  --bg-subtle: #efeae1;
-  --bg-muted: #e5ddd0;
+  /* Surfaces — Light Mode (Rich Warm Linen, Sand Parchment & Soft Cream) */
+  --bg-canvas: #f3ede3;
+  --bg-surface: #fbf7ef;
+  --bg-subtle: #eae2d5;
+  --bg-muted: #dfd5c5;
 
-  /* Foreground Ink */
-  --fg-primary: #252b32;
-  --fg-secondary: #68665f;
-  --fg-muted: #6e6b63;
+  /* Foreground Ink — Deep Warm Charcoal-Olive & Stone */
+  --fg-primary: #242820;
+  --fg-secondary: #68665e;
+  --fg-muted: #706d64;
 
   /* Brand — Refined Royal Blue */
   --brand-primary: #244f91;
-  --brand-hover: #1b3e75;
-  --fg-on-brand: #fffcf7;
-  --brand-subtle: #e9eff8;
-  --brand-border: #c5d4ec;
+  --brand-hover: #1a3d73;
+  --brand-deep: #1b3664;
+  --fg-on-brand: #fbf7ef;
+  --brand-subtle: #e4ebf6;
+  --brand-border: #bdcee8;
   --brand-ink: #1e437d;
 
   /* Secondary Editorial Accent — Harbor Slate */
-  --accent-secondary: #2d5968;
-  --accent-secondary-subtle: #e7f0f2;
-  --accent-secondary-border: #bfd4db;
+  --accent-secondary: #2b5563;
+  --accent-secondary-subtle: #e1ecee;
+  --accent-secondary-border: #b6ccd4;
 
   /* Warm Craft Accent — Restrained Ochre Brass */
-  --accent-warm: #8a541a;
-  --accent-warm-subtle: #f6ede0;
-  --accent-warm-border: #e1ccb0;
+  --accent-warm: #875118;
+  --accent-warm-subtle: #f2e6d5;
+  --accent-warm-border: #dac1a0;
 
   /* Role Portal Accents — Light */
   --role-customer-fg: #1e437d;
-  --role-customer-bg: #e9eff8;
-  --role-customer-border: #c5d4ec;
+  --role-customer-bg: #e4ebf6;
+  --role-customer-border: #bdcee8;
 
-  --role-provider-fg: #244e5c;
-  --role-provider-bg: #e5eff2;
-  --role-provider-border: #bad0d8;
+  --role-provider-fg: #224a57;
+  --role-provider-bg: #e0ebee;
+  --role-provider-border: #b3cad2;
 
-  --role-admin-fg: #4e402f;
-  --role-admin-bg: #f1eae0;
-  --role-admin-border: #d7c9b6;
+  --role-admin-fg: #4b3d2c;
+  --role-admin-bg: #ece3d6;
+  --role-admin-border: #d1c1ab;
 
-  /* Borders — Restrained Warm Hairlines */
-  --border-subtle: #e0d9ce;
-  --border-default: #cfc6b8;
-  --border-strong: #a89e8e;
+  /* Borders — Restrained Warm Parchment Hairlines */
+  --border-subtle: #dcd3c5;
+  --border-default: #cbc0ae;
+  --border-strong: #9f9380;
 
   /* Focus & Scrim */
   --focus-ring: #244f91;
-  --scrim: rgba(37, 43, 50, 0.44);
+  --scrim: rgba(36, 40, 32, 0.46);
 
-  /* Semantic Status — Light (Tuned for Warm Ivory/Cream Surfaces) */
-  --success-fg: #1f5c3a;
-  --success-bg: #eaf5ee;
-  --success-border: #c3e1cf;
-  --success-solid: #237045;
+  /* Semantic Status — Light (Tuned for Warm Linen Surfaces) */
+  --success-fg: #1d5737;
+  --success-bg: #e4f1e8;
+  --success-border: #bad9c5;
+  --success-solid: #226b42;
 
-  --warning-fg: #874712;
-  --warning-bg: #f9f0df;
-  --warning-border: #e7cda0;
-  --warning-solid: #ad5e16;
+  --warning-fg: #824410;
+  --warning-bg: #f5ead6;
+  --warning-border: #e1c493;
+  --warning-solid: #a65914;
 
-  --danger-fg: #a62626;
-  --danger-bg: #faecec;
-  --danger-border: #ebc3c3;
-  --danger-solid: #c43030;
-  --fg-on-danger: #fffcf7;
+  --danger-fg: #a12525;
+  --danger-bg: #f6e6e6;
+  --danger-border: #e5baba;
+  --danger-solid: #be2e2e;
+  --fg-on-danger: #fbf7ef;
 
   --info-fg: #1e437d;
-  --info-bg: #e9eff8;
-  --info-border: #c5d4ec;
+  --info-bg: #e4ebf6;
+  --info-border: #bdcee8;
   --info-solid: #244f91;
 
   /* Radii — Restrained Architectural Scale */
@@ -83,67 +84,81 @@
   --radius-xl: 14px;
 
   /* Elevation — Selective Warm Depth for Floating Overlays Only */
-  --shadow-xs: 0 1px 2px rgba(37, 43, 50, 0.04);
-  --shadow-sm: 0 2px 8px rgba(37, 43, 50, 0.06), 0 1px 2px rgba(37, 43, 50, 0.03);
-  --shadow-md: 0 10px 26px rgba(37, 43, 50, 0.09), 0 2px 6px rgba(37, 43, 50, 0.04);
-  --shadow-lg: 0 20px 44px rgba(37, 43, 50, 0.14), 0 4px 12px rgba(37, 43, 50, 0.06);
+  --shadow-xs: 0 1px 2px rgba(36, 40, 32, 0.05);
+  --shadow-sm: 0 2px 8px rgba(36, 40, 32, 0.07), 0 1px 2px rgba(36, 40, 32, 0.03);
+  --shadow-md: 0 10px 26px rgba(36, 40, 32, 0.1), 0 2px 6px rgba(36, 40, 32, 0.04);
+  --shadow-lg: 0 22px 48px rgba(36, 40, 32, 0.16), 0 4px 12px rgba(36, 40, 32, 0.06);
 
-  /* Motion */
+  /* Editorial Feature Band — Deep Royal Navy on Light */
+  --band-dark-bg: #1c355e;
+  --band-dark-surface: #254374;
+  --band-dark-border: rgba(251, 247, 239, 0.18);
+  --band-dark-fg: #fbf7ef;
+  --band-dark-muted: rgba(251, 247, 239, 0.74);
+
+  /* Motion System Tokens */
   --ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-tactile: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --dur-micro: 160ms;
+  --dur-component: 240ms;
+  --dur-reveal: 460ms;
+  --dur-hero: 560ms;
 }
 
 :root[data-theme="dark"],
 .dark {
   /* Surfaces — Independently Designed Warm Charcoal Slate */
-  --bg-canvas: #171a20;
-  --bg-surface: #22262d;
-  --bg-subtle: #2b3038;
-  --bg-muted: #343a45;
+  --bg-canvas: #16191f;
+  --bg-surface: #20242c;
+  --bg-subtle: #282d37;
+  --bg-muted: #323844;
 
   /* Foreground Ink — Warm Ivory & Soft Slate */
   --fg-primary: #f2efe8;
-  --fg-secondary: #b2b7c0;
-  --fg-muted: #9299a5;
+  --fg-secondary: #b5bac3;
+  --fg-muted: #939aa6;
 
   /* Brand — Soft Royal Periwinkle Accent Tuned for Dark Surfaces */
   --brand-primary: #9cb9ee;
-  --brand-hover: #b2caf3;
-  --fg-on-brand: #121720;
-  --brand-subtle: #202a3b;
-  --brand-border: #384966;
-  --brand-ink: #9cb9ee;
+  --brand-hover: #b4cbf4;
+  --brand-deep: #121d30;
+  --fg-on-brand: #11161f;
+  --brand-subtle: #1f2a3c;
+  --brand-border: #374a69;
+  --brand-ink: #a2bef0;
 
   /* Secondary Editorial Accent */
-  --accent-secondary: #83bccd;
-  --accent-secondary-subtle: #1d2d34;
-  --accent-secondary-border: #304b56;
+  --accent-secondary: #85bfd0;
+  --accent-secondary-subtle: #1c2d34;
+  --accent-secondary-border: #304b57;
 
   /* Warm Craft Accent — Restrained Brass (Dark) */
-  --accent-warm: #e0b272;
-  --accent-warm-subtle: #2d2419;
-  --accent-warm-border: #51402b;
+  --accent-warm: #e2b574;
+  --accent-warm-subtle: #2c2318;
+  --accent-warm-border: #52402b;
 
   /* Role Portal Accents — Dark */
   --role-customer-fg: #9cb9ee;
-  --role-customer-bg: #202a3b;
-  --role-customer-border: #384966;
+  --role-customer-bg: #1f2a3c;
+  --role-customer-border: #374a69;
 
   --role-provider-fg: #8bc4d6;
-  --role-provider-bg: #1c2c33;
+  --role-provider-bg: #1b2b32;
   --role-provider-border: #304b56;
 
-  --role-admin-fg: #dec59c;
-  --role-admin-bg: #29241d;
-  --role-admin-border: #493f31;
+  --role-admin-fg: #dfc79e;
+  --role-admin-bg: #29231c;
+  --role-admin-border: #4a3f30;
 
   /* Borders */
-  --border-subtle: #363d48;
-  --border-default: #454e5c;
-  --border-strong: #5e697a;
+  --border-subtle: #323945;
+  --border-default: #424b5a;
+  --border-strong: #5d687b;
 
   /* Focus & Scrim */
   --focus-ring: #9cb9ee;
-  --scrim: rgba(10, 12, 16, 0.72);
+  --scrim: rgba(8, 10, 14, 0.74);
 
   /* Semantic Status — Dark */
   --success-fg: #82d9ab;
@@ -160,18 +175,25 @@
   --danger-bg: #321d20;
   --danger-border: #61343a;
   --danger-solid: #e05a5a;
-  --fg-on-danger: #fffcf7;
+  --fg-on-danger: #fbf7ef;
 
   --info-fg: #9cb9ee;
-  --info-bg: #202a3b;
-  --info-border: #384966;
+  --info-bg: #1f2a3c;
+  --info-border: #374a69;
   --info-solid: #9cb9ee;
 
+  /* Editorial Feature Band — Deep Midnight Slate on Dark */
+  --band-dark-bg: #10141c;
+  --band-dark-surface: #1a212e;
+  --band-dark-border: rgba(242, 239, 232, 0.14);
+  --band-dark-fg: #f2efe8;
+  --band-dark-muted: rgba(242, 239, 232, 0.7);
+
   /* Elevation — Crisp Dark Rim + Deep Shadow */
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
-  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.34);
-  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.44);
-  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.58);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.46);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.6);
 }
 
 @theme inline {
@@ -187,6 +209,7 @@
 
   --color-brand: var(--brand-primary);
   --color-brand-hover: var(--brand-hover);
+  --color-brand-deep: var(--brand-deep);
   --color-on-brand: var(--fg-on-brand);
   --color-brand-subtle: var(--brand-subtle);
   --color-brand-border: var(--brand-border);
@@ -271,6 +294,16 @@ body {
   line-height: 1.62;
 }
 
+/* Smooth theme surface cross-fade applied briefly on explicit user theme toggle */
+html.nearfix-theme-transition,
+html.nearfix-theme-transition *,
+html.nearfix-theme-transition *::before,
+html.nearfix-theme-transition *::after {
+  transition-property: background-color, border-color, color, fill, stroke !important;
+  transition-duration: 220ms !important;
+  transition-timing-function: var(--ease-quiet) !important;
+}
+
 /* Bangla typography tuning to prevent ascender / matra clipping */
 :lang(bn),
 .font-bangla {
@@ -282,7 +315,7 @@ body {
 /* Editorial serif headings — reserved for primary editorial headlines */
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.022em;
   text-wrap: balance;
 }
 
@@ -297,11 +330,14 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle editorial entrance (used sparingly) */
+/* ============================================================================
+   NEARFIX MOTION SYSTEM (Compositor-Only Opacity & Transform)
+   ============================================================================ */
+
 @keyframes nearfix-fade-up {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -309,8 +345,245 @@ body {
   }
 }
 
+@keyframes nearfix-hero-image-settle {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(1.018);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nearfix-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nearfix-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes nearfix-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 8px)) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes nearfix-dialog-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 6px)) scale(0.985);
+  }
+}
+
+@keyframes nearfix-drawer-right-in {
+  from {
+    opacity: 0.4;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes nearfix-drawer-left-in {
+  from {
+    opacity: 0.4;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes nearfix-drawer-bottom-in {
+  from {
+    opacity: 0.4;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nearfix-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nearfix-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nearfix-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nearfix-check-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Hero staged entrances (400-560ms, non-blocking) */
 .nearfix-reveal {
-  animation: nearfix-fade-up 360ms var(--ease-quiet) both;
+  animation: nearfix-fade-up 440ms var(--ease-quiet) both;
+}
+
+.nearfix-hero-1 {
+  animation: nearfix-fade-up var(--dur-hero) var(--ease-quiet) 0ms both;
+}
+
+.nearfix-hero-2 {
+  animation: nearfix-fade-up var(--dur-hero) var(--ease-quiet) 75ms both;
+}
+
+.nearfix-hero-3 {
+  animation: nearfix-fade-up var(--dur-hero) var(--ease-quiet) 145ms both;
+}
+
+.nearfix-hero-4 {
+  animation: nearfix-fade-up var(--dur-hero) var(--ease-quiet) 210ms both;
+}
+
+.nearfix-hero-photo {
+  animation: nearfix-hero-image-settle 620ms var(--ease-quiet) 110ms both;
+}
+
+/* Scroll-triggered reveals (paired with ScrollReveal IntersectionObserver) */
+.nearfix-scroll-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition-property: opacity, transform;
+  transition-duration: var(--dur-reveal);
+  transition-timing-function: var(--ease-quiet);
+  will-change: opacity, transform;
+}
+
+.nearfix-scroll-reveal[data-distance="sm"] {
+  transform: translateY(8px);
+}
+
+.nearfix-scroll-reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+/* Radix & Component Transitions */
+.nearfix-overlay[data-state="open"] {
+  animation: nearfix-overlay-in 200ms var(--ease-quiet) both;
+}
+.nearfix-overlay[data-state="closed"] {
+  animation: nearfix-overlay-out 160ms var(--ease-exit) both;
+}
+
+.nearfix-dialog[data-state="open"] {
+  animation: nearfix-dialog-in 240ms var(--ease-quiet) both;
+}
+.nearfix-dialog[data-state="closed"] {
+  animation: nearfix-dialog-out 160ms var(--ease-exit) both;
+}
+
+.nearfix-drawer-right[data-state="open"] {
+  animation: nearfix-drawer-right-in 260ms var(--ease-quiet) both;
+}
+.nearfix-drawer-left[data-state="open"] {
+  animation: nearfix-drawer-left-in 260ms var(--ease-quiet) both;
+}
+.nearfix-drawer-bottom[data-state="open"] {
+  animation: nearfix-drawer-bottom-in 260ms var(--ease-quiet) both;
+}
+
+.nearfix-dropdown[data-state="open"] {
+  animation: nearfix-dropdown-in 175ms var(--ease-quiet) both;
+}
+
+.nearfix-toast-enter {
+  animation: nearfix-toast-in 240ms var(--ease-quiet) both;
+}
+
+.nearfix-step-enter {
+  animation: nearfix-step-in 220ms var(--ease-quiet) both;
+}
+
+.nearfix-tab-enter[data-state="active"] {
+  animation: nearfix-step-in 200ms var(--ease-quiet) both;
+}
+
+.nearfix-check-pop {
+  animation: nearfix-check-pop 160ms var(--ease-tactile) both;
+}
+
+/* Animated Navigation Hairline Underline */
+.nearfix-nav-link {
+  position: relative;
+}
+
+.nearfix-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: var(--brand-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms var(--ease-quiet);
+}
+
+.nearfix-nav-link:hover::after,
+.nearfix-nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 /* Skeleton shimmer */
@@ -341,7 +614,16 @@ body {
   }
 
   .nearfix-skeleton,
-  .nearfix-reveal {
+  .nearfix-reveal,
+  .nearfix-hero-1,
+  .nearfix-hero-2,
+  .nearfix-hero-3,
+  .nearfix-hero-4,
+  .nearfix-hero-photo,
+  .nearfix-scroll-reveal,
+  .nearfix-toast-enter,
+  .nearfix-step-enter,
+  .nearfix-check-pop {
     animation: none !important;
     transform: none !important;
     opacity: 1 !important;

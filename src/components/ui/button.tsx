@@ -16,15 +16,15 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand text-on-brand border border-transparent hover:bg-brand-hover active:opacity-95",
+    "bg-brand text-on-brand border border-transparent hover:bg-brand-hover hover:shadow-[var(--shadow-xs)] active:scale-[0.985]",
   secondary:
-    "bg-subtle text-fg-primary border border-border-default hover:bg-muted hover:border-border-strong",
+    "bg-subtle text-fg-primary border border-border-default hover:bg-muted hover:border-border-strong active:scale-[0.985]",
   outline:
-    "bg-surface text-fg-primary border border-border-default hover:bg-subtle hover:border-border-strong",
+    "bg-surface text-fg-primary border border-border-default hover:bg-subtle hover:border-border-strong active:scale-[0.985]",
   ghost:
-    "bg-transparent text-fg-secondary border border-transparent hover:bg-subtle hover:text-fg-primary",
+    "bg-transparent text-fg-secondary border border-transparent hover:bg-subtle hover:text-fg-primary active:scale-[0.985]",
   destructive:
-    "bg-danger-solid text-on-danger border border-transparent hover:opacity-90 active:opacity-95",
+    "bg-danger-solid text-on-danger border border-transparent hover:opacity-92 active:scale-[0.985]",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -49,7 +49,7 @@ export function buttonClasses({
   className?: string;
 } = {}) {
   return cn(
-    "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] font-medium whitespace-nowrap transition-colors duration-150 select-none",
+    "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] font-medium whitespace-nowrap transition-[background-color,border-color,color,transform,box-shadow] duration-[160ms] ease-[var(--ease-tactile)] select-none",
     "disabled:pointer-events-none disabled:opacity-50",
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
@@ -180,7 +180,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
         disabled={isDisabled}
         aria-busy={loading || undefined}
         className={cn(
-          "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] transition-colors duration-150 select-none",
+          "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] transition-[background-color,border-color,color,transform] duration-[160ms] ease-[var(--ease-tactile)] select-none",
           "disabled:pointer-events-none disabled:opacity-50",
           VARIANT_CLASSES[variant],
           ICON_SIZE_CLASSES[size],

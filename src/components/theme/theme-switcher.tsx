@@ -50,7 +50,7 @@ export function ThemeSwitcher({
             title={`${label} theme`}
             onClick={() => setTheme(value)}
             className={cn(
-              "inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-sm)] text-xs font-medium transition-colors duration-150",
+              "inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-sm)] text-xs font-medium transition-[background-color,color,transform,box-shadow] duration-[160ms] ease-[var(--ease-tactile)] active:scale-95",
               variant === "compact" ? "h-7 w-7" : "h-7 px-2.5",
               isActive
                 ? "bg-surface text-fg-primary shadow-[var(--shadow-xs)]"

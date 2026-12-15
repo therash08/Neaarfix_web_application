@@ -109,9 +109,9 @@ export function PublicHeader() {
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "whitespace-nowrap text-[13px] font-medium transition-colors duration-150 xl:text-sm",
+                    "nearfix-nav-link whitespace-nowrap py-1 text-[13px] font-medium transition-colors duration-150 xl:text-sm",
                     isActive
-                      ? "text-fg-primary underline decoration-brand decoration-2 underline-offset-[6px]"
+                      ? "text-fg-primary"
                       : "text-fg-secondary hover:text-fg-primary",
                   )}
                 >

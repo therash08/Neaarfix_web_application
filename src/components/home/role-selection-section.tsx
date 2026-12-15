@@ -9,6 +9,7 @@ import {
   CustomerPortalIllustration,
   ProviderPortalIllustration,
 } from "@/components/illustrations/nearfix-illustrations";
+import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { LinkButton } from "@/components/ui";
 
 export function RoleSelectionSection() {
@@ -18,73 +19,64 @@ export function RoleSelectionSection() {
     <section
       id="portals"
       aria-labelledby="portals-heading"
-      className="border-b border-border-subtle bg-canvas"
+      className="border-b border-border-default bg-subtle"
     >
-      <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        {/* Section Heading */}
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        {/* Editorial Section Header */}
+        <ScrollReveal className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-brand-ink">
-              {pick("Choose Your Entry", "প্রবেশের মাধ্যম")}
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-ink">
+              {pick("01 — Choose Your Portal", "০১ — প্রবেশের মাধ্যম")}
             </p>
             <h2
               id="portals-heading"
-              className="mt-2 font-display text-3xl font-medium leading-tight text-fg-primary sm:text-[2.25rem]"
+              className="mt-2.5 font-display text-3xl font-medium leading-[1.12] text-fg-primary sm:text-[2.5rem]"
             >
               {pick(
                 "How would you like to continue?",
                 "আপনি কীভাবে এগিয়ে যেতে চান?",
               )}
             </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-fg-secondary sm:text-base">
-              {pick(
-                "Dedicated portals for Sylhet homeowners, skilled service providers, and platform operations—or explore services freely as a guest.",
-                "সিলেটের বাসাবাড়ির গ্রাহক, দক্ষ সার্ভিস প্রোভাইডার ও প্ল্যাটফর্ম পরিচালনার জন্য আলাদা পোর্টাল—অথবা সাইন ইন ছাড়াই সার্ভিস দেখুন।",
-              )}
-            </p>
           </div>
 
-          <Link
-            href="/services"
-            className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-brand-ink transition-colors duration-150 hover:text-fg-primary hover:underline"
-          >
-            <Compass size={16} aria-hidden={true} />
-            <span>
-              {pick(
-                "Browse services without signing in",
-                "লগইন ছাড়াই সার্ভিস দেখুন",
-              )}
-            </span>
-            <ArrowRight size={14} aria-hidden={true} />
-          </Link>
-        </div>
+          <p className="max-w-md text-sm leading-relaxed text-fg-secondary">
+            {pick(
+              "Three dedicated entrances tailored for Sylhet homeowners, skilled technicians, and platform operations—with full guest access to browse services first.",
+              "সিলেটের বাসাবাড়ির গ্রাহক, দক্ষ টেকনিশিয়ান এবং প্ল্যাটফর্ম পরিচালনার জন্য তিনটি আলাদা প্রবেশপথ—অথবা সাইন ইন ছাড়াই সার্ভিস দেখুন।",
+            )}
+          </p>
+        </ScrollReveal>
 
-        {/* Asymmetric Primary Portals: Customer (7 cols, warm cream + left royal rule) vs Provider (5 cols, warm beige + top harbor rule) */}
-        <div className="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* 1. CUSTOMER PORTAL */}
-          <article className="flex flex-col justify-between rounded-[var(--radius-lg)] border-l-2 border-brand bg-surface p-6 sm:p-8 lg:col-span-7">
-            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
-              <div className="max-w-[44ch]">
-                <p className="text-xs font-semibold uppercase tracking-[0.09em] text-role-customer-fg">
-                  {pick("01 · For Households", "০১ · বাসাবাড়ির জন্য")}
-                </p>
-                <h3 className="mt-2.5 font-display text-2xl font-medium leading-snug text-fg-primary sm:text-[1.75rem]">
-                  {pick(
-                    "Customer Login",
-                    "কাস্টমার লগইন",
-                  )}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-fg-secondary">
-                  {pick(
-                    "Request electrical, plumbing, AC, cleaning, appliance, or painting visits in Sylhet, save neighborhood addresses, and follow booking updates from one calm workspace.",
-                    "সিলেটে আপনার বাসার ইলেকট্রিক্যাল, প্লাম্বিং, এসি, ক্লিনিং, অ্যাপ্লায়েন্স বা পেইন্টিং সার্ভিস বুক করুন, ঠিকানা সংরক্ষণ করুন এবং কাজের আপডেট দেখুন।",
-                  )}
-                </p>
+        {/* Open 3-Column Hairline-Divided Architectural Directory (ZERO Boxed Cards) */}
+        <div className="mt-12 grid grid-cols-1 divide-y divide-border-default border-y border-border-default lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+          {/* 01 · CUSTOMER PORTAL (Prominent 5 cols) */}
+          <ScrollReveal
+            as="article"
+            delayMs={0}
+            className="flex flex-col justify-between py-8 lg:col-span-5 lg:py-10 lg:pr-10"
+          >
+            <div>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="font-mono text-xs font-semibold text-role-customer-fg">
+                    01 / {pick("FOR HOUSEHOLDS", "বাসাবাড়ির জন্য")}
+                  </span>
+                  <h3 className="mt-2.5 font-display text-3xl font-medium leading-tight text-fg-primary">
+                    {pick("Customer Login", "কাস্টমার লগইন")}
+                  </h3>
+                </div>
+                <CustomerPortalIllustration className="h-16 w-auto shrink-0" />
               </div>
-              <CustomerPortalIllustration className="h-16 w-auto shrink-0 self-start" />
+
+              <p className="mt-4 max-w-[42ch] text-sm leading-[1.7] text-fg-secondary">
+                {pick(
+                  "Book trusted home services in Sylhet, save your neighborhood addresses, review transparent BDT estimates, and follow visit updates in one place.",
+                  "সিলেটে বাসার প্রয়োজনীয় সার্ভিস বুক করুন, পছন্দের ঠিকানা সংরক্ষণ করুন, আনুমানিক খরচ দেখুন এবং ভিজিটের আপডেট জানুন।",
+                )}
+              </p>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-border-subtle pt-5">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <LinkButton
                 href="/login/customer"
                 size="md"
@@ -96,107 +88,119 @@ export function RoleSelectionSection() {
                 {pick("Create Customer Account", "নতুন অ্যাকাউন্ট খুলুন")}
               </LinkButton>
             </div>
-          </article>
+          </ScrollReveal>
 
-          {/* 2. SERVICE PROVIDER PORTAL */}
-          <article className="flex flex-col justify-between rounded-[var(--radius-lg)] border-t-2 border-accent-secondary bg-subtle p-6 sm:p-8 lg:col-span-5">
+          {/* 02 · SERVICE PROVIDER PORTAL (Prominent 4 cols) */}
+          <ScrollReveal
+            as="article"
+            delayMs={80}
+            className="flex flex-col justify-between py-8 lg:col-span-4 lg:px-9 lg:py-10"
+          >
             <div>
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.09em] text-role-provider-fg">
-                    {pick("02 · For Technicians", "০২ · টেকনিশিয়ানদের জন্য")}
-                  </p>
-                  <h3 className="mt-2.5 font-display text-2xl font-medium leading-snug text-fg-primary">
-                    {pick("Service Provider Login", "সার্ভিস প্রোভাইডার লগইন")}
+                  <span className="font-mono text-xs font-semibold text-role-provider-fg">
+                    02 / {pick("FOR TECHNICIANS", "টেকনিশিয়ানদের জন্য")}
+                  </span>
+                  <h3 className="mt-2.5 font-display text-2xl font-medium leading-tight text-fg-primary sm:text-[1.75rem]">
+                    {pick("Provider Login", "প্রোভাইডার লগইন")}
                   </h3>
                 </div>
                 <ProviderPortalIllustration className="h-14 w-auto shrink-0" />
               </div>
 
-              <p className="mt-3 text-sm leading-relaxed text-fg-secondary">
+              <p className="mt-4 text-sm leading-[1.7] text-fg-secondary">
                 {pick(
-                  "Manage assigned Sylhet visits, confirm arrival windows, submit scope adjustments, and keep your daily work schedule organized.",
-                  "সিলেটের নির্ধারিত ভিজিট পরিচালনা, কাজের অগ্রগতি আপডেট এবং দৈনিক সময়সূচি গুছিয়ে রাখার জন্য ডেডিকেটেড প্রোভাইডার পোর্টাল।",
+                  "Join Nearfix in Sylhet to receive organized job assignments, confirm schedules, log on-site scope updates, and track completed work.",
+                  "সিলেটে নির্ধারিত জব অ্যাসাইনমেন্ট, সময়সূচি এবং কাজের ধাপগুলো মোবাইল থেকেই সহজভাবে পরিচালনা করুন।",
                 )}
               </p>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-border-subtle pt-5">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <LinkButton
                 href="/login/provider"
-                variant="secondary"
+                variant="outline"
                 size="md"
-                className="bg-surface text-role-provider-fg hover:bg-canvas"
+                className="border-role-provider-border bg-surface text-role-provider-fg hover:bg-canvas"
                 rightIcon={<ArrowRight size={15} aria-hidden={true} />}
               >
                 {pick("Provider Login", "প্রোভাইডার লগইন")}
               </LinkButton>
-              <LinkButton href="/technician/apply" variant="ghost" size="md">
+              <Link
+                href="/technician/apply"
+                className="text-sm font-medium text-fg-primary underline decoration-border-strong underline-offset-4 transition-colors hover:text-brand-ink hover:decoration-brand"
+              >
                 {pick("Apply as a Provider", "প্রোভাইডার আবেদন")}
-              </LinkButton>
+              </Link>
             </div>
-          </article>
-        </div>
+          </ScrollReveal>
 
-        {/* Lower Open Hairline-Divided Architectural Band: Restrained Admin Entry + Guest Exploration */}
-        <div className="mt-8 grid grid-cols-1 gap-6 border-t border-border-subtle pt-7 lg:grid-cols-12 lg:items-center">
-          {/* 3. ADMIN PORTAL (Restrained, Editorial, Discoverable) */}
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center lg:col-span-8">
-            <div className="flex items-start gap-4">
-              <AdminPortalIllustration className="hidden h-12 w-auto shrink-0 sm:block" />
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.08em] text-role-admin-fg">
-                    <ShieldCheck size={14} aria-hidden={true} />
-                    {pick("03 · Admin Operations", "০৩ · অ্যাডমিন পরিচালনা")}
-                  </span>
-                </div>
-                <p className="mt-1 max-w-xl text-xs leading-relaxed text-fg-secondary sm:text-sm">
-                  {pick(
-                    "Internal console for booking coordination, provider onboarding review, and service catalog management. Portal separation is UI-only until backend authorization is connected.",
-                    "বুকিং সমন্বয়, প্রোভাইডার যাচাই ও সার্ভিস ক্যাটালগ পরিচালনার কনসোল। এটি কেবল UI পোর্টাল—ব্যাকএন্ড অথোরাইজেশন যুক্ত হলে প্রোডাকশন নিরাপত্তা কার্যকর হবে।",
-                  )}
-                </p>
+          {/* 03 · ADMIN OPERATIONS (Restrained, Clean, Discoverable 3 cols) */}
+          <ScrollReveal
+            as="article"
+            delayMs={150}
+            className="flex flex-col justify-between py-8 lg:col-span-3 lg:py-10 lg:pl-9"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-role-admin-fg">
+                  <ShieldCheck size={14} aria-hidden={true} />
+                  03 / {pick("ADMIN", "অ্যাডমিন")}
+                </span>
+                <AdminPortalIllustration className="h-11 w-auto shrink-0" />
               </div>
+
+              <h3 className="mt-3 font-display text-xl font-medium text-fg-primary sm:text-2xl">
+                {pick("Admin Login", "অ্যাডমিন লগইন")}
+              </h3>
+
+              <p className="mt-3 text-xs leading-[1.7] text-fg-secondary sm:text-sm">
+                {pick(
+                  "Operations desk for dispatch coordination, verification review, and catalog control. Role separation is UI-only until backend auth is connected.",
+                  "ডিসপ্যাচ সমন্বয়, ভেরিফিকেশন ও ক্যাটালগ পরিচালনার ডেস্ক। এটি বর্তমানে UI-ভিত্তিক প্রোটোটাইপ।",
+                )}
+              </p>
             </div>
 
-            <div className="shrink-0">
+            <div className="mt-8">
               <LinkButton
                 href="/login/admin"
                 variant="outline"
                 size="sm"
-                className="w-full sm:w-auto"
                 rightIcon={<ArrowRight size={14} aria-hidden={true} />}
               >
                 {pick("Admin Login", "অ্যাডমিন লগইন")}
               </LinkButton>
             </div>
-          </div>
+          </ScrollReveal>
+        </div>
 
-          {/* Guest Exploration Strip */}
-          <div className="flex flex-col justify-between gap-2 border-t border-border-subtle pt-5 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7">
-            <p className="text-sm font-semibold text-fg-primary">
-              {pick("Just browsing first?", "আগে ঘুরে দেখতে চান?")}
-            </p>
-            <p className="text-xs leading-relaxed text-fg-secondary">
+        {/* Open Guest Discovery Strip */}
+        <div className="mt-6 flex flex-col items-start justify-between gap-3 text-sm sm:flex-row sm:items-center">
+          <p className="text-fg-secondary">
+            {pick(
+              "Just comparing home services and starter BDT estimates first?",
+              "আগে সার্ভিস ও টাকায় আনুমানিক খরচ ঘুরে দেখতে চান?",
+            )}
+          </p>
+          <Link
+            href="/services"
+            className="group inline-flex items-center gap-2 font-medium text-brand-ink transition-colors hover:text-fg-primary"
+          >
+            <Compass size={16} aria-hidden={true} />
+            <span className="underline decoration-brand/40 underline-offset-4 group-hover:decoration-fg-primary">
               {pick(
-                "Inspect service scope notes and sample BDT estimates across Sylhet without creating an account.",
-                "কোনো অ্যাকাউন্ট ছাড়াই সব সার্ভিসের বিবরণ ও আনুমানিক খরচ দেখুন।",
+                "Browse services without signing in",
+                "লগইন ছাড়াই সার্ভিস দেখুন",
               )}
-            </p>
-            <Link
-              href="/services"
-              className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-ink transition-colors duration-150 hover:text-fg-primary hover:underline"
-            >
-              <span>
-                {pick(
-                  "Browse services without signing in",
-                  "লগইন ছাড়াই সার্ভিস দেখুন",
-                )}
-              </span>
-              <ArrowRight size={13} aria-hidden={true} />
-            </Link>
-          </div>
+            </span>
+            <ArrowRight
+              size={14}
+              className="transition-transform duration-150 group-hover:translate-x-0.5"
+              aria-hidden={true}
+            />
+          </Link>
         </div>
       </div>
     </section>

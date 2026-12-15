@@ -21,7 +21,7 @@ export function PublicFooter() {
   return (
     <footer
       id="support-contact"
-      className="scroll-mt-16 border-t border-border-subtle bg-subtle text-fg-secondary"
+      className="scroll-mt-16 border-t border-border-default bg-canvas text-fg-secondary"
     >
       <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 lg:gap-12">

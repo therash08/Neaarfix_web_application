@@ -3,6 +3,7 @@
 import * as React from "react";
 import { ChatText, Checks, Clock, FileText } from "@phosphor-icons/react";
 import { useLanguage } from "@/components/i18n/language-provider";
+import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import {
   CUSTOMER_FEEDBACK_STANDARDS,
   VERIFIED_CUSTOMER_REVIEWS,
@@ -15,11 +16,6 @@ export interface CustomerExperienceSectionProps {
 
 const STANDARD_ICONS = [Clock, Checks, FileText];
 
-/**
- * Reusable testimonial section.
- * Displays real post-launch reviews when supplied; prior to launch,
- * transparently shows Nearfix's feedback criteria rather than fabricating reviews.
- */
 export function CustomerExperienceSection({
   reviews = VERIFIED_CUSTOMER_REVIEWS,
 }: CustomerExperienceSectionProps) {
@@ -30,13 +26,13 @@ export function CustomerExperienceSection({
     <section
       id="customer-experience"
       aria-labelledby="customer-experience-heading"
-      className="border-b border-border-subtle bg-subtle/70"
+      className="border-b border-border-default bg-canvas"
     >
-      <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <ScrollReveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-brand-ink">
-              {pick("Honest Feedback Policy", "স্বচ্ছ মতামত নীতি")}
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-ink">
+              {pick("08 — Honest Feedback Policy", "০৮ — স্বচ্ছ মতামত নীতি")}
             </p>
             <h2
               id="customer-experience-heading"
@@ -55,7 +51,7 @@ export function CustomerExperienceSection({
             </p>
           </div>
 
-          <p className="text-xs font-medium text-fg-muted">
+          <p className="font-mono text-xs text-fg-muted">
             {hasVerifiedReviews
               ? pick(
                   `${reviews.length} completed visit reviews`,
@@ -66,7 +62,7 @@ export function CustomerExperienceSection({
                   "লাইভ বুকিংয়ের পর রিভিউ যুক্ত হবে",
                 )}
           </p>
-        </div>
+        </ScrollReveal>
 
         {hasVerifiedReviews ? (
           <div className="mt-10 grid grid-cols-1 divide-y divide-border-subtle border-y border-border-subtle md:grid-cols-3 md:divide-x md:divide-y-0">
@@ -97,16 +93,16 @@ export function CustomerExperienceSection({
             ))}
           </div>
         ) : (
-          <div className="mt-10 space-y-10">
-            {/* Open Quiet Editorial Notice (No Dashed Box) */}
-            <div className="flex items-start gap-3.5 border-l-2 border-brand bg-surface py-4 pr-5 pl-5">
+          <ScrollReveal delayMs={70} className="mt-10 space-y-10">
+            {/* Open Left-Accented Editorial Notice (Zero Boxed Frame) */}
+            <div className="flex items-start gap-4 border-l-2 border-brand py-1 pl-5">
               <ChatText
                 size={20}
                 className="mt-0.5 shrink-0 text-brand-ink"
                 aria-hidden={true}
               />
               <div>
-                <h3 className="text-sm font-semibold text-fg-primary">
+                <h3 className="font-display text-lg font-medium text-fg-primary">
                   {pick(
                     "Real Sylhet homeowner reviews will appear here after launch",
                     "লঞ্চের পর সিলেটের প্রকৃত গ্রাহকদের মতামত এখানে যুক্ত হবে",
@@ -132,7 +128,7 @@ export function CustomerExperienceSection({
                       className="text-brand-ink"
                       aria-hidden={true}
                     />
-                    <h3 className="mt-3.5 text-base font-semibold text-fg-primary">
+                    <h3 className="mt-3.5 font-display text-lg font-medium text-fg-primary">
                       {standard.title[locale]}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-fg-secondary">
@@ -142,7 +138,7 @@ export function CustomerExperienceSection({
                 );
               })}
             </div>
-          </div>
+          </ScrollReveal>
         )}
       </div>
     </section>

@@ -43,7 +43,7 @@ export const TabsTrigger = React.forwardRef<
     <TabsPrimitive.Trigger
       ref={ref}
       className={cn(
-        "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 text-sm font-medium whitespace-nowrap transition-colors duration-150",
+        "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 text-sm font-medium whitespace-nowrap transition-[color,border-color,background-color,box-shadow] duration-[180ms] ease-[var(--ease-quiet)]",
         "disabled:pointer-events-none disabled:opacity-45",
         variant === "underline"
           ? "-mb-px border-b-2 border-transparent py-2.5 text-fg-muted hover:text-fg-primary data-[state=active]:border-brand data-[state=active]:text-fg-primary"
@@ -62,7 +62,7 @@ export const TabsContent = React.forwardRef<
   return (
     <TabsPrimitive.Content
       ref={ref}
-      className={cn("mt-4 focus-visible:outline-none", className)}
+      className={cn("nearfix-tab-enter mt-4 focus-visible:outline-none", className)}
       {...props}
     />
   );

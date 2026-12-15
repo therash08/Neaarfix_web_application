@@ -486,62 +486,64 @@ export function BookingFlowClient() {
           {/* Active Step Surface */}
           <div
             id="booking-schedule-section"
-            className="rounded-[var(--radius-xl)] border border-border-subtle bg-surface p-5 sm:p-7 lg:p-8"
+            className="rounded-[var(--radius-lg)] border-t-2 border-brand bg-surface p-5 sm:p-7 lg:p-8"
           >
-            {currentStep === 1 ? (
-              <StepServicePackage
-                draft={draft}
-                selectedService={selectedService}
-                onChange={updateDraft}
-              />
-            ) : null}
+            <div key={currentStep} className="nearfix-step-enter">
+              {currentStep === 1 ? (
+                <StepServicePackage
+                  draft={draft}
+                  selectedService={selectedService}
+                  onChange={updateDraft}
+                />
+              ) : null}
 
-            {currentStep === 2 ? (
-              <StepProblemPhotos
-                draft={draft}
-                selectedService={selectedService}
-                error={problemError}
-                onChange={updateDraft}
-              />
-            ) : null}
+              {currentStep === 2 ? (
+                <StepProblemPhotos
+                  draft={draft}
+                  selectedService={selectedService}
+                  error={problemError}
+                  onChange={updateDraft}
+                />
+              ) : null}
 
-            {currentStep === 3 ? (
-              <StepContactAddress
-                draft={draft}
-                errors={contactErrors}
-                onChange={updateDraft}
-              />
-            ) : null}
+              {currentStep === 3 ? (
+                <StepContactAddress
+                  draft={draft}
+                  errors={contactErrors}
+                  onChange={updateDraft}
+                />
+              ) : null}
 
-            {currentStep === 4 ? (
-              <StepSchedule
-                draft={draft}
-                dates={upcomingDates}
-                slots={slotsForSelectedDate}
-                error={scheduleError}
-                onChange={updateDraft}
-              />
-            ) : null}
+              {currentStep === 4 ? (
+                <StepSchedule
+                  draft={draft}
+                  dates={upcomingDates}
+                  slots={slotsForSelectedDate}
+                  error={scheduleError}
+                  onChange={updateDraft}
+                />
+              ) : null}
 
-            {currentStep === 5 ? (
-              <StepSummary
-                draft={draft}
-                service={selectedService}
-                selectedDate={selectedDateObj}
-                selectedSlot={selectedSlotObj}
-                onJumpToStep={handleJumpToStep}
-              />
-            ) : null}
+              {currentStep === 5 ? (
+                <StepSummary
+                  draft={draft}
+                  service={selectedService}
+                  selectedDate={selectedDateObj}
+                  selectedSlot={selectedSlotObj}
+                  onJumpToStep={handleJumpToStep}
+                />
+              ) : null}
 
-            {currentStep === 6 ? (
-              <StepPaymentPreference
-                draft={draft}
-                termsError={termsError}
-                simulateError={simulateError}
-                onSimulateErrorChange={setSimulateError}
-                onChange={updateDraft}
-              />
-            ) : null}
+              {currentStep === 6 ? (
+                <StepPaymentPreference
+                  draft={draft}
+                  termsError={termsError}
+                  simulateError={simulateError}
+                  onSimulateErrorChange={setSimulateError}
+                  onChange={updateDraft}
+                />
+              ) : null}
+            </div>
 
             {/* Step Navigation Footer */}
             <div className="mt-8 flex flex-col-reverse items-stretch justify-between gap-3 border-t border-border-subtle pt-6 sm:flex-row sm:items-center">

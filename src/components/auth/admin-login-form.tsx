@@ -195,7 +195,7 @@ export function AdminLoginForm() {
           id="admin-login-email"
           type="email"
           label={pick("Admin email", "অ্যাডমিন ইমেইল")}
-          placeholder="ops@nearfix.local"
+          placeholder="admin@example.com"
           autoComplete="username"
           value={email}
           onChange={(e) => {

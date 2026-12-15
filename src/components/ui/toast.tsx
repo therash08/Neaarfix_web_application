@@ -134,7 +134,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               key={item.id}
               role={item.variant === "error" ? "alert" : "status"}
               className={cn(
-                "pointer-events-auto flex items-start gap-3 rounded-[var(--radius-lg)] border bg-surface p-3.5 text-fg-primary shadow-[var(--shadow-md)]",
+                "nearfix-toast-enter pointer-events-auto flex items-start gap-3 rounded-[var(--radius-lg)] border bg-surface p-3.5 text-fg-primary shadow-[var(--shadow-md)]",
                 borderClass,
               )}
             >

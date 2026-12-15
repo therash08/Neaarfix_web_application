@@ -74,6 +74,17 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore storage write failures in restricted environments
     }
+
+    // Brief smooth theme surface glide only on explicit user toggle (never during initial load)
+    const root = document.documentElement;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced) {
+      root.classList.add("nearfix-theme-transition");
+      window.setTimeout(() => {
+        root.classList.remove("nearfix-theme-transition");
+      }, 240);
+    }
+
     setResolvedTheme(applyThemeToDOM(next));
   }, []);
 
