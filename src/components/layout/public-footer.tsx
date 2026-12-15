@@ -2,187 +2,223 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowUpRight, MapPin, Sparkles } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { BrandLogo } from "@/components/brand/brand-logo";
-import { BilingualText } from "@/components/i18n/bilingual-text";
+import { useLanguage } from "@/components/i18n/language-provider";
 import { CURRENT_RELEASE } from "@/config/release";
+import type { TranslationKey } from "@/i18n";
+import { cn } from "@/lib/cn";
 import { usePublicShell } from "./public-shell-context";
 
-const QUICK_LINKS = [
-  { href: "/", en: "Home", bn: "হোম" },
-  { href: "/services", en: "Services", bn: "সেবাসমূহ" },
-  { href: "/#how-it-works", en: "How It Works", bn: "কীভাবে কাজ করে" },
-  { href: "/technician/apply", en: "Become a Provider", bn: "সেবাদাতা হোন" },
-] as const;
+const QUICK_LINKS: ReadonlyArray<{ href: string; labelKey: TranslationKey }> = [
+  { href: "/", labelKey: "navigation.overview" },
+  { href: "/services", labelKey: "navigation.services" },
+  { href: "/#how-it-works", labelKey: "navigation.howItWorks" },
+  { href: "/#about", labelKey: "navigation.about" },
+];
 
-const POPULAR_SERVICE_LINKS = [
-  { href: "/services/category/ac-repair", en: "AC Servicing & Repair", bn: "এসি সার্ভিসিং ও মেরামত" },
-  { href: "/services/category/electrical", en: "Electrical Services", bn: "বৈদ্যুতিক সেবা" },
-  { href: "/services/category/plumbing", en: "Plumbing Services", bn: "প্লাম্বিং সেবা" },
-  { href: "/services/category/home-cleaning", en: "Home Cleaning", bn: "বাসাবাড়ি পরিষ্কার" },
-  { href: "/services/category/appliance-repair", en: "Appliance Repair", bn: "অ্যাপ্লায়েন্স মেরামত" },
-] as const;
+const ACCOUNT_LINKS: ReadonlyArray<{ href: string; labelKey: TranslationKey }> = [
+  { href: "/login/customer", labelKey: "navigation.customerLogin" },
+  { href: "/register/provider", labelKey: "navigation.becomeProvider" },
+  { href: "/login/provider", labelKey: "navigation.providerLogin" },
+  { href: "/register", labelKey: "navigation.createAccount" },
+];
 
 export function PublicFooter() {
+  const { mode, t, pick } = useLanguage();
   const { openLegalDoc } = usePublicShell();
   const currentYear = new Date().getFullYear();
+
+  const phaseLabel = CURRENT_RELEASE.phase.startsWith("R")
+    ? CURRENT_RELEASE.phase
+    : `Phase ${CURRENT_RELEASE.phase}`;
 
   return (
     <footer
       id="support-contact"
-      className="scroll-mt-20 border-t border-border-subtle bg-[var(--band-dark-bg)] text-[var(--band-dark-fg)]"
+      className="scroll-mt-20 border-t border-border-subtle bg-subtle text-fg-primary"
     >
-      <div className="mx-auto max-w-[1180px] px-4 py-14 sm:px-6 lg:px-9 lg:py-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 lg:gap-12">
-          {/* 1. Brand Information */}
-          <div className="md:col-span-4">
+      <div className="nf-container py-10 sm:py-12">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-12 md:gap-8">
+          {/* Column 01 — Brand */}
+          <div className="sm:col-span-2 md:col-span-4">
             <Link
               href="/"
-              aria-label="NearFix Home"
-              className="inline-flex rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8DB6FF]"
+              aria-label={pick("NearFix home", "NearFix হোম")}
+              className="inline-flex rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
-              <BrandLogo
-                variant="full"
-                placement="footer"
-                surface="light-pill"
-              />
+              <BrandLogo variant="compact" placement="navbar-mobile" />
             </Link>
 
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#D6E4FA]">
-              <BilingualText
-                en="Trusted household maintenance, repair, cleaning, and installation marketplace built for Sylhet City."
-                bn="সিলেট সিটির বাসাবাড়ির রক্ষণাবেক্ষণ, মেরামত, ক্লিনিং ও ইনস্টলেশন সেবার নির্ভরযোগ্য মার্কেটপ্লেস।"
-              />
+            <p
+              lang={mode}
+              className={cn(
+                "mt-3 max-w-xs text-sm leading-relaxed text-fg-secondary",
+                mode === "bn" && "font-bangla",
+              )}
+            >
+              {t("navigation.brandShortDesc")}
             </p>
 
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-xs font-medium text-[#FFFFFF]">
-              <MapPin className="h-3.5 w-3.5 text-[#8DB6FF]" aria-hidden="true" />
-              <BilingualText en="Sylhet, Bangladesh" bn="সিলেট, বাংলাদেশ" />
-            </div>
+            <p
+              lang={mode}
+              className={cn(
+                "mt-3 inline-flex items-center gap-1.5 text-xs text-fg-muted",
+                mode === "bn" && "font-bangla",
+              )}
+            >
+              <MapPin className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
+              <span>{pick("Sylhet, Bangladesh", "সিলেট, বাংলাদেশ")}</span>
+            </p>
           </div>
 
-          {/* 2. Quick Links */}
+          {/* Column 02 — Quick Links */}
           <div className="md:col-span-2">
-            <h2 className="text-xs font-bold uppercase tracking-[0.1em] text-[#8DB6FF]">
-              <BilingualText
-                en="Quick Links"
-                bn="দ্রুত লিংক"
-                bothLayout="inline"
-              />
+            <h2
+              lang={mode}
+              className={cn(
+                "text-xs font-semibold uppercase tracking-[0.06em] text-fg-primary",
+                mode === "bn" && "font-bangla tracking-normal normal-case text-sm",
+              )}
+            >
+              {t("navigation.quickLinks")}
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3 space-y-2 text-sm">
               {QUICK_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[#E6EFFB] transition-colors duration-150 hover:text-[#FFFFFF] hover:underline underline-offset-4"
+                    lang={mode}
+                    className={cn(
+                      "text-fg-secondary transition-colors duration-150 hover:text-fg-primary hover:underline underline-offset-4",
+                      mode === "bn" && "font-bangla",
+                    )}
                   >
-                    <BilingualText en={item.en} bn={item.bn} />
+                    {t(item.labelKey)}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* 3. Popular Services */}
+          {/* Column 03 — Support */}
           <div className="md:col-span-3">
-            <h2 className="text-xs font-bold uppercase tracking-[0.1em] text-[#8DB6FF]">
-              <BilingualText
-                en="Popular Services"
-                bn="জনপ্রিয় সেবাসমূহ"
-                bothLayout="inline"
-              />
+            <h2
+              lang={mode}
+              className={cn(
+                "text-xs font-semibold uppercase tracking-[0.06em] text-fg-primary",
+                mode === "bn" && "font-bangla tracking-normal normal-case text-sm",
+              )}
+            >
+              {t("navigation.support")}
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {POPULAR_SERVICE_LINKS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-[#E6EFFB] transition-colors duration-150 hover:text-[#FFFFFF] hover:underline underline-offset-4"
-                  >
-                    <BilingualText en={item.en} bn={item.bn} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* 4. Support & Legal */}
-          <div className="md:col-span-3">
-            <h2 className="text-xs font-bold uppercase tracking-[0.1em] text-[#8DB6FF]">
-              <BilingualText en="Support" bn="সহায়তা" bothLayout="inline" />
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link
-                  href="/support"
-                  className="text-[#E6EFFB] transition-colors duration-150 hover:text-[#FFFFFF] hover:underline underline-offset-4"
-                >
-                  <BilingualText en="Help Center" bn="হেল্প সেন্টার" />
-                </Link>
-              </li>
+            <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <Link
                   href="/contact"
-                  className="text-[#E6EFFB] transition-colors duration-150 hover:text-[#FFFFFF] hover:underline underline-offset-4"
+                  lang={mode}
+                  className={cn(
+                    "text-fg-secondary transition-colors duration-150 hover:text-fg-primary hover:underline underline-offset-4",
+                    mode === "bn" && "font-bangla",
+                  )}
                 >
-                  <BilingualText en="Contact" bn="যোগাযোগ" />
+                  {t("navigation.supportContact")}
                 </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => openLegalDoc("terms")}
-                  className="cursor-pointer text-left text-[#E6EFFB] transition-colors duration-150 hover:text-[#FFFFFF] hover:underline underline-offset-4"
+                <Link
+                  href="/support"
+                  lang={mode}
+                  className={cn(
+                    "text-fg-secondary transition-colors duration-150 hover:text-fg-primary hover:underline underline-offset-4",
+                    mode === "bn" && "font-bangla",
+                  )}
                 >
-                  <BilingualText
-                    en="Terms and Conditions"
-                    bn="ব্যবহারের শর্তাবলি"
-                  />
-                </button>
+                  {t("navigation.helpCenter")}
+                </Link>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={() => openLegalDoc("privacy")}
-                  className="cursor-pointer text-left text-[#E6EFFB] transition-colors duration-150 hover:text-[#FFFFFF] hover:underline underline-offset-4"
+                  lang={mode}
+                  className={cn(
+                    "cursor-pointer text-left text-fg-secondary transition-colors duration-150 hover:text-fg-primary hover:underline underline-offset-4",
+                    mode === "bn" && "font-bangla",
+                  )}
                 >
-                  <BilingualText en="Privacy Policy" bn="গোপনীয়তা নীতি" />
+                  {t("navigation.privacyPolicy")}
                 </button>
               </li>
-              <li className="pt-1">
-                <Link
-                  href="/updates"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8DB6FF] transition-colors duration-150 hover:text-[#FFFFFF]"
+              <li>
+                <button
+                  type="button"
+                  onClick={() => openLegalDoc("terms")}
+                  lang={mode}
+                  className={cn(
+                    "cursor-pointer text-left text-fg-secondary transition-colors duration-150 hover:text-fg-primary hover:underline underline-offset-4",
+                    mode === "bn" && "font-bangla",
+                  )}
                 >
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                  <BilingualText en="What's New" bn="নতুন কী" />
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
+                  {t("navigation.termsAndConditions")}
+                </button>
               </li>
+            </ul>
+          </div>
+
+          {/* Column 04 — Account */}
+          <div className="md:col-span-3">
+            <h2
+              lang={mode}
+              className={cn(
+                "text-xs font-semibold uppercase tracking-[0.06em] text-fg-primary",
+                mode === "bn" && "font-bangla tracking-normal normal-case text-sm",
+              )}
+            >
+              {t("navigation.account")}
+            </h2>
+            <ul className="mt-3 space-y-2 text-sm">
+              {ACCOUNT_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    lang={mode}
+                    className={cn(
+                      "text-fg-secondary transition-colors duration-150 hover:text-fg-primary hover:underline underline-offset-4",
+                      mode === "bn" && "font-bangla",
+                    )}
+                  >
+                    {t(item.labelKey)}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        {/* Bottom Copyright & Discreet Clickable Version Indicator */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 text-xs text-[#D6E4FA] sm:flex-row sm:items-center">
-          <p>
+        {/* Bottom Copyright & Discreet Version / What's New Row */}
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-border-subtle pt-5 text-xs text-fg-muted sm:flex-row sm:items-center">
+          <p lang={mode} className={cn(mode === "bn" && "font-bangla")}>
             © {currentYear} {CURRENT_RELEASE.project} ·{" "}
-            <BilingualText en="Sylhet, Bangladesh" bn="সিলেট, বাংলাদেশ" />
+            {pick("Sylhet, Bangladesh", "সিলেট, বাংলাদেশ")}
           </p>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="font-mono text-[11px] text-fg-muted">
+              v{CURRENT_RELEASE.version} · {phaseLabel}
+            </span>
+            <span aria-hidden="true" className="text-border-strong">
+              ·
+            </span>
             <Link
               href="/updates"
-              className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-white/15 bg-white/6 px-2.5 py-1 font-mono text-[11px] text-[#E6EFFB] transition-colors duration-150 hover:border-white/30 hover:bg-white/10 hover:text-[#FFFFFF]"
+              lang={mode}
+              className={cn(
+                "text-fg-secondary transition-colors duration-150 hover:text-brand hover:underline underline-offset-4",
+                mode === "bn" && "font-bangla",
+              )}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#6BB88F]" aria-hidden="true" />
-              <span>
-                {CURRENT_RELEASE.project} v{CURRENT_RELEASE.version} ·{" "}
-                {CURRENT_RELEASE.phase.startsWith("R")
-                  ? CURRENT_RELEASE.phase
-                  : `Phase ${CURRENT_RELEASE.phase}`}
-              </span>
+              {t("navigation.whatsNew")}
             </Link>
           </div>
         </div>
