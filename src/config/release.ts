@@ -16,14 +16,18 @@ export interface ReleaseEntry {
   highlights: Array<{ en: string; bn: string }>;
 }
 
+import { getCatalogStats } from "@/data/mock-services";
+
+const LIVE_CATALOG_STATS = getCatalogStats();
+
 export const CURRENT_RELEASE = {
   project: "NearFix",
-  version: "1.3.0",
-  phase: "04",
-  releaseName: "Professional Authentication and Role Management",
-  releaseNameBn: "নিরাপদ লগইন ও অ্যাকাউন্ট ব্যবস্থাপনা",
-  status: "Database-Backed Authentication & RBAC Ready",
-  statusBn: "ডাটাবেস-ভিত্তিক নিরাপদ লগইন ও রোল ব্যবস্থাপনা যুক্ত",
+  version: "1.4.0",
+  phase: "05",
+  releaseName: "Complete Household Service Marketplace",
+  releaseNameBn: "সম্পূর্ণ গৃহস্থালি সেবা মার্কেটপ্লেস",
+  status: `${LIVE_CATALOG_STATS.totalCategories} Categories · ${LIVE_CATALOG_STATS.totalCanonicalServices} Services Live`,
+  statusBn: `${LIVE_CATALOG_STATS.totalCategories}টি বিভাগ ও ${LIVE_CATALOG_STATS.totalCanonicalServices}টি সেবা সক্রিয়`,
 } as const;
 
 export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
@@ -34,6 +38,40 @@ export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
     releaseNameBn: CURRENT_RELEASE.releaseNameBn,
     status: CURRENT_RELEASE.status,
     statusBn: CURRENT_RELEASE.statusBn,
+    summary:
+      `Expanded NearFix into a comprehensive Sylhet household service marketplace spanning ${LIVE_CATALOG_STATS.totalCategories} major categories, ${LIVE_CATALOG_STATS.totalSubcategories} subcategories, ${LIVE_CATALOG_STATS.totalCanonicalServices} canonical services, ${LIVE_CATALOG_STATS.totalVariants} selectable variants, and ${LIVE_CATALOG_STATS.totalRooms} room spaces — backed by ${LIVE_CATALOG_STATS.totalImageAssets} verified Unsplash photographs, ranked Bengali/Banglish search, Problem-Based Service Finder, persisted Favourites & Custom Enquiries, and 30-category provider onboarding.`,
+    summaryBn:
+      `NearFix-কে সিলেটের একটি পূর্ণাঙ্গ গৃহস্থালি সেবা মার্কেটপ্লেসে রূপান্তর করা হয়েছে—যাতে রয়েছে ${LIVE_CATALOG_STATS.totalCategories}টি প্রধান বিভাগ, ${LIVE_CATALOG_STATS.totalSubcategories}টি উপ-বিভাগ, ${LIVE_CATALOG_STATS.totalCanonicalServices}টি মূল সেবা, ${LIVE_CATALOG_STATS.totalVariants}টি সেবার ধরন, ${LIVE_CATALOG_STATS.totalRooms}টি রুম-ভিত্তিক ব্রাউজার, ${LIVE_CATALOG_STATS.totalImageAssets}টি যাচাইকৃত বাস্তব ফটোগ্রাফি, বাংলা ও বাংলিশ সমস্যাভিত্তিক সার্চ, পছন্দের তালিকা এবং কাস্টম সেবার অনুরোধ ব্যবস্থা।`,
+    highlights: [
+      {
+        en: `Additive Phase 05 catalog schema (0002_phase05_marketplace.sql) & idempotent seed covering ${LIVE_CATALOG_STATS.totalCategories} categories, ${LIVE_CATALOG_STATS.totalSubcategories} subcategories, ${LIVE_CATALOG_STATS.totalCanonicalServices} canonical services, and ${LIVE_CATALOG_STATS.totalVariants} variants without breaking existing slugs or starter estimates.`,
+        bn: `${LIVE_CATALOG_STATS.totalCategories}টি বিভাগ, ${LIVE_CATALOG_STATS.totalSubcategories}টি উপ-বিভাগ, ${LIVE_CATALOG_STATS.totalCanonicalServices}টি মূল সেবা ও ${LIVE_CATALOG_STATS.totalVariants}টি ধরনসহ রিভার্সিবল ডাটাবেস মাইগ্রেশন ও আইডেমপোটেন্ট সিড।`,
+      },
+      {
+        en: `Verified local real photography library expanded to ${LIVE_CATALOG_STATS.totalImageAssets} Unsplash-licensed photographs with bilingual alt texts and branded error fallbacks.`,
+        bn: `বাংলা ও ইংরেজি অল্ট টেক্সটসহ ${LIVE_CATALOG_STATS.totalImageAssets}টি যাচাইকৃত ও লাইসেন্সকৃত বাস্তব ফটোগ্রাফি এবং নিরাপদ ফলব্যাক।`,
+      },
+      {
+        en: "Upgraded /services marketplace, 30 dynamic /services/category/[slug] pages, 65/35 /services/[slug] detail pages with variants, and interactive 11-room /services/rooms browser.",
+        bn: "আধুনিক /services মার্কেটপ্লেস, ৩০টি ডায়নামিক ক্যাটাগরি পেজ, সেবার ধরনসহ বিস্তারিত পেজ এবং ১১টি রুমের ইন্টারঅ্যাক্টিভ /services/rooms ব্রাউজার।",
+      },
+      {
+        en: "Ranked multilingual English/Bengali/Banglish search, deterministic Problem-Based Service Finder, URL-synced filters/sorting, Grid/List toggle, and Load-More pagination.",
+        bn: "র‍্যাংকড ইংরেজি/বাংলা/বাংলিশ সার্চ, সমস্যাভিত্তিক সেবা অনুসন্ধান, URL-সিংক ফিল্টার/সর্টিং এবং পেজিনেশন।",
+      },
+      {
+        en: "Account-scoped Favourites (/api/favourites), persisted Custom Service Enquiries (/api/enquiries & /admin/enquiries), Recently Viewed strip, sitemap.xml, and 30-category Provider Onboarding.",
+        bn: "অ্যাকাউন্ট-ভিত্তিক পছন্দের সেবা, রেফারেন্স আইডিসহ কাস্টম সেবার অনুরোধ, সম্প্রতি দেখা তালিকা, সাইটম্যাপ এবং ৩০টি বিভাগে সেবাদাতা আবেদন।",
+      },
+    ],
+  },
+  {
+    version: "1.3.0",
+    phase: "04",
+    releaseName: "Professional Authentication and Role Management",
+    releaseNameBn: "নিরাপদ লগইন ও অ্যাকাউন্ট ব্যবস্থাপনা",
+    status: "Database-Backed Authentication & RBAC Ready",
+    statusBn: "ডাটাবেস-ভিত্তিক নিরাপদ লগইন ও রোল ব্যবস্থাপনা যুক্ত",
     summary:
       "Implemented a unified, database-backed authentication, session management, and server-enforced Role-Based Access Control (RBAC) architecture for Customers, Service Providers, and Administrators with 6-step provider onboarding, admin invitation workflow, TOTP MFA enrollment, and bilingual role-selection UI.",
     summaryBn:
