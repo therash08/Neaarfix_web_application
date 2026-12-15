@@ -22,12 +22,12 @@ const LIVE_CATALOG_STATS = getCatalogStats();
 
 export const CURRENT_RELEASE = {
   project: "NearFix",
-  version: "2.0.0",
-  phase: "R01",
-  releaseName: "Warm Minimal UI Foundation",
-  releaseNameBn: "ওয়ার্ম মিনিমাল UI ফাউন্ডেশন",
-  status: "Warm Ivory Design System & Serif Typography Live",
-  statusBn: "ওয়ার্ম আইভরি ডিজাইন সিস্টেম ও সেরিফ টাইপোগ্রাফি সক্রিয়",
+  version: "2.1.0",
+  phase: "R02",
+  releaseName: "Minimal Navigation and Language System",
+  releaseNameBn: "সহজ নেভিগেশন ও ভাষা নির্বাচন",
+  status: "Compact Warm Navigation & Two-Language System Live",
+  statusBn: "সহজ ওয়ার্ম নেভিগেশন ও দুই-ভাষা ব্যবস্থা সক্রিয়",
 } as const;
 
 export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
@@ -38,6 +38,40 @@ export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
     releaseNameBn: CURRENT_RELEASE.releaseNameBn,
     status: CURRENT_RELEASE.status,
     statusBn: CURRENT_RELEASE.statusBn,
+    summary:
+      "Simplified the NearFix header, mobile drawer, footer, and language architecture into a calm, warm, single-language experience (English default or Bengali) with automatic legacy preference migration, searchable Sylhet location dropdown, compact theme selector, unified Login dropdown, and a minimal four-column warm footer.",
+    summaryBn:
+      "NearFix-এর নেভিগেশন বার, মোবাইল মেনু, ফুটার এবং ভাষা ব্যবস্থাকে আরও সহজ, পরিচ্ছন্ন ও একক-ভাষাভিত্তিক (ডিফল্ট ইংরেজি অথবা বাংলা) করা হয়েছে—যাতে রয়েছে পুরোনো ভাষা পছন্দের নিরাপদ মাইগ্রেশন, সার্চযোগ্য সিলেট এলাকা সিলেক্টর, কমপ্যাক্ট থিম কন্ট্রোল, একক লগইন ড্রপডাউন এবং মিনিমাল ওয়ার্ম ফুটার।",
+    highlights: [
+      {
+        en: "Compact 64px warm navigation bar (#F8F4EC) with clean text links (Overview, Services, How It Works, About, Support & Contact) and subtle 2px active underlines.",
+        bn: "সহজ ওয়ার্ম নেভিগেশন বার (#F8F4EC)—পরিচ্ছন্ন টেক্সট লিংক (হোম, সেবাসমূহ, কীভাবে কাজ করে, আমাদের সম্পর্কে, সহায়তা ও যোগাযোগ) এবং ২px অ্যাক্টিভ আন্ডারলাইন।",
+      },
+      {
+        en: "Two-language segmented switcher (EN | বাংলা) with English default; removed simultaneous mixed-language display across cards, headings, prices, and navigation.",
+        bn: "দুই-ভাষা সুইচার (EN | বাংলা) এবং ইংরেজি ডিফল্ট; সার্ভিস কার্ড, হেডিং, মূল্য ও নেভিগেশন থেকে একসাথে দুই ভাষা দেখানো সরানো হয়েছে।",
+      },
+      {
+        en: "Safe automatic migration of legacy stored 'both' / 'mixed' language cookies and localStorage values to English without flashing or clearing unrelated state.",
+        bn: "পুরোনো 'both' বা 'mixed' ভাষা পছন্দকে কোনো ফ্ল্যাশ বা ডেটা হারানো ছাড়াই স্বয়ংক্রিয়ভাবে ইংরেজিতে মাইগ্রেশন।",
+      },
+      {
+        en: "Searchable compact Sylhet location dropdown with persistence across reloads, Lucide Light/Dark/System theme controls with warm dark tokens (#1D1D1B / #272725), unified Login dropdown, and role-aware Account menu.",
+        bn: "রিলোডে স্থায়ী সার্চযোগ্য সিলেট লোকেশন ড্রপডাউন, ওয়ার্ম ডার্ক থিমসহ লাইট/ডার্ক/সিস্টেম কন্ট্রোল, একক লগইন ড্রপডাউন ও রোল-ভিত্তিক অ্যাকাউন্ট মেনু।",
+      },
+      {
+        en: "Responsive mobile header & drawer without duplicate language controls, plus a minimal warm four-column footer (#F1EDE4) with discreet version tracking.",
+        bn: "ডুপ্লিকেট ভাষা সুইচার ছাড়া রেসপন্সিভ মোবাইল নেভিগেশন এবং পরিচ্ছন্ন ৪-কলামের ওয়ার্ম ফুটার (#F1EDE4)।",
+      },
+    ],
+  },
+  {
+    version: "2.0.0",
+    phase: "R01",
+    releaseName: "Warm Minimal UI Foundation",
+    releaseNameBn: "ওয়ার্ম মিনিমাল UI ফাউন্ডেশন",
+    status: "Warm Ivory Design System & Serif Typography Live",
+    statusBn: "ওয়ার্ম আইভরি ডিজাইন সিস্টেম ও সেরিফ টাইপোগ্রাফি সক্রিয়",
     summary:
       "Initiated the NearFix visual simplification cycle with a calm warm-ivory colour system (#F7F3EA canvas, #FFFCF7 surfaces, #DED9CE borders, #244E87 restrained slate-blue primary), editorial serif headings (Lora + Noto Serif Bengali), clean readable body typography (DM Sans + Hind Siliguri), simplified flat buttons and cards, minimal 150–250ms transitions, and centered 1180px container rhythm — preserving 100% of existing backend, auth, catalog, search, and dashboard features.",
     summaryBn:
