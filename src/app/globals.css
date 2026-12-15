@@ -143,90 +143,90 @@
 
 :root[data-theme="dark"],
 .dark {
-  /* Surfaces — Independently Tuned Warm Charcoal Dark Mode */
-  --bg-canvas: #16181d;
-  --bg-surface: #1e2128;
-  --bg-subtle: #252931;
-  --bg-nav: #1a1d23;
-  --bg-muted: #2c313b;
+  /* Surfaces — Warm Dark Neutral Palette (R02) */
+  --bg-canvas: #1d1d1b;
+  --bg-surface: #272725;
+  --bg-subtle: #232320;
+  --bg-nav: #21211f;
+  --bg-muted: #31312e;
 
   /* Foreground Ink */
-  --fg-primary: #f3efe6;
-  --fg-secondary: #b8b5ac;
-  --fg-muted: #939087;
+  --fg-primary: #f4f0e7;
+  --fg-secondary: #c4bfb4;
+  --fg-muted: #9f9a8f;
 
-  /* Brand — Calm Muted Slate-Blue Tuned for Dark Readability */
-  --brand-navy: #1c2f4a;
-  --brand-primary: #7fa7df;
-  --brand-hover: #97b9e8;
-  --brand-secondary: #9ab9e6;
+  /* Brand — Restrained Accessible Slate-Blue for Warm Dark Mode */
+  --brand-navy: #22354f;
+  --brand-primary: #7ea6de;
+  --brand-hover: #96b8e8;
+  --brand-secondary: #98b8e5;
   --brand-sky: #aac6ee;
-  --brand-deep: #142236;
-  --fg-on-brand: #131820;
-  --brand-subtle: #243349;
-  --brand-wash: #1e2a3c;
-  --brand-border: #354a69;
+  --brand-deep: #18273c;
+  --fg-on-brand: #181a1c;
+  --brand-subtle: #253347;
+  --brand-wash: #222d3d;
+  --brand-border: #3a4c66;
   --brand-ink: #a3c2ec;
 
   /* Secondary & Warm Accents */
-  --accent-secondary: #9ab9e6;
-  --accent-secondary-subtle: #1e2a3c;
-  --accent-secondary-border: #354a69;
+  --accent-secondary: #98b8e5;
+  --accent-secondary-subtle: #222d3d;
+  --accent-secondary-border: #3a4c66;
 
   --accent-warm: #d4a65a;
-  --accent-warm-subtle: #2b2418;
+  --accent-warm-subtle: #2d261a;
   --accent-warm-border: #554528;
 
   /* Role Portal Accents — Dark */
   --role-customer-fg: #a3c2ec;
-  --role-customer-bg: #1e2a3c;
-  --role-customer-border: #354a69;
+  --role-customer-bg: #222d3d;
+  --role-customer-border: #3a4c66;
 
   --role-provider-fg: #82c4a1;
-  --role-provider-bg: #182a22;
-  --role-provider-border: #2c4e3e;
+  --role-provider-bg: #1c2c24;
+  --role-provider-border: #2f5140;
 
   --role-admin-fg: #dec084;
-  --role-admin-bg: #2a2318;
+  --role-admin-bg: #2d261a;
   --role-admin-border: #524228;
 
   /* Borders */
-  --border-subtle: #2e333d;
-  --border-default: #373d49;
-  --border-strong: #4c5463;
+  --border-subtle: #41413d;
+  --border-default: #41413d;
+  --border-strong: #575752;
 
   /* Focus & Scrim */
-  --focus-ring: #97b9e8;
-  --scrim: rgba(10, 12, 16, 0.72);
+  --focus-ring: #96b8e8;
+  --scrim: rgba(12, 12, 10, 0.72);
 
   /* Semantic Status — Dark */
   --success-fg: #7bc29b;
-  --success-bg: #182a22;
-  --success-border: #2c4e3e;
+  --success-bg: #1c2c24;
+  --success-border: #2f5140;
   --success-solid: #4e936d;
 
   --warning-fg: #e2be7c;
-  --warning-bg: #2b2418;
+  --warning-bg: #2d261a;
   --warning-border: #554528;
   --warning-solid: #c49240;
 
   --danger-fg: #e58c8c;
-  --danger-bg: #311d1f;
-  --danger-border: #5d3337;
+  --danger-bg: #331f21;
+  --danger-border: #5f363a;
   --danger-solid: #c95b5b;
   --fg-on-danger: #ffffff;
 
   --info-fg: #a3c2ec;
-  --info-bg: #1e2a3c;
-  --info-border: #354a69;
-  --info-solid: #7fa7df;
+  --info-bg: #222d3d;
+  --info-border: #3a4c66;
+  --info-solid: #7ea6de;
 
-  /* Deep Navy Feature Band */
-  --band-dark-bg: #131b28;
-  --band-dark-surface: #1b2638;
-  --band-dark-border: rgba(243, 239, 230, 0.12);
-  --band-dark-fg: #f3efe6;
-  --band-dark-muted: #b8b5ac;
+  /* Deep Band Surface */
+  --band-dark-bg: #181816;
+  --band-dark-surface: #232320;
+  --band-dark-border: rgba(244, 240, 231, 0.12);
+  --band-dark-fg: #f4f0e7;
+  --band-dark-muted: #c4bfb4;
 
   /* Minimal Shadows */
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
@@ -234,8 +234,8 @@
   --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.36);
   --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.45);
 
-  --gradient-brand: linear-gradient(180deg, #7fa7df 0%, #7fa7df 100%);
-  --gradient-surface-blue: linear-gradient(180deg, #16181d 0%, #1e2128 100%);
+  --gradient-brand: linear-gradient(180deg, #7ea6de 0%, #7ea6de 100%);
+  --gradient-surface-blue: linear-gradient(180deg, #1d1d1b 0%, #272725 100%);
 }
 
 @theme inline {
