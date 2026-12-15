@@ -18,12 +18,12 @@ export interface ReleaseEntry {
 
 export const CURRENT_RELEASE = {
   project: "NearFix",
-  version: "1.1.0",
-  phase: "02",
-  releaseName: "Advanced Bilingual Language System",
-  releaseNameBn: "উন্নত দ্বিভাষিক ভাষা ব্যবস্থা",
-  status: "Three-Mode Bilingual System Live",
-  statusBn: "তিন-মোড দ্বিভাষিক ভাষা ব্যবস্থা সক্রিয়",
+  version: "1.2.0",
+  phase: "03",
+  releaseName: "Premium Animated Landing Page",
+  releaseNameBn: "আধুনিক অ্যানিমেটেড ল্যান্ডিং পেজ",
+  status: "Premium Animated Landing Page Live",
+  statusBn: "আধুনিক অ্যানিমেটেড ল্যান্ডিং পেজ সক্রিয়",
 } as const;
 
 export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
@@ -34,6 +34,40 @@ export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
     releaseNameBn: CURRENT_RELEASE.releaseNameBn,
     status: CURRENT_RELEASE.status,
     statusBn: CURRENT_RELEASE.statusBn,
+    summary:
+      "Transformed the public NearFix homepage into a colourful, interactive, photography-led home service marketplace landing page with verified Unsplash photography, asymmetric editorial hero, multilingual smart search, room-based service discovery, GSAP ScrollTrigger How It Works timeline, Sylhet neighborhood discovery, account entry cards, and animated bilingual FAQ.",
+    summaryBn:
+      "NearFix হোমপেজটিকে বাস্তব ফটোগ্রাফি, আকর্ষণীয় ক্যাটাগরি রঙ, বহুভাষিক স্মার্ট সার্চ, ঘরভিত্তিক সার্ভিস ডিসকভারি, GSAP ScrollTrigger টাইমলাইন, সিলেট এলাকা নির্বাচন, গ্রাহক ও সেবাদাতা পোর্টাল কার্ড এবং অ্যানিমেটেড দ্বিভাষিক FAQ-সহ আধুনিক ল্যান্ডিং পেজে উন্নীত করা হয়েছে।",
+    highlights: [
+      {
+        en: "Redesigned 52/48 editorial bilingual Hero with real human photography gallery, smart multilingual search, and smooth Motion entrance.",
+        bn: "বাস্তব টেকনিশিয়ান ফটোগ্রাফি, বহুভাষিক স্মার্ট সার্চ এবং মসৃণ Motion অ্যানিমেশনসহ ৫২/৪৮ এডিটোরিয়াল হিরো সেকশন।",
+      },
+      {
+        en: "23 verified, locally stored Unsplash-licensed real photographs with centralized attribution registry and responsive next/image optimization.",
+        bn: "২৩টি যাচাইকৃত ও লোকালি সংরক্ষিত বাস্তব ফটোগ্রাফি, কেন্দ্রীয় অ্যাট্রিবিউশন রেজিস্ট্রি এবং রেসপন্সিভ next/image অপটিমাইজেশন।",
+      },
+      {
+        en: "Controlled category-specific colour accents across all 8 existing service categories and Featured Services showcase.",
+        bn: "বিদ্যমান ৮টি সার্ভিস ক্যাটাগরি ও নির্বাচিত সেবাসমূহে পরিমিত ও আকর্ষণীয় ক্যাটাগরি-ভিত্তিক রঙের ব্যবহার।",
+      },
+      {
+        en: "Bento-style Every Room, Every Solution discovery mapping Kitchen, Bathroom, Living Room, Bedroom, Balcony, and Entire Home to real catalog services.",
+        bn: "রান্নাঘর, বাথরুম, বসার ঘর, শোবার ঘর, বারান্দা ও সম্পূর্ণ বাসার জন্য বেন্টো-স্টাইল রুমভিত্তিক সার্ভিস ডিসকভারি।",
+      },
+      {
+        en: "GSAP ScrollTrigger How NearFix Works timeline, Why Choose NearFix with restrained animated border, real Service Gallery, searchable Sylhet coverage, Customer/Provider entry cards, and 8-item accessible FAQ.",
+        bn: "GSAP ScrollTrigger 'যেভাবে কাজ করে' টাইমলাইন, রিয়েল সার্ভিস গ্যালারি, সিলেটের এলাকা অনুসন্ধান, গ্রাহক ও সেবাদাতা পোর্টাল কার্ড এবং ৮টি প্রশ্নের অ্যাক্সেসিবল FAQ।",
+      },
+    ],
+  },
+  {
+    version: "1.1.0",
+    phase: "02",
+    releaseName: "Advanced Bilingual Language System",
+    releaseNameBn: "উন্নত দ্বিভাষিক ভাষা ব্যবস্থা",
+    status: "Three-Mode Bilingual System Live",
+    statusBn: "তিন-মোড দ্বিভাষিক ভাষা ব্যবস্থা সক্রিয়",
     summary:
       "Implemented a centralized, TypeScript-safe Bengali and English internationalization system across NearFix with three display modes (English + বাংলা default, English only, বাংলা only), persistent cookie/localStorage preferences, canonical service terminology, Bengali & Banglish search, localized BDT/date formatting, and automated i18n quality checks.",
     summaryBn:
