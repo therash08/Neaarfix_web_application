@@ -8,23 +8,34 @@ import {
   Clock,
   Info,
   ListChecks,
+  ShieldWarning,
   XCircle,
 } from "@phosphor-icons/react";
+import { Check, Layers, Wrench } from "lucide-react";
+import { BilingualText } from "@/components/i18n/bilingual-text";
 import { useLanguage } from "@/components/i18n/language-provider";
+import { CATEGORY_ICONS } from "@/components/shared/CategoryCard";
 import { Accordion, Breadcrumbs } from "@/components/ui";
+import { CATEGORY_ACCENTS } from "@/data/landing-config";
 import {
-  AVAILABILITY_LABELS,
-  AVAILABILITY_LABELS_BN,
-} from "@/data/mock-services";
-import {
-  formatServiceItemPrice,
-  PRICING_MODEL_LABELS,
+  formatServicePrice,
   PRICING_TRANSPARENCY_RULES,
 } from "@/data/service-pricing";
+import { cn } from "@/lib/cn";
 import { formatDurationMinutes } from "@/lib/format";
-import type { ServiceCategory, ServiceItem } from "@/types/domain";
+import type {
+  ServiceCategory,
+  ServiceItem,
+  ServiceVariant,
+} from "@/types/domain";
 import { AreaAvailabilityCard } from "./area-availability-card";
+import { CustomServiceRequest } from "./custom-service-request";
+import { FavouriteButton } from "./favourite-button";
 import { MobileStickyBookingBar } from "./mobile-sticky-booking-bar";
+import {
+  RecentlyViewedServices,
+  recordRecentlyViewedService,
+} from "./recently-viewed";
 import { ServiceCard } from "./service-card";
 
 export interface ServiceDetailViewProps {
@@ -34,17 +45,47 @@ export interface ServiceDetailViewProps {
 }
 
 /**
- * Editorial Sylhet-first Service Details page layout.
- * Covers hero photography, clear scope (included & excluded), transparent starter pricing
- * policies (no duplicate inspection fee, materials clarity, approval before extra work),
- * preparation guidance, service FAQ, related services, and sticky booking CTA.
+ * Phase 05 Service Details Page (65/35 Desktop Layout, Mobile Sticky Bar).
+ * Supports real image gallery + fallback, interactive service variants & quantity,
+ * favourite persistence, recently viewed tracking, bilingual scope/FAQ, safety notices,
+ * contextual related services, and persisted quote enquiry.
  */
 export function ServiceDetailView({
   service,
   category,
   relatedServices,
 }: ServiceDetailViewProps) {
-  const { locale, pick } = useLanguage();
+  const { mode, locale, pick } = useLanguage();
+  const [selectedVariantId, setSelectedVariantId] = React.useState<string | null>(
+    service.variants?.[0]?.id ?? null,
+  );
+  const [quantity, setQuantity] = React.useState(1);
+  const [activeImageIdx, setActiveImageIdx] = React.useState(0);
+  const [imgError, setImgError] = React.useState(false);
+
+  React.useEffect(() => {
+    recordRecentlyViewedService(service.id);
+  }, [service.id]);
+
+  const gallery = React.useMemo(() => {
+    if (service.galleryImages && service.galleryImages.length > 0) {
+      return service.galleryImages;
+    }
+    return [
+      {
+        src: service.imageSrc,
+        altEn: service.imageAlt,
+        altBn: service.imageAltBn ?? service.titleBn,
+      },
+    ];
+  }, [service]);
+
+  const activePhoto = gallery[activeImageIdx] ?? gallery[0];
+  const selectedVariant: ServiceVariant | null =
+    service.variants?.find((v) => v.id === selectedVariantId) ?? null;
+
+  const accent = CATEGORY_ACCENTS[service.category];
+  const CategoryIcon = CATEGORY_ICONS[service.category] ?? Wrench;
 
   const categoryLabel = category
     ? locale === "bn"
@@ -52,21 +93,30 @@ export function ServiceDetailView({
       : category.name
     : undefined;
 
-  const tierLabel =
-    locale === "bn"
-      ? AVAILABILITY_LABELS_BN[service.availabilityTier]
-      : AVAILABILITY_LABELS[service.availabilityTier];
+  const includedList =
+    mode === "bn" && service.includedBn?.length
+      ? service.includedBn
+      : service.included;
+  const notIncludedList =
+    mode === "bn" && service.notIncludedBn?.length
+      ? service.notIncludedBn
+      : service.notIncluded;
+  const prepList =
+    mode === "bn" && service.preparationStepsBn?.length
+      ? service.preparationStepsBn
+      : service.preparationSteps;
 
-  const pricingTypeLabel = PRICING_MODEL_LABELS[service.pricingModel][locale];
+  const isQuote =
+    service.pricingModel === "quote" || service.pricingMode === "QUOTE_ONLY";
 
   return (
-    <div className="pb-24 lg:pb-16">
-      <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+    <div className="pb-28 lg:pb-16">
+      <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
         {/* Breadcrumb Navigation */}
         <Breadcrumbs
           items={[
             { label: pick("Home", "হোম"), href: "/" },
-            { label: pick("Services", "সার্ভিস"), href: "/services" },
+            { label: pick("Services", "সেবাসমূহ"), href: "/services" },
             ...(category && categoryLabel
               ? [
                   {
@@ -79,68 +129,250 @@ export function ServiceDetailView({
           ]}
         />
 
-        {/* Main 12-Column Editorial Detail Layout */}
-        <div className="mt-7 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Primary Service Content (8 cols) */}
-          <div className="space-y-12 lg:col-span-8">
-            {/* Title + Hero Photography */}
-            <header className="space-y-6">
-              <div>
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-fg-muted">
-                  {category && categoryLabel ? (
-                    <Link
-                      href={`/services/category/${category.slug}`}
-                      className="font-semibold uppercase tracking-[0.08em] text-brand-ink hover:underline"
-                    >
-                      {categoryLabel}
-                    </Link>
-                  ) : null}
-                  <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1">
-                    <Clock size={13} aria-hidden={true} />
-                    {formatDurationMinutes(service.durationMinutes)}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>{tierLabel}</span>
-                </div>
+        {/* Desktop 65% / 35% Split (8 cols / 4 cols) */}
+        <div className="mt-7 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
+          {/* Primary Service Content (~65%) */}
+          <div className="space-y-10 lg:col-span-8">
+            <header className="space-y-5">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-fg-muted">
+                    {category && categoryLabel ? (
+                      <Link
+                        href={`/services/category/${category.slug}`}
+                        className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold"
+                        style={{
+                          backgroundColor: accent.softBgHex,
+                          color: accent.accentHex,
+                        }}
+                      >
+                        <CategoryIcon className="h-3 w-3" aria-hidden="true" />
+                        <span>{categoryLabel}</span>
+                      </Link>
+                    ) : null}
+                    <span className="inline-flex items-center gap-1">
+                      <Clock size={13} aria-hidden={true} />
+                      {formatDurationMinutes(service.durationMinutes, mode)}
+                    </span>
+                  </div>
 
-                <h1 className="mt-3 font-display text-3xl font-medium leading-[1.1] text-fg-primary sm:text-4xl lg:text-[2.85rem]">
-                  {locale === "bn" ? service.titleBn : service.title}
-                </h1>
-                <p
-                  lang={locale === "bn" ? "en" : "bn"}
-                  className="mt-1.5 text-base text-fg-muted"
-                >
-                  {locale === "bn" ? service.title : service.titleBn}
-                </p>
-                <p className="mt-4 max-w-[66ch] text-base leading-relaxed text-fg-secondary">
-                  {service.detailedDescription}
-                </p>
-              </div>
-
-              <figure>
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-lg)] bg-subtle">
-                  <Image
-                    src={service.imageSrc}
-                    alt={service.imageAlt}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 66vw"
-                    className="object-cover"
+                  <BilingualText
+                    as="h1"
+                    en={service.title}
+                    bn={service.titleBn}
+                    bothLayout="stacked"
+                    className="nf-h1 mt-3 text-fg-primary"
+                    bnClassName="mt-1.5 text-xl font-semibold text-fg-secondary sm:text-2xl"
                   />
                 </div>
+
+                <FavouriteButton
+                  serviceId={service.id}
+                  serviceTitle={mode === "bn" ? service.titleBn : service.title}
+                  size="md"
+                  showLabel={true}
+                />
+              </div>
+
+              <p className="max-w-[66ch] text-base leading-relaxed text-fg-secondary">
+                {mode === "bn"
+                  ? (service.detailedDescriptionBn ??
+                    service.summaryBn ??
+                    service.detailedDescription)
+                  : service.detailedDescription}
+              </p>
+
+              {/* Service Image Gallery with Honest Branded Fallback */}
+              <figure className="space-y-3">
+                <div
+                  className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-xl)] border border-border-subtle bg-subtle shadow-[var(--shadow-sm)]"
+                  style={imgError ? { backgroundColor: accent.softBgHex } : undefined}
+                >
+                  {!imgError && activePhoto?.src ? (
+                    <Image
+                      src={activePhoto.src}
+                      alt={mode === "bn" ? activePhoto.altBn : activePhoto.altEn}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 66vw"
+                      onError={() => setImgError(true)}
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center gap-2">
+                      <CategoryIcon
+                        className="h-12 w-12"
+                        style={{ color: accent.accentHex }}
+                        aria-hidden="true"
+                      />
+                      <span className="text-sm font-semibold text-fg-secondary">
+                        {mode === "bn" ? service.titleBn : service.title}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {gallery.length > 1 ? (
+                  <div className="flex items-center gap-2.5 overflow-x-auto pb-1">
+                    {gallery.map((img, idx) => (
+                      <button
+                        key={img.src}
+                        type="button"
+                        onClick={() => {
+                          setImgError(false);
+                          setActiveImageIdx(idx);
+                        }}
+                        aria-label={`View photo ${idx + 1}`}
+                        className={cn(
+                          "relative h-16 w-24 shrink-0 cursor-pointer overflow-hidden rounded-[var(--radius-md)] border-2 transition-all",
+                          idx === activeImageIdx
+                            ? "border-brand ring-2 ring-brand/25"
+                            : "border-transparent opacity-75 hover:opacity-100",
+                        )}
+                      >
+                        <Image
+                          src={img.src}
+                          alt={mode === "bn" ? img.altBn : img.altEn}
+                          fill
+                          sizes="96px"
+                          className="object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
               </figure>
             </header>
 
-            {/* Mobile/Tablet Inline Location & Booking Panel */}
+            {/* Safety & Professional Qualification Notice (when applicable) */}
+            {service.safetyNoticeEn || service.requiresQualification ? (
+              <div
+                role="note"
+                className="flex items-start gap-3 rounded-[var(--radius-lg)] border border-amber-300/80 bg-amber-50/80 p-4 text-xs leading-relaxed text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/50 dark:text-amber-200"
+              >
+                <ShieldWarning
+                  size={20}
+                  className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400"
+                  aria-hidden={true}
+                />
+                <div>
+                  <p className="font-bold">
+                    {pick(
+                      "Professional qualification & safety notice",
+                      "পেশাদার দক্ষতা ও নিরাপত্তা নির্দেশনা",
+                    )}
+                  </p>
+                  <p className="mt-1">
+                    {mode === "bn"
+                      ? (service.safetyNoticeBn ??
+                        "এই কাজটি উপযুক্ত দক্ষ ও যোগ্যতাসম্পন্ন টেকনিশিয়ানের মাধ্যমে করানো নিরাপদ।")
+                      : (service.safetyNoticeEn ??
+                        "This specialized household task is scoped strictly for appropriately qualified technicians.")}
+                  </p>
+                </div>
+              </div>
+            ) : null}
+
+            {/* Interactive Service Variants / Available Options */}
+            {service.variants && service.variants.length > 0 ? (
+              <section
+                aria-labelledby="variants-heading"
+                className="border-t border-border-subtle pt-8"
+              >
+                <div className="flex items-center gap-2">
+                  <Layers className="h-5 w-5 text-brand" aria-hidden="true" />
+                  <BilingualText
+                    as="h2"
+                    en="Available Options"
+                    bn="সেবার ধরন"
+                    bothLayout="inline"
+                    className="text-xl font-extrabold text-fg-primary"
+                  />
+                </div>
+                <p className="mt-1.5 text-sm text-fg-secondary">
+                  {pick(
+                    "Choose the task option that best matches your household requirement.",
+                    "আপনার বাসার প্রয়োজন অনুযায়ী উপযুক্ত ধরনটি নির্বাচন করুন।",
+                  )}
+                </p>
+
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {service.variants.map((variant) => {
+                    const isSelected = variant.id === selectedVariantId;
+                    const vPrice =
+                      variant.pricingMode === "QUOTE_ONLY" ||
+                      variant.priceBDT === null
+                        ? pick("Request Quote", "কোটেশন অনুরোধ")
+                        : formatServicePrice(
+                            variant.priceBDT,
+                            variant.maxPriceBDT ?? variant.priceBDT,
+                            service.pricingModel,
+                            locale,
+                          );
+                    return (
+                      <button
+                        key={variant.id}
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => setSelectedVariantId(variant.id)}
+                        className={cn(
+                          "flex cursor-pointer flex-col justify-between rounded-[var(--radius-lg)] border p-4 text-left transition-all",
+                          isSelected
+                            ? "border-brand bg-brand-wash/50 ring-2 ring-brand/25"
+                            : "border-border-subtle bg-surface hover:border-brand-border",
+                        )}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <BilingualText
+                            as="span"
+                            en={variant.name}
+                            bn={variant.nameBn}
+                            bothLayout="stacked"
+                            className="text-sm font-bold text-fg-primary"
+                            bnClassName="mt-0.5 text-xs font-medium text-fg-secondary"
+                          />
+                          {isSelected ? (
+                            <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+                              <Check className="h-3 w-3" aria-hidden="true" />
+                            </span>
+                          ) : null}
+                        </div>
+                        <p className="mt-2 text-xs leading-relaxed text-fg-secondary">
+                          {mode === "bn"
+                            ? variant.descriptionBn
+                            : variant.description}
+                        </p>
+                        <div className="mt-3 flex items-center justify-between gap-2 border-t border-border-subtle/70 pt-2.5 text-xs">
+                          <span className="font-mono font-bold text-fg-primary">
+                            {vPrice}
+                          </span>
+                          {variant.durationMinutes ? (
+                            <span className="text-fg-muted">
+                              {formatDurationMinutes(variant.durationMinutes, mode)}
+                            </span>
+                          ) : null}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            ) : null}
+
+            {/* Mobile/Tablet Inline Booking Summary */}
             <div className="lg:hidden">
-              <AreaAvailabilityCard service={service} />
+              <AreaAvailabilityCard
+                service={service}
+                selectedVariant={selectedVariant}
+                quantity={quantity}
+                onQuantityChange={setQuantity}
+              />
             </div>
 
-            {/* Scope of Work: Open Hairline-Divided Columns (No Heavy Double Boxes) */}
+            {/* Scope of Work: What's Included / What's Not Included */}
             <section
               aria-labelledby="scope-heading"
-              className="border-t border-border-subtle pt-10"
+              className="border-t border-border-subtle pt-8"
             >
               <div className="flex items-center gap-2">
                 <ListChecks
@@ -148,32 +380,31 @@ export function ServiceDetailView({
                   className="text-brand-ink"
                   aria-hidden={true}
                 />
-                <h2
-                  id="scope-heading"
-                  className="font-display text-2xl font-medium text-fg-primary sm:text-[1.75rem]"
-                >
-                  {pick("Scope of work", "কাজের পরিধি")}
-                </h2>
+                <BilingualText
+                  as="h2"
+                  en="Service Overview & Scope"
+                  bn="সেবার বিবরণ ও কাজের পরিধি"
+                  bothLayout="inline"
+                  className="text-xl font-extrabold text-fg-primary"
+                />
               </div>
-              <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-fg-secondary">
-                {pick(
-                  "Understand clearly what is included in a standard visit and what requires separate materials or approval.",
-                  "একটি সাধারণ ভিজিটে কী কী কাজ অন্তর্ভুক্ত থাকে এবং কোন কাজের জন্য আলাদা উপকরণ বা সম্মতি প্রয়োজন তা আগেই দেখে নিন।",
-                )}
-              </p>
 
-              <div className="mt-7 grid grid-cols-1 gap-8 md:grid-cols-2">
-                <div className="rounded-[var(--radius-lg)] bg-surface p-6">
-                  <h3 className="text-sm font-semibold uppercase tracking-[0.07em] text-fg-primary">
-                    {pick("What's included", "যা অন্তর্ভুক্ত")}
-                  </h3>
+              <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
+                <div className="rounded-[var(--radius-lg)] border border-border-subtle bg-surface p-5">
+                  <BilingualText
+                    as="h3"
+                    en="What's Included"
+                    bn="সেবার অন্তর্ভুক্ত কাজ"
+                    bothLayout="inline"
+                    className="text-xs font-bold uppercase tracking-[0.07em] text-fg-primary"
+                  />
                   <ul className="mt-4 space-y-3 text-sm leading-relaxed text-fg-secondary">
-                    {service.included.map((item) => (
+                    {includedList.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
                         <CheckCircle
                           size={17}
                           weight="fill"
-                          className="mt-0.5 shrink-0 text-success-solid"
+                          className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
                           aria-hidden={true}
                         />
                         <span>{item}</span>
@@ -182,12 +413,16 @@ export function ServiceDetailView({
                   </ul>
                 </div>
 
-                <div className="rounded-[var(--radius-lg)] bg-subtle/80 p-6">
-                  <h3 className="text-sm font-semibold uppercase tracking-[0.07em] text-fg-primary">
-                    {pick("What's not included", "যা অন্তর্ভুক্ত নয়")}
-                  </h3>
+                <div className="rounded-[var(--radius-lg)] border border-border-subtle bg-subtle/60 p-5">
+                  <BilingualText
+                    as="h3"
+                    en="What's Not Included"
+                    bn="সেবার বাইরে যা থাকবে"
+                    bothLayout="inline"
+                    className="text-xs font-bold uppercase tracking-[0.07em] text-fg-primary"
+                  />
                   <ul className="mt-4 space-y-3 text-sm leading-relaxed text-fg-secondary">
-                    {service.notIncluded.map((item) => (
+                    {notIncludedList.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
                         <XCircle
                           size={17}
@@ -202,52 +437,38 @@ export function ServiceDetailView({
               </div>
             </section>
 
-            {/* Transparent Starter Pricing & Policy Guide */}
+            {/* Transparent Pricing Guide */}
             <section
               aria-labelledby="pricing-heading"
-              className="border-t border-border-subtle pt-10"
+              className="border-t border-border-subtle pt-8"
             >
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-brand-ink">
-                    {pricingTypeLabel}
-                  </p>
-                  <h2
-                    id="pricing-heading"
-                    className="mt-1 font-display text-2xl font-medium text-fg-primary sm:text-[1.75rem]"
-                  >
-                    {pick(
-                      "Transparent pricing & estimate guide",
-                      "স্বচ্ছ নমুনা মূল্য ও নীতিমালা",
-                    )}
-                  </h2>
-                </div>
-                <span className="font-mono text-xl font-semibold tabular-nums text-fg-primary">
-                  {formatServiceItemPrice(service, locale)}
-                </span>
-              </div>
-
-              <dl className="mt-6 divide-y divide-border-subtle border-y border-border-subtle">
+              <BilingualText
+                as="h2"
+                en="Transparent Pricing & Policy"
+                bn="স্বচ্ছ মূল্য ও নীতিমালা"
+                bothLayout="inline"
+                className="text-xl font-extrabold text-fg-primary"
+              />
+              <dl className="mt-4 divide-y divide-border-subtle border-y border-border-subtle">
                 {service.pricingExplanation.map((point) => (
                   <div
                     key={point.label}
                     className="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-12 sm:gap-6"
                   >
                     <dt className="text-sm font-semibold text-fg-primary sm:col-span-4">
-                      {point.label}
+                      {mode === "bn" ? (point.labelBn ?? point.label) : point.label}
                     </dt>
                     <dd className="text-sm leading-relaxed text-fg-secondary sm:col-span-8">
-                      {point.detail}
+                      {mode === "bn" ? (point.detailBn ?? point.detail) : point.detail}
                     </dd>
                   </div>
                 ))}
               </dl>
 
-              {/* Platform-Wide Fair Pricing Rules (Hairline Grid, Zero Fake Discounts) */}
-              <div className="mt-6 grid grid-cols-1 gap-5 bg-subtle/70 p-5 sm:grid-cols-2">
+              <div className="mt-5 grid grid-cols-1 gap-4 rounded-[var(--radius-lg)] bg-subtle/70 p-5 sm:grid-cols-2">
                 {PRICING_TRANSPARENCY_RULES.map((rule) => (
                   <div key={rule.id}>
-                    <h3 className="text-xs font-semibold text-fg-primary">
+                    <h3 className="text-xs font-bold text-fg-primary">
                       {rule.title[locale]}
                     </h3>
                     <p className="mt-1 text-xs leading-relaxed text-fg-secondary">
@@ -261,28 +482,22 @@ export function ServiceDetailView({
             {/* Preparation Guidance */}
             <section
               aria-labelledby="prep-heading"
-              className="border-t border-border-subtle pt-10"
+              className="border-t border-border-subtle pt-8"
             >
-              <h2
-                id="prep-heading"
-                className="font-display text-2xl font-medium text-fg-primary sm:text-[1.75rem]"
-              >
-                {pick("Preparation guidance", "ভিজিটের আগে প্রস্তুতি")}
-              </h2>
-              <p className="mt-2 text-sm text-fg-secondary">
-                {pick(
-                  "A few quick steps beforehand help the visit run safely and smoothly.",
-                  "আগে থেকে কয়েকটি ছোট প্রস্তুতি রাখলে কাজটি নিরাপদে ও দ্রুত সম্পন্ন করা সহজ হয়।",
-                )}
-              </p>
-
-              <ol className="mt-5 divide-y divide-border-subtle border-y border-border-subtle">
-                {service.preparationSteps.map((step, index) => (
+              <BilingualText
+                as="h2"
+                en="Service Requirements & Preparation"
+                bn="ভিজিটের আগে প্রস্তুতি"
+                bothLayout="inline"
+                className="text-xl font-extrabold text-fg-primary"
+              />
+              <ol className="mt-4 divide-y divide-border-subtle border-y border-border-subtle">
+                {prepList.map((step, index) => (
                   <li
                     key={step}
-                    className="flex items-start gap-4 py-4 text-sm leading-relaxed text-fg-secondary"
+                    className="flex items-start gap-4 py-3.5 text-sm leading-relaxed text-fg-secondary"
                   >
-                    <span className="pt-0.5 font-mono text-xs font-semibold text-brand-ink">
+                    <span className="pt-0.5 font-mono text-xs font-bold text-brand-ink">
                       0{index + 1}
                     </span>
                     <span>{step}</span>
@@ -290,53 +505,72 @@ export function ServiceDetailView({
                 ))}
               </ol>
 
-              <div className="mt-5 flex items-start gap-2.5 border-l-2 border-brand bg-surface py-3 pr-4 pl-4 text-xs leading-relaxed text-fg-secondary">
-                <Info
-                  size={15}
-                  className="mt-0.5 shrink-0 text-brand-ink"
-                  aria-hidden={true}
-                />
+              <div className="mt-4 flex items-start gap-2.5 rounded-[var(--radius-md)] border-l-2 border-brand bg-surface p-3.5 text-xs text-fg-secondary">
+                <Info size={15} className="mt-0.5 shrink-0 text-brand-ink" aria-hidden={true} />
                 <span>
                   {pick(
-                    "Need to share gate notes, floor access, or problem photos? You can attach them in the booking flow.",
-                    "বাসার গেট বা তলা সংক্রান্ত নির্দেশনা বা সমস্যার ছবি যুক্ত করতে চাইলে বুকিং ধাপে সহজেই দিতে পারবেন।",
+                    "Genuine customer reviews will appear here once completed Sylhet service bookings are verified. NearFix never displays fabricated ratings.",
+                    "সিলেটে সম্পন্ন ও যাচাইকৃত বুকিংয়ের পর প্রকৃত গ্রাহক রিভিউ এখানে প্রদর্শিত হবে। NearFix কখনো ভুয়া রেটিং দেখায় না।",
                   )}
                 </span>
               </div>
             </section>
 
-            {/* Service-Specific FAQ */}
+            {/* Service FAQ */}
             {service.faqs.length > 0 ? (
               <section
                 aria-labelledby="service-faq-heading"
-                className="border-t border-border-subtle pt-10"
+                className="border-t border-border-subtle pt-8"
               >
-                <h2
-                  id="service-faq-heading"
-                  className="font-display text-2xl font-medium text-fg-primary sm:text-[1.75rem]"
-                >
-                  {pick("Service-specific questions", "এই সার্ভিস সম্পর্কিত প্রশ্ন")}
-                </h2>
-                <div className="mt-5">
+                <BilingualText
+                  as="h2"
+                  en="Frequently Asked Questions"
+                  bn="সচরাচর জিজ্ঞাসা"
+                  bothLayout="inline"
+                  className="text-xl font-extrabold text-fg-primary"
+                />
+                <div className="mt-4">
                   <Accordion
-                    items={service.faqs}
+                    items={service.faqs.map((f) => ({
+                      id: f.id,
+                      question:
+                        mode === "bn" ? (f.questionBn ?? f.question) : f.question,
+                      answer:
+                        mode === "bn" ? (f.answerBn ?? f.answer) : f.answer,
+                    }))}
                     defaultOpenId={service.faqs[0].id}
                   />
                 </div>
               </section>
             ) : null}
+
+            {/* Inline Quote / Service Enquiry Form (for Quote-Only or Custom Requests) */}
+            <div id="request-quote" className="scroll-mt-24 pt-4">
+              <CustomServiceRequest
+                defaultCategorySlug={service.category}
+                defaultServiceSlug={service.slug}
+                defaultProblem={
+                  isQuote
+                    ? `${service.title}${selectedVariant ? ` — ${selectedVariant.name}` : ""} (Qty: ${quantity}): `
+                    : ""
+                }
+                compact={true}
+              />
+            </div>
           </div>
 
-          {/* Sticky Desktop Location & Booking CTA Sidebar (4 cols) */}
+          {/* Sticky Desktop Booking / Quote Summary (~35%) */}
           <aside
-            aria-label={pick(
-              "Service estimate and booking",
-              "আনুমানিক খরচ ও বুকিং",
-            )}
+            aria-label={pick("Booking & Quote Summary", "বুকিং ও কোটেশন সারাংশ")}
             className="hidden lg:col-span-4 lg:block"
           >
             <div className="sticky top-24">
-              <AreaAvailabilityCard service={service} />
+              <AreaAvailabilityCard
+                service={service}
+                selectedVariant={selectedVariant}
+                quantity={quantity}
+                onQuantityChange={setQuantity}
+              />
             </div>
           </aside>
         </div>
@@ -345,41 +579,40 @@ export function ServiceDetailView({
         {relatedServices.length > 0 ? (
           <section
             aria-labelledby="related-heading"
-            className="mt-16 border-t border-border-subtle pt-12"
+            className="mt-14 border-t border-border-subtle pt-10"
           >
-            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-              <div>
-                <h2
-                  id="related-heading"
-                  className="font-display text-2xl font-medium text-fg-primary sm:text-3xl"
-                >
-                  {pick("Related home services", "সম্পর্কিত হোম সার্ভিস")}
-                </h2>
-                <p className="mt-1 text-sm text-fg-secondary">
-                  {pick(
-                    "Other home maintenance services browsed by Sylhet households.",
-                    "সিলেটের বাসাবাড়ির জন্য আরও প্রয়োজনীয় সার্ভিস।",
-                  )}
-                </p>
-              </div>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <BilingualText
+                as="h2"
+                en="Related Services"
+                bn="সম্পর্কিত সেবাসমূহ"
+                bothLayout="stacked"
+                className="text-2xl font-extrabold text-fg-primary"
+                bnClassName="mt-0.5 text-sm font-semibold text-fg-secondary"
+              />
               <Link
                 href="/services"
-                className="text-sm font-medium text-brand-ink hover:underline"
+                className="text-sm font-semibold text-brand hover:underline"
               >
-                {pick("Browse all services", "সকল সার্ভিস দেখুন")}
+                {pick("Browse all services", "সকল সেবা দেখুন")}
               </Link>
             </div>
 
-            <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {relatedServices.map((item) => (
                 <ServiceCard key={item.id} service={item} />
               ))}
             </div>
           </section>
         ) : null}
+
+        {/* Recently Viewed */}
+        <div className="mt-12">
+          <RecentlyViewedServices excludeServiceId={service.id} />
+        </div>
       </div>
 
-      {/* Mobile Sticky Bottom Booking CTA */}
+      {/* Mobile Sticky Bottom Action Bar */}
       <MobileStickyBookingBar service={service} />
     </div>
   );

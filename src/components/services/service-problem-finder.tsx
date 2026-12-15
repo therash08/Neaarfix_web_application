@@ -1,0 +1,220 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Search, Sparkles, X } from "lucide-react";
+import { BilingualText } from "@/components/i18n/bilingual-text";
+import { useLanguage } from "@/components/i18n/language-provider";
+import { LocalizedPrice } from "@/components/shared/localized-price";
+import {
+  MOCK_SAMPLE_SERVICES,
+  MOCK_SERVICE_CATEGORIES,
+} from "@/data/mock-services";
+import { findServicesForProblem } from "@/i18n/search-aliases";
+import type { ServiceCategorySlug } from "@/types/domain";
+
+const EXAMPLE_PROBLEMS = [
+  {
+    id: "prob-fan",
+    en: "My ceiling fan spins very slowly",
+    bn: "আমার ফ্যান খুব আস্তে ঘোরে।",
+  },
+  {
+    id: "prob-basin",
+    en: "Water is stuck in the bathroom basin",
+    bn: "বাথরুমের বেসিনে পানি আটকে আছে।",
+  },
+  {
+    id: "prob-fridge",
+    en: "Refrigerator is not cooling properly",
+    bn: "ফ্রিজ ঠান্ডা হচ্ছে না।",
+  },
+  {
+    id: "prob-damp",
+    en: "Water seeping through home wall",
+    bn: "বাসার দেয়ালে পানি আসে।",
+  },
+] as const;
+
+export function ServiceProblemFinder({
+  onRequestCustom,
+}: {
+  onRequestCustom?: (problemText: string) => void;
+}) {
+  const { mode, pick } = useLanguage();
+  const [problemInput, setProblemInput] = React.useState("");
+
+  const categoryMap = React.useMemo(() => {
+    const map = new Map<ServiceCategorySlug, { en: string; bn: string }>();
+    for (const c of MOCK_SERVICE_CATEGORIES) {
+      map.set(c.slug, { en: c.name, bn: c.nameBn });
+    }
+    return map;
+  }, []);
+
+  const matches = React.useMemo(
+    () => findServicesForProblem(MOCK_SAMPLE_SERVICES, problemInput, categoryMap, 4),
+    [problemInput, categoryMap],
+  );
+
+  const hasQuery = problemInput.trim().length > 0;
+
+  return (
+    <section
+      aria-labelledby="problem-finder-heading"
+      className="rounded-[var(--radius-xl)] border border-border-subtle bg-surface p-5 shadow-[var(--shadow-xs)] sm:p-6"
+    >
+      <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+        <div>
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <BilingualText
+              en="Problem-Based Service Finder"
+              bn="সমস্যাভিত্তিক সেবা অনুসন্ধান"
+              bothLayout="inline"
+            />
+          </span>
+          <BilingualText
+            as="h2"
+            en="Describe Your Problem"
+            bn="আপনার সমস্যাটি লিখুন"
+            bothLayout="inline"
+            className="mt-1 text-lg font-extrabold text-fg-primary sm:text-xl"
+          />
+        </div>
+        <p className="text-xs text-fg-muted">
+          {pick(
+            "Type in English, বাংলা, or Banglish — deterministic matching, no AI guesswork.",
+            "ইংরেজি, বাংলা বা বাংলিশে সমস্যাটি লিখুন।",
+          )}
+        </p>
+      </div>
+
+      <div className="relative mt-4">
+        <Search
+          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted"
+          aria-hidden="true"
+        />
+        <input
+          type="text"
+          aria-label={pick("Describe your household problem", "আপনার বাসার সমস্যাটি লিখুন")}
+          value={problemInput}
+          onChange={(e) => setProblemInput(e.target.value)}
+          placeholder={pick(
+            "e.g. আমার ফ্যান খুব আস্তে ঘোরে / fridge thanda hoy na / basin block...",
+            "যেমন: আমার ফ্যান খুব আস্তে ঘোরে, বাথরুমের বেসিনে পানি আটকে আছে, ফ্রিজ ঠান্ডা হচ্ছে না...",
+          )}
+          className="min-h-12 w-full rounded-[var(--radius-lg)] border border-border-default bg-canvas pl-10 pr-10 text-sm text-fg-primary focus:border-brand focus:outline-none"
+        />
+        {hasQuery ? (
+          <button
+            type="button"
+            onClick={() => setProblemInput("")}
+            aria-label={pick("Clear problem description", "সমস্যার বিবরণ মুছুন")}
+            className="absolute right-2.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-fg-muted hover:bg-subtle hover:text-fg-primary"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        ) : null}
+      </div>
+
+      {/* Quick Problem Example Pills */}
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <span className="text-xs font-medium text-fg-muted">
+          {pick("Examples:", "উদাহরণ:")}
+        </span>
+        {EXAMPLE_PROBLEMS.map((ex) => (
+          <button
+            key={ex.id}
+            type="button"
+            onClick={() => setProblemInput(mode === "en" ? ex.en : ex.bn)}
+            className="cursor-pointer rounded-full border border-border-subtle bg-canvas px-3 py-1.5 text-xs font-medium text-fg-secondary transition-colors hover:border-brand-border hover:bg-brand-wash hover:text-brand-ink"
+          >
+            {mode === "en" ? ex.en : ex.bn}
+          </button>
+        ))}
+      </div>
+
+      {/* Deterministic Recommendations */}
+      {hasQuery ? (
+        <div className="mt-5 border-t border-border-subtle pt-4">
+          {matches.length > 0 ? (
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <BilingualText
+                  as="h3"
+                  en="Recommended Services"
+                  bn="প্রস্তাবিত সেবাসমূহ"
+                  bothLayout="inline"
+                  className="text-sm font-bold text-fg-primary"
+                />
+                <span className="text-[11px] text-fg-muted">
+                  {pick(
+                    "Suggested from keywords — technical diagnosis is confirmed on site.",
+                    "বিবরণের ভিত্তিতে প্রস্তাবিত — চূড়ান্ত ত্রুটি সরেজমিনে নির্ণয় করা হয়।",
+                  )}
+                </span>
+              </div>
+              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {matches.map(({ service }) => (
+                  <Link
+                    key={service.id}
+                    href={`/services/${service.slug}`}
+                    className="group flex flex-col justify-between rounded-[var(--radius-lg)] border border-border-subtle bg-canvas p-3.5 transition-all hover:-translate-y-0.5 hover:border-brand hover:shadow-[var(--shadow-sm)]"
+                  >
+                    <div>
+                      <BilingualText
+                        as="p"
+                        en={service.title}
+                        bn={service.titleBn}
+                        bothLayout="stacked"
+                        className="text-sm font-bold text-fg-primary group-hover:text-brand"
+                        bnClassName="mt-0.5 text-xs font-medium text-fg-secondary"
+                      />
+                    </div>
+                    <div className="mt-3 flex items-end justify-between gap-2 pt-2">
+                      <LocalizedPrice
+                        minBDT={service.estimatedMinBDT}
+                        maxBDT={service.estimatedMaxBDT}
+                        pricingModel={service.pricingModel}
+                      />
+                      <ArrowUpRight
+                        className="h-4 w-4 shrink-0 text-fg-muted group-hover:text-brand"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </>
+          ) : (
+            <div className="flex flex-col items-start justify-between gap-3 rounded-[var(--radius-lg)] border border-border-subtle bg-canvas p-4 sm:flex-row sm:items-center">
+              <div>
+                <p className="text-sm font-semibold text-fg-primary">
+                  {pick(
+                    "No exact service match found for this description.",
+                    "এই বিবরণের সাথে সরাসরি মিল থাকা সেবা পাওয়া যায়নি।",
+                  )}
+                </p>
+                <p className="mt-0.5 text-xs text-fg-secondary">
+                  {pick(
+                    "Send it as a Custom Service Enquiry and our Sylhet desk will guide you.",
+                    "কাস্টম সেবার অনুরোধ হিসেবে পাঠান—আমাদের সিলেট ডেস্ক আপনাকে সহায়তা করবে।",
+                  )}
+                </p>
+              </div>
+              <a
+                href="#custom-service-request"
+                onClick={() => onRequestCustom?.(problemInput)}
+                className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-[var(--radius-md)] bg-brand px-4 text-xs font-semibold text-white hover:bg-brand-hover"
+              >
+                <span>{pick("Request Custom Service", "কাস্টম সেবা অনুরোধ")}</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          )}
+        </div>
+      ) : null}
+    </section>
+  );
+}

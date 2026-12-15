@@ -23,13 +23,15 @@ import {
 import { getCategoryStartingPriceLabel } from "@/data/service-pricing";
 import type { ServiceCategory, ServiceCategorySlug } from "@/types/domain";
 
-const CATEGORY_ICONS: Record<
-  ServiceCategorySlug,
-  React.ComponentType<{
-    size?: number;
-    weight?: "regular" | "duotone";
-    "aria-hidden"?: boolean;
-  }>
+const CATEGORY_ICONS: Partial<
+  Record<
+    ServiceCategorySlug,
+    React.ComponentType<{
+      size?: number;
+      weight?: "regular" | "duotone";
+      "aria-hidden"?: boolean;
+    }>
+  >
 > = {
   electrical: Lightning,
   plumbing: Drop,
@@ -41,7 +43,7 @@ const CATEGORY_ICONS: Record<
   "pest-control": BugBeetle,
 };
 
-const CATEGORY_DESCRIPTIONS_BN: Record<ServiceCategorySlug, string> = {
+const CATEGORY_DESCRIPTIONS_BN: Partial<Record<ServiceCategorySlug, string>> = {
   electrical:
     "সুইচবোর্ড, সার্কিট ব্রেকার, ফ্যান ও লাইট ফিটিং এবং বাসার ওয়্যারিং পরীক্ষা।",
   plumbing:
@@ -88,7 +90,7 @@ export function PopularServicesSection() {
     secondaryName: locale === "bn" ? category.name : category.nameBn,
     description:
       locale === "bn"
-        ? CATEGORY_DESCRIPTIONS_BN[category.slug]
+        ? (CATEGORY_DESCRIPTIONS_BN[category.slug] ?? category.shortDescriptionBn ?? category.shortDescription)
         : category.shortDescription,
     startingLabel: getCategoryStartingPriceLabel(
       category.slug,
@@ -99,8 +101,8 @@ export function PopularServicesSection() {
 
   const acCopy = getCopy(acRepair);
   const elCopy = getCopy(electrical);
-  const AcIcon = CATEGORY_ICONS["ac-repair"];
-  const ElIcon = CATEGORY_ICONS.electrical;
+  const AcIcon = CATEGORY_ICONS["ac-repair"] ?? Wind;
+  const ElIcon = CATEGORY_ICONS.electrical ?? Lightning;
 
   return (
     <section
@@ -272,7 +274,7 @@ export function PopularServicesSection() {
         {/* TIER 2: 3-Column Open Photographic Triptych */}
         <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 border-t border-border-default pt-12 md:grid-cols-3">
           {triptych.map((category, idx) => {
-            const Icon = CATEGORY_ICONS[category.slug];
+            const Icon = CATEGORY_ICONS[category.slug] ?? Hammer;
             const copy = getCopy(category);
             return (
               <ScrollReveal
@@ -338,7 +340,7 @@ export function PopularServicesSection() {
         <ScrollReveal className="mt-14 border-t border-border-default pt-10">
           <div className="grid grid-cols-1 divide-y divide-border-default lg:grid-cols-3 lg:divide-x lg:divide-y-0">
             {craftStrip.map((category, idx) => {
-              const Icon = CATEGORY_ICONS[category.slug];
+              const Icon = CATEGORY_ICONS[category.slug] ?? Hammer;
               const copy = getCopy(category);
               return (
                 <article

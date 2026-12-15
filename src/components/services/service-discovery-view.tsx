@@ -1,17 +1,26 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
+  ChevronDown,
+  ChevronUp,
+  Grid2x2,
   Info,
-  MagnifyingGlass,
+  List as ListIcon,
   MapPin,
+  Search,
   SlidersHorizontal,
+  Sparkles,
+  Trash2,
   X,
-} from "@phosphor-icons/react";
+} from "lucide-react";
+import { BilingualText } from "@/components/i18n/bilingual-text";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { usePublicShell } from "@/components/layout/public-shell-context";
+import { CategoryCard } from "@/components/shared/CategoryCard";
 import {
+  Accordion,
   Button,
   Checkbox,
   Drawer,
@@ -24,7 +33,6 @@ import {
   DrawerTrigger,
   EmptyState,
   LinkButton,
-  SearchField,
   Select,
   SkeletonCard,
 } from "@/components/ui";
@@ -35,60 +43,80 @@ import {
   MOCK_SERVICE_AREAS,
 } from "@/data/mock-areas";
 import {
-  AVAILABILITY_LABELS,
-  AVAILABILITY_LABELS_BN,
+  CATALOG_ROOMS,
+  getCategoryBySlug,
+  getCategoryDefinition,
+  getServicesInCategory,
+  getSubcategoriesForCategory,
   MOCK_SAMPLE_SERVICES,
   MOCK_SERVICE_CATEGORIES,
 } from "@/data/mock-services";
+import { STANDARD_INSPECTION_FEE_BDT } from "@/data/service-pricing";
 import {
-  PRICING_MODEL_LABELS,
-  STANDARD_INSPECTION_FEE_BDT,
-} from "@/data/service-pricing";
-import {
-  matchesServiceMultilingualQuery,
+  scoreServiceForQuery,
   SEARCH_ALIAS_RULES,
 } from "@/i18n/search-aliases";
-import { formatBDT } from "@/lib/format";
+import { cn } from "@/lib/cn";
+import { formatBDT, formatLocalizedNumber } from "@/lib/format";
 import type {
-  ServiceAvailabilityTier,
+  RoomId,
   ServiceCategorySlug,
-  ServicePricingModel,
+  ServiceFulfillmentState,
+  ServicePricingMode,
 } from "@/types/domain";
+import { CustomServiceRequest } from "./custom-service-request";
+import { RecentlyViewedServices } from "./recently-viewed";
 import { ServiceCard } from "./service-card";
+import { ServiceProblemFinder } from "./service-problem-finder";
 
-type SortOption = "recommended" | "price-asc" | "price-desc" | "duration-asc";
+type SortOption =
+  | "relevance"
+  | "featured"
+  | "price-asc"
+  | "price-desc"
+  | "duration-asc"
+  | "alpha-asc";
 
-const AVAILABILITY_TIERS: ServiceAvailabilityTier[] = [
-  "same-day",
-  "next-day",
-  "scheduled",
+type DurationFilter = "all" | "quick" | "standard" | "extended";
+
+const PAGE_SIZE = 12;
+const RECENT_SEARCH_KEY = "nearfix_recent_searches_v1";
+
+const PRICING_MODE_OPTIONS: Array<{
+  value: ServicePricingMode;
+  en: string;
+  bn: string;
+}> = [
+  { value: "FIXED", en: "Fixed Starter Estimate", bn: "নির্ধারিত প্রাথমিক মূল্য" },
+  { value: "STARTING_FROM", en: "Starting From", bn: "শুরু মূল্য" },
+  { value: "INSPECTION", en: "Inspection / Diagnosis", bn: "পরিদর্শন / ডায়াগনসিস" },
+  { value: "QUOTE_ONLY", en: "Request Quote", bn: "কোটেশন ভিত্তিক" },
 ];
 
-const PRICING_MODELS: ServicePricingModel[] = [
-  "fixed",
-  "range",
-  "starting",
-  "inspection",
-  "quote",
+const FULFILLMENT_OPTIONS: Array<{
+  value: ServiceFulfillmentState;
+  en: string;
+  bn: string;
+}> = [
+  { value: "AVAILABLE", en: "Bookable Starter Services", bn: "বুকিংযোগ্য প্রাথমিক সেবা" },
+  { value: "REQUEST_ONLY", en: "Quote / Request Only", bn: "কোটেশন / অনুরোধ ভিত্তিক" },
 ];
 
-const SUGGESTED_SEARCHES = SEARCH_ALIAS_RULES.slice(0, 6).map((rule) => ({
+const POPULAR_SEARCHES = SEARCH_ALIAS_RULES.slice(0, 8).map((rule) => ({
   id: rule.id,
   en: rule.suggestion.en,
   bn: rule.suggestion.bn,
-  queryEn: rule.aliases[1] ?? rule.aliases[0],
+  queryEn: rule.aliases[0],
   queryBn: rule.aliases.find((a) => /[\u0980-\u09FF]/.test(a)) ?? rule.aliases[0],
 }));
 
 export interface ServiceDiscoveryViewProps {
-  /** When set, scopes the discovery list to a single category page. */
   lockedCategory?: ServiceCategorySlug;
-  /** Optional initial search query (used on /search?q=...). */
   initialQuery?: string;
-  /** Optional initial category filter from URL query params. */
   initialCategory?: ServiceCategorySlug | "all";
-  /** Optional initial area filter from URL query params. */
   initialArea?: string;
+  initialRoom?: RoomId | "all";
+  initialPricingMode?: ServicePricingMode;
 }
 
 export function ServiceDiscoveryView({
@@ -96,9 +124,14 @@ export function ServiceDiscoveryView({
   initialQuery = "",
   initialCategory = "all",
   initialArea,
+  initialRoom = "all",
+  initialPricingMode,
 }: ServiceDiscoveryViewProps) {
-  const { locale, pick } = useLanguage();
-  const { selectedAreaId, setSelectedAreaId } = usePublicShell();
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const { mode, locale, pick } = useLanguage();
+  const { setSelectedAreaId } = usePublicShell();
 
   const city = getCityById(DEFAULT_CITY_ID);
   const cityAreas = React.useMemo(() => getAreasByCity(city.id), [city.id]);
@@ -108,59 +141,351 @@ export function ServiceDiscoveryView({
       ? initialArea
       : "all";
 
-  const [searchQuery, setSearchQuery] = React.useState(initialQuery);
+  const [searchQuery, setSearchQuery] = React.useState(
+    searchParams.get("q") ?? initialQuery,
+  );
   const [selectedCategory, setSelectedCategory] = React.useState<
     ServiceCategorySlug | "all"
-  >(lockedCategory ?? initialCategory);
-  const [areaFilter, setAreaFilter] = React.useState<string>(validInitialArea);
-  const [availabilityFilters, setAvailabilityFilters] = React.useState<
-    ServiceAvailabilityTier[]
+  >(
+    lockedCategory ??
+      (getCategoryBySlug(searchParams.get("category") ?? "")
+        ? (searchParams.get("category") as ServiceCategorySlug)
+        : initialCategory),
+  );
+  const [selectedSubcategory, setSelectedSubcategory] = React.useState<string>(
+    searchParams.get("sub") ?? "all",
+  );
+  const [selectedRoom, setSelectedRoom] = React.useState<RoomId | "all">(
+    (searchParams.get("room") as RoomId | null) ?? initialRoom,
+  );
+  const [areaFilter, setAreaFilter] = React.useState<string>(
+    searchParams.get("area") ?? validInitialArea,
+  );
+  const [pricingModes, setPricingModes] = React.useState<ServicePricingMode[]>(
+    () => {
+      const fromUrl = searchParams.get("pricing");
+      if (
+        fromUrl &&
+        ["FIXED", "STARTING_FROM", "INSPECTION", "QUOTE_ONLY"].includes(fromUrl)
+      ) {
+        return [fromUrl as ServicePricingMode];
+      }
+      return initialPricingMode ? [initialPricingMode] : [];
+    },
+  );
+  const [fulfillmentFilters, setFulfillmentFilters] = React.useState<
+    ServiceFulfillmentState[]
   >([]);
-  const [pricingFilters, setPricingFilters] = React.useState<
-    ServicePricingModel[]
-  >([]);
-  const [sortBy, setSortBy] = React.useState<SortOption>("recommended");
+  const [durationFilter, setDurationFilter] =
+    React.useState<DurationFilter>("all");
+  const [sortBy, setSortBy] = React.useState<SortOption>(
+    (searchParams.get("sort") as SortOption | null) ?? "relevance",
+  );
+  const [viewMode, setViewMode] = React.useState<"grid" | "list">("grid");
+  const [showAllCategories, setShowAllCategories] = React.useState(false);
+  const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE);
   const [isRefreshing, setIsRefreshing] = React.useState(false);
+  const [showSuggestions, setShowSuggestions] = React.useState(false);
+  const [activeSuggestionIdx, setActiveSuggestionIdx] = React.useState(-1);
+  const [recentSearches, setRecentSearches] = React.useState<string[]>([]);
+  const [customProblemDraft, setCustomProblemDraft] = React.useState("");
 
   React.useEffect(() => {
-    setSearchQuery(initialQuery);
-  }, [initialQuery]);
-
-  React.useEffect(() => {
-    if (lockedCategory) {
-      setSelectedCategory(lockedCategory);
-    } else if (initialCategory) {
-      setSelectedCategory(initialCategory);
+    try {
+      const raw = window.localStorage.getItem(RECENT_SEARCH_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) setRecentSearches(parsed.slice(0, 5));
+      }
+    } catch {
+      // ignore
     }
-  }, [lockedCategory, initialCategory]);
+  }, []);
 
-  React.useEffect(() => {
-    if (initialArea && cityAreas.some((a) => a.id === initialArea)) {
-      setAreaFilter(initialArea);
-      setSelectedAreaId(initialArea);
+  const saveRecentSearch = React.useCallback((term: string) => {
+    const clean = term.trim();
+    if (clean.length < 2) return;
+    setRecentSearches((prev) => {
+      const next = [clean, ...prev.filter((t) => t !== clean)].slice(0, 5);
+      try {
+        window.localStorage.setItem(RECENT_SEARCH_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, []);
+
+  const clearRecentSearches = () => {
+    setRecentSearches([]);
+    try {
+      window.localStorage.removeItem(RECENT_SEARCH_KEY);
+    } catch {
+      // ignore
     }
-  }, [initialArea, cityAreas, setSelectedAreaId]);
+  };
+
+  // Sync key filters cleanly to URL query params for shareable URLs & Back/Forward
+  React.useEffect(() => {
+    const params = new URLSearchParams();
+    if (searchQuery.trim()) params.set("q", searchQuery.trim());
+    if (!lockedCategory && selectedCategory !== "all") {
+      params.set("category", selectedCategory);
+    }
+    if (selectedSubcategory !== "all") params.set("sub", selectedSubcategory);
+    if (selectedRoom !== "all") params.set("room", selectedRoom);
+    if (areaFilter !== "all") params.set("area", areaFilter);
+    if (pricingModes.length === 1) params.set("pricing", pricingModes[0]);
+    if (sortBy !== "relevance") params.set("sort", sortBy);
+
+    const qs = params.toString();
+    const nextUrl = qs ? `${pathname}?${qs}` : pathname;
+    const currentQs = searchParams.toString();
+    const currentUrl = currentQs ? `${pathname}?${currentQs}` : pathname;
+    if (nextUrl !== currentUrl) {
+      router.replace(nextUrl, { scroll: false });
+    }
+  }, [
+    searchQuery,
+    selectedCategory,
+    selectedSubcategory,
+    selectedRoom,
+    areaFilter,
+    pricingModes,
+    sortBy,
+    lockedCategory,
+    pathname,
+    router,
+    searchParams,
+  ]);
+
+  const effectiveCategory = lockedCategory ?? selectedCategory;
+  const activeCategoryDef =
+    effectiveCategory !== "all"
+      ? getCategoryDefinition(effectiveCategory)
+      : undefined;
+  const activeSubcategories = React.useMemo(
+    () =>
+      effectiveCategory !== "all"
+        ? getSubcategoriesForCategory(effectiveCategory)
+        : [],
+    [effectiveCategory],
+  );
+
+  const categoryLookup = React.useMemo(() => {
+    const map = new Map<ServiceCategorySlug, { en: string; bn: string }>();
+    for (const c of MOCK_SERVICE_CATEGORIES) {
+      map.set(c.slug, { en: c.name, bn: c.nameBn });
+    }
+    return map;
+  }, []);
 
   const triggerBriefSkeleton = React.useCallback(() => {
+    setVisibleCount(PAGE_SIZE);
     setIsRefreshing(true);
-    window.setTimeout(() => setIsRefreshing(false), 140);
+    window.setTimeout(() => setIsRefreshing(false), 120);
   }, []);
+
+  // Live ranked suggestions for search dropdown
+  const liveSuggestions = React.useMemo(() => {
+    const q = searchQuery.trim();
+    if (q.length < 2) return [];
+    const scored = [];
+    for (const svc of MOCK_SAMPLE_SERVICES) {
+      const hit = scoreServiceForQuery(svc, q, categoryLookup.get(svc.category));
+      if (hit) scored.push(hit);
+    }
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, 6).map((x) => x.service);
+  }, [searchQuery, categoryLookup]);
+
+  const filteredServices = React.useMemo(() => {
+    const q = searchQuery.trim();
+    const scored: Array<{ service: (typeof MOCK_SAMPLE_SERVICES)[number]; score: number }> = [];
+
+    for (const service of MOCK_SAMPLE_SERVICES) {
+      if (effectiveCategory !== "all") {
+        const matchesCat =
+          service.category === effectiveCategory ||
+          (service.secondaryCategories?.includes(effectiveCategory) ?? false);
+        if (!matchesCat) continue;
+      }
+
+      if (
+        selectedSubcategory !== "all" &&
+        service.subcategorySlug !== selectedSubcategory
+      ) {
+        continue;
+      }
+
+      if (
+        selectedRoom !== "all" &&
+        !(service.rooms?.includes(selectedRoom) ?? false)
+      ) {
+        continue;
+      }
+
+      if (
+        areaFilter !== "all" &&
+        !service.availableAreaIds.includes(areaFilter)
+      ) {
+        continue;
+      }
+
+      const svcPricingMode: ServicePricingMode =
+        service.pricingMode ??
+        (service.pricingModel === "quote" ? "QUOTE_ONLY" : "FIXED");
+      if (pricingModes.length > 0 && !pricingModes.includes(svcPricingMode)) {
+        continue;
+      }
+
+      const svcFulfillment: ServiceFulfillmentState =
+        service.fulfillmentState ??
+        (svcPricingMode === "QUOTE_ONLY" ? "REQUEST_ONLY" : "AVAILABLE");
+      if (
+        fulfillmentFilters.length > 0 &&
+        !fulfillmentFilters.includes(svcFulfillment)
+      ) {
+        continue;
+      }
+
+      if (durationFilter === "quick" && service.durationMinutes > 45) continue;
+      if (
+        durationFilter === "standard" &&
+        (service.durationMinutes <= 45 || service.durationMinutes > 90)
+      ) {
+        continue;
+      }
+      if (durationFilter === "extended" && service.durationMinutes <= 90) continue;
+
+      if (q) {
+        const hit = scoreServiceForQuery(
+          service,
+          q,
+          categoryLookup.get(service.category),
+        );
+        if (!hit) continue;
+        scored.push({ service, score: hit.score });
+      } else {
+        scored.push({ service, score: service.featured ? 10 : 1 });
+      }
+    }
+
+    if (sortBy === "price-asc") {
+      // Never treat quote-only services as ৳0 / free — always place after priced services
+      scored.sort((a, b) => {
+        const aVal =
+          a.service.pricingModel === "quote" || a.service.estimatedMinBDT <= 0
+            ? Number.MAX_SAFE_INTEGER
+            : a.service.estimatedMinBDT;
+        const bVal =
+          b.service.pricingModel === "quote" || b.service.estimatedMinBDT <= 0
+            ? Number.MAX_SAFE_INTEGER
+            : b.service.estimatedMinBDT;
+        return aVal - bVal;
+      });
+    } else if (sortBy === "price-desc") {
+      scored.sort((a, b) => {
+        const aVal =
+          a.service.pricingModel === "quote" ? -1 : a.service.estimatedMaxBDT;
+        const bVal =
+          b.service.pricingModel === "quote" ? -1 : b.service.estimatedMaxBDT;
+        return bVal - aVal;
+      });
+    } else if (sortBy === "duration-asc") {
+      scored.sort(
+        (a, b) => a.service.durationMinutes - b.service.durationMinutes,
+      );
+    } else if (sortBy === "alpha-asc") {
+      scored.sort((a, b) =>
+        (locale === "bn" ? a.service.titleBn : a.service.title).localeCompare(
+          locale === "bn" ? b.service.titleBn : b.service.title,
+        ),
+      );
+    } else if (sortBy === "featured") {
+      scored.sort(
+        (a, b) =>
+          Number(Boolean(b.service.featured)) -
+            Number(Boolean(a.service.featured)) || b.score - a.score,
+      );
+    } else {
+      scored.sort((a, b) => b.score - a.score);
+    }
+
+    return scored.map((item) => item.service);
+  }, [
+    effectiveCategory,
+    selectedSubcategory,
+    selectedRoom,
+    areaFilter,
+    pricingModes,
+    fulfillmentFilters,
+    durationFilter,
+    searchQuery,
+    sortBy,
+    categoryLookup,
+    locale,
+  ]);
+
+  const displayedServices = React.useMemo(
+    () => filteredServices.slice(0, visibleCount),
+    [filteredServices, visibleCount],
+  );
+
+  const featuredHighlights = React.useMemo(
+    () => MOCK_SAMPLE_SERVICES.filter((s) => s.featured).slice(0, 4),
+    [],
+  );
+
+  const visibleCategories = showAllCategories
+    ? MOCK_SERVICE_CATEGORIES
+    : MOCK_SERVICE_CATEGORIES.slice(0, 10);
+
+  const activeFilterCount =
+    (areaFilter !== "all" ? 1 : 0) +
+    pricingModes.length +
+    fulfillmentFilters.length +
+    (selectedRoom !== "all" ? 1 : 0) +
+    (selectedSubcategory !== "all" ? 1 : 0) +
+    (durationFilter !== "all" ? 1 : 0) +
+    (!lockedCategory && selectedCategory !== "all" ? 1 : 0) +
+    (searchQuery.trim().length > 0 ? 1 : 0);
+
+  const togglePricingMode = (m: ServicePricingMode) => {
+    triggerBriefSkeleton();
+    setPricingModes((prev) =>
+      prev.includes(m) ? prev.filter((x) => x !== m) : [...prev, m],
+    );
+  };
+
+  const toggleFulfillment = (state: ServiceFulfillmentState) => {
+    triggerBriefSkeleton();
+    setFulfillmentFilters((prev) =>
+      prev.includes(state) ? prev.filter((x) => x !== state) : [...prev, state],
+    );
+  };
+
+  const handleResetFilters = () => {
+    triggerBriefSkeleton();
+    setSearchQuery("");
+    if (!lockedCategory) setSelectedCategory("all");
+    setSelectedSubcategory("all");
+    setSelectedRoom("all");
+    setAreaFilter("all");
+    setPricingModes([]);
+    setFulfillmentFilters([]);
+    setDurationFilter("all");
+    setSortBy("relevance");
+  };
 
   const sortOptions = React.useMemo(
     () => [
-      { value: "recommended", label: pick("Recommended", "প্রস্তাবিত") },
-      {
-        value: "price-asc",
-        label: pick("Estimate: Low to high", "খরচ: কম থেকে বেশি"),
-      },
-      {
-        value: "price-desc",
-        label: pick("Estimate: High to low", "খরচ: বেশি থেকে কম"),
-      },
-      {
-        value: "duration-asc",
-        label: pick("Duration: Shortest first", "সময়: কম থেকে বেশি"),
-      },
+      { value: "relevance", label: pick("Sort: Relevance", "সাজান: প্রাসঙ্গিকতা") },
+      { value: "featured", label: pick("Sort: Featured", "সাজান: নির্বাচিত") },
+      { value: "price-asc", label: pick("Price: Low to high", "মূল্য: কম থেকে বেশি") },
+      { value: "price-desc", label: pick("Price: High to low", "মূল্য: বেশি থেকে কম") },
+      { value: "duration-asc", label: pick("Duration: Shortest", "সময়: কম থেকে বেশি") },
+      { value: "alpha-asc", label: pick("Alphabetical (A–Z)", "বর্ণানুক্রমিক") },
     ],
     [pick],
   );
@@ -169,142 +494,26 @@ export function ServiceDiscoveryView({
     () => [
       {
         value: "all",
-        label: pick(
-          "All Sylhet sample neighborhoods",
-          "সিলেটের সকল নমুনা এলাকা",
-        ),
+        label: pick("All Sylhet areas", "সিলেটের সকল এলাকা"),
       },
       ...cityAreas.map((area) => ({
         value: area.id,
-        label:
-          locale === "bn"
-            ? `${area.nameBn}, সিলেট`
-            : `${area.name}, Sylhet`,
+        label: locale === "bn" ? `${area.nameBn}, সিলেট` : `${area.name}, Sylhet`,
       })),
     ],
     [cityAreas, locale, pick],
   );
 
-  const toggleAvailability = (tier: ServiceAvailabilityTier) => {
-    triggerBriefSkeleton();
-    setAvailabilityFilters((prev) =>
-      prev.includes(tier)
-        ? prev.filter((item) => item !== tier)
-        : [...prev, tier],
-    );
-  };
-
-  const togglePricingModel = (model: ServicePricingModel) => {
-    triggerBriefSkeleton();
-    setPricingFilters((prev) =>
-      prev.includes(model)
-        ? prev.filter((item) => item !== model)
-        : [...prev, model],
-    );
-  };
-
-  const handleAreaFilterChange = (nextArea: string) => {
-    triggerBriefSkeleton();
-    setAreaFilter(nextArea);
-    if (nextArea !== "all" && cityAreas.some((a) => a.id === nextArea)) {
-      setSelectedAreaId(nextArea);
-    }
-  };
-
-  const handleResetFilters = () => {
-    triggerBriefSkeleton();
-    setSearchQuery("");
-    if (!lockedCategory) setSelectedCategory("all");
-    setAreaFilter("all");
-    setAvailabilityFilters([]);
-    setPricingFilters([]);
-    setSortBy("recommended");
-  };
-
-  const filteredServices = React.useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-
-    const list = MOCK_SAMPLE_SERVICES.filter((service) => {
-      const effectiveCategory = lockedCategory ?? selectedCategory;
-      if (
-        effectiveCategory !== "all" &&
-        service.category !== effectiveCategory
-      ) {
-        return false;
-      }
-
-      if (
-        areaFilter !== "all" &&
-        !service.availableAreaIds.includes(areaFilter)
-      ) {
-        return false;
-      }
-
-      if (
-        availabilityFilters.length > 0 &&
-        !availabilityFilters.includes(service.availabilityTier)
-      ) {
-        return false;
-      }
-
-      if (
-        pricingFilters.length > 0 &&
-        !pricingFilters.includes(service.pricingModel)
-      ) {
-        return false;
-      }
-
-      if (query) {
-        const cat = MOCK_SERVICE_CATEGORIES.find(
-          (c) => c.slug === service.category,
-        );
-        if (
-          !matchesServiceMultilingualQuery(service, searchQuery, {
-            en: cat?.name ?? "",
-            bn: cat?.nameBn ?? "",
-          })
-        ) {
-          return false;
-        }
-      }
-
-      return true;
-    });
-
-    const sorted = [...list];
-    if (sortBy === "price-asc") {
-      // Keep quote-based services (estimatedMinBDT = 0) after priced items
-      sorted.sort((a, b) => {
-        const aVal = a.pricingModel === "quote" ? Number.MAX_SAFE_INTEGER : a.estimatedMinBDT;
-        const bVal = b.pricingModel === "quote" ? Number.MAX_SAFE_INTEGER : b.estimatedMinBDT;
-        return aVal - bVal;
-      });
-    } else if (sortBy === "price-desc") {
-      sorted.sort((a, b) => b.estimatedMaxBDT - a.estimatedMaxBDT);
-    } else if (sortBy === "duration-asc") {
-      sorted.sort((a, b) => a.durationMinutes - b.durationMinutes);
-    } else {
-      sorted.sort(
-        (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)),
-      );
-    }
-    return sorted;
-  }, [
-    lockedCategory,
-    selectedCategory,
-    areaFilter,
-    availabilityFilters,
-    pricingFilters,
-    searchQuery,
-    sortBy,
-  ]);
-
-  const activeFilterCount =
-    (areaFilter !== "all" ? 1 : 0) +
-    availabilityFilters.length +
-    pricingFilters.length +
-    (!lockedCategory && selectedCategory !== "all" ? 1 : 0) +
-    (searchQuery.trim().length > 0 ? 1 : 0);
+  const roomOptions = React.useMemo(
+    () => [
+      { value: "all", label: pick("All rooms (11)", "সকল ঘর (১১টি)") },
+      ...CATALOG_ROOMS.map((r) => ({
+        value: r.id,
+        label: mode === "bn" ? r.nameBn : r.nameEn,
+      })),
+    ],
+    [mode, pick],
+  );
 
   const currentAreaObj = MOCK_SERVICE_AREAS.find((a) => a.id === areaFilter);
   const currentAreaLabel = currentAreaObj
@@ -313,113 +522,175 @@ export function ServiceDiscoveryView({
       : currentAreaObj.name
     : null;
 
-  const shellAreaObj =
-    MOCK_SERVICE_AREAS.find((a) => a.id === selectedAreaId) ??
-    MOCK_SERVICE_AREAS[0];
-  const shellAreaLabel =
-    locale === "bn" ? shellAreaObj.nameBn : shellAreaObj.name;
-
-  const getAvailabilityText = (tier: ServiceAvailabilityTier) =>
-    locale === "bn" ? AVAILABILITY_LABELS_BN[tier] : AVAILABILITY_LABELS[tier];
-
   const renderFilterControls = () => (
     <div className="space-y-6">
-      {/* Sylhet Sample Location Filter */}
+      {/* Sylhet Location */}
       <div>
         <Select
-          label={pick(
-            "Sylhet neighborhood (sample)",
-            "সিলেটের এলাকা (নমুনা)",
-          )}
+          label={pick("Sylhet neighborhood", "সিলেটের এলাকা")}
           value={areaFilter}
-          onValueChange={handleAreaFilterChange}
+          onValueChange={(next) => {
+            triggerBriefSkeleton();
+            setAreaFilter(next);
+            if (next !== "all") setSelectedAreaId(next);
+          }}
           options={areaOptions}
         />
-        {areaFilter === "all" ? (
-          <button
-            type="button"
-            onClick={() => handleAreaFilterChange(selectedAreaId)}
-            className="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-brand-ink hover:underline"
-          >
-            <MapPin size={13} aria-hidden={true} />
-            <span>
-              {pick(
-                `Filter to ${shellAreaLabel}, Sylhet`,
-                `${shellAreaLabel}, সিলেট অনুযায়ী ফিল্টার করুন`,
-              )}
-            </span>
-          </button>
-        ) : null}
-        <p className="mt-2 text-[11px] leading-relaxed text-fg-muted">
-          {pick(
-            "Sample Sylhet location choices — does not confirm live technician coverage.",
-            "সিলেটের নমুনা এলাকা — তাৎক্ষণিক টেকনিশিয়ান উপস্থিতি নিশ্চিত করে না।",
-          )}
-        </p>
       </div>
 
-      {/* Pricing Type Filter */}
+      {/* Room Filter */}
+      <div className="border-t border-border-subtle pt-5">
+        <Select
+          label={pick("Filter by room", "ঘর অনুযায়ী ফিল্টার")}
+          value={selectedRoom}
+          onValueChange={(v) => {
+            triggerBriefSkeleton();
+            setSelectedRoom(v as RoomId | "all");
+          }}
+          options={roomOptions}
+        />
+      </div>
+
+      {/* Subcategories when category is selected */}
+      {activeSubcategories.length > 0 ? (
+        <div className="border-t border-border-subtle pt-5">
+          <p className="text-xs font-bold uppercase tracking-[0.07em] text-fg-primary">
+            {pick("Subcategories", "উপ-বিভাগ")}
+          </p>
+          <div className="mt-2.5 flex flex-col gap-1">
+            <button
+              type="button"
+              onClick={() => {
+                triggerBriefSkeleton();
+                setSelectedSubcategory("all");
+              }}
+              className={cn(
+                "cursor-pointer rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-xs font-semibold transition-colors",
+                selectedSubcategory === "all"
+                  ? "bg-brand-wash text-brand-ink"
+                  : "text-fg-secondary hover:bg-subtle",
+              )}
+            >
+              {pick("All subcategories", "সব উপ-বিভাগ")}
+            </button>
+            {activeSubcategories.map((sub) => (
+              <button
+                key={sub.id}
+                type="button"
+                onClick={() => {
+                  triggerBriefSkeleton();
+                  setSelectedSubcategory(sub.slug);
+                }}
+                className={cn(
+                  "cursor-pointer rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors",
+                  selectedSubcategory === sub.slug
+                    ? "bg-brand-wash font-semibold text-brand-ink"
+                    : "text-fg-secondary hover:bg-subtle",
+                )}
+              >
+                {mode === "bn" ? sub.nameBn : sub.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {/* Pricing Mode */}
       <fieldset className="border-t border-border-subtle pt-5">
-        <legend className="text-xs font-semibold uppercase tracking-[0.07em] text-fg-primary">
-          {pick("Pricing type", "মূল্যের ধরন")}
+        <legend className="text-xs font-bold uppercase tracking-[0.07em] text-fg-primary">
+          {pick("Pricing mode", "মূল্যের ধরন")}
         </legend>
         <div className="mt-3 space-y-2.5">
-          {PRICING_MODELS.map((model) => (
+          {PRICING_MODE_OPTIONS.map((opt) => (
             <Checkbox
-              key={model}
-              label={PRICING_MODEL_LABELS[model][locale]}
-              checked={pricingFilters.includes(model)}
-              onCheckedChange={() => togglePricingModel(model)}
+              key={opt.value}
+              label={pick(opt.en, opt.bn)}
+              checked={pricingModes.includes(opt.value)}
+              onCheckedChange={() => togglePricingMode(opt.value)}
             />
           ))}
         </div>
       </fieldset>
 
-      {/* Scheduling Tier Filter */}
+      {/* Availability / Fulfillment State */}
       <fieldset className="border-t border-border-subtle pt-5">
-        <legend className="text-xs font-semibold uppercase tracking-[0.07em] text-fg-primary">
-          {pick("Scheduling tier", "সময়সূচির ধরন")}
+        <legend className="text-xs font-bold uppercase tracking-[0.07em] text-fg-primary">
+          {pick("Service availability", "সেবার অবস্থা")}
         </legend>
         <div className="mt-3 space-y-2.5">
-          {AVAILABILITY_TIERS.map((tier) => (
+          {FULFILLMENT_OPTIONS.map((opt) => (
             <Checkbox
-              key={tier}
-              label={getAvailabilityText(tier)}
-              checked={availabilityFilters.includes(tier)}
-              onCheckedChange={() => toggleAvailability(tier)}
+              key={opt.value}
+              label={pick(opt.en, opt.bn)}
+              checked={fulfillmentFilters.includes(opt.value)}
+              onCheckedChange={() => toggleFulfillment(opt.value)}
             />
           ))}
         </div>
       </fieldset>
 
-      {/* Category Filter */}
+      {/* Duration */}
+      <div className="border-t border-border-subtle pt-5">
+        <p className="text-xs font-bold uppercase tracking-[0.07em] text-fg-primary">
+          {pick("Estimated duration", "আনুমানিক সময়")}
+        </p>
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {(
+            [
+              { id: "all", en: "Any", bn: "যেকোনো" },
+              { id: "quick", en: "≤ 45m", bn: "≤ ৪৫ মি." },
+              { id: "standard", en: "45–90m", bn: "৪৫–৯০ মি." },
+              { id: "extended", en: "90m+", bn: "৯০+ মি." },
+            ] as const
+          ).map((d) => (
+            <button
+              key={d.id}
+              type="button"
+              onClick={() => {
+                triggerBriefSkeleton();
+                setDurationFilter(d.id);
+              }}
+              className={cn(
+                "cursor-pointer rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
+                durationFilter === d.id
+                  ? "border-brand bg-brand-wash font-semibold text-brand-ink"
+                  : "border-border-subtle bg-canvas text-fg-secondary hover:border-brand-border",
+              )}
+            >
+              {pick(d.en, d.bn)}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Category List (when not locked) */}
       {!lockedCategory ? (
         <div className="border-t border-border-subtle pt-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.07em] text-fg-primary">
-            {pick("Categories", "ক্যাটাগরি")}
+          <p className="text-xs font-bold uppercase tracking-[0.07em] text-fg-primary">
+            {pick(`Categories (${MOCK_SERVICE_CATEGORIES.length})`, `বিভাগসমূহ (${formatLocalizedNumber(MOCK_SERVICE_CATEGORIES.length, "bn")})`)}
           </p>
-          <div className="mt-2.5 flex flex-col gap-0.5">
+          <div className="mt-2.5 flex max-h-72 flex-col gap-0.5 overflow-y-auto pr-1">
             <button
               type="button"
               onClick={() => {
                 triggerBriefSkeleton();
                 setSelectedCategory("all");
+                setSelectedSubcategory("all");
               }}
-              className={`flex cursor-pointer items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-sm transition-colors duration-150 ${
+              className={cn(
+                "flex cursor-pointer items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-xs transition-colors",
                 selectedCategory === "all"
-                  ? "bg-brand-subtle font-medium text-brand-ink"
-                  : "text-fg-secondary hover:bg-subtle hover:text-fg-primary"
-              }`}
+                  ? "bg-brand-wash font-semibold text-brand-ink"
+                  : "text-fg-secondary hover:bg-subtle hover:text-fg-primary",
+              )}
             >
-              <span>{pick("All categories", "সকল ক্যাটাগরি")}</span>
-              <span className="font-mono text-xs text-fg-muted">
+              <span>{pick("All categories", "সকল বিভাগ")}</span>
+              <span className="font-mono text-[11px] text-fg-muted">
                 {MOCK_SAMPLE_SERVICES.length}
               </span>
             </button>
             {MOCK_SERVICE_CATEGORIES.map((category) => {
-              const count = MOCK_SAMPLE_SERVICES.filter(
-                (s) => s.category === category.slug,
-              ).length;
+              const count = getServicesInCategory(category.slug).length;
               const isSelected = selectedCategory === category.slug;
               return (
                 <button
@@ -428,17 +699,19 @@ export function ServiceDiscoveryView({
                   onClick={() => {
                     triggerBriefSkeleton();
                     setSelectedCategory(category.slug);
+                    setSelectedSubcategory("all");
                   }}
-                  className={`flex cursor-pointer items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-sm transition-colors duration-150 ${
+                  className={cn(
+                    "flex cursor-pointer items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-xs transition-colors",
                     isSelected
-                      ? "bg-brand-subtle font-medium text-brand-ink"
-                      : "text-fg-secondary hover:bg-subtle hover:text-fg-primary"
-                  }`}
+                      ? "bg-brand-wash font-semibold text-brand-ink"
+                      : "text-fg-secondary hover:bg-subtle hover:text-fg-primary",
+                  )}
                 >
-                  <span>
-                    {locale === "bn" ? category.nameBn : category.name}
+                  <span className="truncate pr-2">
+                    {mode === "bn" ? category.nameBn : category.name}
                   </span>
-                  <span className="font-mono text-xs text-fg-muted">
+                  <span className="shrink-0 font-mono text-[11px] text-fg-muted">
                     {count}
                   </span>
                 </button>
@@ -464,113 +737,130 @@ export function ServiceDiscoveryView({
   );
 
   return (
-    <div className="space-y-8">
-      {/* Editorial Category Tab Rail (Borderless Hairline Underline — No Boxed Pills) */}
-      <nav
-        aria-label={pick("Service categories", "সার্ভিস ক্যাটাগরি")}
-        className="-mb-px flex items-center gap-6 overflow-x-auto border-b border-border-subtle"
-      >
-        <Link
-          href="/services"
-          className={`shrink-0 border-b-2 pb-3 text-sm font-medium transition-colors duration-150 ${
-            !lockedCategory
-              ? "border-brand text-fg-primary"
-              : "border-transparent text-fg-secondary hover:text-fg-primary"
-          }`}
-        >
-          {pick("All Services", "সকল সার্ভিস")}
-        </Link>
-        {MOCK_SERVICE_CATEGORIES.map((cat) => {
-          const isCurrentPage = lockedCategory === cat.slug;
-          return (
-            <Link
-              key={cat.slug}
-              href={`/services/category/${cat.slug}`}
-              className={`shrink-0 border-b-2 pb-3 text-sm font-medium transition-colors duration-150 ${
-                isCurrentPage
-                  ? "border-brand text-fg-primary"
-                  : "border-transparent text-fg-secondary hover:text-fg-primary"
-              }`}
-            >
-              {locale === "bn" ? cat.nameBn : cat.name}
-            </Link>
-          );
-        })}
-      </nav>
-
-      {/* Transparent Demonstration Pricing Notice (Quiet Hairline Strip) */}
-      <div className="flex items-start gap-3 border-l-2 border-brand bg-subtle/75 py-3 pr-4 pl-4 text-xs leading-relaxed text-fg-secondary">
-        <Info
-          size={15}
-          className="mt-0.5 shrink-0 text-brand-ink"
-          aria-hidden={true}
-        />
-        <p>
-          <strong className="font-semibold text-fg-primary">
-            {pick(
-              "Starter demonstration estimates (BDT):",
-              "প্রাথমিক নমুনা মূল্য (৳):",
-            )}
-          </strong>{" "}
-          {pick(
-            `Materials and replacement parts are excluded unless noted. Standard inspection is ${formatBDT(STANDARD_INSPECTION_FEE_BDT)} and is never charged twice when included in an approved service. Any additional work requires your approval first.`,
-            `উল্লেখ না থাকলে যন্ত্রাংশ ও উপকরণ আলাদা। সাধারণ পরিদর্শন ফি ${formatBDT(STANDARD_INSPECTION_FEE_BDT)}, যা অনুমোদিত সার্ভিসে অন্তর্ভুক্ত থাকলে দুইবার নেওয়া হয় না। অতিরিক্ত যেকোনো কাজে আপনার সম্মতি প্রয়োজন।`,
-          )}
-        </p>
-      </div>
-
-      {/* Main Split: Desktop Sidebar Filters + Results */}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-        {/* Desktop Filter Sidebar (Warm Cream Surface, Borderless) */}
-        <aside
-          aria-label={pick("Service filters", "সার্ভিস ফিল্টার")}
-          className="hidden lg:col-span-3 lg:block"
-        >
-          <div className="sticky top-24 rounded-[var(--radius-lg)] bg-surface p-6">
-            <div className="mb-5 flex items-center justify-between border-b border-border-subtle pb-3">
-              <h2 className="text-sm font-semibold text-fg-primary">
-                {pick("Refine services", "ফিল্টার করুন")}
-              </h2>
-              {activeFilterCount > 0 ? (
-                <span className="font-mono text-xs font-medium text-brand-ink">
-                  {activeFilterCount}
-                </span>
-              ) : null}
-            </div>
-            {renderFilterControls()}
-          </div>
-        </aside>
-
-        {/* Results Column */}
-        <div className="space-y-6 lg:col-span-9">
-          {/* Search + Mobile Filter Trigger + Sort Bar */}
+    <div className="space-y-10">
+      {/* 1. Smart Multilingual Search + Suggestions Dropdown */}
+      <div className="space-y-4">
+        <div className="relative">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <div className="flex-1">
-              <SearchField
+            <div className="relative flex-1">
+              <Search
+                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                role="combobox"
+                aria-expanded={showSuggestions && liveSuggestions.length > 0}
+                aria-controls="marketplace-search-suggestions"
                 aria-label={pick(
                   "Search services in English, Bengali, or Banglish",
                   "ইংরেজি, বাংলা বা বাংলিশে সেবা খুঁজুন",
                 )}
                 placeholder={pick(
-                  "Search AC service, ফ্যান চলে না, pani mistiri, bathroom cleaning...",
-                  "এসি সার্ভিসিং, ফ্যান ঘুরে না, পানির মিস্ত্রি, বাথরুম পরিষ্কার...",
+                  "Search fan ghure na, ফ্রিজ ঠান্ডা হয় না, pani mistiri, AC wash, CCTV, sofa...",
+                  "ফ্যান ঘুরে না, ফ্রিজ ঠান্ডা হয় না, পানির মিস্ত্রি, এসি ওয়াশ, সিসিটিভি, সোফা...",
                 )}
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onClear={() => setSearchQuery("")}
+                onFocus={() => setShowSuggestions(true)}
+                onBlur={() => window.setTimeout(() => setShowSuggestions(false), 180)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setActiveSuggestionIdx(-1);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowDown" && liveSuggestions.length > 0) {
+                    e.preventDefault();
+                    setActiveSuggestionIdx((p) =>
+                      Math.min(p + 1, liveSuggestions.length - 1),
+                    );
+                  } else if (e.key === "ArrowUp" && liveSuggestions.length > 0) {
+                    e.preventDefault();
+                    setActiveSuggestionIdx((p) => Math.max(p - 1, -1));
+                  } else if (e.key === "Enter") {
+                    if (
+                      activeSuggestionIdx >= 0 &&
+                      liveSuggestions[activeSuggestionIdx]
+                    ) {
+                      e.preventDefault();
+                      const chosen = liveSuggestions[activeSuggestionIdx];
+                      saveRecentSearch(chosen.title);
+                      router.push(`/services/${chosen.slug}`);
+                    } else if (searchQuery.trim()) {
+                      saveRecentSearch(searchQuery);
+                      setShowSuggestions(false);
+                    }
+                  } else if (e.key === "Escape") {
+                    setShowSuggestions(false);
+                  }
+                }}
+                className="min-h-12 w-full rounded-[var(--radius-lg)] border border-border-default bg-surface pl-11 pr-10 text-sm text-fg-primary shadow-[var(--shadow-xs)] focus:border-brand focus:outline-none focus:ring-2 focus:ring-focus-ring/30"
               />
+              {searchQuery ? (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label={pick("Clear search", "সার্চ মুছুন")}
+                  className="absolute right-2.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-fg-muted hover:bg-subtle hover:text-fg-primary"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              ) : null}
+
+              {/* Accessible Suggestions List */}
+              {showSuggestions && liveSuggestions.length > 0 ? (
+                <ul
+                  id="marketplace-search-suggestions"
+                  role="listbox"
+                  className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 overflow-hidden rounded-[var(--radius-lg)] border border-border-subtle bg-surface shadow-[var(--shadow-lg)]"
+                >
+                  {liveSuggestions.map((svc, idx) => (
+                    <li
+                      key={svc.id}
+                      role="option"
+                      aria-selected={idx === activeSuggestionIdx}
+                    >
+                      <button
+                        type="button"
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          saveRecentSearch(svc.title);
+                          router.push(`/services/${svc.slug}`);
+                        }}
+                        className={cn(
+                          "flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-left text-sm transition-colors",
+                          idx === activeSuggestionIdx
+                            ? "bg-brand-wash text-brand-ink"
+                            : "hover:bg-subtle",
+                        )}
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate font-semibold text-fg-primary">
+                            {mode === "bn" ? svc.titleBn : svc.title}
+                          </p>
+                          <p className="truncate text-xs text-fg-muted">
+                            {mode === "bn" ? svc.title : svc.titleBn}
+                          </p>
+                        </div>
+                        <span className="shrink-0 text-xs font-semibold text-brand">
+                          {pick("View", "দেখুন")}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
 
-            <div className="flex items-center gap-2.5">
-              {/* Improved Mobile Filter Drawer */}
+            <div className="flex items-center gap-2">
+              {/* Mobile Filter Drawer */}
               <div className="lg:hidden">
                 <Drawer>
                   <DrawerTrigger asChild>
                     <Button
                       variant="outline"
-                      leftIcon={
-                        <SlidersHorizontal size={16} aria-hidden={true} />
-                      }
+                      className="min-h-12"
+                      leftIcon={<SlidersHorizontal className="h-4 w-4" aria-hidden="true" />}
                     >
                       {pick("Filters", "ফিল্টার")}
                       {activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
@@ -579,10 +869,7 @@ export function ServiceDiscoveryView({
                   <DrawerContent side="right">
                     <DrawerHeader>
                       <DrawerTitle>
-                        {pick(
-                          "Refine Sylhet services",
-                          "সিলেটের সার্ভিস ফিল্টার",
-                        )}
+                        {pick("Refine Sylhet services", "সিলেটের সেবা ফিল্টার")}
                       </DrawerTitle>
                     </DrawerHeader>
                     <DrawerBody>{renderFilterControls()}</DrawerBody>
@@ -593,14 +880,14 @@ export function ServiceDiscoveryView({
                           onClick={handleResetFilters}
                           className="shrink-0"
                         >
-                          {pick("Reset", "রিসেট")}
+                          {pick("Clear", "মুছুন")}
                         </Button>
                       ) : null}
                       <DrawerClose asChild>
                         <Button className="w-full">
                           {pick(
-                            `Show ${filteredServices.length} ${filteredServices.length === 1 ? "service" : "services"}`,
-                            `${filteredServices.length}টি সার্ভিস দেখুন`,
+                            `Show ${filteredServices.length} services`,
+                            `${formatLocalizedNumber(filteredServices.length, "bn")}টি সেবা দেখুন`,
                           )}
                         </Button>
                       </DrawerClose>
@@ -609,85 +896,317 @@ export function ServiceDiscoveryView({
                 </Drawer>
               </div>
 
-              <div className="min-w-0 flex-1 sm:min-w-[200px] sm:flex-none">
+              <div className="min-w-0 flex-1 sm:min-w-[205px] sm:flex-none">
                 <Select
-                  aria-label={pick("Sort services", "সার্ভিস সাজান")}
+                  aria-label={pick("Sort services", "সেবা সাজান")}
                   value={sortBy}
                   onValueChange={(v) => setSortBy(v as SortOption)}
                   options={sortOptions}
                 />
               </div>
+
+              {/* Grid / List View Toggle */}
+              <div
+                role="group"
+                aria-label={pick("Layout view", "লেআউট পরিবর্তন")}
+                className="hidden items-center rounded-[var(--radius-md)] border border-border-default bg-surface p-1 sm:inline-flex"
+              >
+                <button
+                  type="button"
+                  aria-pressed={viewMode === "grid"}
+                  aria-label={pick("Grid view", "গ্রিড ভিউ")}
+                  onClick={() => setViewMode("grid")}
+                  className={cn(
+                    "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] transition-colors",
+                    viewMode === "grid"
+                      ? "bg-brand text-white"
+                      : "text-fg-secondary hover:bg-subtle",
+                  )}
+                >
+                  <Grid2x2 className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={viewMode === "list"}
+                  aria-label={pick("List view", "লিস্ট ভিউ")}
+                  onClick={() => setViewMode("list")}
+                  className={cn(
+                    "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] transition-colors",
+                    viewMode === "list"
+                      ? "bg-brand text-white"
+                      : "text-fg-secondary hover:bg-subtle",
+                  )}
+                >
+                  <ListIcon className="h-4 w-4" />
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Result Count & Removable Active Filter Chips */}
+          {/* Popular Suggestions & Recent Searches */}
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-semibold text-fg-muted">
+              {pick("Popular:", "জনপ্রিয়:")}
+            </span>
+            {POPULAR_SEARCHES.map((term) => (
+              <button
+                key={term.id}
+                type="button"
+                onClick={() => {
+                  const q = mode === "bn" ? term.queryBn : term.queryEn;
+                  setSearchQuery(q);
+                  saveRecentSearch(q);
+                }}
+                className="cursor-pointer rounded-full border border-border-subtle bg-surface px-2.5 py-1 text-fg-secondary transition-colors hover:border-brand-border hover:bg-brand-wash hover:text-brand-ink"
+              >
+                {mode === "bn" ? term.bn : term.en}
+              </button>
+            ))}
+
+            {recentSearches.length > 0 ? (
+              <div className="flex flex-wrap items-center gap-1.5 border-l border-border-subtle pl-2.5">
+                <span className="font-semibold text-fg-muted">
+                  {pick("Recent:", "সাম্প্রতিক:")}
+                </span>
+                {recentSearches.map((term) => (
+                  <button
+                    key={term}
+                    type="button"
+                    onClick={() => setSearchQuery(term)}
+                    className="cursor-pointer rounded-full bg-subtle px-2.5 py-1 text-fg-primary hover:bg-brand-wash hover:text-brand-ink"
+                  >
+                    {term}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={clearRecentSearches}
+                  aria-label={pick("Clear search history", "সার্চ ইতিহাস মুছুন")}
+                  className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-fg-muted hover:text-danger-fg"
+                >
+                  <Trash2 className="h-3 w-3" />
+                  <span>{pick("Clear", "মুছুন")}</span>
+                </button>
+              </div>
+            ) : null}
+          </div>
+        </div>
+
+        {/* 2. Problem-Based Service Finder (Public Marketplace Only) */}
+        {!lockedCategory ? (
+          <ServiceProblemFinder
+            onRequestCustom={(prob) => setCustomProblemDraft(prob)}
+          />
+        ) : null}
+      </div>
+
+      {/* 3. Colourful 30-Category Visual Browser (on /services) */}
+      {!lockedCategory ? (
+        <section aria-labelledby="all-categories-heading">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <BilingualText
+                as="h2"
+                en={`Browse ${MOCK_SERVICE_CATEGORIES.length} Household Categories`}
+                bn={`${formatLocalizedNumber(MOCK_SERVICE_CATEGORIES.length, "bn")}টি গৃহস্থালি সেবার বিভাগ`}
+                bothLayout="stacked"
+                className="text-xl font-extrabold tracking-[-0.015em] text-fg-primary sm:text-2xl"
+                bnClassName="mt-0.5 text-sm font-semibold text-fg-secondary"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowAllCategories((prev) => !prev)}
+              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-[var(--radius-md)] border border-border-default bg-surface px-4 text-xs font-bold text-fg-primary transition-colors hover:border-brand hover:text-brand"
+            >
+              <span>
+                {showAllCategories
+                  ? pick("Show fewer categories", "কম বিভাগ দেখুন")
+                  : pick(
+                      `View all ${MOCK_SERVICE_CATEGORIES.length} categories`,
+                      `সকল ${formatLocalizedNumber(MOCK_SERVICE_CATEGORIES.length, "bn")}টি বিভাগ দেখুন`,
+                    )}
+              </span>
+              {showAllCategories ? (
+                <ChevronUp className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            {visibleCategories.map((cat, idx) => (
+              <CategoryCard
+                key={cat.slug}
+                category={cat}
+                serviceCount={getServicesInCategory(cat.slug).length}
+                index={idx}
+                selected={selectedCategory === cat.slug}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {/* Subcategory Quick Chips on Locked Category Pages */}
+      {lockedCategory && activeSubcategories.length > 0 ? (
+        <nav
+          aria-label={pick("Subcategories", "উপ-বিভাগ")}
+          className="flex flex-wrap items-center gap-2"
+        >
+          <button
+            type="button"
+            onClick={() => {
+              triggerBriefSkeleton();
+              setSelectedSubcategory("all");
+            }}
+            className={cn(
+              "min-h-10 cursor-pointer rounded-full border px-4 text-xs font-bold transition-colors",
+              selectedSubcategory === "all"
+                ? "border-brand bg-brand text-white"
+                : "border-border-subtle bg-surface text-fg-secondary hover:border-brand-border",
+            )}
+          >
+            {pick("All tasks", "সকল কাজ")}
+          </button>
+          {activeSubcategories.map((sub) => (
+            <button
+              key={sub.id}
+              type="button"
+              onClick={() => {
+                triggerBriefSkeleton();
+                setSelectedSubcategory(sub.slug);
+              }}
+              className={cn(
+                "min-h-10 cursor-pointer rounded-full border px-4 text-xs font-semibold transition-colors",
+                selectedSubcategory === sub.slug
+                  ? "border-brand bg-brand text-white"
+                  : "border-border-subtle bg-surface text-fg-secondary hover:border-brand-border",
+              )}
+            >
+              {mode === "bn" ? sub.nameBn : sub.name}
+            </button>
+          ))}
+        </nav>
+      ) : null}
+
+      {/* Honest Pricing & Availability Policy Strip */}
+      <div className="flex items-start gap-3 rounded-[var(--radius-lg)] border-l-2 border-brand bg-subtle/75 py-3 pr-4 pl-4 text-xs leading-relaxed text-fg-secondary">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-ink" aria-hidden="true" />
+        <p>
+          <strong className="font-semibold text-fg-primary">
+            {pick(
+              "Transparent catalog pricing:",
+              "স্বচ্ছ ক্যাটালগ মূল্যনীতি:",
+            )}
+          </strong>{" "}
+          {pick(
+            `Starter BDT estimates are preserved for select services (standard inspection ${formatBDT(STANDARD_INSPECTION_FEE_BDT)}, never charged twice). Newly added marketplace services use honest Request Quote pricing until local Sylhet market tariffs are finalized in Phase 07.`,
+            `নির্বাচিত সেবায় প্রাথমিক নমুনা মূল্য (৳) দেওয়া আছে (স্ট্যান্ডার্ড পরিদর্শন ${formatBDT(STANDARD_INSPECTION_FEE_BDT)})। নতুন যুক্ত সেবাগুলোতে চূড়ান্ত বাজারদর নির্ধারিত না হওয়া পর্যন্ত স্পষ্ট কোটেশন ব্যবস্থা রাখা হয়েছে।`,
+          )}
+        </p>
+      </div>
+
+      {/* 4. Main Split: Sidebar Filters + Paginated Service Results */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-9">
+        <aside
+          aria-label={pick("Service filters", "সার্ভিস ফিল্টার")}
+          className="hidden lg:col-span-3 lg:block"
+        >
+          <div className="sticky top-24 rounded-[var(--radius-xl)] border border-border-subtle bg-surface p-5 shadow-[var(--shadow-xs)]">
+            <div className="mb-5 flex items-center justify-between border-b border-border-subtle pb-3">
+              <h2 className="text-sm font-bold text-fg-primary">
+                {pick("Filter Services", "সেবা ফিল্টার")}
+              </h2>
+              {activeFilterCount > 0 ? (
+                <span className="rounded-full bg-brand-wash px-2 py-0.5 font-mono text-xs font-bold text-brand-ink">
+                  {activeFilterCount}
+                </span>
+              ) : null}
+            </div>
+            {renderFilterControls()}
+          </div>
+        </aside>
+
+        <div className="space-y-6 lg:col-span-9">
+          {/* Result Count & Active Filter Chips */}
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-fg-muted">
             <p role="status" aria-live="polite">
               {pick("Showing", "দেখানো হচ্ছে")}{" "}
-              <span className="font-semibold text-fg-primary">
-                {filteredServices.length}
+              <span className="font-bold text-fg-primary">
+                {formatLocalizedNumber(displayedServices.length, mode === "bn" ? "bn" : "en")}
               </span>{" "}
-              {pick(
-                filteredServices.length === 1 ? "service" : "services",
-                "টি সার্ভিস",
-              )}
-              {currentAreaLabel
-                ? pick(
-                    ` · Sample area: ${currentAreaLabel}, Sylhet`,
-                    ` · নমুনা এলাকা: ${currentAreaLabel}, সিলেট`,
-                  )
-                : pick(" · Sylhet City", " · সিলেট সিটি")}
-              {searchQuery.trim()
-                ? pick(
-                    ` matching "${searchQuery.trim()}"`,
-                    ` — "${searchQuery.trim()}"`,
-                  )
-                : ""}
+              {pick("of", "এর মধ্যে")}{" "}
+              <span className="font-bold text-fg-primary">
+                {formatLocalizedNumber(filteredServices.length, mode === "bn" ? "bn" : "en")}
+              </span>{" "}
+              {pick("services", "টি সেবা")}
+              {currentAreaLabel ? ` · ${currentAreaLabel}, Sylhet` : " · Sylhet City"}
             </p>
 
             {activeFilterCount > 0 ? (
               <div className="flex flex-wrap items-center gap-1.5">
-                {currentAreaLabel ? (
+                {!lockedCategory && selectedCategory !== "all" ? (
                   <button
                     type="button"
-                    onClick={() => handleAreaFilterChange("all")}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-sm)] bg-subtle px-2.5 py-1 text-xs text-fg-primary hover:bg-muted"
+                    onClick={() => {
+                      setSelectedCategory("all");
+                      setSelectedSubcategory("all");
+                    }}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-brand-wash px-2.5 py-1 text-xs font-semibold text-brand-ink"
                   >
-                    <span>
-                      {pick("Area:", "এলাকা:")} {currentAreaLabel}
-                    </span>
-                    <X size={12} aria-hidden={true} />
+                    <span>{categoryLookup.get(selectedCategory)?.[locale] ?? selectedCategory}</span>
+                    <X className="h-3 w-3" />
                   </button>
                 ) : null}
 
-                {pricingFilters.map((model) => (
+                {selectedRoom !== "all" ? (
                   <button
-                    key={model}
                     type="button"
-                    onClick={() => togglePricingModel(model)}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-sm)] bg-subtle px-2.5 py-1 text-xs text-fg-primary hover:bg-muted"
+                    onClick={() => setSelectedRoom("all")}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-subtle px-2.5 py-1 text-xs font-medium text-fg-primary"
                   >
-                    <span>{PRICING_MODEL_LABELS[model][locale]}</span>
-                    <X size={12} aria-hidden={true} />
+                    <span>
+                      {CATALOG_ROOMS.find((r) => r.id === selectedRoom)?.[
+                        mode === "bn" ? "nameBn" : "nameEn"
+                      ] ?? selectedRoom}
+                    </span>
+                    <X className="h-3 w-3" />
+                  </button>
+                ) : null}
+
+                {pricingModes.map((pm) => (
+                  <button
+                    key={pm}
+                    type="button"
+                    onClick={() => togglePricingMode(pm)}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-subtle px-2.5 py-1 text-xs font-medium text-fg-primary"
+                  >
+                    <span>
+                      {PRICING_MODE_OPTIONS.find((o) => o.value === pm)?.[locale] ?? pm}
+                    </span>
+                    <X className="h-3 w-3" />
                   </button>
                 ))}
 
-                {availabilityFilters.map((tier) => (
+                {currentAreaLabel ? (
                   <button
-                    key={tier}
                     type="button"
-                    onClick={() => toggleAvailability(tier)}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-sm)] bg-subtle px-2.5 py-1 text-xs text-fg-primary hover:bg-muted"
+                    onClick={() => setAreaFilter("all")}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-subtle px-2.5 py-1 text-xs font-medium text-fg-primary"
                   >
-                    <span>{getAvailabilityText(tier)}</span>
-                    <X size={12} aria-hidden={true} />
+                    <MapPin className="h-3 w-3" />
+                    <span>{currentAreaLabel}</span>
+                    <X className="h-3 w-3" />
                   </button>
-                ))}
+                ) : null}
 
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="ml-1 cursor-pointer text-xs font-medium text-brand-ink hover:underline"
+                  className="ml-1 cursor-pointer text-xs font-semibold text-brand hover:underline"
                 >
                   {pick("Clear all", "সব মুছুন")}
                 </button>
@@ -695,35 +1214,10 @@ export function ServiceDiscoveryView({
             ) : null}
           </div>
 
-          {/* Quick Multilingual Search Suggestions */}
-          {!searchQuery ? (
-            <div className="flex flex-wrap items-center gap-1.5 text-xs">
-              <span className="font-medium text-fg-muted">
-                {pick("Try searching:", "জনপ্রিয় অনুসন্ধান:")}
-              </span>
-              {SUGGESTED_SEARCHES.map((term) => (
-                <button
-                  key={term.id}
-                  type="button"
-                  onClick={() =>
-                    setSearchQuery(locale === "bn" ? term.queryBn : term.queryEn)
-                  }
-                  className="cursor-pointer rounded-full border border-border-subtle bg-surface px-2.5 py-1 text-fg-secondary transition-colors duration-150 hover:border-brand-border hover:bg-brand-wash hover:text-brand-ink"
-                >
-                  {locale === "bn" ? term.bn : term.en}
-                </button>
-              ))}
-            </div>
-          ) : null}
-
-          {/* Loading Skeletons / Service Grid / Empty State */}
+          {/* Service Results Grid / List / Skeleton / Empty */}
           {isRefreshing ? (
             <div
               aria-busy="true"
-              aria-label={pick(
-                "Updating service results",
-                "সার্ভিস তালিকা হালনাগাদ হচ্ছে",
-              )}
               className="grid grid-cols-1 gap-6 sm:grid-cols-2"
             >
               <SkeletonCard />
@@ -731,64 +1225,162 @@ export function ServiceDiscoveryView({
               <SkeletonCard />
               <SkeletonCard />
             </div>
-          ) : filteredServices.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-              {filteredServices.map((service) => (
-                <ServiceCard key={service.id} service={service} />
-              ))}
-            </div>
+          ) : displayedServices.length > 0 ? (
+            <>
+              <div
+                className={
+                  viewMode === "list"
+                    ? "flex flex-col gap-5"
+                    : "grid grid-cols-1 gap-6 sm:grid-cols-2"
+                }
+              >
+                {displayedServices.map((service) => (
+                  <ServiceCard
+                    key={service.id}
+                    service={service}
+                    view={viewMode}
+                  />
+                ))}
+              </div>
+
+              {/* Accessible Pagination / Load More */}
+              {visibleCount < filteredServices.length ? (
+                <div className="flex flex-col items-center gap-2 pt-4">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                    className="min-h-11 px-8"
+                  >
+                    {pick(
+                      `Load more services (${filteredServices.length - visibleCount} remaining)`,
+                      `আরও সেবা দেখুন (${formatLocalizedNumber(filteredServices.length - visibleCount, "bn")}টি বাকি)`,
+                    )}
+                  </Button>
+                </div>
+              ) : null}
+            </>
           ) : (
             <EmptyState
-              icon={<MagnifyingGlass size={22} aria-hidden={true} />}
-              title={pick(
-                "No services found.",
-                "কোনো সেবা পাওয়া যায়নি।",
-              )}
+              icon={<Search className="h-5 w-5" aria-hidden="true" />}
+              title={pick("No matching services found", "কোনো মিল থাকা সেবা পাওয়া যায়নি")}
               description={pick(
-                "Try another keyword in English, বাংলা, or Banglish (e.g. fan ghure na, pani mistiri), or reset your filters.",
-                "ইংরেজি, বাংলা বা বাংলিশে অন্য শব্দ লিখে খুঁজুন অথবা নিচের সাধারণ সেবাগুলো বেছে নিন।",
+                "Try another English, বাংলা, or Banglish keyword (e.g. fan ghure na, ফ্রিজ ঠান্ডা হয় না, pani mistiri), clear filters, or submit a Custom Service Enquiry below.",
+                "ইংরেজি, বাংলা বা বাংলিশে অন্য শব্দ লিখে খুঁজুন, ফিল্টার মুছুন অথবা নিচে কাস্টম সেবার অনুরোধ পাঠান।",
               )}
               action={
-                <div className="flex flex-col items-center gap-4">
-                  <div className="flex flex-wrap justify-center gap-2">
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      onClick={handleResetFilters}
-                    >
-                      {pick("Reset Filters", "ফিল্টার রিসেট করুন")}
-                    </Button>
-                    {lockedCategory ? (
-                      <LinkButton href="/services" variant="outline" size="sm">
-                        {pick("All Services", "সকল সেবা")}
-                      </LinkButton>
-                    ) : null}
-                  </div>
-                  <div className="flex flex-wrap justify-center gap-1.5 text-xs">
-                    {SUGGESTED_SEARCHES.map((term) => (
-                      <button
-                        key={term.id}
-                        type="button"
-                        onClick={() => {
-                          setAreaFilter("all");
-                          setAvailabilityFilters([]);
-                          setPricingFilters([]);
-                          setSearchQuery(
-                            locale === "bn" ? term.queryBn : term.queryEn,
-                          );
-                        }}
-                        className="cursor-pointer rounded-[var(--radius-sm)] bg-subtle px-2.5 py-1 text-fg-secondary transition-colors duration-150 hover:bg-muted hover:text-fg-primary"
-                      >
-                        {locale === "bn" ? term.bn : term.en}
-                      </button>
-                    ))}
-                  </div>
+                <div className="flex flex-wrap justify-center gap-2">
+                  <Button variant="primary" size="sm" onClick={handleResetFilters}>
+                    {pick("Reset Filters", "ফিল্টার রিসেট করুন")}
+                  </Button>
+                  <a
+                    href="#custom-service-request"
+                    onClick={() => setCustomProblemDraft(searchQuery)}
+                    className="inline-flex min-h-9 items-center rounded-[var(--radius-md)] border border-border-default bg-surface px-3.5 text-xs font-semibold text-fg-primary hover:border-brand hover:text-brand"
+                  >
+                    {pick("Request Custom Service", "কাস্টম সেবা অনুরোধ")}
+                  </a>
                 </div>
               }
             />
           )}
         </div>
       </div>
+
+      {/* 5. Featured Services Highlight (on /services when unfiltered) */}
+      {!lockedCategory && activeFilterCount === 0 && featuredHighlights.length > 0 ? (
+        <section className="border-t border-border-subtle pt-10">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                {pick("Featured in Sylhet", "সিলেটে নির্বাচিত")}
+              </span>
+              <BilingualText
+                as="h2"
+                en="Popular Household Services"
+                bn="জনপ্রিয় গৃহস্থালি সেবাসমূহ"
+                bothLayout="stacked"
+                className="mt-1 text-xl font-extrabold text-fg-primary sm:text-2xl"
+                bnClassName="text-sm font-semibold text-fg-secondary"
+              />
+            </div>
+            <LinkButton href="/services/rooms" variant="outline" size="sm">
+              {pick("Explore by Room", "ঘর অনুযায়ী খুঁজুন")}
+            </LinkButton>
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {featuredHighlights.map((svc) => (
+              <ServiceCard key={`feat-${svc.id}`} service={svc} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {/* 6. Related Categories & Category FAQs (on /services/category/[slug]) */}
+      {lockedCategory && activeCategoryDef ? (
+        <div className="space-y-10 border-t border-border-subtle pt-10">
+          {activeCategoryDef.relatedCategorySlugs.length > 0 ? (
+            <section aria-labelledby="related-cats-heading">
+              <BilingualText
+                as="h2"
+                en="Related Service Categories"
+                bn="সম্পর্কিত সেবার বিভাগসমূহ"
+                bothLayout="stacked"
+                className="text-xl font-extrabold text-fg-primary"
+                bnClassName="mt-0.5 text-sm font-semibold text-fg-secondary"
+              />
+              <div className="mt-5 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+                {activeCategoryDef.relatedCategorySlugs
+                  .map((slug) => getCategoryBySlug(slug))
+                  .filter((c): c is NonNullable<typeof c> => Boolean(c))
+                  .map((cat, idx) => (
+                    <CategoryCard
+                      key={cat.slug}
+                      category={cat}
+                      serviceCount={getServicesInCategory(cat.slug).length}
+                      index={idx}
+                    />
+                  ))}
+              </div>
+            </section>
+          ) : null}
+
+          {activeCategoryDef.faqs && activeCategoryDef.faqs.length > 0 ? (
+            <section aria-labelledby="cat-faq-heading">
+              <BilingualText
+                as="h2"
+                en="Category Frequently Asked Questions"
+                bn="এই বিভাগ সম্পর্কিত সচরাচর জিজ্ঞাসা"
+                bothLayout="stacked"
+                className="text-xl font-extrabold text-fg-primary"
+                bnClassName="mt-0.5 text-sm font-semibold text-fg-secondary"
+              />
+              <div className="mt-4">
+                <Accordion
+                  items={activeCategoryDef.faqs.map((f) => ({
+                    id: f.id,
+                    question:
+                      mode === "bn" ? (f.questionBn ?? f.question) : f.question,
+                    answer: mode === "bn" ? (f.answerBn ?? f.answer) : f.answer,
+                  }))}
+                  defaultOpenId={activeCategoryDef.faqs[0].id}
+                />
+              </div>
+            </section>
+          ) : null}
+        </div>
+      ) : null}
+
+      {/* 7. Recently Viewed Services */}
+      <RecentlyViewedServices />
+
+      {/* 8. Custom Service Request ("Can't Find Your Service?") */}
+      <CustomServiceRequest
+        defaultCategorySlug={lockedCategory}
+        defaultProblem={customProblemDraft}
+      />
     </div>
   );
 }

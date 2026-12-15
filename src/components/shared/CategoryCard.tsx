@@ -5,14 +5,36 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import {
+  Armchair,
   ArrowUpRight,
+  Bath,
+  BrickWall,
   Bug,
+  Cctv,
+  DoorOpen,
   Droplets,
+  Fan,
+  Flower2,
+  Gauge,
+  GlassWater,
   Hammer,
+  HeartHandshake,
+  LayoutGrid,
+  Lock,
+  Microwave,
   Paintbrush,
+  Palette,
+  Shirt,
+  Snowflake,
   Sparkles,
+  Sun,
+  Truck,
   Tv,
+  UtensilsCrossed,
+  WashingMachine,
+  Wifi,
   Wind,
+  Wrench,
   Zap,
 } from "lucide-react";
 import { BilingualText } from "@/components/i18n/bilingual-text";
@@ -22,110 +44,170 @@ import { formatLocalizedNumber } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import type { ServiceCategory, ServiceCategorySlug } from "@/types/domain";
 
-const CATEGORY_ICONS: Record<ServiceCategorySlug, React.ElementType> = {
-  "ac-repair": Wind,
+export const CATEGORY_ICONS: Record<ServiceCategorySlug, React.ElementType> = {
   electrical: Zap,
+  "fan-services": Fan,
+  "ac-repair": Wind,
   plumbing: Droplets,
+  bathroom: Bath,
+  kitchen: UtensilsCrossed,
+  refrigerator: Snowflake,
+  "washing-machine": WashingMachine,
+  "appliance-repair": Microwave,
+  "water-purifier": GlassWater,
+  "water-pump-tank": Gauge,
+  "ips-ups-solar": Sun,
   "home-cleaning": Sparkles,
-  "appliance-repair": Tv,
-  painting: Paintbrush,
   carpentry: Hammer,
+  "sofa-upholstery": Armchair,
+  painting: Paintbrush,
+  "masonry-construction": BrickWall,
+  "tiles-flooring": LayoutGrid,
+  "interior-decoration": Palette,
+  "door-window-glass": DoorOpen,
+  "lock-home-security": Lock,
+  "cctv-smart-home": Cctv,
+  "computer-networking": Wifi,
+  "tv-electronics": Tv,
   "pest-control": Bug,
+  "home-shifting": Truck,
+  gardening: Flower2,
+  "laundry-ironing": Shirt,
+  "domestic-help": HeartHandshake,
+  handyman: Wrench,
 };
 
 export interface CategoryCardProps {
   category: ServiceCategory;
   serviceCount: number;
   index: number;
+  selected?: boolean;
+  onSelect?: (slug: ServiceCategorySlug) => void;
 }
 
 export function CategoryCard({
   category,
   serviceCount,
   index,
+  selected = false,
+  onSelect,
 }: CategoryCardProps) {
   const { mode, t } = useLanguage();
   const prefersReduced = useReducedMotion();
+  const [imgError, setImgError] = React.useState(false);
+
   const accent = CATEGORY_ACCENTS[category.slug];
-  const Icon = CATEGORY_ICONS[category.slug];
+  const Icon = CATEGORY_ICONS[category.slug] ?? Wrench;
 
   const countText = t("landing.categoriesServicesCount").replace(
     "{count}",
     formatLocalizedNumber(serviceCount, mode === "bn" ? "bn" : "en"),
   );
 
-  return (
-    <motion.div
-      initial={prefersReduced ? false : { opacity: 0.9, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{
-        duration: 0.36,
-        delay: prefersReduced ? 0 : Math.min(index * 0.05, 0.3),
-        ease: [0.22, 1, 0.36, 1],
-      }}
-    >
-      <Link
-        href={`/services/category/${category.slug}`}
-        className={cn(
-          "group flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-surface transition-all duration-250",
-          "shadow-[var(--shadow-xs)] hover:-translate-y-1 hover:shadow-[var(--shadow-md)]",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
-          accent.borderClass,
-          accent.hoverRingClass,
-        )}
+  const cardInner = (
+    <>
+      {/* Top Photography Header with Honest Branded Fallback */}
+      <div
+        className="relative aspect-[16/10] w-full overflow-hidden bg-subtle"
+        style={imgError ? { backgroundColor: accent.softBgHex } : undefined}
       >
-        {/* Top Photography Header */}
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-subtle">
+        {!imgError && category.imageSrc ? (
           <Image
             src={category.imageSrc}
-            alt={mode === "bn" ? category.nameBn : category.name}
+            alt={mode === "bn" ? (category.imageAltBn ?? category.nameBn) : (category.imageAlt || category.name)}
             fill
             loading="lazy"
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            onError={() => setImgError(true)}
             className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
           />
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-slate-950/35 to-transparent"
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-3 text-center">
+            <Icon className="h-8 w-8" style={{ color: accent.accentHex }} aria-hidden="true" />
+            <span className="text-[11px] font-semibold text-fg-secondary">
+              {mode === "bn" ? category.nameBn : category.name}
+            </span>
+          </div>
+        )}
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-slate-950/35 to-transparent"
+          aria-hidden="true"
+        />
+        {/* Category accent icon */}
+        <span
+          className="absolute bottom-2.5 left-3 inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] shadow-sm transition-transform duration-200 group-hover:-translate-y-0.5"
+          style={{
+            backgroundColor: accent.softBgHex,
+            color: accent.accentHex,
+          }}
+        >
+          <Icon className="h-4 w-4" aria-hidden="true" />
+        </span>
+      </div>
+
+      {/* Bilingual Body */}
+      <div className="flex flex-1 flex-col justify-between p-4">
+        <div>
+          <BilingualText
+            as="h3"
+            en={category.name}
+            bn={category.nameBn}
+            bothLayout="stacked"
+            className="text-[15px] font-bold leading-snug text-fg-primary sm:text-base"
+            bnClassName="mt-0.5 text-[13px] font-medium text-fg-secondary"
+          />
+        </div>
+
+        <div className="mt-3 flex items-center justify-between gap-2 border-t border-border-subtle/70 pt-2.5">
+          <span
+            className="text-xs font-semibold"
+            style={{ color: accent.accentHex }}
+          >
+            {countText}
+          </span>
+          <ArrowUpRight
+            className="h-4 w-4 shrink-0 text-fg-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
             aria-hidden="true"
           />
-          {/* Floating category accent icon */}
-          <span
-            className={cn(
-              "absolute bottom-2.5 left-3 inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] shadow-sm transition-transform duration-200 group-hover:-translate-y-0.5",
-              accent.iconBgClass,
-            )}
-          >
-            <Icon className="h-4 w-4" aria-hidden="true" />
-          </span>
         </div>
+      </div>
+    </>
+  );
 
-        {/* Bilingual Body */}
-        <div className="flex flex-1 flex-col justify-between p-4">
-          <div>
-            <BilingualText
-              as="h3"
-              en={category.name}
-              bn={category.nameBn}
-              bothLayout="stacked"
-              className="text-[15px] font-bold leading-snug text-fg-primary sm:text-base"
-              bnClassName="mt-0.5 text-[13px] font-medium text-fg-secondary"
-            />
-          </div>
+  const sharedClass = cn(
+    "group flex h-full w-full flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-surface text-left transition-all duration-250",
+    "shadow-[var(--shadow-xs)] hover:-translate-y-1 hover:shadow-[var(--shadow-md)]",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
+    selected
+      ? "border-brand ring-2 ring-brand/30"
+      : "border-border-subtle hover:border-brand-border",
+  );
 
-          <div className="mt-3 flex items-center justify-between gap-2 border-t border-border-subtle/70 pt-2.5">
-            <span
-              className={cn("text-xs font-semibold", accent.badgeTextClass)}
-            >
-              {countText}
-            </span>
-            <ArrowUpRight
-              className="h-4 w-4 shrink-0 text-fg-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
-              aria-hidden="true"
-            />
-          </div>
-        </div>
-      </Link>
+  return (
+    <motion.div
+      initial={prefersReduced ? false : { opacity: 0.92, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{
+        duration: 0.32,
+        delay: prefersReduced ? 0 : Math.min((index % 8) * 0.04, 0.24),
+        ease: [0.22, 1, 0.36, 1],
+      }}
+    >
+      {onSelect ? (
+        <button
+          type="button"
+          onClick={() => onSelect(category.slug)}
+          aria-pressed={selected}
+          className={cn(sharedClass, "cursor-pointer")}
+        >
+          {cardInner}
+        </button>
+      ) : (
+        <Link href={`/services/category/${category.slug}`} className={sharedClass}>
+          {cardInner}
+        </Link>
+      )}
     </motion.div>
   );
 }

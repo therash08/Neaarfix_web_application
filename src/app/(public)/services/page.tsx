@@ -5,14 +5,21 @@ import { AllServicesHeader } from "@/components/services/services-page-headers";
 import { SearchResultsClient } from "@/components/services/search-results-client";
 
 export const metadata: Metadata = {
-  title: "Home Services in Sylhet",
+  title: "Home Services Marketplace in Sylhet",
   description:
-    "Browse electrical, plumbing, AC repair, home cleaning, appliance repair, painting, carpentry, and pest control services in Sylhet with sample BDT estimates.",
+    "Everything your home needs in Sylhet — browse 30 household service categories including electrical, fan repair, AC servicing, plumbing, bathroom, kitchen, appliances, cleaning, carpentry, security, IT, shifting, and handyman care.",
+  alternates: { canonical: "/services" },
+  openGraph: {
+    title: "Everything Your Home Needs in Sylhet | NearFix",
+    description:
+      "Discover 30 household service categories with multilingual English, Bengali, and Banglish search in Sylhet City.",
+    type: "website",
+  },
 };
 
 export default function AllServicesPage() {
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
       <AllServicesHeader />
 
       <div className="mt-8">

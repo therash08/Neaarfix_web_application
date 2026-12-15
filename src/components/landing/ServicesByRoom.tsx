@@ -19,7 +19,7 @@ import type { TranslationKey } from "@/i18n";
 import { cn } from "@/lib/cn";
 import type { ServiceItem } from "@/types/domain";
 
-const ROOM_TITLE_KEYS: Record<RoomId, TranslationKey> = {
+const ROOM_TITLE_KEYS: Partial<Record<RoomId, TranslationKey>> = {
   kitchen: "landing.roomKitchen",
   bathroom: "landing.roomBathroom",
   bedroom: "landing.roomBedroom",
@@ -62,6 +62,19 @@ export function ServicesByRoom() {
           eyebrowKey="landing.roomsEyebrow"
           titleKey="landing.roomsTitle"
           subtitleKey="landing.roomsSubtitle"
+          action={
+            <Link
+              href="/services/rooms"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-md)] border border-border-default bg-surface px-4 text-sm font-semibold text-fg-primary transition-colors hover:border-brand-border hover:bg-brand-wash hover:text-brand"
+            >
+              <BilingualText
+                en="Browse all 11 rooms"
+                bn="সকল ১১টি ঘর দেখুন"
+                bothLayout="inline"
+              />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          }
         />
 
         {/* Bento Photography Grid */}
@@ -72,7 +85,7 @@ export function ServicesByRoom() {
         >
           {ROOM_DISCOVERY_ITEMS.map((room) => {
             const isSelected = room.id === selectedRoomId;
-            const titleKey = ROOM_TITLE_KEYS[room.id];
+            const titleKey = ROOM_TITLE_KEYS[room.id] ?? "landing.roomEntireHome";
 
             return (
               <button
@@ -169,7 +182,7 @@ export function ServicesByRoom() {
                 </p>
                 <BilingualText
                   as="h3"
-                  tKey={ROOM_TITLE_KEYS[activeRoom.id]}
+                  tKey={ROOM_TITLE_KEYS[activeRoom.id] ?? "landing.roomEntireHome"}
                   bothLayout="inline"
                   className="text-lg font-bold text-fg-primary"
                 />

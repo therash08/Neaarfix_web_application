@@ -6,15 +6,18 @@ import {
   getCategoryBySlug,
   getRelatedServices,
   getServiceBySlug,
-  MOCK_SAMPLE_SERVICES,
+  LEGACY_PRESERVED_SERVICES,
 } from "@/data/mock-services";
 
 interface ServiceDetailPageProps {
   params: Promise<{ slug: string }>;
 }
 
+export const dynamicParams = true;
+
+/** Pre-renders core preserved services at build time while all 99 catalog slugs work dynamically */
 export function generateStaticParams() {
-  return MOCK_SAMPLE_SERVICES.map((service) => ({
+  return LEGACY_PRESERVED_SERVICES.map((service) => ({
     slug: service.slug,
   }));
 }
@@ -27,8 +30,16 @@ export async function generateMetadata({
   if (!service) return { title: "Service Not Found" };
 
   return {
-    title: `${service.title} — Sylhet`,
-    description: service.summary,
+    title: `${service.title} in Sylhet`,
+    description: `${service.summary} (${service.titleBn})`,
+    alternates: { canonical: `/services/${service.slug}` },
+    openGraph: {
+      title: `${service.title} in Sylhet | NearFix`,
+      description: service.summary,
+      images: service.imageSrc
+        ? [{ url: service.imageSrc, alt: service.imageAlt }]
+        : undefined,
+    },
   };
 }
 

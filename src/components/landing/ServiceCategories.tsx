@@ -9,15 +9,22 @@ import { CategoryCard } from "@/components/shared/CategoryCard";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { buttonClasses } from "@/components/ui";
 import {
-  MOCK_SAMPLE_SERVICES,
+  getServicesInCategory,
   MOCK_SERVICE_CATEGORIES,
 } from "@/data/mock-services";
 
+const HOMEPAGE_CATEGORY_LIMIT = 12;
+
 /**
- * Step 7 — Colourful interactive service category grid powered by the existing 8-category catalog.
- * Designed flexibly to expand cleanly during Phase 05.
+ * Colourful interactive service category showcase on the homepage.
+ * Displays a curated 12-category overview with a clear link to all 30 categories on /services.
  */
 export function ServiceCategories() {
+  const featuredCategories = React.useMemo(
+    () => MOCK_SERVICE_CATEGORIES.slice(0, HOMEPAGE_CATEGORY_LIMIT),
+    [],
+  );
+
   return (
     <AnimatedSection
       id="categories"
@@ -34,7 +41,8 @@ export function ServiceCategories() {
               className={buttonClasses({ variant: "outline", size: "md", className: "min-h-11" })}
             >
               <BilingualText
-                tKey="landing.categoriesViewAll"
+                en={`Explore all ${MOCK_SERVICE_CATEGORIES.length} categories`}
+                bn={`সকল ${MOCK_SERVICE_CATEGORIES.length}টি বিভাগ দেখুন`}
                 bothLayout="inline"
               />
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -43,14 +51,11 @@ export function ServiceCategories() {
         />
 
         <div className="mt-10 grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
-          {MOCK_SERVICE_CATEGORIES.map((category, index) => (
+          {featuredCategories.map((category, index) => (
             <CategoryCard
               key={category.slug}
               category={category}
-              serviceCount={
-                MOCK_SAMPLE_SERVICES.filter((s) => s.category === category.slug)
-                  .length
-              }
+              serviceCount={getServicesInCategory(category.slug).length}
               index={index}
             />
           ))}
