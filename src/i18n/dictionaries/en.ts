@@ -3,6 +3,7 @@ import { BOOKING_TRANSLATIONS } from "../translations/booking";
 import { COMMON_TRANSLATIONS } from "../translations/common";
 import { DASHBOARD_TRANSLATIONS } from "../translations/dashboard";
 import { ERROR_TRANSLATIONS } from "../translations/errors";
+import { LANDING_TRANSLATIONS } from "../translations/landing";
 import { LOCATION_TRANSLATIONS } from "../translations/locations";
 import { NAVIGATION_TRANSLATIONS } from "../translations/navigation";
 import { SERVICES_TRANSLATIONS } from "../translations/services";
@@ -18,6 +19,7 @@ export const TRANSLATION_MODULES = {
   validation: VALIDATION_TRANSLATIONS,
   errors: ERROR_TRANSLATIONS,
   locations: LOCATION_TRANSLATIONS,
+  landing: LANDING_TRANSLATIONS,
 } as const;
 
 type Modules = typeof TRANSLATION_MODULES;

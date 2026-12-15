@@ -108,6 +108,28 @@
   --gradient-brand: linear-gradient(135deg, #2d6cdf 0%, #123b67 100%);
   --gradient-surface-blue: linear-gradient(180deg, #ffffff 0%, #f1f6fe 100%);
 
+  /* Controlled Category-Specific Accents (Phase 03) */
+  --cat-ac-accent: #0ea5e9;
+  --cat-ac-bg: #e0f2fe;
+  --cat-electrical-accent: #d97706;
+  --cat-electrical-bg: #fef3c7;
+  --cat-plumbing-accent: #0891b2;
+  --cat-plumbing-bg: #cffafe;
+  --cat-cleaning-accent: #059669;
+  --cat-cleaning-bg: #d1fae5;
+  --cat-kitchen-accent: #ea580c;
+  --cat-kitchen-bg: #ffedd5;
+  --cat-bathroom-accent: #0d9488;
+  --cat-bathroom-bg: #ccfbf1;
+  --cat-furniture-accent: #92400e;
+  --cat-furniture-bg: #fef3c7;
+  --cat-painting-accent: #7c3aed;
+  --cat-painting-bg: #ede9fe;
+  --cat-shifting-accent: #e11d48;
+  --cat-shifting-bg: #ffe4e6;
+  --cat-pest-accent: #65a30d;
+  --cat-pest-bg: #ecfccb;
+
   /* Motion System Tokens */
   --ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-tactile: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -657,6 +679,71 @@ html.nearfix-theme-transition *::after {
 
 .nearfix-skeleton {
   animation: nearfix-shimmer 1.7s ease-in-out infinite;
+}
+
+/* Restrained Magic UI Animated Border Beam & Subtle Blueprint Dot Grid */
+@keyframes nearfix-border-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.nearfix-magic-border {
+  position: relative;
+  background: linear-gradient(
+    120deg,
+    rgba(45, 108, 223, 0.35),
+    rgba(14, 165, 233, 0.28),
+    rgba(18, 59, 103, 0.3),
+    rgba(91, 155, 255, 0.42)
+  );
+  background-size: 240% 240%;
+  animation: nearfix-border-flow 8s ease infinite;
+}
+
+.nearfix-dot-pattern {
+  background-image: radial-gradient(
+    rgba(18, 59, 103, 0.1) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+.nf-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .nf-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nf-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+:root[data-theme="dark"] .nearfix-dot-pattern,
+.dark .nearfix-dot-pattern {
+  background-image: radial-gradient(
+    rgba(141, 182, 255, 0.1) 1px,
+    transparent 1px
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {
