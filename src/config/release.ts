@@ -18,12 +18,12 @@ export interface ReleaseEntry {
 
 export const CURRENT_RELEASE = {
   project: "NearFix",
-  version: "1.2.0",
-  phase: "03",
-  releaseName: "Premium Animated Landing Page",
-  releaseNameBn: "আধুনিক অ্যানিমেটেড ল্যান্ডিং পেজ",
-  status: "Premium Animated Landing Page Live",
-  statusBn: "আধুনিক অ্যানিমেটেড ল্যান্ডিং পেজ সক্রিয়",
+  version: "1.3.0",
+  phase: "04",
+  releaseName: "Professional Authentication and Role Management",
+  releaseNameBn: "নিরাপদ লগইন ও অ্যাকাউন্ট ব্যবস্থাপনা",
+  status: "Database-Backed Authentication & RBAC Ready",
+  statusBn: "ডাটাবেস-ভিত্তিক নিরাপদ লগইন ও রোল ব্যবস্থাপনা যুক্ত",
 } as const;
 
 export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
@@ -34,6 +34,40 @@ export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
     releaseNameBn: CURRENT_RELEASE.releaseNameBn,
     status: CURRENT_RELEASE.status,
     statusBn: CURRENT_RELEASE.statusBn,
+    summary:
+      "Implemented a unified, database-backed authentication, session management, and server-enforced Role-Based Access Control (RBAC) architecture for Customers, Service Providers, and Administrators with 6-step provider onboarding, admin invitation workflow, TOTP MFA enrollment, and bilingual role-selection UI.",
+    summaryBn:
+      "গ্রাহক, সেবাদাতা এবং প্রশাসকদের জন্য ডাটাবেস-ভিত্তিক নিরাপদ লগইন, HttpOnly সেশন, সার্ভার-ভিত্তিক রোল অনুমতি (RBAC), ৬-ধাপের সেবাদাতা আবেদন, আমন্ত্রণ-ভিত্তিক অ্যাডমিন অ্যাকাউন্ট, TOTP MFA এবং দ্বিভাষিক অ্যাকাউন্ট ব্যবস্থাপনা যুক্ত করা হয়েছে।",
+    highlights: [
+      {
+        en: "Shared PostgreSQL-ready authentication schema with additive/reversible migrations, scrypt password hashing, and HttpOnly session cookies.",
+        bn: "PostgreSQL-উপযোগী ডাটাবেস স্কিমা, রিভার্সিবল মাইগ্রেশন, scrypt পাসওয়ার্ড হ্যাশিং ও নিরাপদ HttpOnly সেশন কুকি।",
+      },
+      {
+        en: "Animated 3-role selection pages (/login and /register) with dedicated Customer, Service Provider, and Administrator login flows.",
+        bn: "গ্রাহক, সেবাদাতা ও প্রশাসকদের জন্য অ্যানিমেটেড রোল সিলেকশন পেজ (/login ও /register) এবং পৃথক লগইন অভিজ্ঞতা।",
+      },
+      {
+        en: "6-step Provider Onboarding wizard (/register/provider) with server-side draft saving, live /provider/application-status tracking, and Admin approval/rejection/suspension controls (/admin/providers/applications).",
+        bn: "৬-ধাপের সেবাদাতা আবেদন প্রক্রিয়া (/register/provider), লাইভ আবেদনের অবস্থা (/provider/application-status) এবং অ্যাডমিন অনুমোদন প্যানেল।",
+      },
+      {
+        en: "Invitation-only Administrator creation (/admin/accept-invitation), owner CLI bootstrap, TOTP multi-factor authentication (/admin/security), email verification, and password recovery.",
+        bn: "আমন্ত্রণ-ভিত্তিক অ্যাডমিন অ্যাকাউন্ট, নিরাপদ CLI বুটস্ট্র্যাপ, TOTP MFA, ইমেইল যাচাইকরণ এবং পাসওয়ার্ড পুনরুদ্ধার ব্যবস্থা।",
+      },
+      {
+        en: "Role-aware AccountDropdown in Navbar, authenticated profile & password updates, and server-side route/API authorization guards.",
+        bn: "নেভবারে রোল-ভিত্তিক অ্যাকাউন্ট মেনু, প্রোফাইল ও পাসওয়ার্ড আপডেট এবং সার্ভার-ভিত্তিক রুট ও API নিরাপত্তা।",
+      },
+    ],
+  },
+  {
+    version: "1.2.0",
+    phase: "03",
+    releaseName: "Premium Animated Landing Page",
+    releaseNameBn: "আধুনিক অ্যানিমেটেড ল্যান্ডিং পেজ",
+    status: "Premium Animated Landing Page Live",
+    statusBn: "আধুনিক অ্যানিমেটেড ল্যান্ডিং পেজ সক্রিয়",
     summary:
       "Transformed the public NearFix homepage into a colourful, interactive, photography-led home service marketplace landing page with verified Unsplash photography, asymmetric editorial hero, multilingual smart search, room-based service discovery, GSAP ScrollTrigger How It Works timeline, Sylhet neighborhood discovery, account entry cards, and animated bilingual FAQ.",
     summaryBn:
