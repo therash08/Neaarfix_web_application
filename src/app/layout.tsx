@@ -11,13 +11,31 @@ import { LANGUAGE_INIT_SCRIPT } from "@/i18n/config";
 import { THEME_INIT_SCRIPT } from "@/lib/theme-script";
 import "./globals.css";
 
-const plusJakartaSans = localFont({
-  src: "./fonts/plus-jakarta-sans-latin-wght-normal.woff2",
-  weight: "400 800",
+const lora = localFont({
+  src: "./fonts/lora-latin-wght-normal.woff2",
+  weight: "400 700",
   style: "normal",
-  variable: "--font-plus-jakarta",
+  variable: "--font-lora",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
+
+const dmSans = localFont({
+  src: "./fonts/dm-sans-latin-wght-normal.woff2",
+  weight: "400 700",
+  style: "normal",
+  variable: "--font-dm-sans",
   display: "swap",
   adjustFontFallback: "Arial",
+});
+
+const notoSerifBengali = localFont({
+  src: "./fonts/noto-serif-bengali-bengali-wght-normal.woff2",
+  weight: "400 700",
+  style: "normal",
+  variable: "--font-noto-serif-bengali",
+  display: "swap",
+  adjustFontFallback: false,
 });
 
 const hindSiliguri = localFont({
@@ -74,8 +92,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#123B67" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B1220" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F3EA" },
+    { media: "(prefers-color-scheme: dark)", color: "#16181D" },
   ],
 };
 
@@ -90,7 +108,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${hindSiliguri.variable} ${jetbrainsMono.variable}`}
+      className={`${lora.variable} ${dmSans.variable} ${notoSerifBengali.variable} ${hindSiliguri.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
