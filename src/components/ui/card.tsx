@@ -9,11 +9,11 @@ export type CardVariant =
   | "plain";
 
 const CARD_VARIANTS: Record<CardVariant, string> = {
-  default: "bg-surface border border-border-subtle/80",
-  subtle: "bg-subtle/80",
+  default: "bg-surface border border-border-subtle",
+  subtle: "bg-subtle border border-border-subtle/70",
   outline: "bg-transparent border border-border-default",
   interactive:
-    "bg-surface border border-border-subtle/80 transition-colors duration-150 hover:border-border-strong",
+    "bg-surface border border-border-subtle transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-[2px] hover:border-border-strong hover:shadow-[var(--shadow-xs)]",
   plain: "bg-surface",
 };
 
@@ -57,7 +57,7 @@ export function CardTitle({
   return (
     <h3
       className={cn(
-        "text-base font-semibold leading-snug text-fg-primary",
+        "font-display text-lg font-medium leading-snug text-fg-primary",
         className,
       )}
       {...props}

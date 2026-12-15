@@ -119,7 +119,7 @@ export function CategoryCard({
             loading="lazy"
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             onError={() => setImgError(true)}
-            className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+            className="object-cover transition-transform duration-200 ease-out group-hover:scale-[1.02]"
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-3 text-center">
@@ -130,17 +130,11 @@ export function CategoryCard({
           </div>
         )}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-slate-950/35 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-slate-950/25 to-transparent"
           aria-hidden="true"
         />
-        {/* Category accent icon */}
-        <span
-          className="absolute bottom-2.5 left-3 inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] shadow-sm transition-transform duration-200 group-hover:-translate-y-0.5"
-          style={{
-            backgroundColor: accent.softBgHex,
-            color: accent.accentHex,
-          }}
-        >
+        {/* Category icon */}
+        <span className="absolute bottom-2.5 left-3 inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] border border-border-subtle bg-surface/95 text-brand">
           <Icon className="h-4 w-4" aria-hidden="true" />
         </span>
       </div>
@@ -153,20 +147,17 @@ export function CategoryCard({
             en={category.name}
             bn={category.nameBn}
             bothLayout="stacked"
-            className="text-[15px] font-bold leading-snug text-fg-primary sm:text-base"
+            className="font-display text-base font-medium leading-snug text-fg-primary"
             bnClassName="mt-0.5 text-[13px] font-medium text-fg-secondary"
           />
         </div>
 
-        <div className="mt-3 flex items-center justify-between gap-2 border-t border-border-subtle/70 pt-2.5">
-          <span
-            className="text-xs font-semibold"
-            style={{ color: accent.accentHex }}
-          >
+        <div className="mt-3 flex items-center justify-between gap-2 border-t border-border-subtle pt-2.5">
+          <span className="text-xs font-medium text-fg-muted">
             {countText}
           </span>
           <ArrowUpRight
-            className="h-4 w-4 shrink-0 text-fg-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
+            className="h-4 w-4 shrink-0 text-fg-muted transition-colors duration-150 group-hover:text-brand"
             aria-hidden="true"
           />
         </div>
@@ -175,22 +166,22 @@ export function CategoryCard({
   );
 
   const sharedClass = cn(
-    "group flex h-full w-full flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-surface text-left transition-all duration-250",
-    "shadow-[var(--shadow-xs)] hover:-translate-y-1 hover:shadow-[var(--shadow-md)]",
+    "group flex h-full w-full flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-surface text-left transition-[border-color,transform,box-shadow] duration-200",
+    "hover:-translate-y-[2px] hover:shadow-[var(--shadow-xs)]",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
     selected
-      ? "border-brand ring-2 ring-brand/30"
-      : "border-border-subtle hover:border-brand-border",
+      ? "border-brand ring-1 ring-brand/30"
+      : "border-border-subtle hover:border-border-strong",
   );
 
   return (
     <motion.div
-      initial={prefersReduced ? false : { opacity: 0.92, y: 12 }}
+      initial={prefersReduced ? false : { opacity: 0.96, y: 4 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
       transition={{
-        duration: 0.32,
-        delay: prefersReduced ? 0 : Math.min((index % 8) * 0.04, 0.24),
+        duration: 0.2,
+        delay: prefersReduced ? 0 : Math.min((index % 6) * 0.02, 0.1),
         ease: [0.22, 1, 0.36, 1],
       }}
     >

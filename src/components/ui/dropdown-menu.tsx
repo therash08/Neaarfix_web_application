@@ -26,7 +26,7 @@ export const DropdownMenuContent = React.forwardRef<
         sideOffset={sideOffset}
         align={align}
         className={cn(
-          "nearfix-dropdown z-50 min-w-[12rem] overflow-hidden rounded-[var(--radius-lg)] border border-border-default bg-surface p-1 text-fg-primary shadow-[var(--shadow-md)] focus:outline-none",
+          "nearfix-dropdown z-50 min-w-[12rem] overflow-hidden rounded-[var(--radius-md)] border border-border-default bg-surface p-1 text-fg-primary shadow-[var(--shadow-sm)] focus:outline-none",
           className,
         )}
         {...props}
@@ -55,7 +55,7 @@ export const DropdownMenuItem = React.forwardRef<
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
         destructive
           ? "text-danger-fg data-[highlighted]:bg-danger-bg"
-          : "text-fg-primary data-[highlighted]:bg-subtle",
+          : "text-fg-primary data-[highlighted]:bg-muted",
         className,
       )}
       {...props}

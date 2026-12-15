@@ -35,11 +35,7 @@ export function SectionHeading({
     >
       <div className={cn("max-w-2xl", isCentered && "mx-auto")}>
         {eyebrowKey ? (
-          <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.06em] text-brand">
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-brand"
-              aria-hidden="true"
-            />
+          <p className="text-xs font-medium uppercase tracking-[0.08em] text-brand">
             <BilingualText tKey={eyebrowKey} bothLayout="inline" />
           </p>
         ) : null}
@@ -48,8 +44,8 @@ export function SectionHeading({
           as="h2"
           tKey={titleKey}
           bothLayout="stacked"
-          className="mt-2.5 text-2xl font-bold tracking-[-0.025em] text-fg-primary sm:text-3xl lg:text-[2.25rem] lg:leading-[1.16]"
-          bnClassName="mt-1.5 text-lg font-semibold leading-snug text-fg-secondary sm:text-xl"
+          className="nf-h2 mt-2 text-fg-primary"
+          bnClassName="mt-1.5 font-display text-lg font-medium leading-snug text-fg-secondary sm:text-xl"
         />
 
         {subtitleKey ? (

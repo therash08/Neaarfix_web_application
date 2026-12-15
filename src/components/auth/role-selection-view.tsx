@@ -50,9 +50,9 @@ export function RoleSelectionView({ mode, nextPath }: RoleSelectionViewProps) {
         mode === "login"
           ? `/login/customer${nextQuery}`
           : `/register/customer${nextQuery}`,
-      accentBg: "bg-[#EFF6FF] dark:bg-blue-950/70",
-      accentText: "text-[#2D6CDF] dark:text-sky-300",
-      hoverBorder: "hover:border-[#2D6CDF] focus-visible:border-[#2D6CDF]",
+      accentBg: "bg-role-customer-bg",
+      accentText: "text-role-customer-fg",
+      hoverBorder: "hover:border-brand focus-visible:border-brand",
       ctaKey: mode === "login" ? "auth.login" : "auth.createAccount",
     },
     {
@@ -64,9 +64,9 @@ export function RoleSelectionView({ mode, nextPath }: RoleSelectionViewProps) {
         mode === "login"
           ? `/login/provider${nextQuery}`
           : "/register/provider",
-      accentBg: "bg-[#ECFDF5] dark:bg-emerald-950/70",
-      accentText: "text-[#059669] dark:text-emerald-300",
-      hoverBorder: "hover:border-[#059669] focus-visible:border-[#059669]",
+      accentBg: "bg-role-provider-bg",
+      accentText: "text-role-provider-fg",
+      hoverBorder: "hover:border-role-provider-fg focus-visible:border-role-provider-fg",
       ctaKey: mode === "login" ? "auth.login" : "auth.becomeProfessional",
     },
     {

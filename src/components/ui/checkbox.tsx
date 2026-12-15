@@ -52,7 +52,7 @@ export function Checkbox({
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           className={cn(
-            "mt-0.5 inline-flex h-[18px] w-[18px] shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border bg-surface transition-[background-color,border-color,transform] duration-[160ms] ease-[var(--ease-tactile)] active:scale-95",
+            "mt-0.5 inline-flex h-[18px] w-[18px] shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border bg-surface transition-[background-color,border-color] duration-150 ease-[var(--ease-quiet)]",
             "data-[state=checked]:border-brand data-[state=checked]:bg-brand data-[state=checked]:text-on-brand",
             "data-[state=indeterminate]:border-brand data-[state=indeterminate]:bg-brand data-[state=indeterminate]:text-on-brand",
             "hover:border-border-strong disabled:cursor-not-allowed disabled:opacity-50",

@@ -43,10 +43,10 @@ export function AccountDropdown() {
     user.providerApplication?.status === ProviderApplicationStatus.APPROVED;
 
   const roleBadgeClass = isAdmin
-    ? "bg-[#F5F3FF] text-[#6D28D9] dark:bg-violet-950/80 dark:text-violet-300"
+    ? "bg-role-admin-bg text-role-admin-fg"
     : isProvider
-      ? "bg-[#ECFDF5] text-[#059669] dark:bg-emerald-950/80 dark:text-emerald-300"
-      : "bg-[#EFF6FF] text-[#2D6CDF] dark:bg-blue-950/80 dark:text-sky-300";
+      ? "bg-role-provider-bg text-role-provider-fg"
+      : "bg-role-customer-bg text-role-customer-fg";
 
   return (
     <DropdownMenu>

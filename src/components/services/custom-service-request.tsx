@@ -144,7 +144,7 @@ export function CustomServiceRequest({
     <section
       id="custom-service-request"
       aria-labelledby="custom-service-heading"
-      className="rounded-[var(--radius-xl)] border border-brand-border/60 bg-gradient-to-br from-[#EFF6FF] via-surface to-surface p-6 shadow-[var(--shadow-sm)] dark:from-[#0F2442]/60 dark:via-surface dark:to-surface sm:p-8"
+      className="rounded-[var(--radius-lg)] border border-border-subtle bg-surface p-6 sm:p-8"
     >
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className={compact ? "lg:col-span-12" : "lg:col-span-5"}>
@@ -162,8 +162,8 @@ export function CustomServiceRequest({
             en="Can't Find Your Service?"
             bn="আপনার প্রয়োজনীয় সেবা খুঁজে পাচ্ছেন না?"
             bothLayout="stacked"
-            className="mt-3 text-2xl font-extrabold tracking-[-0.02em] text-fg-primary sm:text-[1.75rem]"
-            bnClassName="mt-1 text-lg font-semibold text-fg-secondary"
+            className="nf-h2 mt-3 text-fg-primary"
+            bnClassName="mt-1 font-display text-lg font-medium text-fg-secondary"
           />
 
           <p className="mt-3 text-sm leading-relaxed text-fg-secondary">

@@ -48,7 +48,7 @@ export function ServiceCard({ service, view = "grid" }: ServiceCardProps) {
   return (
     <article
       className={cn(
-        "group flex overflow-hidden rounded-[20px] border border-border-subtle bg-surface shadow-[var(--shadow-xs)] transition-[box-shadow,transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-brand-border hover:shadow-[var(--shadow-md)]",
+        "group flex overflow-hidden rounded-[var(--radius-lg)] border border-border-subtle bg-surface transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-[2px] hover:border-border-strong hover:shadow-[var(--shadow-xs)]",
         view === "list" ? "flex-col sm:flex-row" : "flex-col",
       )}
     >
@@ -79,7 +79,7 @@ export function ServiceCard({ service, view = "grid" }: ServiceCardProps) {
                   : "(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
               }
               onError={() => setImgError(true)}
-              className="object-cover transition-transform duration-300 ease-[var(--ease-quiet)] group-hover:scale-[1.04]"
+              className="object-cover transition-transform duration-200 ease-[var(--ease-quiet)] group-hover:scale-[1.02]"
             />
           ) : (
             <div className="flex h-full min-h-[160px] w-full flex-col items-center justify-center gap-2 px-4 text-center">
@@ -95,16 +95,12 @@ export function ServiceCard({ service, view = "grid" }: ServiceCardProps) {
           )}
         </Link>
 
-        {/* Category Badge */}
+        {/* Category Label */}
         <Link
           href={`/services/category/${service.category}`}
-          className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-xs backdrop-blur-xs"
-          style={{
-            backgroundColor: accent.softBgHex,
-            color: accent.accentHex,
-          }}
+          className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-border-subtle bg-surface/94 px-2.5 py-1 text-[11px] font-medium text-fg-primary backdrop-blur-xs transition-colors duration-150 hover:border-border-strong hover:text-brand"
         >
-          <CategoryIcon className="h-3 w-3" aria-hidden="true" />
+          <CategoryIcon className="h-3 w-3 text-brand" aria-hidden="true" />
           <span>{categoryLabel}</span>
         </Link>
 

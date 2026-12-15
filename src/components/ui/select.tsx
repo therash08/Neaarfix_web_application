@@ -101,7 +101,7 @@ export function Select({
             position="popper"
             sideOffset={6}
             className={cn(
-              "z-50 max-h-72 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-[var(--radius-lg)] border border-border-default bg-surface p-1 text-fg-primary shadow-[var(--shadow-md)]",
+              "z-50 max-h-72 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-[var(--radius-md)] border border-border-default bg-surface p-1 text-fg-primary shadow-[var(--shadow-sm)]",
             )}
           >
             <SelectPrimitive.Viewport className="p-0.5">
@@ -112,7 +112,7 @@ export function Select({
                   disabled={opt.disabled}
                   className={cn(
                     "relative flex w-full cursor-pointer items-center justify-between rounded-[var(--radius-sm)] py-2 pr-8 pl-2.5 text-sm text-fg-primary outline-none select-none",
-                    "data-[highlighted]:bg-subtle data-[highlighted]:text-fg-primary",
+                    "data-[highlighted]:bg-muted data-[highlighted]:text-fg-primary",
                     "data-[state=checked]:font-medium data-[state=checked]:text-brand-ink",
                     "data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
                   )}

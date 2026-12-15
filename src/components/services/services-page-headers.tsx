@@ -52,8 +52,8 @@ export function AllServicesHeader() {
         ]}
       />
 
-      {/* Compact Light-Blue Marketplace Header */}
-      <header className="mt-5 overflow-hidden rounded-[var(--radius-xl)] border border-brand-border/60 bg-gradient-to-br from-[#EFF6FF] via-[#F8FAFC] to-[#E0F2FE]/60 p-6 shadow-[var(--shadow-sm)] dark:from-[#0F2442] dark:via-[#121D30] dark:to-[#0C2A3E] sm:p-8">
+      {/* Calm Warm Editorial Marketplace Header */}
+      <header className="mt-5 overflow-hidden rounded-[var(--radius-lg)] border border-border-subtle bg-subtle p-6 sm:p-8">
         <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <div className="flex flex-wrap items-center gap-2">
@@ -176,7 +176,7 @@ export function CategoryPageHeader({
         ]}
       />
 
-      <header className="mt-5 grid grid-cols-1 items-center gap-8 rounded-[var(--radius-xl)] border border-border-subtle bg-surface p-6 shadow-[var(--shadow-xs)] sm:p-8 lg:grid-cols-12">
+      <header className="mt-5 grid grid-cols-1 items-center gap-8 rounded-[var(--radius-lg)] border border-border-subtle bg-surface p-6 sm:p-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <div className="flex flex-wrap items-center gap-2">
             <span

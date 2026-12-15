@@ -3,7 +3,6 @@
 import * as React from "react";
 import Link, { type LinkProps } from "next/link";
 import { Loader2 } from "lucide-react";
-import { motion } from "motion/react";
 import { cn } from "@/lib/cn";
 
 export type ButtonVariant =
@@ -17,25 +16,25 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-gradient-to-r from-[#2D6CDF] to-[#1D54BC] text-[#FFFFFF] border border-transparent shadow-[0_4px_14px_rgba(45,108,223,0.24)] hover:from-[#235EC9] hover:to-[#123B67] hover:shadow-[0_6px_20px_rgba(18,59,103,0.28)] dark:from-[#5B9BFF] dark:to-[#2D6CDF] dark:text-[#0B1220] dark:hover:from-[#7EB2FF] dark:hover:to-[#4585F2]",
+    "bg-brand text-on-brand border border-transparent hover:bg-brand-hover",
   secondary:
-    "bg-brand-wash text-brand-ink border border-brand-border hover:bg-brand-subtle hover:border-brand/40",
+    "bg-surface text-fg-primary border border-border-default hover:bg-muted hover:border-border-strong",
   outline:
-    "bg-surface text-fg-primary border border-border-default hover:bg-subtle hover:border-border-strong",
+    "bg-surface text-fg-primary border border-border-default hover:bg-muted hover:border-border-strong",
   ghost:
-    "bg-transparent text-fg-secondary border border-transparent hover:bg-subtle hover:text-fg-primary",
+    "bg-transparent text-fg-secondary border border-transparent hover:bg-muted hover:text-fg-primary",
   destructive:
-    "bg-danger-solid text-on-danger border border-transparent hover:opacity-92 shadow-xs",
+    "bg-danger-solid text-on-danger border border-transparent hover:opacity-92",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-8 px-3.5 text-xs gap-1.5",
-  md: "h-10 px-4.5 text-sm gap-2",
-  lg: "h-11 px-5.5 text-sm gap-2",
+  sm: "h-9 px-3.5 text-xs gap-1.5",
+  md: "h-10 px-4 text-sm gap-2",
+  lg: "h-11 px-5 text-sm gap-2",
 };
 
 const ICON_SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-8 w-8",
+  sm: "h-9 w-9",
   md: "h-10 w-10",
   lg: "h-11 w-11",
 };
@@ -50,7 +49,7 @@ export function buttonClasses({
   className?: string;
 } = {}) {
   return cn(
-    "group inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] font-semibold whitespace-nowrap transition-[background-color,border-color,color,transform,box-shadow] duration-200 ease-[var(--ease-tactile)] select-none",
+    "group inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] font-medium whitespace-nowrap transition-[background-color,border-color,color,opacity] duration-150 ease-[var(--ease-quiet)] select-none",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
     "disabled:pointer-events-none disabled:opacity-50",
     VARIANT_CLASSES[variant],
@@ -90,14 +89,11 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const isDisabled = disabled || loading;
 
     return (
-      <motion.button
+      <button
         ref={ref}
         type={type}
         disabled={isDisabled}
         aria-busy={loading || undefined}
-        whileHover={isDisabled ? undefined : { y: -1 }}
-        whileTap={isDisabled ? undefined : { scale: 0.975, y: 0 }}
-        transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
         className={buttonClasses({ variant, size, className })}
         {...props}
       >
@@ -114,11 +110,11 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         )}
         <span>{children}</span>
         {!loading && rightIcon ? (
-          <span className="inline-flex transition-transform duration-200 group-hover:translate-x-0.5">
+          <span className="inline-flex transition-transform duration-150 group-hover:translate-x-0.5">
             {rightIcon}
           </span>
         ) : null}
-      </motion.button>
+      </button>
     );
   },
 );
@@ -133,7 +129,7 @@ export interface LinkButtonProps
 }
 
 /**
- * Semantic anchor styled identically to Button with smooth Motion-matched hover & press states.
+ * Semantic anchor styled identically to Button.
  * Prevents invalid HTML5/WCAG nested interactive `<a href><button /></a>` controls.
  */
 export const LinkButton = React.forwardRef<HTMLAnchorElement, LinkButtonProps>(
@@ -152,16 +148,13 @@ export const LinkButton = React.forwardRef<HTMLAnchorElement, LinkButtonProps>(
     return (
       <Link
         ref={ref}
-        className={cn(
-          buttonClasses({ variant, size, className }),
-          "hover:-translate-y-[1px] active:scale-[0.975] active:translate-y-0",
-        )}
+        className={buttonClasses({ variant, size, className })}
         {...props}
       >
         {leftIcon}
         <span>{children}</span>
         {rightIcon ? (
-          <span className="inline-flex transition-transform duration-200 group-hover:translate-x-0.5">
+          <span className="inline-flex transition-transform duration-150 group-hover:translate-x-0.5">
             {rightIcon}
           </span>
         ) : null}
@@ -198,16 +191,14 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
     const isDisabled = disabled || loading;
 
     return (
-      <motion.button
+      <button
         ref={ref}
         type={type}
         disabled={isDisabled}
         aria-busy={loading || undefined}
-        whileHover={isDisabled ? undefined : { y: -1 }}
-        whileTap={isDisabled ? undefined : { scale: 0.95, y: 0 }}
-        transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] transition-[background-color,border-color,color,box-shadow] duration-150 select-none",
+          "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] transition-[background-color,border-color,color,opacity] duration-150 select-none",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
           "disabled:pointer-events-none disabled:opacity-50",
           VARIANT_CLASSES[variant],
           ICON_SIZE_CLASSES[size],
@@ -226,7 +217,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
         ) : (
           children
         )}
-      </motion.button>
+      </button>
     );
   },
 );

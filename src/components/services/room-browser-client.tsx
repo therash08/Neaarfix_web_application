@@ -54,7 +54,7 @@ export function RoomBrowserClient({ initialRoomId }: { initialRoomId?: RoomId })
   };
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <div className="nf-container py-8 lg:py-12">
       <Breadcrumbs
         items={[
           { label: pick("Home", "হোম"), href: "/" },
@@ -63,7 +63,7 @@ export function RoomBrowserClient({ initialRoomId }: { initialRoomId?: RoomId })
         ]}
       />
 
-      <header className="mt-5 rounded-[var(--radius-xl)] border border-brand-border/60 bg-gradient-to-br from-[#EFF6FF] via-surface to-surface p-6 dark:from-[#0F2442]/60 dark:via-surface sm:p-8">
+      <header className="mt-5 rounded-[var(--radius-lg)] border border-border-subtle bg-subtle p-6 sm:p-8">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-brand-wash px-3 py-1 text-xs font-bold text-brand-ink">
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
           <BilingualText
