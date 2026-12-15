@@ -164,7 +164,7 @@ export function PublicHeader() {
                     className="absolute inset-0 -z-10 rounded-[var(--radius-md)] bg-brand-wash"
                   />
                 ) : null}
-                <BilingualText en={item.en} bn={item.bn} />
+                <BilingualText en={item.en} bn={item.bn} bothLayout="nav" />
               </Link>
             );
           })}
@@ -262,11 +262,11 @@ export function PublicHeader() {
             <BilingualText en="Sylhet" bn="সিলেট" />
           </span>
 
-          <div className="hidden sm:inline-flex">
+          <div className="hidden md:inline-flex">
             <LanguageSwitcher />
           </div>
 
-          <div className="hidden sm:inline-flex">
+          <div className="hidden md:inline-flex">
             <ThemeSwitcher variant="compact" />
           </div>
 
@@ -324,7 +324,11 @@ export function PublicHeader() {
                             )}
                             aria-hidden="true"
                           />
-                          <BilingualText en={en} bn={bn} />
+                          <BilingualText
+                            en={en}
+                            bn={bn}
+                            bothLayout="nav"
+                          />
                         </Link>
                       </DrawerClose>
                     );
@@ -366,17 +370,25 @@ export function PublicHeader() {
                   />
                 </div>
 
-                {/* Language & Theme controls (always accessible on 320px–1024px) */}
+                {/* Language & Theme controls inside Mobile Drawer (no duplicate mobile switchers) */}
                 <div className="space-y-4 border-t border-border-subtle pt-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-fg-secondary">
-                      <BilingualText en="Language" bn="ভাষা" />
-                    </span>
-                    <LanguageSwitcher />
+                  <div>
+                    <p className="mb-2 text-xs font-semibold text-fg-secondary">
+                      <BilingualText
+                        en="Language"
+                        bn="ভাষা"
+                        bothLayout="inline"
+                      />
+                    </p>
+                    <LanguageSwitcher variant="drawer" />
                   </div>
                   <div>
                     <p className="mb-2 text-xs font-semibold text-fg-secondary">
-                      <BilingualText en="Theme" bn="থিম" />
+                      <BilingualText
+                        en="Theme"
+                        bn="থিম"
+                        bothLayout="inline"
+                      />
                     </p>
                     <ThemeSwitcher variant="segmented" />
                   </div>

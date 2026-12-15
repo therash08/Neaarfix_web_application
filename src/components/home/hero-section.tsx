@@ -12,16 +12,16 @@ import { LinkButton } from "@/components/ui";
 import { getAreaById } from "@/data/mock-areas";
 
 const HERO_QUICK_TRADES = [
-  { slug: "ac-repair", en: "AC Servicing", bn: "এসি সার্ভিসিং" },
-  { slug: "electrical", en: "Electrical", bn: "ইলেকট্রিক্যাল" },
-  { slug: "plumbing", en: "Plumbing", bn: "প্লাম্বিং" },
-  { slug: "home-cleaning", en: "Cleaning", bn: "ক্লিনিং" },
-  { slug: "appliance-repair", en: "Appliances", bn: "অ্যাপ্লায়েন্স" },
-  { slug: "painting", en: "Painting", bn: "পেইন্টিং" },
+  { slug: "ac-repair", en: "AC Servicing & Repair", bn: "এসি সার্ভিসিং ও মেরামত" },
+  { slug: "electrical", en: "Electrical Services", bn: "বৈদ্যুতিক সেবা" },
+  { slug: "plumbing", en: "Plumbing Services", bn: "প্লাম্বিং সেবা" },
+  { slug: "home-cleaning", en: "Home Cleaning", bn: "বাসাবাড়ি পরিষ্কার" },
+  { slug: "appliance-repair", en: "Appliance Repair", bn: "অ্যাপ্লায়েন্স মেরামত" },
+  { slug: "painting", en: "Painting Services", bn: "রং করার সেবা" },
 ] as const;
 
 export function HeroSection() {
-  const { locale, pick } = useLanguage();
+  const { mode, locale, pick } = useLanguage();
   const { selectedAreaId } = usePublicShell();
   const currentArea = getAreaById(selectedAreaId);
 
@@ -60,16 +60,26 @@ export function HeroSection() {
         <div className="mt-10 grid grid-cols-1 items-start gap-12 lg:mt-12 lg:grid-cols-12 lg:gap-12">
           {/* Left Editorial Typography & Action Column (6 cols) */}
           <div className="lg:col-span-6 lg:pr-4">
-            <h1 className="nearfix-hero-1 font-display text-[2.85rem] font-medium leading-[1.03] tracking-[-0.032em] text-fg-primary sm:text-[3.75rem] lg:text-[4.35rem]">
+            <h1 className="nearfix-hero-1 font-display text-[2.6rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-fg-primary sm:text-[3.4rem] lg:text-[3.85rem]">
               {locale === "bn" ? (
-                <>
+                <span lang="bn" className="font-bangla">
                   ভালো ঘরের জন্য চাই{" "}
-                  <span className="italic text-brand-ink">নির্ভরযোগ্য যত্ন।</span>
-                </>
+                  <span className="text-brand">নির্ভরযোগ্য যত্ন।</span>
+                </span>
               ) : (
                 <>
-                  Good homes deserve{" "}
-                  <span className="italic text-brand-ink">good care.</span>
+                  <span lang="en" className="block">
+                    Good homes deserve{" "}
+                    <span className="text-brand">good care.</span>
+                  </span>
+                  {mode === "both" ? (
+                    <span
+                      lang="bn"
+                      className="mt-2.5 block font-bangla text-xl font-semibold leading-snug text-fg-secondary sm:text-2xl"
+                    >
+                      সিলেটের বাসাবাড়ির জন্য নির্ভরযোগ্য হোম সার্ভিস।
+                    </span>
+                  ) : null}
                 </>
               )}
             </h1>

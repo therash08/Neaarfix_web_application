@@ -29,6 +29,7 @@ import {
 } from "@phosphor-icons/react";
 import { cn } from "@/lib/cn";
 import { NearfixLogo } from "@/components/brand/nearfix-logo";
+import { useLanguage } from "@/components/i18n/language-provider";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
 import {
@@ -54,6 +55,7 @@ import { useAdminPortal } from "./admin-portal-context";
 
 interface AdminNavItem {
   label: string;
+  labelBn: string;
   href: string;
   Icon: React.ComponentType<{ size?: number; "aria-hidden"?: boolean }>;
   badgeKey?:
@@ -66,17 +68,20 @@ interface AdminNavItem {
 
 interface AdminNavGroup {
   groupLabel: string;
+  groupLabelBn: string;
   items: AdminNavItem[];
 }
 
 const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
   {
     groupLabel: "Operations",
+    groupLabelBn: "অপারেশনস",
     items: [
-      { label: "Overview", href: "/admin/dashboard", Icon: ChartBar },
-      { label: "Bookings", href: "/admin/bookings", Icon: CalendarCheck },
+      { label: "Overview", labelBn: "সংক্ষিপ্ত বিবরণ", href: "/admin/dashboard", Icon: ChartBar },
+      { label: "Manage Bookings", labelBn: "বুকিং পরিচালনা", href: "/admin/bookings", Icon: CalendarCheck },
       {
         label: "Technician Assignment",
+        labelBn: "সেবাদাতা নির্ধারণ",
         href: "/admin/dispatch",
         Icon: UserCheck,
         badgeKey: "unassigned",
@@ -85,11 +90,13 @@ const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
   },
   {
     groupLabel: "People & Verification",
+    groupLabelBn: "ব্যবহারকারী ও যাচাইকরণ",
     items: [
-      { label: "Customers", href: "/admin/customers", Icon: Users },
-      { label: "Providers", href: "/admin/technicians", Icon: Wrench },
+      { label: "Manage Customers", labelBn: "গ্রাহক পরিচালনা", href: "/admin/customers", Icon: Users },
+      { label: "Manage Providers", labelBn: "সেবাদাতা পরিচালনা", href: "/admin/technicians", Icon: Wrench },
       {
         label: "Provider Verification",
+        labelBn: "সেবাদাতা যাচাইকরণ",
         href: "/admin/verification",
         Icon: ShieldCheck,
         badgeKey: "verification",
@@ -98,31 +105,36 @@ const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
   },
   {
     groupLabel: "Catalog & Sylhet Areas",
+    groupLabelBn: "ক্যাটালগ ও সিলেট এলাকা",
     items: [
-      { label: "Service Categories", href: "/admin/categories", Icon: SquaresFour },
-      { label: "Services", href: "/admin/services", Icon: Tag },
-      { label: "Sylhet Service Areas", href: "/admin/areas", Icon: MapPin },
+      { label: "Manage Categories", labelBn: "বিভাগ পরিচালনা", href: "/admin/categories", Icon: SquaresFour },
+      { label: "Manage Services", labelBn: "সেবা পরিচালনা", href: "/admin/services", Icon: Tag },
+      { label: "Sylhet Service Areas", labelBn: "সিলেট সেবার এলাকা", href: "/admin/areas", Icon: MapPin },
     ],
   },
   {
     groupLabel: "Finance & Revenue",
+    groupLabelBn: "পেমেন্ট ও কমিশন",
     items: [
-      { label: "Payments & Refunds", href: "/admin/payments", Icon: CreditCard },
-      { label: "Commissions", href: "/admin/commissions", Icon: Percent },
+      { label: "Payments", labelBn: "পেমেন্ট", href: "/admin/payments", Icon: CreditCard },
+      { label: "Commissions", labelBn: "কমিশন", href: "/admin/commissions", Icon: Percent },
     ],
   },
   {
     groupLabel: "Quality & Support",
+    groupLabelBn: "মান ও সহায়তা",
     items: [
-      { label: "Reviews & Moderation", href: "/admin/reviews", Icon: Star },
+      { label: "Reviews & Moderation", labelBn: "রিভিউ পরিচালনা", href: "/admin/reviews", Icon: Star },
       {
-        label: "Customer Complaints",
+        label: "Complaints",
+        labelBn: "অভিযোগ",
         href: "/admin/complaints",
         Icon: WarningOctagon,
         badgeKey: "complaints",
       },
       {
         label: "Support Tickets",
+        labelBn: "সাপোর্ট টিকেট",
         href: "/admin/support",
         Icon: Lifebuoy,
         badgeKey: "disputes",
@@ -131,47 +143,52 @@ const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
   },
   {
     groupLabel: "Platform & Governance",
+    groupLabelBn: "প্ল্যাটফর্ম ও সেটিংস",
     items: [
-      { label: "Website Content", href: "/admin/content", Icon: Article },
+      { label: "Website Content", labelBn: "ওয়েবসাইট কনটেন্ট", href: "/admin/content", Icon: Article },
       {
         label: "Notifications",
+        labelBn: "বিজ্ঞপ্তি",
         href: "/admin/notifications",
         Icon: Bell,
         badgeKey: "notifications",
       },
-      { label: "Platform Settings", href: "/admin/settings", Icon: GearSix },
-      { label: "Audit Logs", href: "/admin/audit-log", Icon: ClockCounterClockwise },
+      { label: "Settings", labelBn: "সেটিংস", href: "/admin/settings", Icon: GearSix },
+      { label: "Audit Logs", labelBn: "অডিট লগ", href: "/admin/audit-log", Icon: ClockCounterClockwise },
     ],
   },
 ];
 
-const ROUTE_LABELS: Record<string, string> = {
-  dashboard: "Overview",
-  bookings: "Bookings",
-  dispatch: "Technician Assignment",
-  customers: "Customers",
-  technicians: "Providers",
-  verification: "Provider Verification",
-  categories: "Service Categories",
-  services: "Services & Pricing",
-  areas: "Sylhet Service Areas",
-  payments: "Payments & Refunds",
-  commissions: "Commission Management",
-  reviews: "Reviews & Moderation",
-  complaints: "Customer Complaints",
-  support: "Support Tickets",
-  content: "Website Content",
-  notifications: "Notifications",
-  settings: "Platform Settings",
-  "audit-log": "Audit Logs",
+const ROUTE_LABELS: Record<string, { en: string; bn: string }> = {
+  dashboard: { en: "Overview", bn: "সংক্ষিপ্ত বিবরণ" },
+  bookings: { en: "Manage Bookings", bn: "বুকিং পরিচালনা" },
+  dispatch: { en: "Technician Assignment", bn: "সেবাদাতা নির্ধারণ" },
+  customers: { en: "Manage Customers", bn: "গ্রাহক পরিচালনা" },
+  technicians: { en: "Manage Providers", bn: "সেবাদাতা পরিচালনা" },
+  verification: { en: "Provider Verification", bn: "সেবাদাতা যাচাইকরণ" },
+  categories: { en: "Manage Categories", bn: "বিভাগ পরিচালনা" },
+  services: { en: "Manage Services", bn: "সেবা পরিচালনা" },
+  areas: { en: "Sylhet Service Areas", bn: "সিলেট সেবার এলাকা" },
+  payments: { en: "Payments", bn: "পেমেন্ট" },
+  commissions: { en: "Commissions", bn: "কমিশন" },
+  reviews: { en: "Reviews & Moderation", bn: "রিভিউ পরিচালনা" },
+  complaints: { en: "Complaints", bn: "অভিযোগ" },
+  support: { en: "Support Tickets", bn: "সাপোর্ট টিকেট" },
+  content: { en: "Website Content", bn: "ওয়েবসাইট কনটেন্ট" },
+  notifications: { en: "Notifications", bn: "বিজ্ঞপ্তি" },
+  settings: { en: "Settings", bn: "সেটিংস" },
+  "audit-log": { en: "Audit Logs", bn: "অডিট লগ" },
 };
 
-function buildAdminBreadcrumbs(pathname: string): BreadcrumbItem[] {
+function buildAdminBreadcrumbs(
+  pathname: string,
+  pick: <T,>(en: T, bn: T) => T,
+): BreadcrumbItem[] {
   const isDashboard = pathname === "/admin" || pathname === "/admin/dashboard";
   const base: BreadcrumbItem[] = [
-    { label: "Nearfix", href: "/" },
+    { label: "NearFix", href: "/" },
     {
-      label: "Admin Ops",
+      label: pick("Admin Ops", "অ্যাডমিন প্যানেল"),
       href: isDashboard ? undefined : "/admin/dashboard",
     },
   ];
@@ -179,13 +196,15 @@ function buildAdminBreadcrumbs(pathname: string): BreadcrumbItem[] {
 
   const seg = pathname.replace(/^\/admin\/?/, "").split("/")[0];
   if (seg) {
-    base.push({ label: ROUTE_LABELS[seg] ?? seg });
+    const entry = ROUTE_LABELS[seg];
+    base.push({ label: entry ? pick(entry.en, entry.bn) : seg });
   }
   return base;
 }
 
 export function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { pick } = useLanguage();
   const [collapsed, setCollapsed] = React.useState(false);
   const {
     unassignedCount,
@@ -196,8 +215,8 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
   } = useAdminPortal();
 
   const breadcrumbs = React.useMemo(
-    () => buildAdminBreadcrumbs(pathname),
-    [pathname],
+    () => buildAdminBreadcrumbs(pathname, pick),
+    [pathname, pick],
   );
 
   const getBadgeCount = (key?: AdminNavItem["badgeKey"]) => {
@@ -210,18 +229,19 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
   };
 
   const renderNavGroups = (isCompact: boolean, closeOnClick = false) => (
-    <nav aria-label="Admin operations navigation" className="space-y-5">
+    <nav aria-label={pick("Admin operations navigation", "অ্যাডমিন নেভিগেশন")} className="space-y-5">
       {ADMIN_NAV_GROUPS.map((group) => (
         <div key={group.groupLabel}>
           {!isCompact ? (
             <p className="mb-1.5 px-3 text-[11px] font-semibold tracking-wider text-fg-muted uppercase">
-              {group.groupLabel}
+              {pick(group.groupLabel, group.groupLabelBn)}
             </p>
           ) : (
             <div className="mx-2 my-2 h-px bg-border-subtle" aria-hidden="true" />
           )}
           <div className="flex flex-col gap-0.5">
-            {group.items.map(({ label, href, Icon, badgeKey }) => {
+            {group.items.map(({ label, labelBn, href, Icon, badgeKey }) => {
+              const displayLabel = pick(label, labelBn);
               const isActive =
                 pathname === href || pathname.startsWith(`${href}/`);
               const count = getBadgeCount(badgeKey);
@@ -231,7 +251,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
                   key={href}
                   href={href}
                   aria-current={isActive ? "page" : undefined}
-                  title={isCompact ? label : undefined}
+                  title={isCompact ? displayLabel : undefined}
                   className={cn(
                     "flex min-h-[38px] items-center gap-2.5 rounded-[var(--radius-md)] px-3 py-1.5 text-sm font-medium transition-colors duration-150",
                     isActive
@@ -251,7 +271,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
                   </span>
                   {!isCompact ? (
                     <>
-                      <span className="flex-1 truncate">{label}</span>
+                      <span className="flex-1 truncate">{displayLabel}</span>
                       {count > 0 ? (
                         <Badge
                           variant={

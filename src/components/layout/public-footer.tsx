@@ -16,10 +16,10 @@ const QUICK_LINKS = [
 ] as const;
 
 const POPULAR_SERVICE_LINKS = [
-  { href: "/services/category/ac-repair", en: "AC Repair", bn: "এসি সার্ভিসিং ও মেরামত" },
-  { href: "/services/category/electrical", en: "Electrical Services", bn: "ইলেকট্রিক্যাল সার্ভিস" },
-  { href: "/services/category/plumbing", en: "Plumbing", bn: "প্লাম্বিং সার্ভিস" },
-  { href: "/services/category/home-cleaning", en: "Cleaning", bn: "হোম ক্লিনিং" },
+  { href: "/services/category/ac-repair", en: "AC Servicing & Repair", bn: "এসি সার্ভিসিং ও মেরামত" },
+  { href: "/services/category/electrical", en: "Electrical Services", bn: "বৈদ্যুতিক সেবা" },
+  { href: "/services/category/plumbing", en: "Plumbing Services", bn: "প্লাম্বিং সেবা" },
+  { href: "/services/category/home-cleaning", en: "Home Cleaning", bn: "বাসাবাড়ি পরিষ্কার" },
   { href: "/services/category/appliance-repair", en: "Appliance Repair", bn: "অ্যাপ্লায়েন্স মেরামত" },
 ] as const;
 
@@ -64,7 +64,11 @@ export function PublicFooter() {
           {/* 2. Quick Links */}
           <div className="md:col-span-2">
             <h2 className="text-xs font-bold uppercase tracking-[0.1em] text-[#8DB6FF]">
-              <BilingualText en="Quick Links" bn="দ্রুত লিংক" />
+              <BilingualText
+                en="Quick Links"
+                bn="দ্রুত লিংক"
+                bothLayout="inline"
+              />
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {QUICK_LINKS.map((item) => (
@@ -83,7 +87,11 @@ export function PublicFooter() {
           {/* 3. Popular Services */}
           <div className="md:col-span-3">
             <h2 className="text-xs font-bold uppercase tracking-[0.1em] text-[#8DB6FF]">
-              <BilingualText en="Popular Services" bn="জনপ্রিয় সেবাসমূহ" />
+              <BilingualText
+                en="Popular Services"
+                bn="জনপ্রিয় সেবাসমূহ"
+                bothLayout="inline"
+              />
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {POPULAR_SERVICE_LINKS.map((item) => (
@@ -102,7 +110,7 @@ export function PublicFooter() {
           {/* 4. Support & Legal */}
           <div className="md:col-span-3">
             <h2 className="text-xs font-bold uppercase tracking-[0.1em] text-[#8DB6FF]">
-              <BilingualText en="Support" bn="সহায়তা" />
+              <BilingualText en="Support" bn="সহায়তা" bothLayout="inline" />
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
