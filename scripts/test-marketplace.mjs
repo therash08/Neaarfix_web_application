@@ -367,17 +367,17 @@ async function main() {
       assert.equal(stats.pricedStarterServices + stats.quoteOnlyServices, stats.totalCanonicalServices);
     });
 
-    await runTest("TEST-20", "Release history includes all five phases (1.0.1 through 1.4.0) & /updates renders", async () => {
-      assert.equal(CURRENT_RELEASE.version, "1.4.0");
-      assert.equal(CURRENT_RELEASE.phase, "05");
-      assert.equal(RELEASE_HISTORY.length, 5);
+    await runTest("TEST-20", "Release history includes all phases (1.0.1 through 2.0.0 R01) & /updates renders", async () => {
+      assert.equal(CURRENT_RELEASE.version, "2.0.0");
+      assert.equal(CURRENT_RELEASE.phase, "R01");
+      assert.equal(RELEASE_HISTORY.length, 6);
       const versions = RELEASE_HISTORY.map((r) => r.version);
-      assert.deepEqual(versions, ["1.4.0", "1.3.0", "1.2.0", "1.1.0", "1.0.1"]);
+      assert.deepEqual(versions, ["2.0.0", "1.4.0", "1.3.0", "1.2.0", "1.1.0", "1.0.1"]);
       const res = await fetch(`${BASE}/updates`);
       assert.equal(res.status, 200);
       const html = await res.text();
-      assert.ok(html.includes("1.4.0"));
-      assert.ok(html.includes("Complete Household Service Marketplace"));
+      assert.ok(html.includes("2.0.0"));
+      assert.ok(html.includes("Warm Minimal UI Foundation"));
     });
   } finally {
     server.kill();

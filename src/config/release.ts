@@ -22,12 +22,12 @@ const LIVE_CATALOG_STATS = getCatalogStats();
 
 export const CURRENT_RELEASE = {
   project: "NearFix",
-  version: "1.4.0",
-  phase: "05",
-  releaseName: "Complete Household Service Marketplace",
-  releaseNameBn: "সম্পূর্ণ গৃহস্থালি সেবা মার্কেটপ্লেস",
-  status: `${LIVE_CATALOG_STATS.totalCategories} Categories · ${LIVE_CATALOG_STATS.totalCanonicalServices} Services Live`,
-  statusBn: `${LIVE_CATALOG_STATS.totalCategories}টি বিভাগ ও ${LIVE_CATALOG_STATS.totalCanonicalServices}টি সেবা সক্রিয়`,
+  version: "2.0.0",
+  phase: "R01",
+  releaseName: "Warm Minimal UI Foundation",
+  releaseNameBn: "ওয়ার্ম মিনিমাল UI ফাউন্ডেশন",
+  status: "Warm Ivory Design System & Serif Typography Live",
+  statusBn: "ওয়ার্ম আইভরি ডিজাইন সিস্টেম ও সেরিফ টাইপোগ্রাফি সক্রিয়",
 } as const;
 
 export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
@@ -38,6 +38,36 @@ export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
     releaseNameBn: CURRENT_RELEASE.releaseNameBn,
     status: CURRENT_RELEASE.status,
     statusBn: CURRENT_RELEASE.statusBn,
+    summary:
+      "Initiated the NearFix visual simplification cycle with a calm warm-ivory colour system (#F7F3EA canvas, #FFFCF7 surfaces, #DED9CE borders, #244E87 restrained slate-blue primary), editorial serif headings (Lora + Noto Serif Bengali), clean readable body typography (DM Sans + Hind Siliguri), simplified flat buttons and cards, minimal 150–250ms transitions, and centered 1180px container rhythm — preserving 100% of existing backend, auth, catalog, search, and dashboard features.",
+    summaryBn:
+      "NearFix-এর নতুন ভিজ্যুয়াল সরলীকরণ চক্র শুরু করা হয়েছে—যাতে রয়েছে শান্ত ওয়ার্ম আইভরি রঙের সিস্টেম (#F7F3EA ব্যাকগ্রাউন্ড, #FFFCF7 সারফেস, #DED9CE বর্ডার ও #244E87 সংযত নীল প্রাইমারি), এডিটোরিয়াল সেরিফ হেডিং (Lora ও Noto Serif Bengali), পরিচ্ছন্ন বডি ফন্ট (DM Sans ও Hind Siliguri), সরলীকৃত বাটন ও কার্ড, পরিমিত ১৫০–২৫০ms ট্রানজিশন এবং ১১৮০px কন্টেইনার—পূর্বের সব ফিচার, অথেনটিকেশন, ক্যাটালগ ও ড্যাশবোর্ড সম্পূর্ণ অক্ষুণ্ণ রেখে।",
+    highlights: [
+      {
+        en: "Centralized warm minimal palette (#F7F3EA canvas, #F1EDE4 secondary, #FFFCF7 cards/inputs, #F8F4EC nav, #DED9CE borders, #244E87 primary, #193E70 hover) with independently tuned warm charcoal dark mode.",
+        bn: "কেন্দ্রীয় ওয়ার্ম মিনিমাল কালার টোকেন (#F7F3EA ক্যানভাস, #F1EDE4 সেকেন্ডারি, #FFFCF7 কার্ড/ইনপুট, #F8F4EC নেভ, #DED9CE বর্ডার, #244E87 প্রাইমারি) এবং সামঞ্জস্যপূর্ণ ওয়ার্ম ডার্ক থিম।",
+      },
+      {
+        en: "Locally bundled next/font/local typography: Lora & Noto Serif Bengali for regular/medium editorial headings, DM Sans & Hind Siliguri for crisp body readability.",
+        bn: "লোকাল ফন্ট লোডিংয়ের মাধ্যমে Lora ও Noto Serif Bengali এডিটোরিয়াল হেডিং এবং DM Sans ও Hind Siliguri স্পষ্ট বডি টাইপোগ্রাফি।",
+      },
+      {
+        en: "Simplified flat primary, secondary, and ghost buttons without gradients or glow shadows; refined ServiceCard, CategoryCard, and form controls with subtle 1px borders and 6–12px radii.",
+        bn: "গ্রেডিয়েন্ট ও গ্লো ছাড়াই সরলীকৃত প্রাইমারি, সেকেন্ডারি ও গোস্ট বাটন এবং পরিচ্ছন্ন ১px বর্ডারসহ কার্ড ও ফর্ম কন্ট্রোল।",
+      },
+      {
+        en: "Removed continuous decorative animations and reduced transitions to calm 150–250ms hover/opacity states while preserving prefers-reduced-motion and all Phase 01–05 functionality.",
+        bn: "চলমান সাজসজ্জামূলক অ্যানিমেশন সরিয়ে শান্ত ১৫০–২৫০ms ট্রানজিশন যুক্ত করা হয়েছে এবং পূর্বের ধাপ ০১–০৫ এর সব কার্যকর ফিচার অক্ষুণ্ণ রাখা হয়েছে।",
+      },
+    ],
+  },
+  {
+    version: "1.4.0",
+    phase: "05",
+    releaseName: "Complete Household Service Marketplace",
+    releaseNameBn: "সম্পূর্ণ গৃহস্থালি সেবা মার্কেটপ্লেস",
+    status: `${LIVE_CATALOG_STATS.totalCategories} Categories · ${LIVE_CATALOG_STATS.totalCanonicalServices} Services Live`,
+    statusBn: `${LIVE_CATALOG_STATS.totalCategories}টি বিভাগ ও ${LIVE_CATALOG_STATS.totalCanonicalServices}টি সেবা সক্রিয়`,
     summary:
       `Expanded NearFix into a comprehensive Sylhet household service marketplace spanning ${LIVE_CATALOG_STATS.totalCategories} major categories, ${LIVE_CATALOG_STATS.totalSubcategories} subcategories, ${LIVE_CATALOG_STATS.totalCanonicalServices} canonical services, ${LIVE_CATALOG_STATS.totalVariants} selectable variants, and ${LIVE_CATALOG_STATS.totalRooms} room spaces — backed by ${LIVE_CATALOG_STATS.totalImageAssets} verified Unsplash photographs, ranked Bengali/Banglish search, Problem-Based Service Finder, persisted Favourites & Custom Enquiries, and 30-category provider onboarding.`,
     summaryBn:

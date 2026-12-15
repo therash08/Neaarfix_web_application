@@ -45,15 +45,20 @@ const ENV_LABELS: Record<
   },
 };
 
+const formatPhaseLabel = (phase: string, lang: "en" | "bn") => {
+  if (phase.startsWith("R")) return phase;
+  return lang === "bn" ? `ধাপ ${phase}` : `Phase ${phase}`;
+};
+
 export function UpdatesPageClient({ deployment }: UpdatesPageClientProps) {
   const { locale, pick } = useLanguage();
   const envMeta = ENV_LABELS[deployment.environment];
 
   return (
     <div className="bg-canvas text-fg-primary">
-      {/* Soft Blue Marketplace Top Banner */}
-      <section className="border-b border-border-subtle bg-[image:var(--gradient-surface-blue)]">
-        <div className="mx-auto max-w-[1120px] px-4 pt-8 pb-12 sm:px-6 lg:px-8 lg:pt-10 lg:pb-16">
+      {/* Warm Editorial Top Banner */}
+      <section className="border-b border-border-subtle bg-subtle">
+        <div className="nf-container pt-8 pb-12 lg:pt-10 lg:pb-16">
           <Breadcrumbs
             items={[
               { label: pick("Home", "হোম"), href: "/" },
@@ -62,13 +67,13 @@ export function UpdatesPageClient({ deployment }: UpdatesPageClientProps) {
           />
 
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0.94, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="mt-7 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
           >
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-wash px-3 py-1 text-xs font-semibold text-brand-ink">
+              <div className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-border-subtle bg-surface px-3 py-1 text-xs font-medium text-brand-ink">
                 <Sparkles className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
                 <BilingualText
                   en={`${CURRENT_RELEASE.project} Release Tracker`}
@@ -113,8 +118,8 @@ export function UpdatesPageClient({ deployment }: UpdatesPageClientProps) {
               </p>
               <p className="mt-0.5 text-xs font-medium text-brand-ink">
                 <BilingualText
-                  en={`Phase ${CURRENT_RELEASE.phase} · ${CURRENT_RELEASE.releaseName}`}
-                  bn={`ধাপ ${CURRENT_RELEASE.phase} · ${CURRENT_RELEASE.releaseNameBn}`}
+                  en={`${formatPhaseLabel(CURRENT_RELEASE.phase, "en")} · ${CURRENT_RELEASE.releaseName}`}
+                  bn={`${formatPhaseLabel(CURRENT_RELEASE.phase, "bn")} · ${CURRENT_RELEASE.releaseNameBn}`}
                 />
               </p>
             </div>
@@ -122,7 +127,7 @@ export function UpdatesPageClient({ deployment }: UpdatesPageClientProps) {
             <div className="rounded-[var(--radius-lg)] border border-border-subtle bg-surface p-4 shadow-[var(--shadow-xs)]">
               <div className="flex items-center gap-2 text-xs font-semibold text-fg-muted">
                 <CheckCircle2
-                  className="h-3.5 w-3.5 text-[#10B981]"
+                  className="h-3.5 w-3.5 text-success-fg"
                   aria-hidden="true"
                 />
                 <BilingualText en="Release Status" bn="রিলিজ অবস্থা" />
@@ -192,18 +197,18 @@ export function UpdatesPageClient({ deployment }: UpdatesPageClientProps) {
       </section>
 
       {/* Release Timeline */}
-      <section className="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <section className="nf-container py-12 lg:py-16">
         <div className="space-y-8">
           {RELEASE_HISTORY.map((entry) => (
             <article
               key={`${entry.version}-${entry.phase}`}
-              className="rounded-[var(--radius-xl)] border border-border-subtle bg-surface p-6 shadow-[var(--shadow-sm)] sm:p-8"
+              className="rounded-[var(--radius-lg)] border border-border-subtle bg-surface p-6 sm:p-8"
             >
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border-subtle pb-5">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="brand">
-                      v{entry.version} · Phase {entry.phase}
+                      v{entry.version} · {formatPhaseLabel(entry.phase, "en")}
                     </Badge>
                     <Badge variant="success" dot>
                       {locale === "bn" ? entry.statusBn : entry.status}
@@ -229,7 +234,7 @@ export function UpdatesPageClient({ deployment }: UpdatesPageClientProps) {
                     className="flex items-start gap-3 text-sm leading-relaxed text-fg-primary"
                   >
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-success-fg"
                       aria-hidden="true"
                     />
                     <BilingualText en={item.en} bn={item.bn} />
