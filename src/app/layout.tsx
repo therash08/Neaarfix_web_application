@@ -1,25 +1,19 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { ThemeProvider } from "@/components/theme/theme-provider";
 import { LanguageProvider } from "@/components/i18n/language-provider";
+import { MotionProvider } from "@/components/motion/motion-provider";
+import { PreviewVersionBadge } from "@/components/release/preview-version-badge";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ToastProvider, TooltipProvider } from "@/components/ui";
+import { getServerDeploymentInfo } from "@/config/release";
 import { THEME_INIT_SCRIPT } from "@/lib/theme-script";
 import "./globals.css";
 
-const newsreader = localFont({
-  src: "./fonts/newsreader-latin-wght-normal.woff2",
-  weight: "400 600",
+const plusJakartaSans = localFont({
+  src: "./fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+  weight: "400 800",
   style: "normal",
-  variable: "--font-newsreader",
-  display: "swap",
-  adjustFontFallback: "Times New Roman",
-});
-
-const figtree = localFont({
-  src: "./fonts/figtree-latin-wght-normal.woff2",
-  weight: "400 700",
-  style: "normal",
-  variable: "--font-figtree",
+  variable: "--font-plus-jakarta",
   display: "swap",
   adjustFontFallback: "Arial",
 });
@@ -54,7 +48,7 @@ const hindSiliguri = localFont({
 
 const jetbrainsMono = localFont({
   src: "./fonts/jetbrains-mono-latin-wght-normal.woff2",
-  weight: "400 500",
+  weight: "400 600",
   style: "normal",
   variable: "--font-jetbrains-mono",
   display: "swap",
@@ -63,11 +57,24 @@ const jetbrainsMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Nearfix — Sylhet Home Services & Repair Booking",
-    template: "%s · Nearfix",
+    default: "NearFix — Sylhet Home Services & Repair Marketplace",
+    template: "%s · NearFix",
   },
   description:
-    "Find reliable help for everyday repairs, cleaning, electrical, plumbing, AC servicing, and home maintenance in Sylhet, Bangladesh.",
+    "Location-based home service marketplace for Sylhet City, Bangladesh. Book trusted electrical, plumbing, AC servicing, cleaning, and appliance repair.",
+  applicationName: "NearFix",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/icon.svg",
+  },
+  manifest: "/manifest.webmanifest",
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#123B67" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B1220" },
+  ],
 };
 
 export default function RootLayout({
@@ -75,23 +82,30 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const deployment = getServerDeploymentInfo();
+
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${newsreader.variable} ${figtree.variable} ${hindSiliguri.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakartaSans.variable} ${hindSiliguri.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-canvas text-fg-primary antialiased">
-        <ThemeProvider>
-          <LanguageProvider>
-            <TooltipProvider>
-              <ToastProvider>{children}</ToastProvider>
-            </TooltipProvider>
-          </LanguageProvider>
-        </ThemeProvider>
+        <MotionProvider>
+          <ThemeProvider>
+            <LanguageProvider>
+              <TooltipProvider>
+                <ToastProvider>
+                  {children}
+                  <PreviewVersionBadge environment={deployment.environment} />
+                </ToastProvider>
+              </TooltipProvider>
+            </LanguageProvider>
+          </ThemeProvider>
+        </MotionProvider>
       </body>
     </html>
   );
