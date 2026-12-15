@@ -115,7 +115,8 @@ async function main() {
       assert.equal(res.status, 200);
       const html = await res.text();
       assert.ok(html.includes("Everything Your Home Needs"));
-      assert.ok(html.includes("আপনার ঘরের প্রয়োজনীয় সকল সেবা"));
+      assert.ok(html.includes("বাংলা"));
+      assert.ok(!html.includes("আপনার ঘরের প্রয়োজনীয় সকল সেবা"));
     });
 
     await runTest("TEST-02", "Existing /services/category/ac-repair works with EN & BN", async () => {
@@ -367,17 +368,17 @@ async function main() {
       assert.equal(stats.pricedStarterServices + stats.quoteOnlyServices, stats.totalCanonicalServices);
     });
 
-    await runTest("TEST-20", "Release history includes all phases (1.0.1 through 2.0.0 R01) & /updates renders", async () => {
-      assert.equal(CURRENT_RELEASE.version, "2.0.0");
-      assert.equal(CURRENT_RELEASE.phase, "R01");
-      assert.equal(RELEASE_HISTORY.length, 6);
+    await runTest("TEST-20", "Release history includes all phases (1.0.1 through 2.1.0 R02) & /updates renders", async () => {
+      assert.equal(CURRENT_RELEASE.version, "2.1.0");
+      assert.equal(CURRENT_RELEASE.phase, "R02");
+      assert.equal(RELEASE_HISTORY.length, 7);
       const versions = RELEASE_HISTORY.map((r) => r.version);
-      assert.deepEqual(versions, ["2.0.0", "1.4.0", "1.3.0", "1.2.0", "1.1.0", "1.0.1"]);
+      assert.deepEqual(versions, ["2.1.0", "2.0.0", "1.4.0", "1.3.0", "1.2.0", "1.1.0", "1.0.1"]);
       const res = await fetch(`${BASE}/updates`);
       assert.equal(res.status, 200);
       const html = await res.text();
-      assert.ok(html.includes("2.0.0"));
-      assert.ok(html.includes("Warm Minimal UI Foundation"));
+      assert.ok(html.includes("2.1.0"));
+      assert.ok(html.includes("Minimal Navigation and Language System"));
     });
   } finally {
     server.kill();
