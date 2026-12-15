@@ -4,11 +4,11 @@ import * as React from "react";
 import {
   DEFAULT_LANGUAGE_MODE,
   getTranslationPair,
-  isValidLanguageMode,
   LANGUAGE_COOKIE_MAX_AGE_SECONDS,
   LANGUAGE_COOKIE_NAME,
   LANGUAGE_STORAGE_KEY,
   LEGACY_LANGUAGE_STORAGE_KEY,
+  normalizeStoredLanguageMode,
   translateKey,
   type LanguageMode,
   type ResolvedLocale,
@@ -21,19 +21,18 @@ export type { LanguageMode };
 export { LANGUAGE_STORAGE_KEY };
 
 interface LanguageContextValue {
-  /** Active display mode: 'both' (default) | 'en' | 'bn' */
+  /** Active display language: 'en' (default) | 'bn' */
   mode: LanguageMode;
-  /** Primary resolved locale ('bn' in Bengali-only mode, 'en' in English or Both mode) */
+  /** Resolved active locale ('en' | 'bn') */
   locale: Locale;
   isBangla: boolean;
   isEnglish: boolean;
-  isBoth: boolean;
   mounted: boolean;
-  /** Switch between 'en' | 'bn' | 'both' without reloading or remounting forms */
-  setMode: (next: LanguageMode) => void;
-  /** Backward-compatible setter for legacy 2-mode callers */
-  setLocale: (next: Locale | LanguageMode) => void;
-  /** Cycles or toggles cleanly */
+  /** Switch between 'en' and 'bn' without reloading or resetting form/session state */
+  setMode: (next: LanguageMode | string) => void;
+  /** Backward-compatible alias for setMode */
+  setLocale: (next: Locale | LanguageMode | string) => void;
+  /** Toggle cleanly between English and Bengali */
   toggleLocale: () => void;
   /** Returns localized string for a typed translation key */
   t: (
@@ -42,7 +41,7 @@ interface LanguageContextValue {
   ) => string;
   /** Returns full { en, bn } pair for a typed translation key */
   tPair: (key: TranslationKey) => TranslationPair;
-  /** Returns bn when mode === 'bn', otherwise en (backward-compatible helper) */
+  /** Returns bn when mode === 'bn', otherwise en */
   pick: <T,>(en: T, bn: T) => T;
 }
 
@@ -59,11 +58,7 @@ function readCookieLanguage(): string | null {
 function persistLanguagePreference(mode: LanguageMode) {
   try {
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, mode);
-    // Keep legacy key synced for older components that read it directly
-    window.localStorage.setItem(
-      LEGACY_LANGUAGE_STORAGE_KEY,
-      mode === "bn" ? "bn" : "en",
-    );
+    window.localStorage.setItem(LEGACY_LANGUAGE_STORAGE_KEY, mode);
   } catch {
     // Storage unavailable
   }
@@ -79,32 +74,31 @@ function applyLanguageAttributes(mode: LanguageMode) {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
   root.dataset.langMode = mode;
-  root.lang = mode === "bn" ? "bn" : "en";
+  root.lang = mode;
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  // Default is 'both' for fresh sessions — matches SSR output to prevent hydration mismatches
+  // Default is 'en' for fresh sessions — matches SSR output to prevent hydration mismatches
   const [mode, setModeState] = React.useState<LanguageMode>(
     DEFAULT_LANGUAGE_MODE,
   );
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
-    let resolved: LanguageMode = DEFAULT_LANGUAGE_MODE;
+    let rawPreference: string | null = readCookieLanguage();
 
-    const fromCookie = readCookieLanguage();
-    if (isValidLanguageMode(fromCookie)) {
-      resolved = fromCookie;
-    } else {
+    if (!rawPreference) {
       try {
-        const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-        if (isValidLanguageMode(stored)) {
-          resolved = stored;
-        }
+        rawPreference =
+          window.localStorage.getItem(LANGUAGE_STORAGE_KEY) ??
+          window.localStorage.getItem(LEGACY_LANGUAGE_STORAGE_KEY);
       } catch {
-        // Fallback to default 'both'
+        rawPreference = null;
       }
     }
+
+    // Safely migrates 'both', 'mixed', missing, or invalid values to 'en'
+    const resolved = normalizeStoredLanguageMode(rawPreference);
 
     setModeState(resolved);
     applyLanguageAttributes(resolved);
@@ -112,27 +106,25 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     setMounted(true);
   }, []);
 
-  const setMode = React.useCallback((next: LanguageMode) => {
-    const validated: LanguageMode = isValidLanguageMode(next)
-      ? next
-      : DEFAULT_LANGUAGE_MODE;
+  const setMode = React.useCallback((next: LanguageMode | string) => {
+    const validated = normalizeStoredLanguageMode(next);
     setModeState(validated);
     applyLanguageAttributes(validated);
     persistLanguagePreference(validated);
   }, []);
 
   const setLocale = React.useCallback(
-    (next: Locale | LanguageMode) => {
+    (next: Locale | LanguageMode | string) => {
       setMode(next);
     },
     [setMode],
   );
 
   const toggleLocale = React.useCallback(() => {
-    setMode(mode === "both" ? "en" : mode === "en" ? "bn" : "both");
+    setMode(mode === "bn" ? "en" : "bn");
   }, [mode, setMode]);
 
-  const locale: Locale = mode === "bn" ? "bn" : "en";
+  const locale: Locale = mode;
 
   const pick = React.useCallback(
     <T,>(en: T, bn: T): T => (mode === "bn" ? bn : en),
@@ -158,7 +150,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       locale,
       isBangla: mode === "bn",
       isEnglish: mode === "en",
-      isBoth: mode === "both",
       mounted,
       setMode,
       setLocale,

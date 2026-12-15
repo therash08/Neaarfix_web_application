@@ -1,4 +1,4 @@
-export type LanguageMode = "en" | "bn" | "both";
+export type LanguageMode = "en" | "bn";
 export type ResolvedLocale = "en" | "bn";
 
 export interface TranslationPair {
