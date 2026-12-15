@@ -52,7 +52,7 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
       "Switch and socket repairs, ceiling fan and light fitting, and safe switchboard inspection.",
     shortDescriptionBn:
       "সুইচ ও সকেট মেরামত, সিলিং ফ্যান ও লাইট স্থাপন এবং নিরাপদ সুইচবোর্ড পরিদর্শন।",
-    imageSrc: "/images/home/service-electrical.jpg",
+    imageSrc: "/images/services/electrical-panel.jpg",
     imageAlt:
       "Technician testing and aligning a wall-mounted electrical switchboard with insulated tools",
   },
@@ -64,7 +64,7 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
       "Water tap repairs, minor pipe leaks, drain clearing, and bathroom fixture servicing.",
     shortDescriptionBn:
       "পানির ট্যাপ মেরামত, পাইপ লিক ঠিক করা, ড্রেন পরিষ্কার এবং বাথরুম ফিটিংস সার্ভিসিং।",
-    imageSrc: "/images/home/service-plumbing.jpg",
+    imageSrc: "/images/services/plumbing-sink.jpg",
     imageAlt:
       "Technician adjusting a brushed-steel kitchen sink mixer faucet with a wrench",
   },
@@ -76,7 +76,7 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
       "Basic and master AC servicing, cooling diagnosis, and clean split AC installation.",
     shortDescriptionBn:
       "বেসিক ও মাস্টার এসি সার্ভিসিং, কুলিং সমস্যা নির্ণয় এবং নিখুঁত স্প্লিট এসি স্থাপন।",
-    imageSrc: "/images/home/service-ac-repair.jpg",
+    imageSrc: "/images/services/ac-servicing.jpg",
     imageAlt:
       "Wall-mounted split air conditioner unit undergoing indoor coil servicing",
   },
@@ -88,7 +88,7 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
       "Practical bathroom cleaning, kitchen degreasing, and custom full-home cleaning quotes.",
     shortDescriptionBn:
       "বাথরুম পরিষ্কার, রান্নাঘরের তেলচিটে দূর করা এবং সম্পূর্ণ বাসাবাড়ি পরিষ্কারের কোটেশন।",
-    imageSrc: "/images/home/service-cleaning.jpg",
+    imageSrc: "/images/services/home-cleaning.jpg",
     imageAlt:
       "Sunlit apartment kitchen counter detailed with clean microfiber cloths and tidy tools",
   },
@@ -100,7 +100,7 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
       "At-home diagnosis for refrigerators, washing machines, water geysers, and microwaves.",
     shortDescriptionBn:
       "ফ্রিজ, ওয়াশিং মেশিন, গিজার এবং মাইক্রোওয়েভ ওভেনের বাসায় গিয়ে সমস্যা নির্ণয় ও মেরামত।",
-    imageSrc: "/images/home/service-appliance.jpg",
+    imageSrc: "/images/services/appliance-repair.jpg",
     imageAlt:
       "Technician inspecting a front-loading washing machine in an apartment utility area",
   },
@@ -112,7 +112,7 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
       "Targeted wall paint touch-ups, damp-patch prep, and room repainting quotes.",
     shortDescriptionBn:
       "দেয়ালের রং টাচ-আপ, ড্যাম্প বা স্যাঁতসেঁতে অংশ মেরামত এবং রুম রং করার কোটেশন।",
-    imageSrc: "/images/home/service-painting.jpg",
+    imageSrc: "/images/services/painting-wall.jpg",
     imageAlt:
       "Freshly rolled warm-alabaster apartment wall with masked trim and canvas drop cloth",
   },
@@ -124,7 +124,7 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
       "Minor furniture repairs, door and cabinet hinges, locks, and shelf or curtain mounting.",
     shortDescriptionBn:
       "ছোটখাটো আসবাবপত্র মেরামত, দরজা ও কেবিনেটের কব্জা, তালা এবং শেলফ বা পর্দা স্থাপন।",
-    imageSrc: "/images/home/service-carpentry.jpg",
+    imageSrc: "/images/services/carpentry-wood.jpg",
     imageAlt:
       "Carpenter adjusting a concealed metal hinge on a solid teak wooden cabinet door inside a bright home",
   },
@@ -136,7 +136,7 @@ export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
       "Low-odor kitchen gel treatments and full-home ant and cockroach prevention quotes.",
     shortDescriptionBn:
       "কম গন্ধযুক্ত কিচেন জেল ট্রিটমেন্ট এবং সম্পূর্ণ বাসাবাড়িতে পিঁপড়া ও তেলাপোকা দমন।",
-    imageSrc: "/images/home/service-pest-control.jpg",
+    imageSrc: "/images/services/pest-control.jpg",
     imageAlt:
       "Technician in protective gloves applying precision gel treatment along a clean kitchen cabinet corner",
   },
@@ -156,7 +156,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Indoor filter wash, light dry-brush coil dusting, drain tray check, and airflow verification for split or window ACs.",
     detailedDescription:
       "Ideal for routine mid-season upkeep when your air conditioner cools steadily but needs filter cleaning and airflow maintenance. Covers indoor filter washing, front louver wipe-down, drain line check, and cooling outlet verification.",
-    imageSrc: "/images/home/hero-technician.jpg",
+    imageSrc: "/images/hero/ac-technician-main.jpg",
     imageAlt:
       "Technician checking airflow and cleaning filters on a split air conditioner in a sunlit room",
     estimatedMinBDT: 800,
@@ -214,7 +214,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Deep indoor and outdoor coil wash with waterproof catch jacket, condensate drain flush, and cooling performance check.",
     detailedDescription:
       "Built for Sylhet's humid summers and seasonal dust accumulation. A technician fits a protective wash jacket around the indoor unit, washes indoor and accessible outdoor coils, clears blocked condensate pipes, and checks cooling output before wrap-up.",
-    imageSrc: "/images/home/service-ac-repair.jpg",
+    imageSrc: "/images/services/ac-servicing.jpg",
     imageAlt:
       "Technician performing indoor coil jet-washing on a wall-mounted split AC unit",
     estimatedMinBDT: 1200,
@@ -280,7 +280,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Technical fault-finding for weak cooling, compressor tripping, water leaks, error codes, or unusual AC noise.",
     detailedDescription:
       "Dedicated diagnostic visit when your AC runs without cooling, shuts off early, flashes error lights, or trips the breaker. Includes amp-draw testing, capacitor and sensor inspection, and a clear repair quote before any work proceeds.",
-    imageSrc: "/images/home/hero-technician.jpg",
+    imageSrc: "/images/hero/ac-technician-main.jpg",
     imageAlt:
       "Technician testing airflow and electrical load of a split air conditioner",
     estimatedMinBDT: 500,
@@ -337,7 +337,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Indoor wall-plate mounting, outdoor bracket fitting, copper pipe flaring, vacuum/leak check, and power test.",
     detailedDescription:
       "Clean, level split AC installation for Sylhet apartments and residences. Covers indoor bracket mounting, core-hole routing through standard walls, outdoor condenser placement, flare connections, and full test run.",
-    imageSrc: "/images/home/service-ac-repair.jpg",
+    imageSrc: "/images/services/ac-servicing.jpg",
     imageAlt:
       "Split air conditioner mounted cleanly on a bright interior wall",
     estimatedMinBDT: 1800,
@@ -398,7 +398,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Fix loose or sparking wall switches, power sockets, multi-plug points, and worn modular plates safely.",
     detailedDescription:
       "Quick, tidy repair or replacement labor for faulty light switches, loose 3-pin sockets, warm power outlets, or cracked switchboard plates. Tested for proper polarity and snug terminal connections.",
-    imageSrc: "/images/home/service-electrical.jpg",
+    imageSrc: "/images/services/electrical-panel.jpg",
     imageAlt:
       "Electrician carefully servicing a modular wall switchboard with insulated screwdrivers",
     estimatedMinBDT: 250,
@@ -454,7 +454,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Install LED tube lights, wall sconces, panel lights, holders, or replace faulty ballasts and drivers.",
     detailedDescription:
       "Clean, level fitting for household indoor lighting—covering LED battens, ceiling panel lights, balcony bulkheads, and lamp holders using insulated tools and clean wire joints.",
-    imageSrc: "/images/home/why-nearfix-craft.jpg",
+    imageSrc: "/images/services/electrical-outlet.jpg",
     imageAlt:
       "Electrician verifying residential lighting wiring inside a Sylhet apartment",
     estimatedMinBDT: 250,
@@ -509,7 +509,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Mount ceiling fans, wire regulators, replace weak fan capacitors, and check for smooth wobble-free operation.",
     detailedDescription:
       "Safe installation and assembly for standard ceiling fans in Sylhet bedrooms and living areas. Includes hook check, downrod assembly, regulator wiring inside the existing switchboard, and balance check.",
-    imageSrc: "/images/home/why-nearfix-craft.jpg",
+    imageSrc: "/images/services/electrical-outlet.jpg",
     imageAlt:
       "Technician testing electrical connections cleanly inside a contemporary Sylhet apartment",
     estimatedMinBDT: 350,
@@ -564,7 +564,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Trace frequent breaker trips, test apartment switchboard terminals, check earthing, and isolate circuit faults.",
     detailedDescription:
       "Thorough electrical inspection for flickering circuits, warm switchboards, or MCB breakers tripping under normal load. Uses insulated test meters to pinpoint loose neutrals, overloaded lines, or worn breakers safely.",
-    imageSrc: "/images/home/service-electrical.jpg",
+    imageSrc: "/images/services/electrical-panel.jpg",
     imageAlt:
       "Electrician testing a modular wall switchboard with insulated tools",
     estimatedMinBDT: 350,
@@ -622,7 +622,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Book a standalone on-site visit to assess an electrical, plumbing, or household issue and receive a written work quote.",
     detailedDescription:
       "Not sure what repair or spare parts your home issue requires? Request a transparent ৳300 technician inspection visit. The technician diagnoses the fault on site and gives you an itemized labor and parts estimate with no obligation to proceed.",
-    imageSrc: "/images/home/why-nearfix-craft.jpg",
+    imageSrc: "/images/services/electrical-outlet.jpg",
     imageAlt:
       "Home service technician reviewing an on-site inspection checklist with a homeowner",
     estimatedMinBDT: STANDARD_INSPECTION_FEE_BDT,
@@ -681,7 +681,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Stop dripping kitchen or bathroom taps, replace worn washers or cartridges, and tighten loose faucet bodies.",
     detailedDescription:
       "Resolves persistent dripping taps, stiff mixer handles, and leaking tap spindles across kitchens and bathrooms. Tested under full pressure after reassembly to confirm a clean seal.",
-    imageSrc: "/images/home/service-plumbing.jpg",
+    imageSrc: "/images/services/plumbing-sink.jpg",
     imageAlt:
       "Plumber adjusting a stainless kitchen mixer faucet with a wrench",
     estimatedMinBDT: 350,
@@ -737,7 +737,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Reseal exposed under-sink joints, leaking angle valves, braided hoses, and accessible PVC/uPVC pipe couplings.",
     detailedDescription:
       "Stops damp kitchen cabinets, dripping under-basin joints, and leaking utility water lines. Focuses on accessible exposed plumbing connections with clean sealing and pressure testing.",
-    imageSrc: "/images/home/service-plumbing.jpg",
+    imageSrc: "/images/services/plumbing-sink.jpg",
     imageAlt:
       "Plumber checking under-sink pipe joints and angle stop valves",
     estimatedMinBDT: 500,
@@ -792,7 +792,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Clear clogged kitchen sinks, slow bathroom floor traps, balcony drains, and grease-blocked waste pipes.",
     detailedDescription:
       "Restores smooth water flow in blocked apartment sinks, washbasins, and bathroom floor drains using manual drain augers, trap disassembly, and safe flushing—leaving the floor clean afterward.",
-    imageSrc: "/images/home/service-plumbing.jpg",
+    imageSrc: "/images/services/plumbing-sink.jpg",
     imageAlt:
       "Technician clearing and testing a residential sink drainage trap",
     estimatedMinBDT: 500,
@@ -847,7 +847,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Repair running commode cisterns, replace hand or push showers, and reseal leaking shower mixers.",
     detailedDescription:
       "Stops water waste from running commode flush tanks and fixes loose hand showers, bib cocks, or mixer joints using chrome-safe tools.",
-    imageSrc: "/images/home/service-plumbing.jpg",
+    imageSrc: "/images/services/plumbing-sink.jpg",
     imageAlt:
       "Close-up of plumbing fittings adjustment on clean ceramic tilework",
     estimatedMinBDT: 500,
@@ -906,7 +906,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "At-home inspection for weak cooling, heavy frost buildup, water leakage, door seal wear, or compressor relay faults.",
     detailedDescription:
       "Structured home troubleshooting for single-door, double-door, and inverter refrigerators. Checks thermostat response, defrost heater/timer, compressor start relay, and door gasket sealing before quoting any repair.",
-    imageSrc: "/images/home/service-appliance.jpg",
+    imageSrc: "/images/services/appliance-repair.jpg",
     imageAlt:
       "Technician inspecting a household appliance with diagnostic test tools",
     estimatedMinBDT: 400,
@@ -962,7 +962,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "On-site troubleshooting for drainage faults, spin vibration, water inlet errors, door lock issues, or blinking error codes.",
     detailedDescription:
       "Covers front-load and top-load automatic washing machines. Our technician checks error codes, cleans inlet mesh and drain pump traps, tests motor/lid switches, and explains any required replacement parts clearly.",
-    imageSrc: "/images/home/service-appliance.jpg",
+    imageSrc: "/images/services/appliance-repair.jpg",
     imageAlt:
       "Technician inspecting a front-loading washing machine in an apartment utility area",
     estimatedMinBDT: 400,
@@ -1019,7 +1019,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Heating element check, thermostat reset, safety valve inspection, and microwave heating diagnostics.",
     detailedDescription:
       "Safe at-home servicing for bathroom electric water heaters and kitchen microwaves, covering earth-leakage testing, heating element continuity, and pressure-relief checks.",
-    imageSrc: "/images/home/service-appliance.jpg",
+    imageSrc: "/images/services/appliance-repair.jpg",
     imageAlt:
       "Appliance technician checking electrical components with a digital clamp meter",
     estimatedMinBDT: 500,
@@ -1078,7 +1078,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Tile and grout scrubbing, hard-water descaling on taps and glass, basin and commode sanitizing, and dry finish.",
     detailedDescription:
       "Methodical single-bathroom deep clean tailored for Sylhet's water mineral spots and humidity. Covers wall tiles, floor grout, mirrors, exhaust cover, chrome fittings, and commode sanitization using surface-safe agents.",
-    imageSrc: "/images/home/service-cleaning.jpg",
+    imageSrc: "/images/services/bathroom-cleaning.jpg",
     imageAlt:
       "Clean, bright interior fixtures and organized microfiber detailing tools",
     estimatedMinBDT: 500,
@@ -1134,7 +1134,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Degreasing stovetop surround and exhaust hood exterior, backsplash tile scrubbing, cabinet exteriors, and sink descaling.",
     detailedDescription:
       "Focused kitchen deep clean designed for daily cooking oil and spice residue. Cleans backsplash tiles, hood exterior, countertops, stainless sink, cabinet fronts, and kitchen floor thoroughly without harsh fumes.",
-    imageSrc: "/images/home/service-cleaning.jpg",
+    imageSrc: "/images/services/kitchen-cleaning.jpg",
     imageAlt:
       "Bright modern apartment kitchen counter detailed with clean microfiber cloths and tidy tools",
     estimatedMinBDT: 800,
@@ -1192,7 +1192,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Custom quote for room-by-room floor scrubbing, window track vacuuming, fan blade dusting, kitchen, bathrooms, and balconies.",
     detailedDescription:
       "Because apartment sizes, room counts, and post-move or occupied conditions vary widely across Sylhet, Full Home Cleaning is scoped with a clear custom quote before scheduling—never a surprise bill.",
-    imageSrc: "/images/home/service-cleaning.jpg",
+    imageSrc: "/images/services/home-cleaning.jpg",
     imageAlt:
       "Spotless contemporary apartment interior with warm daylight across clean tiles",
     estimatedMinBDT: 0,
@@ -1253,7 +1253,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Tighten wobbly chairs or beds, align cabinet hinges, adjust sticking wooden doors, and fix drawer channels or locks.",
     detailedDescription:
       "Everyday carpentry care for Sylhet homes—covering monsoon-swollen wooden doors, loose kitchen cabinet hinges, sticking drawer runners, wobbly dining chairs, and door lock adjustments.",
-    imageSrc: "/images/home/service-carpentry.jpg",
+    imageSrc: "/images/services/carpentry-wood.jpg",
     imageAlt:
       "Carpenter adjusting a solid wooden cabinet door hinge with a screwdriver and spirit level",
     estimatedMinBDT: 400,
@@ -1311,7 +1311,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Level wall drilling and secure mounting for curtain rods, wall shelves, mirrors, and home furniture assembly.",
     detailedDescription:
       "Spirit-level wall mounting and flat-pack fitting across Sylhet apartments—checking wall surfaces carefully before drilling, fitting masonry plugs cleanly, and wiping dust around anchor points.",
-    imageSrc: "/images/home/service-carpentry.jpg",
+    imageSrc: "/images/services/carpentry-wood.jpg",
     imageAlt:
       "Carpenter using a screwdriver and spirit level to align wooden interior fixtures cleanly",
     estimatedMinBDT: 400,
@@ -1371,7 +1371,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Targeted putty smoothing and paint touch-up for scuffed walls, flaking damp patches, or marks around AC/balcony areas.",
     detailedDescription:
       "Practical half-day refresh when a full room repaint is unnecessary. Scrapes loose flaking plaster, applies smooth putty and fine sanding, and blends finish paint cleanly over the repaired area.",
-    imageSrc: "/images/home/service-painting.jpg",
+    imageSrc: "/images/services/painting-wall.jpg",
     imageAlt:
       "Freshly rolled warm-alabaster apartment wall with blue masking tape along trim and drop cloth",
     estimatedMinBDT: 800,
@@ -1429,7 +1429,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Custom square-foot quote for full-room wall prep, putty leveling, primer, and two clean matte coats.",
     detailedDescription:
       "Because room dimensions, ceiling heights, and wall damp conditions differ widely, full-room repainting is confirmed via a clear on-site measurement and written BDT quote before work begins.",
-    imageSrc: "/images/home/service-painting.jpg",
+    imageSrc: "/images/services/painting-wall.jpg",
     imageAlt:
       "Cleanly masked interior apartment wall prepped with smooth matte finish",
     estimatedMinBDT: 0,
@@ -1484,7 +1484,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Targeted low-odor gel bait treatment inside kitchen cabinet hinges, under-sink corners, and utility crevices.",
     detailedDescription:
       "Practical kitchen pest control for Sylhet households where heavy sprays are disruptive. Uses precision low-odor gel bait dots in cabinet corners and hinges without requiring kitchen evacuation.",
-    imageSrc: "/images/home/service-pest-control.jpg",
+    imageSrc: "/images/services/pest-control.jpg",
     imageAlt:
       "Technician wearing nitrile gloves applying precision gel bait along a kitchen cabinet baseboard",
     estimatedMinBDT: 800,
@@ -1540,7 +1540,7 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
       "Custom apartment quote covering kitchen, bathrooms, storage cabinets, and balcony perimeter pest control.",
     detailedDescription:
       "Preventive multi-room treatment tailored for Sylhet's humid rainy season. Scoped transparently by room count and infestation level before you confirm.",
-    imageSrc: "/images/home/service-pest-control.jpg",
+    imageSrc: "/images/services/pest-control.jpg",
     imageAlt:
       "Pest control specialist carefully inspecting and treating cabinet baseboards in a clean apartment",
     estimatedMinBDT: 0,
