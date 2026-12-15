@@ -6,6 +6,7 @@ import { PreviewVersionBadge } from "@/components/release/preview-version-badge"
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ToastProvider, TooltipProvider } from "@/components/ui";
 import { getServerDeploymentInfo } from "@/config/release";
+import { LANGUAGE_INIT_SCRIPT } from "@/i18n/config";
 import { THEME_INIT_SCRIPT } from "@/lib/theme-script";
 import "./globals.css";
 
@@ -92,6 +93,7 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: LANGUAGE_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-canvas text-fg-primary antialiased">
         <MotionProvider>
