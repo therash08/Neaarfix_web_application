@@ -3,20 +3,24 @@ import type { TranslationPair } from "../types";
 export const LANDING_TRANSLATIONS = {
   // Hero Section
   heroLocationBadge: {
-    en: "Serving Sylhet City",
-    bn: "সিলেট শহরের জন্য",
+    en: "Sylhet City, Bangladesh",
+    bn: "সিলেট শহর, বাংলাদেশ",
+  },
+  heroHeadline: {
+    en: "Home services, made simple.",
+    bn: "ঘরের কাজ এখন আরও সহজ।",
   },
   heroHeadlineLine1: {
-    en: "Your Home.",
-    bn: "আপনার ঘর।",
+    en: "Home services,",
+    bn: "ঘরের কাজ",
   },
   heroHeadlineLine2: {
-    en: "Our Expertise.",
-    bn: "আমাদের দক্ষতা।",
+    en: "made simple.",
+    bn: "এখন আরও সহজ।",
   },
   heroDescription: {
-    en: "From AC servicing and electrical repairs to plumbing and home cleaning, find the right service for your home in Sylhet.",
-    bn: "এসি সার্ভিসিং, বৈদ্যুতিক মেরামত, প্লাম্বিং থেকে ঘর পরিষ্কার — সিলেটে আপনার ঘরের জন্য প্রয়োজনীয় সেবা খুঁজে নিন।",
+    en: "Find the right help for your home in Sylhet. From everyday repairs to professional cleaning, explore services at your convenience.",
+    bn: "ছোটখাটো মেরামত থেকে শুরু করে ঘর পরিষ্কার — সিলেটে আপনার প্রয়োজনীয় সেবা খুঁজে নিন সহজেই।",
   },
   heroPrimaryCta: {
     en: "Explore Services",
@@ -45,8 +49,8 @@ export const LANDING_TRANSLATIONS = {
 
   // Smart Service Search
   searchPlaceholder: {
-    en: "What service do you need?",
-    bn: "আপনার কী সেবা প্রয়োজন?",
+    en: "Search AC servicing, plumbing, cleaning...",
+    bn: "এসি সার্ভিসিং, প্লাম্বিং, পরিষ্কার...",
   },
   searchButton: {
     en: "Search",
@@ -79,15 +83,15 @@ export const LANDING_TRANSLATIONS = {
     bn: "সেবার বিভাগসমূহ",
   },
   categoriesTitle: {
-    en: "Explore Our Services",
-    bn: "আমাদের সেবাসমূহ",
+    en: "Browse services",
+    bn: "সেবা খুঁজুন",
   },
   categoriesSubtitle: {
-    en: "Find the right professional for every corner of your home.",
-    bn: "আপনার ঘরের প্রতিটি কাজের জন্য উপযুক্ত সেবা খুঁজে নিন।",
+    en: "Explore essential home maintenance and repair categories across Sylhet.",
+    bn: "সিলেটে ঘরের নিত্যপ্রয়োজনীয় মেরামত ও রক্ষণাবেক্ষণের বিভাগসমূহ দেখুন।",
   },
   categoriesViewAll: {
-    en: "View All Services",
+    en: "View all services",
     bn: "সকল সেবা দেখুন",
   },
   categoriesServicesCount: {
@@ -97,16 +101,16 @@ export const LANDING_TRANSLATIONS = {
 
   // Featured Services Section
   featuredEyebrow: {
-    en: "Clear Scope & Starter Estimates",
-    bn: "স্পষ্ট কাজের পরিধি ও প্রাথমিক মূল্য",
+    en: "Selected Services",
+    bn: "নির্বাচিত সেবা",
   },
   featuredTitle: {
-    en: "Featured Services",
-    bn: "নির্বাচিত সেবাসমূহ",
+    en: "Featured services",
+    bn: "নির্বাচিত সেবা",
   },
   featuredSubtitle: {
-    en: "Compare included tasks, estimated visit time, and transparent starter BDT demonstration pricing before booking.",
-    bn: "বুকিং করার আগে প্রতিটি সেবার কাজের পরিধি, আনুমানিক সময় ও প্রাথমিক নমুনা মূল্য (৳) দেখে নিন।",
+    en: "Clear descriptions and starter estimates for everyday home care in Sylhet.",
+    bn: "সিলেটে ঘরের দৈনন্দিন যত্নের জন্য স্পষ্ট বিবরণ ও প্রাথমিক আনুমানিক মূল্য।",
   },
   featuredViewDetails: {
     en: "View Details",
@@ -169,40 +173,40 @@ export const LANDING_TRANSLATIONS = {
 
   // How It Works Section
   howEyebrow: {
-    en: "Simple 4-Step Flow",
-    bn: "সহজ ৪টি ধাপ",
+    en: "Simple Process",
+    bn: "সহজ প্রক্রিয়া",
   },
   howTitle: {
-    en: "How NearFix Works",
-    bn: "নিয়ারফিক্স যেভাবে কাজ করে",
+    en: "How it works",
+    bn: "কীভাবে কাজ করে",
   },
   howSubtitle: {
-    en: "A calm, clear booking workflow designed so you know what to expect before requesting a visit.",
-    bn: "স্পষ্ট ও সহজ বুকিং প্রক্রিয়া—যাতে সেবা বুক করার আগেই প্রতিটি ধাপ বুঝতে পারেন।",
+    en: "Three straightforward steps to find and request a home service.",
+    bn: "সহজ তিনটি ধাপে আপনার প্রয়োজনীয় ঘরোয়া সেবা খুঁজে নিন ও অনুরোধ করুন।",
   },
   howStep1Title: {
-    en: "Find Your Service",
-    bn: "আপনার সেবা খুঁজুন",
+    en: "Find a service",
+    bn: "সেবা খুঁজুন",
   },
   howStep1Desc: {
-    en: "Browse categories or search in English, Bengali, or Banglish to inspect service scopes and starter BDT estimates.",
-    bn: "ইংরেজি, বাংলা বা বাংলিশে সার্চ করে কাজের বিবরণ ও প্রাথমিক নমুনা খরচ দেখে আপনার সেবা বেছে নিন।",
+    en: "Search for the service you need.",
+    bn: "আপনার প্রয়োজনীয় সেবাটি খুঁজে নিন।",
   },
   howStep2Title: {
-    en: "Choose Your Location & Time",
-    bn: "এলাকা ও সময় নির্বাচন করুন",
+    en: "Choose your details",
+    bn: "প্রয়োজনীয় তথ্য দিন",
   },
   howStep2Desc: {
-    en: "Select your Sylhet neighborhood, describe the household issue, and pick a convenient visit date and time slot.",
-    bn: "সিলেটের এলাকা নির্বাচন করুন, সমস্যার বিবরণ দিন এবং আপনার সুবিধামতো তারিখ ও সময় বেছে নিন।",
+    en: "Select the available options and provide your service information.",
+    bn: "সেবার ধরন ও প্রয়োজনীয় তথ্য নির্বাচন করুন।",
   },
   howStep3Title: {
-    en: "Confirm Your Booking",
-    bn: "বুকিং নিশ্চিত করুন",
+    en: "Request your service",
+    bn: "সেবার অনুরোধ করুন",
   },
   howStep3Desc: {
-    en: "Review the estimated breakdown and confirm your request with an instant reference number inside your portal.",
-    bn: "আনুমানিক খরচের বিবরণ দেখে বুকিং নিশ্চিত করুন এবং তাৎক্ষণিক রেফারেন্স নম্বর পান।",
+    en: "Submit your request and follow its progress.",
+    bn: "অনুরোধ জমা দিন এবং অগ্রগতি দেখুন।",
   },
   howStep4Title: {
     en: "Get Your Service",
@@ -219,44 +223,44 @@ export const LANDING_TRANSLATIONS = {
     bn: "প্রতিদিনের ঘরের জন্য নির্মিত",
   },
   whyTitle: {
-    en: "Why Choose NearFix?",
+    en: "Why choose NearFix?",
     bn: "কেন নিয়ারফিক্স বেছে নেবেন?",
   },
   whySubtitle: {
-    en: "Practical tools built specifically for Sylhet households—clear scopes, bilingual navigation, and straightforward booking.",
-    bn: "সিলেটের বাসাবাড়ির প্রয়োজন মাথায় রেখে তৈরি—স্পষ্ট তথ্য, দ্বিভাষিক সুবিধা ও সহজ বুকিং।",
+    en: "Practical home service discovery designed for Sylhet households.",
+    bn: "সিলেটের বাসাবাড়ির দৈনন্দিন প্রয়োজনের জন্য সাজানো সহজ প্ল্যাটফর্ম।",
   },
   whyFeature1Title: {
-    en: "Easy Service Discovery",
+    en: "Easy service discovery",
     bn: "সহজে সেবা খোঁজা",
   },
   whyFeature1Desc: {
-    en: "Search by room, category, or everyday symptoms like cooling issues, fan faults, or leaking taps.",
-    bn: "ক্যাটাগরি, ঘরের অংশ বা দৈনন্দিন সমস্যা লিখেই দ্রুত সঠিক সেবা খুঁজে নিন।",
+    en: "Browse by category or search everyday home issues in English, Bengali, or Banglish.",
+    bn: "বিভাগ অনুযায়ী বা ইংরেজি, বাংলা ও বাংলিশে সমস্যা লিখেই দ্রুত সঠিক সেবা খুঁজুন।",
   },
   whyFeature2Title: {
-    en: "Bengali & English Support",
+    en: "English and Bengali support",
     bn: "বাংলা ও ইংরেজি সুবিধা",
   },
   whyFeature2Desc: {
-    en: "Switch seamlessly between English, Bengali, or both languages together without losing your progress.",
-    bn: "কাজ থামানো ছাড়াই ইংরেজি, বাংলা অথবা দুই ভাষা একসাথে ব্যবহার করুন।",
+    en: "Switch cleanly between English and Bengali at any time without losing your place.",
+    bn: "যেকোনো সময় কাজ থামানো ছাড়াই সম্পূর্ণ ইংরেজি অথবা বাংলায় ব্যবহার করুন।",
   },
   whyFeature3Title: {
-    en: "Local Service Discovery",
-    bn: "স্থানীয় সেবা খোঁজার সুবিধা",
+    en: "Local service information",
+    bn: "স্থানীয় সেবার তথ্য",
   },
   whyFeature3Desc: {
-    en: "Focused on Sylhet City neighborhoods with local BDT (৳) starter estimates and Bangladesh phone formatting.",
-    bn: "সিলেট শহরের এলাকা, টাকায় (৳) প্রাথমিক মূল্য ও বাংলাদেশের ফোন ফরম্যাটসহ সাজানো।",
+    en: "Tailored for Sylhet City with clear service scopes and starter estimates in BDT (৳).",
+    bn: "সিলেট শহরের জন্য সাজানো স্পষ্ট কাজের বিবরণ ও টাকায় (৳) প্রাথমিক আনুমানিক মূল্য।",
   },
   whyFeature4Title: {
-    en: "Convenient Booking",
-    bn: "সহজ বুকিং ব্যবস্থা",
+    en: "Convenient booking management",
+    bn: "সহজ বুকিং ব্যবস্থাপনা",
   },
   whyFeature4Desc: {
-    en: "Explore services freely without forced sign-in, then request a visit in clear guided steps.",
-    bn: "লগইন ছাড়াই সকল সেবা দেখুন এবং সহজ ধাপে বুকিং অনুরোধ করুন।",
+    en: "Browse freely without signing in, then submit and review requests from your account.",
+    bn: "লগইন ছাড়াই সকল সেবা দেখুন এবং অ্যাকাউন্ট থেকে সহজেই বুকিং পরিচালনা করুন।",
   },
   whyFeature5Title: {
     en: "Clear Service Information",
@@ -411,56 +415,72 @@ export const LANDING_TRANSLATIONS = {
 
   // Join NearFix Account Section
   joinEyebrow: {
-    en: "Choose Your Portal",
-    bn: "আপনার পোর্টাল বেছে নিন",
+    en: "Get Started",
+    bn: "শুরু করুন",
   },
   joinTitle: {
-    en: "Get Started with NearFix",
+    en: "Get started with NearFix",
     bn: "নিয়ারফিক্সের সাথে শুরু করুন",
   },
   joinSubtitle: {
-    en: "Explore services freely as a guest, or sign in to manage household bookings and provider schedules.",
-    bn: "অতিথি হিসেবে যেকোনো সময় সেবা দেখুন, অথবা বুকিং ও কাজের সময়সূচি পরিচালনার জন্য লগইন করুন।",
+    en: "Create an account to manage home requests, or join as a local service provider in Sylhet.",
+    bn: "ঘরোয়া সেবার অনুরোধ পরিচালনা করতে অ্যাকাউন্ট খুলুন অথবা সিলেটে সেবাদাতা হিসেবে যুক্ত হোন।",
   },
   joinCustomerBadge: {
-    en: "For Households",
-    bn: "গ্রাহকদের জন্য",
+    en: "Customer",
+    bn: "গ্রাহক",
   },
   joinCustomerTitle: {
-    en: "I Need a Service",
-    bn: "আমার সেবা প্রয়োজন",
+    en: "Need a service?",
+    bn: "সেবা প্রয়োজন?",
   },
   joinCustomerDesc: {
-    en: "Discover household services and manage your bookings in one place.",
-    bn: "প্রয়োজনীয় সেবা খুঁজুন এবং আপনার বুকিং সহজেই পরিচালনা করুন।",
+    en: "Find the right help for your home.",
+    bn: "আপনার ঘরের জন্য প্রয়োজনীয় সেবা খুঁজুন।",
   },
   joinCustomerLogin: {
     en: "Login",
     bn: "লগইন",
   },
   joinCustomerRegister: {
-    en: "Create Account",
+    en: "Create account",
     bn: "অ্যাকাউন্ট খুলুন",
   },
   joinProviderBadge: {
-    en: "For Skilled Technicians",
-    bn: "দক্ষ টেকনিশিয়ানদের জন্য",
+    en: "Service Provider",
+    bn: "সেবাদাতা",
   },
   joinProviderTitle: {
-    en: "I Provide Services",
-    bn: "আমি সেবা প্রদান করি",
+    en: "Offer your services",
+    bn: "সেবা দিতে চান?",
   },
   joinProviderDesc: {
-    en: "Showcase your professional skills and connect with customers in Sylhet.",
-    bn: "আপনার দক্ষতা তুলে ধরুন এবং সিলেটের গ্রাহকদের সাথে যুক্ত হোন।",
+    en: "Join NearFix as a service provider.",
+    bn: "নিয়ারফিক্সের সাথে সেবাদাতা হিসেবে যুক্ত হোন।",
   },
   joinProviderLogin: {
-    en: "Provider Login",
+    en: "Provider login",
     bn: "সেবাদাতা লগইন",
   },
   joinProviderApply: {
-    en: "Become a Provider",
+    en: "Become a provider",
     bn: "সেবাদাতা হোন",
+  },
+  joinSignedInTitle: {
+    en: "Welcome back",
+    bn: "স্বাগতম",
+  },
+  joinSignedInDesc: {
+    en: "You are signed in. Continue to your account dashboard or browse available home services.",
+    bn: "আপনি লগইন অবস্থায় আছেন। আপনার ড্যাশবোর্ডে যান অথবা উপলব্ধ ঘরোয়া সেবাসমূহ দেখুন।",
+  },
+  joinOpenDashboard: {
+    en: "Go to dashboard",
+    bn: "ড্যাশবোর্ডে যান",
+  },
+  joinBrowseServices: {
+    en: "Browse services",
+    bn: "সেবা দেখুন",
   },
   joinAdminPrompt: {
     en: "NearFix operations team?",
