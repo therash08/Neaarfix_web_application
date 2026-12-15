@@ -95,6 +95,18 @@ const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       { label: "Manage Customers", labelBn: "গ্রাহক পরিচালনা", href: "/admin/customers", Icon: Users },
       { label: "Manage Providers", labelBn: "সেবাদাতা পরিচালনা", href: "/admin/technicians", Icon: Wrench },
       {
+        label: "Provider Applications",
+        labelBn: "সেবাদাতার আবেদনসমূহ",
+        href: "/admin/providers/applications",
+        Icon: ClipboardText,
+      },
+      {
+        label: "Security & Invitations",
+        labelBn: "নিরাপত্তা ও আমন্ত্রণ",
+        href: "/admin/security",
+        Icon: ShieldCheck,
+      },
+      {
         label: "Provider Verification",
         labelBn: "সেবাদাতা যাচাইকরণ",
         href: "/admin/verification",
