@@ -30,9 +30,9 @@ export function PublicFooter() {
   return (
     <footer
       id="support-contact"
-      className="scroll-mt-20 border-t border-[#1E4B7F] bg-[#123B67] text-[#E6EFFB] dark:border-[#1B3357] dark:bg-[#081326]"
+      className="scroll-mt-20 border-t border-border-subtle bg-[var(--band-dark-bg)] text-[var(--band-dark-fg)]"
     >
-      <div className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-[1180px] px-4 py-14 sm:px-6 lg:px-9 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 lg:gap-12">
           {/* 1. Brand Information */}
           <div className="md:col-span-4">
@@ -174,12 +174,14 @@ export function PublicFooter() {
           <div className="flex flex-wrap items-center gap-4">
             <Link
               href="/updates"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 font-mono text-[11px] text-[#E6EFFB] transition-colors duration-150 hover:border-[#8DB6FF] hover:bg-white/14 hover:text-[#FFFFFF]"
+              className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-white/15 bg-white/6 px-2.5 py-1 font-mono text-[11px] text-[#E6EFFB] transition-colors duration-150 hover:border-white/30 hover:bg-white/10 hover:text-[#FFFFFF]"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#6BB88F]" aria-hidden="true" />
               <span>
-                {CURRENT_RELEASE.project} v{CURRENT_RELEASE.version} · Phase{" "}
-                {CURRENT_RELEASE.phase}
+                {CURRENT_RELEASE.project} v{CURRENT_RELEASE.version} ·{" "}
+                {CURRENT_RELEASE.phase.startsWith("R")
+                  ? CURRENT_RELEASE.phase
+                  : `Phase ${CURRENT_RELEASE.phase}`}
               </span>
             </Link>
           </div>

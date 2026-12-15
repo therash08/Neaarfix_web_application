@@ -19,7 +19,6 @@ import {
   UserPlus,
   Wrench,
 } from "lucide-react";
-import { motion } from "motion/react";
 import { AccountDropdown } from "@/components/auth/account-dropdown";
 import { useAuth } from "@/components/auth/auth-provider";
 import { BrandLogo } from "@/components/brand/brand-logo";
@@ -113,10 +112,10 @@ export function PublicHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b transition-[background-color,box-shadow,border-color] duration-200",
+        "sticky top-0 z-40 border-b transition-[background-color,border-color] duration-150",
         scrolled
-          ? "border-border-subtle bg-surface/92 shadow-[var(--shadow-sm)] backdrop-blur-md"
-          : "border-border-subtle/80 bg-surface/98 backdrop-blur-sm",
+          ? "border-border-subtle bg-nav/95 backdrop-blur-sm"
+          : "border-border-subtle/80 bg-nav",
       )}
     >
       <a
@@ -126,7 +125,7 @@ export function PublicHeader() {
         <BilingualText en="Skip to main content" bn="মূল অংশে যান" />
       </a>
 
-      <div className="mx-auto flex h-[68px] max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-6 xl:h-[80px] xl:px-8">
+      <div className="mx-auto flex h-[64px] max-w-[1180px] items-center justify-between gap-3 px-4 sm:px-6 xl:h-[72px] xl:px-9">
         {/* Left: Official NearFix Logo */}
         <Link
           href="/"
@@ -154,19 +153,12 @@ export function PublicHeader() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "nearfix-nav-link relative rounded-[var(--radius-md)] px-3.5 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-150",
+                  "nearfix-nav-link relative rounded-[var(--radius-md)] px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors duration-150",
                   active
-                    ? "text-brand-ink"
-                    : "text-fg-secondary hover:bg-brand-wash/60 hover:text-fg-primary",
+                    ? "bg-muted text-brand-ink"
+                    : "text-fg-secondary hover:bg-muted/70 hover:text-fg-primary",
                 )}
               >
-                {active ? (
-                  <motion.span
-                    layoutId="nearfix-active-nav-pill"
-                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-0 -z-10 rounded-[var(--radius-md)] bg-brand-wash"
-                  />
-                ) : null}
                 <BilingualText en={item.en} bn={item.bn} bothLayout="nav" />
               </Link>
             );
@@ -262,7 +254,7 @@ export function PublicHeader() {
               <LinkButton
                 href="/register"
                 size="md"
-                className="h-9 rounded-full px-4 text-xs font-semibold"
+                className="h-9 rounded-[var(--radius-md)] px-4 text-xs font-medium"
                 rightIcon={<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />}
               >
                 <BilingualText en="Create Account" bn="অ্যাকাউন্ট খুলুন" />
@@ -450,7 +442,7 @@ export function PublicHeader() {
                       <LinkButton
                         href="/register"
                         size="md"
-                        className="w-full rounded-full"
+                        className="w-full"
                         leftIcon={<UserPlus className="h-4 w-4" aria-hidden="true" />}
                       >
                         <BilingualText en="Create Account" bn="অ্যাকাউন্ট খুলুন" />
