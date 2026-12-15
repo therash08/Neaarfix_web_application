@@ -53,6 +53,7 @@ export interface SessionUser {
 }
 
 export interface AuthCapabilities {
+  demoMode: boolean;
   databaseConfigured: boolean;
   googleOAuthConfigured: boolean;
   emailDeliveryConfigured: boolean;

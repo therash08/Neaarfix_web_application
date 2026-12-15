@@ -4,6 +4,7 @@ import {
   generateUuid,
   hashToken,
 } from "@/lib/auth/crypto";
+import { isDemoAuthMode } from "@/lib/auth/demo-store";
 import { getAppOrigin, sendTransactionalEmail } from "@/lib/auth/email";
 import { assertSameOrigin } from "@/lib/auth/guards";
 import { checkRateLimit } from "@/lib/auth/rate-limit";
@@ -43,6 +44,19 @@ export async function POST(request: Request) {
   }
 
   const email = normalizeEmail(parsed.data.email);
+
+  if (isDemoAuthMode()) {
+    return NextResponse.json(
+      {
+        ok: true,
+        emailDeliveryConfigured: true,
+        demoMode: true,
+        message:
+          "Demo Mode: In production, password reset instructions will be emailed to this address.",
+      },
+      { status: 200, headers: { "Cache-Control": "no-store" } },
+    );
+  }
 
   try {
     const db = await getDb();

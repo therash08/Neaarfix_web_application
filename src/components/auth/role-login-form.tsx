@@ -10,6 +10,7 @@ import {
   KeyRound,
   Loader2,
   LogIn,
+  Sparkles,
 } from "lucide-react";
 import { useAuth } from "@/components/auth/auth-provider";
 import { BilingualText } from "@/components/i18n/bilingual-text";
@@ -63,6 +64,40 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
       : role === "provider"
         ? "auth.providerLoginSubtitle"
         : "auth.customerLoginSubtitle";
+
+  const handleDemoQuickLogin = async (demoEmail: string, demoPassword: string) => {
+    if (submitting) return;
+    setEmail(demoEmail);
+    setPassword(demoPassword);
+    setErrorMsg(null);
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          email: demoEmail,
+          password: demoPassword,
+          rememberMe: role !== "admin",
+          intendedRole,
+          next: nextParam ?? undefined,
+        }),
+      });
+      const data = (await res.json()) as { error?: string; destination?: string };
+      if (!res.ok) {
+        setErrorMsg(data.error ?? "Demo login failed.");
+        return;
+      }
+      await refreshSession();
+      router.push(data.destination ?? "/");
+      router.refresh();
+    } catch {
+      setErrorMsg("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -133,6 +168,67 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
         className="mt-2 text-sm text-fg-secondary"
         bnClassName="mt-0.5 text-xs text-fg-muted"
       />
+
+      {/* Demo Mode Banner + One-Click Quick Login (auto-hides once real DATABASE_URL is added) */}
+      {capabilities.demoMode ? (
+        <div className="mt-4 rounded-[var(--radius-md)] border border-brand-border bg-brand-wash/75 p-3.5 text-xs">
+          <p className="flex items-center gap-1.5 font-semibold text-brand-ink">
+            <Sparkles className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
+            <span>Demo Auth Mode (No database connected yet)</span>
+          </p>
+          <p className="mt-1 text-fg-secondary">
+            Create your own account freely or use one-click demo access:
+          </p>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            {role === "customer" ? (
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() =>
+                  void handleDemoQuickLogin("customer@nearfix.demo", "Nearfix123!")
+                }
+                className="cursor-pointer rounded-[var(--radius-sm)] border border-brand-border bg-surface px-2.5 py-1.5 font-semibold text-brand-ink transition-colors hover:bg-brand hover:text-fg-on-brand"
+              >
+                One-Click Demo Customer
+              </button>
+            ) : role === "provider" ? (
+              <>
+                <button
+                  type="button"
+                  disabled={submitting}
+                  onClick={() =>
+                    void handleDemoQuickLogin("provider@nearfix.demo", "Nearfix123!")
+                  }
+                  className="cursor-pointer rounded-[var(--radius-sm)] border border-emerald-400/70 bg-surface px-2.5 py-1.5 font-semibold text-emerald-700 transition-colors hover:bg-emerald-600 hover:text-white dark:text-emerald-300"
+                >
+                  Demo Approved Provider
+                </button>
+                <button
+                  type="button"
+                  disabled={submitting}
+                  onClick={() =>
+                    void handleDemoQuickLogin("pending@nearfix.demo", "Nearfix123!")
+                  }
+                  className="cursor-pointer rounded-[var(--radius-sm)] border border-amber-400/70 bg-surface px-2.5 py-1.5 font-semibold text-amber-800 transition-colors hover:bg-amber-600 hover:text-white dark:text-amber-300"
+                >
+                  Demo Pending Provider
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() =>
+                  void handleDemoQuickLogin("admin@nearfix.demo", "NearfixAdmin123!")
+                }
+                className="cursor-pointer rounded-[var(--radius-sm)] border border-violet-400/70 bg-surface px-2.5 py-1.5 font-semibold text-violet-800 transition-colors hover:bg-violet-700 hover:text-white dark:text-violet-300"
+              >
+                One-Click Demo Admin
+              </button>
+            )}
+          </div>
+        </div>
+      ) : null}
 
       {errorMsg ? (
         <div

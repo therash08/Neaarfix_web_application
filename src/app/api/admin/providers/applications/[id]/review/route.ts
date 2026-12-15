@@ -1,4 +1,11 @@
 import { NextResponse } from "next/server";
+import {
+  getAllDemoAccounts,
+  isDemoAuthMode,
+  readDemoVault,
+  upsertDemoAccount,
+  writeDemoVault,
+} from "@/lib/auth/demo-store";
 import { assertSameOrigin, requireApiAuth } from "@/lib/auth/guards";
 import {
   getClientIp,
@@ -57,6 +64,62 @@ export async function POST(
     return NextResponse.json(
       { error: "Please provide a clear applicant-facing rejection reason." },
       { status: 400 },
+    );
+  }
+
+  if (isDemoAuthMode()) {
+    const allDemo = await getAllDemoAccounts();
+    const targetAcc = allDemo.find((a) => a.providerApplication?.id === id);
+    if (!targetAcc || !targetAcc.providerApplication) {
+      return NextResponse.json({ error: "Provider application not found." }, { status: 404 });
+    }
+    const prevStatus = targetAcc.providerApplication.status;
+    const nextStatus =
+      action === "APPROVE"
+        ? ProviderApplicationStatus.APPROVED
+        : action === "REJECT"
+          ? ProviderApplicationStatus.REJECTED
+          : ProviderApplicationStatus.SUSPENDED;
+    const nextAccountStatus =
+      action === "SUSPEND" ? AccountStatus.SUSPENDED : AccountStatus.ACTIVE;
+
+    const vault = await readDemoVault();
+    const isCustom = vault.accounts.some((a) => a.id === targetAcc.id);
+    if (isCustom) {
+      await upsertDemoAccount({
+        ...targetAcc,
+        accountStatus: nextAccountStatus,
+        providerApplication: {
+          ...targetAcc.providerApplication,
+          status: nextStatus,
+          rejectionReason:
+            action === "REJECT" || action === "SUSPEND"
+              ? (rejectionReason ?? null)
+              : null,
+          reviewedAt: new Date().toISOString(),
+        },
+      });
+    } else {
+      vault.overrides[id] = {
+        status: nextStatus,
+        accountStatus: nextAccountStatus,
+        rejectionReason:
+          action === "REJECT" || action === "SUSPEND"
+            ? (rejectionReason ?? null)
+            : null,
+      };
+      await writeDemoVault(vault);
+    }
+
+    return NextResponse.json(
+      {
+        ok: true,
+        applicationId: id,
+        previousStatus: prevStatus,
+        status: nextStatus,
+        demoMode: true,
+      },
+      { status: 200, headers: { "Cache-Control": "no-store" } },
     );
   }
 

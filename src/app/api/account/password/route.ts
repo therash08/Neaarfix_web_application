@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
 import { hashPassword, verifyPassword } from "@/lib/auth/crypto";
+import {
+  getAllDemoAccounts,
+  hashDemoPassword,
+  isDemoAuthMode,
+  upsertDemoAccount,
+} from "@/lib/auth/demo-store";
 import { assertSameOrigin, requireApiAuth } from "@/lib/auth/guards";
 import {
   getClientIp,
@@ -31,6 +37,25 @@ export async function POST(request: Request) {
         fieldErrors: parsed.error.flatten().fieldErrors,
       },
       { status: 400 },
+    );
+  }
+
+  if (isDemoAuthMode()) {
+    const allDemo = await getAllDemoAccounts();
+    const existing = allDemo.find((a) => a.id === auth.user.id);
+    if (!existing || existing.passwordHash !== hashDemoPassword(parsed.data.currentPassword)) {
+      return NextResponse.json(
+        { error: "Current password is incorrect.", code: "INVALID_CURRENT_PASSWORD" },
+        { status: 401 },
+      );
+    }
+    await upsertDemoAccount({
+      ...existing,
+      passwordHash: hashDemoPassword(parsed.data.newPassword),
+    });
+    return NextResponse.json(
+      { ok: true, demoMode: true },
+      { status: 200, headers: { "Cache-Control": "no-store" } },
     );
   }
 

@@ -1,6 +1,15 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { generateUuid, hashPassword } from "@/lib/auth/crypto";
+import {
+  demoRecordToSessionUser,
+  getAllDemoAccounts,
+  hashDemoPassword,
+  isDemoAuthMode,
+  setDemoSessionUser,
+  upsertDemoAccount,
+  type DemoAccountRecord,
+} from "@/lib/auth/demo-store";
 import { assertSameOrigin } from "@/lib/auth/guards";
 import { checkRateLimit } from "@/lib/auth/rate-limit";
 import {
@@ -68,6 +77,63 @@ export async function POST(request: Request) {
 
   const { fullName, email: rawEmail, phone, password } = parsed.data;
   const email = normalizeEmail(rawEmail);
+
+  if (isDemoAuthMode()) {
+    const allDemo = await getAllDemoAccounts();
+    const dup = allDemo.find((a) => a.email === email || (phone && a.phone === phone));
+    if (dup) {
+      return NextResponse.json(
+        {
+          error:
+            dup.phone === phone && dup.email !== email
+              ? "An account with this mobile number already exists."
+              : "An account with this email address already exists. Sign in to resume your application.",
+          code: "DUPLICATE_ACCOUNT",
+        },
+        { status: 409 },
+      );
+    }
+
+    const nowIso = new Date().toISOString();
+    const refCode = generateProviderRef();
+    const record: DemoAccountRecord = {
+      id: `demo-prv-${generateUuid().slice(0, 8)}`,
+      fullName,
+      email,
+      phone,
+      passwordHash: hashDemoPassword(password),
+      role: UserRole.PROVIDER,
+      accountStatus: AccountStatus.ACTIVE,
+      emailVerified: true,
+      createdAt: nowIso,
+      providerApplication: {
+        id: `demo-app-${generateUuid().slice(0, 8)}`,
+        referenceCode: refCode,
+        status: ProviderApplicationStatus.DRAFT,
+        primaryProfession: "",
+        yearsExperience: 0,
+        bio: "",
+        providerType: "INDIVIDUAL",
+        businessName: null,
+        serviceCategories: [],
+        workingAreas: [],
+        profilePhotoUrl: null,
+        certificationsSummary: null,
+        rejectionReason: null,
+        submittedAt: null,
+        reviewedAt: null,
+      },
+    };
+
+    await upsertDemoAccount(record);
+    const sessionUser = demoRecordToSessionUser(record);
+    await setDemoSessionUser(sessionUser, false);
+
+    return NextResponse.json(
+      { user: sessionUser, referenceCode: refCode, demoMode: true },
+      { status: 201, headers: { "Cache-Control": "no-store" } },
+    );
+  }
 
   try {
     const db = await getDb();

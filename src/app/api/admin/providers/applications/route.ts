@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getAllDemoAccounts, isDemoAuthMode } from "@/lib/auth/demo-store";
 import { requireApiAuth } from "@/lib/auth/guards";
 import { UserRole } from "@/lib/auth/types";
 import { getDb, type DbRow } from "@/lib/db";
@@ -47,6 +48,41 @@ export async function GET(request: Request) {
 
   const url = new URL(request.url);
   const statusFilter = url.searchParams.get("status")?.trim();
+
+  if (isDemoAuthMode()) {
+    const allDemo = await getAllDemoAccounts();
+    const applications = allDemo
+      .filter((a) => a.providerApplication)
+      .filter((a) => !statusFilter || a.providerApplication?.status === statusFilter)
+      .map((a) => ({
+        id: a.providerApplication!.id,
+        referenceCode: a.providerApplication!.referenceCode,
+        userId: a.id,
+        fullName: a.fullName,
+        email: a.email,
+        phone: a.phone,
+        accountStatus: a.accountStatus,
+        status: a.providerApplication!.status,
+        primaryProfession: a.providerApplication!.primaryProfession,
+        yearsExperience: a.providerApplication!.yearsExperience,
+        bio: a.providerApplication!.bio,
+        providerType: a.providerApplication!.providerType,
+        businessName: a.providerApplication!.businessName,
+        serviceCategories: a.providerApplication!.serviceCategories,
+        workingAreas: a.providerApplication!.workingAreas,
+        profilePhotoUrl: a.providerApplication!.profilePhotoUrl,
+        certificationsSummary: a.providerApplication!.certificationsSummary,
+        rejectionReason: a.providerApplication!.rejectionReason,
+        adminNotes: null,
+        submittedAt: a.providerApplication!.submittedAt,
+        reviewedAt: a.providerApplication!.reviewedAt,
+        createdAt: a.createdAt,
+      }));
+    return NextResponse.json(
+      { applications, demoMode: true },
+      { status: 200, headers: { "Cache-Control": "no-store" } },
+    );
+  }
 
   const db = await getDb();
   const rows = statusFilter

@@ -1,6 +1,11 @@
 import { cookies } from "next/headers";
 import { getDb, isDatabaseConfigured, type DbRow } from "@/lib/db";
 import { generateOpaqueToken, generateUuid, hashToken } from "./crypto";
+import {
+  clearDemoSession,
+  getDemoSessionUser,
+  isDemoAuthMode,
+} from "./demo-store";
 import { isEmailDeliveryConfigured } from "./email";
 import {
   AccountStatus,
@@ -68,8 +73,10 @@ function parseJsonStringArray(raw: string | null | undefined): string[] {
 }
 
 export function getAuthCapabilities(): AuthCapabilities {
+  const demoMode = isDemoAuthMode();
   return {
-    databaseConfigured: isDatabaseConfigured(),
+    demoMode,
+    databaseConfigured: demoMode ? true : isDatabaseConfigured(),
     googleOAuthConfigured: Boolean(
       process.env.GOOGLE_CLIENT_ID?.trim() &&
         process.env.GOOGLE_CLIENT_SECRET?.trim(),
@@ -174,6 +181,12 @@ export async function createSessionForUser(params: {
 }
 
 export async function destroyCurrentSession(): Promise<string | null> {
+  if (isDemoAuthMode()) {
+    const existing = await getDemoSessionUser();
+    await clearDemoSession();
+    return existing?.id ?? null;
+  }
+
   const cookieStore = await cookies();
   const rawToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
 
@@ -237,6 +250,16 @@ export async function getCurrentSession(): Promise<{
   sessionId: string;
   user: SessionUser;
 } | null> {
+  if (isDemoAuthMode()) {
+    const demoUser = await getDemoSessionUser();
+    if (!demoUser) return null;
+    if (demoUser.accountStatus === AccountStatus.DISABLED) return null;
+    return {
+      sessionId: `demo-session-${demoUser.id}`,
+      user: demoUser,
+    };
+  }
+
   if (!isDatabaseConfigured()) return null;
 
   const cookieStore = await cookies();

@@ -5,6 +5,15 @@ import {
   hashPassword,
   hashToken,
 } from "@/lib/auth/crypto";
+import {
+  demoRecordToSessionUser,
+  getAllDemoAccounts,
+  hashDemoPassword,
+  isDemoAuthMode,
+  setDemoSessionUser,
+  upsertDemoAccount,
+  type DemoAccountRecord,
+} from "@/lib/auth/demo-store";
 import { getAppOrigin, sendTransactionalEmail } from "@/lib/auth/email";
 import { assertSameOrigin, getPostLoginDestination } from "@/lib/auth/guards";
 import { checkRateLimit } from "@/lib/auth/rate-limit";
@@ -59,6 +68,51 @@ export async function POST(request: Request) {
 
   const { fullName, email: rawEmail, phone, password } = parsed.data;
   const email = normalizeEmail(rawEmail);
+
+  if (isDemoAuthMode()) {
+    const existingAll = await getAllDemoAccounts();
+    const dup = existingAll.find((a) => a.email === email || (phone && a.phone === phone));
+    if (dup) {
+      return NextResponse.json(
+        {
+          error:
+            dup.phone === phone && dup.email !== email
+              ? "An account with this mobile number already exists."
+              : "An account with this email address already exists.",
+          code: "DUPLICATE_ACCOUNT",
+        },
+        { status: 409 },
+      );
+    }
+
+    const record: DemoAccountRecord = {
+      id: `demo-cust-${generateUuid().slice(0, 8)}`,
+      fullName,
+      email,
+      phone,
+      passwordHash: hashDemoPassword(password),
+      role: UserRole.CUSTOMER,
+      accountStatus: AccountStatus.ACTIVE,
+      emailVerified: true,
+      createdAt: new Date().toISOString(),
+      providerApplication: null,
+    };
+
+    await upsertDemoAccount(record);
+    const sessionUser = demoRecordToSessionUser(record);
+    await setDemoSessionUser(sessionUser, false);
+
+    return NextResponse.json(
+      {
+        user: sessionUser,
+        destination: getPostLoginDestination(sessionUser),
+        emailVerificationSent: false,
+        emailDeliveryStatus: "demo",
+        demoMode: true,
+      },
+      { status: 201, headers: { "Cache-Control": "no-store" } },
+    );
+  }
 
   try {
     const db = await getDb();

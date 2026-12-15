@@ -1,4 +1,11 @@
 import { NextResponse } from "next/server";
+import {
+  demoRecordToSessionUser,
+  getAllDemoAccounts,
+  isDemoAuthMode,
+  setDemoSessionUser,
+  upsertDemoAccount,
+} from "@/lib/auth/demo-store";
 import { assertSameOrigin, requireApiAuth } from "@/lib/auth/guards";
 import {
   getClientIp,
@@ -90,8 +97,29 @@ export async function PATCH(request: Request) {
     );
   }
 
-  const db = await getDb();
   const { fullName, phone } = parsed.data;
+
+  if (isDemoAuthMode()) {
+    const allDemo = await getAllDemoAccounts();
+    const existing = allDemo.find((a) => a.id === auth.user.id);
+    if (!existing) {
+      return NextResponse.json({ error: "Account not found." }, { status: 404 });
+    }
+    const updatedRecord = {
+      ...existing,
+      fullName,
+      phone,
+    };
+    await upsertDemoAccount(updatedRecord);
+    const updatedUser = demoRecordToSessionUser(updatedRecord);
+    await setDemoSessionUser(updatedUser, false);
+    return NextResponse.json(
+      { user: updatedUser, demoMode: true },
+      { status: 200, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  const db = await getDb();
 
   if (phone) {
     const conflict = await db.queryOne<{ id: string }>(

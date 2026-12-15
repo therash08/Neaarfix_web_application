@@ -1,6 +1,13 @@
 import { NextResponse } from "next/server";
 import { assertSameOrigin, requireApiAuth } from "@/lib/auth/guards";
 import {
+  demoRecordToSessionUser,
+  getAllDemoAccounts,
+  isDemoAuthMode,
+  setDemoSessionUser,
+  upsertDemoAccount,
+} from "@/lib/auth/demo-store";
+import {
   getClientIp,
   getCurrentSession,
   recordAuditLog,
@@ -112,6 +119,38 @@ export async function PATCH(request: Request) {
   const data = parsed.data;
   const safePhoto = validateOptionalPhoto(data.profilePhotoUrl);
   const nowIso = new Date().toISOString();
+
+  if (isDemoAuthMode()) {
+    const allDemo = await getAllDemoAccounts();
+    const found = allDemo.find((a) => a.id === auth.user.id);
+    if (!found || !found.providerApplication) {
+      return NextResponse.json({ error: "Application not found." }, { status: 404 });
+    }
+    const updatedRecord = {
+      ...found,
+      providerApplication: {
+        ...found.providerApplication,
+        primaryProfession: data.primaryProfession,
+        yearsExperience: data.yearsExperience,
+        bio: data.bio,
+        providerType: data.providerType,
+        businessName:
+          data.providerType === "BUSINESS" ? (data.businessName ?? null) : null,
+        serviceCategories: data.serviceCategories,
+        workingAreas: data.workingAreas,
+        profilePhotoUrl: null,
+        certificationsSummary: data.certificationsSummary ?? null,
+      },
+    };
+    await upsertDemoAccount(updatedRecord);
+    const updatedUser = demoRecordToSessionUser(updatedRecord);
+    await setDemoSessionUser(updatedUser, false);
+    return NextResponse.json(
+      { application: updatedUser.providerApplication },
+      { status: 200, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
   const db = await getDb();
 
   await db.execute(
@@ -211,6 +250,44 @@ export async function POST(request: Request) {
   const data = parsed.data;
   const safePhoto = validateOptionalPhoto(data.profilePhotoUrl);
   const nowIso = new Date().toISOString();
+
+  if (isDemoAuthMode()) {
+    const allDemo = await getAllDemoAccounts();
+    const found = allDemo.find((a) => a.id === auth.user.id);
+    if (!found || !found.providerApplication) {
+      return NextResponse.json({ error: "Application not found." }, { status: 404 });
+    }
+    const updatedRecord = {
+      ...found,
+      providerApplication: {
+        ...found.providerApplication,
+        primaryProfession: data.primaryProfession,
+        yearsExperience: data.yearsExperience,
+        bio: data.bio,
+        providerType: data.providerType,
+        businessName:
+          data.providerType === "BUSINESS" ? (data.businessName ?? null) : null,
+        serviceCategories: data.serviceCategories,
+        workingAreas: data.workingAreas,
+        profilePhotoUrl: null,
+        certificationsSummary: data.certificationsSummary ?? null,
+        status: ProviderApplicationStatus.PENDING,
+        rejectionReason: null,
+        submittedAt: nowIso,
+      },
+    };
+    await upsertDemoAccount(updatedRecord);
+    const updatedUser = demoRecordToSessionUser(updatedRecord);
+    await setDemoSessionUser(updatedUser, false);
+    return NextResponse.json(
+      {
+        application: updatedUser.providerApplication,
+        destination: "/provider/application-status",
+      },
+      { status: 200, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
   const db = await getDb();
 
   await db.withTransaction(async (tx) => {

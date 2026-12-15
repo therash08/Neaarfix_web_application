@@ -4,6 +4,7 @@ import {
   generateUuid,
   hashToken,
 } from "@/lib/auth/crypto";
+import { isDemoAuthMode } from "@/lib/auth/demo-store";
 import { getAppOrigin, sendTransactionalEmail } from "@/lib/auth/email";
 import { assertSameOrigin, requireApiAuth } from "@/lib/auth/guards";
 import { getClientIp, recordAuditLog } from "@/lib/auth/session";
@@ -26,6 +27,13 @@ interface InviteRow extends DbRow {
 export async function GET() {
   const auth = await requireApiAuth({ allowedRoles: [UserRole.ADMIN] });
   if (!auth.ok) return auth.response;
+
+  if (isDemoAuthMode()) {
+    return NextResponse.json(
+      { invitations: [], demoMode: true },
+      { status: 200, headers: { "Cache-Control": "no-store" } },
+    );
+  }
 
   const db = await getDb();
   const rows = await db.query<InviteRow>(

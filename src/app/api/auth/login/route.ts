@@ -5,6 +5,13 @@ import {
   verifyPassword,
   verifyTotpCode,
 } from "@/lib/auth/crypto";
+import {
+  demoRecordToSessionUser,
+  getAllDemoAccounts,
+  hashDemoPassword,
+  isDemoAuthMode,
+  setDemoSessionUser,
+} from "@/lib/auth/demo-store";
 import { assertSameOrigin, getPostLoginDestination } from "@/lib/auth/guards";
 import { checkRateLimit, resetRateLimitKey } from "@/lib/auth/rate-limit";
 import {
@@ -65,6 +72,50 @@ export async function POST(request: Request) {
         code: "RATE_LIMITED",
       },
       { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } },
+    );
+  }
+
+  if (isDemoAuthMode()) {
+    const allDemo = await getAllDemoAccounts();
+    const matched = allDemo.find((a) => a.email === email);
+    const pwOk =
+      matched && matched.passwordHash === hashDemoPassword(parsed.data.password);
+
+    if (!matched || !pwOk) {
+      return NextResponse.json(
+        { error: "Invalid email address or password.", code: "INVALID_CREDENTIALS" },
+        { status: 401, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+
+    if (
+      parsed.data.intendedRole === UserRole.ADMIN &&
+      matched.role !== UserRole.ADMIN
+    ) {
+      return NextResponse.json(
+        {
+          error: "This account does not have administrator authorization.",
+          code: "ADMIN_ACCESS_DENIED",
+        },
+        { status: 403, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+
+    resetRateLimitKey(rateKey);
+    const sessionUser = demoRecordToSessionUser(matched);
+    await setDemoSessionUser(sessionUser, parsed.data.rememberMe);
+
+    const url = new URL(request.url);
+    const requestedNext =
+      (body as { next?: string })?.next ?? url.searchParams.get("next");
+
+    return NextResponse.json(
+      {
+        user: sessionUser,
+        destination: getPostLoginDestination(sessionUser, requestedNext),
+        demoMode: true,
+      },
+      { status: 200, headers: { "Cache-Control": "no-store" } },
     );
   }
 

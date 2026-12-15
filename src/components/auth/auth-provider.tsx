@@ -13,6 +13,7 @@ interface AuthContextValue {
 }
 
 const DEFAULT_CAPABILITIES: AuthCapabilities = {
+  demoMode: false,
   databaseConfigured: true,
   googleOAuthConfigured: false,
   emailDeliveryConfigured: false,
