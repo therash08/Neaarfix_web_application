@@ -34,12 +34,12 @@ export function AnimatedSection({
   return (
     <motion.section
       id={id}
-      initial={{ opacity: 0.96, y: 4 }}
+      initial={{ opacity: 0.94, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
       transition={{
-        duration: 0.22,
-        delay: Math.min(delay, 0.1),
+        duration: 0.36,
+        delay: Math.min(delay, 0.08),
         ease: [0.22, 1, 0.36, 1],
       }}
       className={cn(className)}
