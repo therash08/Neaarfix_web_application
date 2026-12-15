@@ -1,22 +1,25 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
-import { BilingualText } from "@/components/i18n/bilingual-text";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { buttonClasses } from "@/components/ui";
-import { HeroImageGallery } from "./HeroImageGallery";
+import { MEDIA_REGISTRY } from "@/data/media-registry";
+import { cn } from "@/lib/cn";
 import { ServiceSearch } from "./ServiceSearch";
 
+const HERO_PHOTO = MEDIA_REGISTRY.heroElectrician;
+
 /**
- * Phase 03 Premium Editorial Hero Section (52/48 desktop split).
- * Animates complete bilingual text blocks smoothly (~1.2s total) without ever
- * splitting Bengali conjunct characters or delaying user interaction.
+ * Redesign Phase R03 — Warm Editorial Hero Section.
+ * Balanced 52/48 desktop split, single semantic H1 in Lora / Noto Serif Bengali,
+ * integrated service search, and one clean rectangular real photograph.
  */
 export function HeroSection() {
-  const { mode } = useLanguage();
+  const { mode, t } = useLanguage();
   const prefersReduced = useReducedMotion();
 
   const handleScrollToHowItWorks = (
@@ -34,120 +37,116 @@ export function HeroSection() {
 
   return (
     <section
-      aria-label="NearFix Sylhet Home Services"
-      className="relative overflow-x-clip border-b border-border-subtle bg-canvas"
+      aria-label={t("landing.heroHeadline")}
+      className="border-b border-border-subtle bg-canvas"
     >
-      <div className="nf-container relative py-10 sm:py-14 lg:py-16">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* LEFT SIDE (~52% = 6.5 cols approximated via 6/12 + spacious right 6/12, or 7/5 on xl) */}
-          <div className="lg:col-span-6 xl:col-span-6">
-            {/* Location Badge */}
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0.92, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-fg-secondary"
+      <div className="nf-container py-9 sm:py-12 lg:py-16">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* LEFT COLUMN (~52%): Location, H1, Supporting Text, Search, Actions */}
+          <div className="lg:col-span-6">
+            {/* Subtle Location Label */}
+            <p
+              lang={mode}
+              className={cn(
+                "inline-flex items-center gap-1.5 text-xs font-medium text-brand",
+                mode === "en"
+                  ? "uppercase tracking-[0.09em]"
+                  : "font-bangla text-[13px]",
+              )}
             >
-              <MapPin className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
-              <BilingualText
-                tKey="landing.heroLocationBadge"
-                bothLayout="inline"
-              />
-            </motion.div>
+              <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{t("landing.heroLocationBadge")}</span>
+            </p>
 
-            {/* Editorial Serif H1 (Complete line blocks, zero Bengali character splitting) */}
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0.94, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.24, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5"
-            >
-              <h1
-                lang={mode === "bn" ? "bn" : "en"}
-                className="font-display text-[32px] font-medium leading-[1.14] tracking-[-0.02em] text-fg-primary sm:text-[40px] lg:text-[44px]"
-              >
-                {mode === "bn" ? (
-                  <>
-                    <span className="block leading-[1.22]">আপনার ঘর।</span>
-                    <span className="block leading-[1.22] text-brand">
-                      আমাদের দক্ষতা।
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <span className="block">Your Home.</span>
-                    <span className="block text-brand">Our Expertise.</span>
-                  </>
-                )}
-              </h1>
-            </motion.div>
-
-            {/* Supporting Description — 0.35s */}
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0.9, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.42, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 max-w-[56ch]"
-            >
-              <BilingualText
-                as="p"
-                tKey="landing.heroDescription"
-                bothLayout="stacked"
-                className="text-base leading-relaxed text-fg-secondary sm:text-[17px]"
-                bnClassName="mt-1.5 text-sm leading-relaxed text-fg-muted sm:text-[15px]"
-              />
-            </motion.div>
-
-            {/* Smart Multilingual Service Search — 0.45s */}
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0.92, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.42, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6"
-            >
-              <ServiceSearch />
-            </motion.div>
-
-            {/* Primary & Secondary CTAs — 0.55s */}
-            <motion.div
+            {/* Single Semantic H1 */}
+            <motion.h1
+              lang={mode}
               initial={prefersReduced ? false : { opacity: 0.92, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 flex flex-wrap items-center gap-3"
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className={cn(
+                "font-display mt-3.5 font-medium text-fg-primary",
+                mode === "bn"
+                  ? "text-[32px] leading-[1.26] sm:text-[40px] lg:text-[48px]"
+                  : "text-[32px] leading-[1.14] tracking-[-0.02em] sm:text-[42px] lg:text-[50px]",
+              )}
             >
+              {t("landing.heroHeadline")}
+            </motion.h1>
+
+            {/* Supporting Description */}
+            <motion.p
+              lang={mode}
+              initial={prefersReduced ? false : { opacity: 0.94, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.35,
+                delay: prefersReduced ? 0 : 0.06,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className={cn(
+                "mt-4 max-w-[48ch] text-[15px] leading-relaxed text-fg-secondary sm:text-base",
+                mode === "bn" && "font-bangla",
+              )}
+            >
+              {t("landing.heroDescription")}
+            </motion.p>
+
+            {/* Compact Integrated Service Search */}
+            <div className="mt-6">
+              <ServiceSearch />
+            </div>
+
+            {/* Primary & Secondary Actions */}
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
                 href="/services"
-                className={buttonClasses({ size: "lg", className: "min-h-12 px-6" })}
+                lang={mode}
+                className={buttonClasses({
+                  variant: "primary",
+                  size: "md",
+                  className: cn("px-5", mode === "bn" && "font-bangla"),
+                })}
               >
-                <BilingualText
-                  tKey="landing.heroPrimaryCta"
-                  bothLayout="inline"
-                />
+                <span>{t("landing.heroPrimaryCta")}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
 
               <a
                 href="#how-it-works"
                 onClick={handleScrollToHowItWorks}
+                lang={mode}
                 className={buttonClasses({
                   variant: "outline",
-                  size: "lg",
-                  className: "min-h-12 px-5",
+                  size: "md",
+                  className: cn("px-4", mode === "bn" && "font-bangla"),
                 })}
               >
-                <BilingualText
-                  tKey="landing.heroSecondaryCta"
-                  bothLayout="inline"
-                />
-                <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                <span>{t("landing.heroSecondaryCta")}</span>
+                <ArrowDown className="h-3.5 w-3.5 text-fg-muted" aria-hidden="true" />
               </a>
-            </motion.div>
+            </div>
           </div>
 
-          {/* RIGHT SIDE (~48%) — Real Human Editorial Photography Composition */}
-          <div className="lg:col-span-6 xl:col-span-6">
-            <HeroImageGallery />
-          </div>
+          {/* RIGHT COLUMN (~48%): One Genuine Rectangular Photograph */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0.94, scale: 1.02 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6"
+          >
+            <div className="relative h-[215px] w-full overflow-hidden rounded-[12px] border border-border-subtle bg-subtle sm:h-[300px] lg:ml-auto lg:h-[360px] lg:max-w-[520px]">
+              <Image
+                src={HERO_PHOTO.localPath}
+                alt={mode === "bn" ? HERO_PHOTO.altBn : HERO_PHOTO.altEn}
+                fill
+                priority
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 520px"
+                style={{ objectPosition: HERO_PHOTO.objectPosition }}
+                className="object-cover"
+              />
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
