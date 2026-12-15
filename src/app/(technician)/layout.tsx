@@ -1,12 +1,21 @@
 import * as React from "react";
-import { TechnicianPortalProvider } from "@/components/technician/technician-portal-context";
 import { TechnicianLayout } from "@/components/technician/technician-layout";
+import { TechnicianPortalProvider } from "@/components/technician/technician-portal-context";
+import { requirePageRole } from "@/lib/auth/guards";
+import { UserRole } from "@/lib/auth/types";
 
-export default function TechnicianGroupLayout({
+export const dynamic = "force-dynamic";
+
+export default async function TechnicianGroupLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  await requirePageRole([UserRole.PROVIDER, UserRole.ADMIN], {
+    loginPath: "/login/provider",
+    requireApprovedProvider: true,
+  });
+
   return (
     <TechnicianPortalProvider>
       <TechnicianLayout>{children}</TechnicianLayout>

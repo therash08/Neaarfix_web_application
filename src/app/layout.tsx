@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { AuthProvider } from "@/components/auth/auth-provider";
 import { LanguageProvider } from "@/components/i18n/language-provider";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { PreviewVersionBadge } from "@/components/release/preview-version-badge";
@@ -99,12 +100,14 @@ export default function RootLayout({
         <MotionProvider>
           <ThemeProvider>
             <LanguageProvider>
-              <TooltipProvider>
-                <ToastProvider>
-                  {children}
-                  <PreviewVersionBadge environment={deployment.environment} />
-                </ToastProvider>
-              </TooltipProvider>
+              <AuthProvider>
+                <TooltipProvider>
+                  <ToastProvider>
+                    {children}
+                    <PreviewVersionBadge environment={deployment.environment} />
+                  </ToastProvider>
+                </TooltipProvider>
+              </AuthProvider>
             </LanguageProvider>
           </ThemeProvider>
         </MotionProvider>
