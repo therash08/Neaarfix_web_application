@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
 import * as React from "react";
-import { FAQSection } from "@/components/landing/FAQSection";
 import { FeaturedServices } from "@/components/landing/FeaturedServices";
-import { FinalCTA } from "@/components/landing/FinalCTA";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { JoinNearFix } from "@/components/landing/JoinNearFix";
 import { ServiceCategories } from "@/components/landing/ServiceCategories";
-import { ServiceGallery } from "@/components/landing/ServiceGallery";
-import { ServiceGuideSection } from "@/components/landing/ServiceGuideSection";
-import { ServicesByRoom } from "@/components/landing/ServicesByRoom";
-import { SylhetCoverage } from "@/components/landing/SylhetCoverage";
 import { WhyNearFix } from "@/components/landing/WhyNearFix";
 
 export const metadata: Metadata = {
@@ -18,11 +12,11 @@ export const metadata: Metadata = {
     absolute: "NearFix | Home Services in Sylhet",
   },
   description:
-    "Discover AC servicing, electrical repairs, plumbing, home cleaning, appliance repair, painting, carpentry, and pest control services with NearFix in Sylhet, Bangladesh.",
+    "Find the right help for your home in Sylhet. Explore electrical, plumbing, AC servicing, home cleaning, appliance repair, painting, carpentry, and pest control services.",
   openGraph: {
     title: "NearFix | Home Services in Sylhet",
     description:
-      "Find reliable AC servicing, electrical repairs, plumbing, cleaning, and household maintenance in Sylhet City, Bangladesh.",
+      "Home services, made simple. Explore everyday repairs, cleaning, and household maintenance in Sylhet City, Bangladesh.",
     type: "website",
     locale: "en_US",
     alternateLocale: ["bn_BD"],
@@ -44,6 +38,11 @@ const LOCAL_BUSINESS_JSON_LD = {
   availableLanguage: ["English", "Bengali"],
 };
 
+/**
+ * Redesign Phase R03 — Simple, warm 6-section public homepage between the R02
+ * Navbar and Footer: Hero, Categories, Featured Services, How It Works,
+ * Why NearFix, and Get Started (Customer & Provider entry).
+ */
 export default function HomePage() {
   return (
     <>
@@ -56,15 +55,9 @@ export default function HomePage() {
       <HeroSection />
       <ServiceCategories />
       <FeaturedServices />
-      <ServicesByRoom />
       <HowItWorks />
       <WhyNearFix />
-      <ServiceGallery />
-      <SylhetCoverage />
-      <ServiceGuideSection />
       <JoinNearFix />
-      <FAQSection />
-      <FinalCTA />
     </>
   );
 }
