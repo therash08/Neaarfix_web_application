@@ -112,6 +112,112 @@ const SQLITE_SCHEMA_STATEMENTS = [
     metadata_json TEXT,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`,
+  `CREATE TABLE IF NOT EXISTS service_categories (
+    id TEXT PRIMARY KEY,
+    slug TEXT NOT NULL UNIQUE,
+    name_en TEXT NOT NULL,
+    name_bn TEXT NOT NULL,
+    description_en TEXT NOT NULL DEFAULT '',
+    description_bn TEXT NOT NULL DEFAULT '',
+    icon_name TEXT NOT NULL DEFAULT 'Wrench',
+    accent_hex TEXT NOT NULL DEFAULT '#2D6CDF',
+    soft_bg_hex TEXT NOT NULL DEFAULT '#E0F2FE',
+    image_src TEXT NOT NULL DEFAULT '',
+    display_order INTEGER NOT NULL DEFAULT 0,
+    publication_status TEXT NOT NULL DEFAULT 'PUBLISHED',
+    is_admin_edited INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  `CREATE TABLE IF NOT EXISTS service_subcategories (
+    id TEXT PRIMARY KEY,
+    category_id TEXT NOT NULL REFERENCES service_categories(id) ON DELETE CASCADE,
+    slug TEXT NOT NULL,
+    name_en TEXT NOT NULL,
+    name_bn TEXT NOT NULL,
+    display_order INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (category_id, slug)
+  )`,
+  `CREATE TABLE IF NOT EXISTS services (
+    id TEXT PRIMARY KEY,
+    slug TEXT NOT NULL UNIQUE,
+    primary_category_id TEXT NOT NULL REFERENCES service_categories(id) ON DELETE RESTRICT,
+    subcategory_id TEXT REFERENCES service_subcategories(id) ON DELETE SET NULL,
+    title_en TEXT NOT NULL,
+    title_bn TEXT NOT NULL,
+    summary_en TEXT NOT NULL DEFAULT '',
+    summary_bn TEXT NOT NULL DEFAULT '',
+    description_en TEXT NOT NULL DEFAULT '',
+    description_bn TEXT NOT NULL DEFAULT '',
+    secondary_categories_json TEXT NOT NULL DEFAULT '[]',
+    rooms_json TEXT NOT NULL DEFAULT '[]',
+    included_json TEXT NOT NULL DEFAULT '[]',
+    excluded_json TEXT NOT NULL DEFAULT '[]',
+    search_aliases_json TEXT NOT NULL DEFAULT '[]',
+    image_src TEXT NOT NULL DEFAULT '',
+    duration_minutes INTEGER NOT NULL DEFAULT 60,
+    pricing_mode TEXT NOT NULL DEFAULT 'QUOTE_ONLY',
+    pricing_unit TEXT NOT NULL DEFAULT 'CUSTOM_ASSESSMENT',
+    approved_min_bdt INTEGER,
+    approved_max_bdt INTEGER,
+    fulfillment_state TEXT NOT NULL DEFAULT 'REQUEST_ONLY',
+    publication_status TEXT NOT NULL DEFAULT 'PUBLISHED',
+    is_featured INTEGER NOT NULL DEFAULT 0,
+    requires_qualification INTEGER NOT NULL DEFAULT 0,
+    is_admin_edited INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  `CREATE TABLE IF NOT EXISTS service_variants (
+    id TEXT PRIMARY KEY,
+    service_id TEXT NOT NULL REFERENCES services(id) ON DELETE CASCADE,
+    slug TEXT NOT NULL,
+    name_en TEXT NOT NULL,
+    name_bn TEXT NOT NULL,
+    description_en TEXT NOT NULL DEFAULT '',
+    description_bn TEXT NOT NULL DEFAULT '',
+    duration_minutes INTEGER NOT NULL DEFAULT 60,
+    pricing_mode TEXT NOT NULL DEFAULT 'QUOTE_ONLY',
+    pricing_unit TEXT NOT NULL DEFAULT 'CUSTOM_ASSESSMENT',
+    price_bdt INTEGER,
+    max_price_bdt INTEGER,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (service_id, slug)
+  )`,
+  `CREATE TABLE IF NOT EXISTS provider_services (
+    id TEXT PRIMARY KEY,
+    provider_user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    service_id TEXT NOT NULL REFERENCES services(id) ON DELETE CASCADE,
+    category_slug TEXT NOT NULL,
+    approval_status TEXT NOT NULL DEFAULT 'REQUESTED',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (provider_user_id, service_id)
+  )`,
+  `CREATE TABLE IF NOT EXISTS favourite_services (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    service_id TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (user_id, service_id)
+  )`,
+  `CREATE TABLE IF NOT EXISTS custom_service_enquiries (
+    id TEXT PRIMARY KEY,
+    reference_code TEXT NOT NULL UNIQUE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    category_slug TEXT,
+    service_slug TEXT,
+    area_id TEXT NOT NULL DEFAULT 'zindabazar',
+    problem_description TEXT NOT NULL,
+    preferred_note TEXT,
+    status TEXT NOT NULL DEFAULT 'OPEN',
+    admin_notes TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
 ];
 
 let pgPool: Pool | null = null;
@@ -241,15 +347,16 @@ async function getPostgresAdapter(): Promise<DbAdapter> {
   }
 
   if (!pgSchemaReady) {
-    const migrationPath = path.join(
-      process.cwd(),
-      "db",
-      "migrations",
-      "0001_phase04_auth.sql",
-    );
-    if (fs.existsSync(migrationPath)) {
-      const ddl = fs.readFileSync(migrationPath, "utf8");
-      await pgPool.query(ddl);
+    const migrationsDir = path.join(process.cwd(), "db", "migrations");
+    if (fs.existsSync(migrationsDir)) {
+      const sqlFiles = fs
+        .readdirSync(migrationsDir)
+        .filter((f) => /^\d+_.*\.sql$/.test(f) && !f.endsWith(".down.sql"))
+        .sort();
+      for (const file of sqlFiles) {
+        const ddl = fs.readFileSync(path.join(migrationsDir, file), "utf8");
+        await pgPool.query(ddl);
+      }
     }
     pgSchemaReady = true;
   }

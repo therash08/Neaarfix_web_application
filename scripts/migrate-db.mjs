@@ -2,17 +2,27 @@ import fs from "node:fs";
 import path from "node:path";
 import pg from "pg";
 
-const MIGRATION_UP = path.resolve("db/migrations/0001_phase04_auth.sql");
+const MIGRATIONS_DIR = path.resolve("db/migrations");
+
+function getUpMigrationFiles() {
+  return fs
+    .readdirSync(MIGRATIONS_DIR)
+    .filter((f) => /^\d+_.*\.sql$/.test(f) && !f.endsWith(".down.sql"))
+    .sort();
+}
 
 async function main() {
   const databaseUrl = process.env.DATABASE_URL?.trim();
+  const files = getUpMigrationFiles();
 
   if (databaseUrl) {
-    const ddl = fs.readFileSync(MIGRATION_UP, "utf8");
     const pool = new pg.Pool({ connectionString: databaseUrl });
     try {
-      await pool.query(ddl);
-      console.log("PostgreSQL migration 0001_phase04_auth.sql applied successfully.");
+      for (const file of files) {
+        const ddl = fs.readFileSync(path.join(MIGRATIONS_DIR, file), "utf8");
+        await pool.query(ddl);
+        console.log(`PostgreSQL migration ${file} applied successfully.`);
+      }
     } finally {
       await pool.end();
     }
@@ -31,15 +41,18 @@ async function main() {
   const { DatabaseSync } = await import("node:sqlite");
   const db = new DatabaseSync(targetPath);
   db.exec("PRAGMA foreign_keys = ON;");
-  const ddl = fs
-    .readFileSync(MIGRATION_UP, "utf8")
-    .replace(/TIMESTAMPTZ/g, "TEXT")
-    .replace(/BOOLEAN/g, "INTEGER")
-    .replace(/DEFAULT FALSE/g, "DEFAULT 0")
-    .replace(/DEFAULT NOW\(\)/g, "DEFAULT (datetime('now'))");
-  db.exec(ddl);
+  for (const file of files) {
+    const ddl = fs
+      .readFileSync(path.join(MIGRATIONS_DIR, file), "utf8")
+      .replace(/TIMESTAMPTZ/g, "TEXT")
+      .replace(/BOOLEAN/g, "INTEGER")
+      .replace(/DEFAULT FALSE/g, "DEFAULT 0")
+      .replace(/DEFAULT NOW\(\)/g, "DEFAULT (datetime('now'))");
+    db.exec(ddl);
+    console.log(`SQLite migration ${file} applied.`);
+  }
   db.close();
-  console.log(`Local SQLite migration applied cleanly at ${targetPath}`);
+  console.log(`Local SQLite migrations applied cleanly at ${targetPath}`);
 }
 
 main().catch((err) => {

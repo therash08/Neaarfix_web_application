@@ -1,9 +1,22 @@
 import type {
+  RoomId,
   ServiceAvailabilityTier,
   ServiceCategory,
   ServiceCategorySlug,
   ServiceItem,
 } from "@/types/domain";
+import {
+  buildFullCatalogServices,
+  CATALOG_CATEGORIES,
+  CATALOG_ROOMS,
+  CATALOG_SUBCATEGORIES,
+  computeCatalogStats,
+  filterServicesByCategory,
+  filterServicesByRoom,
+  getCategoryDefinition,
+  getSubcategoriesForCategory,
+  type CatalogStatsSummary,
+} from "./catalog";
 import { STANDARD_INSPECTION_FEE_BDT } from "./service-pricing";
 
 const ALL_SYLHET_SAMPLE_AREAS = [
@@ -40,109 +53,12 @@ export const AVAILABILITY_LABELS_BN: Record<ServiceAvailabilityTier, string> = {
 };
 
 /**
- * Typed frontend catalog for Nearfix Sylhet home services.
- * All figures are editable demonstration estimates in BDT (৳), not production prices.
+ * Authoritative 30-category catalog for NearFix Sylhet home services.
+ * Preserves all 8 legacy category slugs alongside 22 Phase 05 categories.
  */
-export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = [
-  {
-    slug: "electrical",
-    name: "Electrical Services",
-    nameBn: "বৈদ্যুতিক সেবা",
-    shortDescription:
-      "Switch and socket repairs, ceiling fan and light fitting, and safe switchboard inspection.",
-    shortDescriptionBn:
-      "সুইচ ও সকেট মেরামত, সিলিং ফ্যান ও লাইট স্থাপন এবং নিরাপদ সুইচবোর্ড পরিদর্শন।",
-    imageSrc: "/images/services/electrical-panel.jpg",
-    imageAlt:
-      "Technician testing and aligning a wall-mounted electrical switchboard with insulated tools",
-  },
-  {
-    slug: "plumbing",
-    name: "Plumbing Services",
-    nameBn: "প্লাম্বিং সেবা",
-    shortDescription:
-      "Water tap repairs, minor pipe leaks, drain clearing, and bathroom fixture servicing.",
-    shortDescriptionBn:
-      "পানির ট্যাপ মেরামত, পাইপ লিক ঠিক করা, ড্রেন পরিষ্কার এবং বাথরুম ফিটিংস সার্ভিসিং।",
-    imageSrc: "/images/services/plumbing-sink.jpg",
-    imageAlt:
-      "Technician adjusting a brushed-steel kitchen sink mixer faucet with a wrench",
-  },
-  {
-    slug: "ac-repair",
-    name: "AC Servicing & Repair",
-    nameBn: "এসি সার্ভিসিং ও মেরামত",
-    shortDescription:
-      "Basic and master AC servicing, cooling diagnosis, and clean split AC installation.",
-    shortDescriptionBn:
-      "বেসিক ও মাস্টার এসি সার্ভিসিং, কুলিং সমস্যা নির্ণয় এবং নিখুঁত স্প্লিট এসি স্থাপন।",
-    imageSrc: "/images/services/ac-servicing.jpg",
-    imageAlt:
-      "Wall-mounted split air conditioner unit undergoing indoor coil servicing",
-  },
-  {
-    slug: "home-cleaning",
-    name: "Home Cleaning",
-    nameBn: "বাসাবাড়ি পরিষ্কার",
-    shortDescription:
-      "Practical bathroom cleaning, kitchen degreasing, and custom full-home cleaning quotes.",
-    shortDescriptionBn:
-      "বাথরুম পরিষ্কার, রান্নাঘরের তেলচিটে দূর করা এবং সম্পূর্ণ বাসাবাড়ি পরিষ্কারের কোটেশন।",
-    imageSrc: "/images/services/home-cleaning.jpg",
-    imageAlt:
-      "Sunlit apartment kitchen counter detailed with clean microfiber cloths and tidy tools",
-  },
-  {
-    slug: "appliance-repair",
-    name: "Appliance Repair",
-    nameBn: "অ্যাপ্লায়েন্স মেরামত",
-    shortDescription:
-      "At-home diagnosis for refrigerators, washing machines, water geysers, and microwaves.",
-    shortDescriptionBn:
-      "ফ্রিজ, ওয়াশিং মেশিন, গিজার এবং মাইক্রোওয়েভ ওভেনের বাসায় গিয়ে সমস্যা নির্ণয় ও মেরামত।",
-    imageSrc: "/images/services/appliance-repair.jpg",
-    imageAlt:
-      "Technician inspecting a front-loading washing machine in an apartment utility area",
-  },
-  {
-    slug: "painting",
-    name: "Painting Services",
-    nameBn: "রং করার সেবা",
-    shortDescription:
-      "Targeted wall paint touch-ups, damp-patch prep, and room repainting quotes.",
-    shortDescriptionBn:
-      "দেয়ালের রং টাচ-আপ, ড্যাম্প বা স্যাঁতসেঁতে অংশ মেরামত এবং রুম রং করার কোটেশন।",
-    imageSrc: "/images/services/painting-wall.jpg",
-    imageAlt:
-      "Freshly rolled warm-alabaster apartment wall with masked trim and canvas drop cloth",
-  },
-  {
-    slug: "carpentry",
-    name: "Carpentry Services",
-    nameBn: "কাঠমিস্ত্রির সেবা",
-    shortDescription:
-      "Minor furniture repairs, door and cabinet hinges, locks, and shelf or curtain mounting.",
-    shortDescriptionBn:
-      "ছোটখাটো আসবাবপত্র মেরামত, দরজা ও কেবিনেটের কব্জা, তালা এবং শেলফ বা পর্দা স্থাপন।",
-    imageSrc: "/images/services/carpentry-wood.jpg",
-    imageAlt:
-      "Carpenter adjusting a concealed metal hinge on a solid teak wooden cabinet door inside a bright home",
-  },
-  {
-    slug: "pest-control",
-    name: "Pest Control",
-    nameBn: "পোকামাকড় দমন",
-    shortDescription:
-      "Low-odor kitchen gel treatments and full-home ant and cockroach prevention quotes.",
-    shortDescriptionBn:
-      "কম গন্ধযুক্ত কিচেন জেল ট্রিটমেন্ট এবং সম্পূর্ণ বাসাবাড়িতে পিঁপড়া ও তেলাপোকা দমন।",
-    imageSrc: "/images/services/pest-control.jpg",
-    imageAlt:
-      "Technician in protective gloves applying precision gel treatment along a clean kitchen cabinet corner",
-  },
-];
+export const MOCK_SERVICE_CATEGORIES: ServiceCategory[] = CATALOG_CATEGORIES;
 
-export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
+export const LEGACY_PRESERVED_SERVICES: ServiceItem[] = [
   // =========================================================================
   // AC REPAIR
   // =========================================================================
@@ -1584,6 +1500,26 @@ export const MOCK_SAMPLE_SERVICES: ServiceItem[] = [
   },
 ];
 
+export const MOCK_SAMPLE_SERVICES: ServiceItem[] = buildFullCatalogServices(
+  LEGACY_PRESERVED_SERVICES,
+);
+
+export { CATALOG_ROOMS, CATALOG_SUBCATEGORIES, getCategoryDefinition, getSubcategoriesForCategory };
+
+export function getCatalogStats(): CatalogStatsSummary {
+  return computeCatalogStats(MOCK_SAMPLE_SERVICES);
+}
+
+export function getServicesInCategory(
+  categorySlug: ServiceCategorySlug,
+): ServiceItem[] {
+  return filterServicesByCategory(MOCK_SAMPLE_SERVICES, categorySlug);
+}
+
+export function getServicesForRoom(roomId: RoomId): ServiceItem[] {
+  return filterServicesByRoom(MOCK_SAMPLE_SERVICES, roomId);
+}
+
 export function getCategoryBySlug(slug: string): ServiceCategory | undefined {
   return MOCK_SERVICE_CATEGORIES.find((cat) => cat.slug === slug);
 }
@@ -1596,17 +1532,52 @@ export function getServiceById(id: string): ServiceItem | undefined {
   return MOCK_SAMPLE_SERVICES.find((svc) => svc.id === id);
 }
 
+/**
+ * Contextual related services (same category -> shared secondary category ->
+ * shared rooms -> related category), strictly excluding the current service and duplicates.
+ */
 export function getRelatedServices(
   service: ServiceItem,
-  limit = 3,
+  limit = 4,
 ): ServiceItem[] {
-  const sameCategory = MOCK_SAMPLE_SERVICES.filter(
-    (item) => item.category === service.category && item.id !== service.id,
+  const seen = new Set<string>([service.id]);
+  const out: ServiceItem[] = [];
+  const pushUnique = (items: ServiceItem[]) => {
+    for (const item of items) {
+      if (out.length >= limit) break;
+      if (!seen.has(item.id)) {
+        seen.add(item.id);
+        out.push(item);
+      }
+    }
+  };
+
+  pushUnique(
+    MOCK_SAMPLE_SERVICES.filter(
+      (item) =>
+        item.category === service.category ||
+        (item.secondaryCategories?.includes(service.category) ?? false),
+    ),
   );
-  const others = MOCK_SAMPLE_SERVICES.filter(
-    (item) => item.category !== service.category && item.featured,
-  );
-  return [...sameCategory, ...others].slice(0, limit);
+
+  const catDef = getCategoryDefinition(service.category);
+  if (catDef && out.length < limit) {
+    pushUnique(
+      MOCK_SAMPLE_SERVICES.filter((item) =>
+        catDef.relatedCategorySlugs.includes(item.category),
+      ),
+    );
+  }
+
+  if (service.rooms && service.rooms.length > 0 && out.length < limit) {
+    pushUnique(
+      MOCK_SAMPLE_SERVICES.filter((item) =>
+        item.rooms?.some((r) => service.rooms?.includes(r)),
+      ),
+    );
+  }
+
+  return out.slice(0, limit);
 }
 
 export function getCategoryName(slug: ServiceCategorySlug): string {
