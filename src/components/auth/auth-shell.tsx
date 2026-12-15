@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck } from "@phosphor-icons/react";
-import { NearfixLogo } from "@/components/brand/nearfix-logo";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import {
@@ -158,10 +158,10 @@ export function AuthShell({
           <div className="flex items-center gap-5">
             <Link
               href="/"
-              aria-label={pick("Nearfix home", "Nearfix হোম")}
+              aria-label={pick("NearFix home", "NearFix হোম")}
               className="shrink-0"
             >
-              <NearfixLogo size="md" layout="compact" />
+              <BrandLogo variant="compact" placement="auth" />
             </Link>
 
             <nav
