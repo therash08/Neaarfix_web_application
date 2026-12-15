@@ -37,22 +37,16 @@ export function HeroSection() {
       aria-label="NearFix Sylhet Home Services"
       className="relative overflow-x-clip border-b border-border-subtle bg-canvas"
     >
-      {/* Subtle architectural wash in top corner */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-gradient-to-b from-brand-wash/75 via-canvas/40 to-transparent dark:from-brand-wash/35"
-      />
-
       <div className="nf-container relative py-10 sm:py-14 lg:py-16">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* LEFT SIDE (~52% = 6.5 cols approximated via 6/12 + spacious right 6/12, or 7/5 on xl) */}
           <div className="lg:col-span-6 xl:col-span-6">
-            {/* Location Badge — 0.10s */}
+            {/* Location Badge */}
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0.85, y: 10 }}
+              initial={prefersReduced ? false : { opacity: 0.92, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.36, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-2 rounded-[var(--radius-md)] border border-brand-border bg-brand-wash px-3 py-1.5 text-xs font-semibold text-brand-ink"
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-fg-secondary"
             >
               <MapPin className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
               <BilingualText
@@ -61,16 +55,16 @@ export function HeroSection() {
               />
             </motion.div>
 
-            {/* Animated Bilingual H1 — 0.20s (Complete line blocks, zero Bengali character splitting) */}
+            {/* Editorial Serif H1 (Complete line blocks, zero Bengali character splitting) */}
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0.9, y: 14 }}
+              initial={prefersReduced ? false : { opacity: 0.94, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.24, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
               className="mt-5"
             >
               <h1
                 lang={mode === "bn" ? "bn" : "en"}
-                className="text-[36px] font-extrabold leading-[1.12] tracking-[-0.03em] text-fg-primary sm:text-[48px] lg:text-[56px] xl:text-[62px]"
+                className="font-display text-[32px] font-medium leading-[1.14] tracking-[-0.02em] text-fg-primary sm:text-[40px] lg:text-[44px]"
               >
                 {mode === "bn" ? (
                   <>
@@ -90,7 +84,7 @@ export function HeroSection() {
               {mode === "both" ? (
                 <p
                   lang="bn"
-                  className="mt-2.5 text-xl font-bold leading-snug text-fg-secondary sm:text-2xl"
+                  className="font-display mt-2.5 text-xl font-medium leading-snug text-fg-secondary sm:text-2xl"
                 >
                   আপনার ঘর।{" "}
                   <span className="text-brand-ink">আমাদের দক্ষতা।</span>

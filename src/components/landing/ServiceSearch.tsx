@@ -134,7 +134,7 @@ export function ServiceSearch() {
         onSubmit={handleSubmit}
         role="search"
         aria-label={t("landing.searchPlaceholder")}
-        className="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-border-default bg-surface p-2 shadow-[var(--shadow-md)] transition-shadow focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20 sm:flex-row sm:items-center"
+        className="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-border-default bg-surface p-2 shadow-[var(--shadow-xs)] transition-colors focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/15 sm:flex-row sm:items-center"
       >
         {/* Sylhet Location Selector */}
         <div className="relative flex min-h-11 items-center gap-2 border-b border-border-subtle px-2.5 pb-1.5 sm:w-[175px] sm:shrink-0 sm:border-b-0 sm:border-r sm:pb-0">
@@ -209,7 +209,7 @@ export function ServiceSearch() {
         {/* Search Submit Button */}
         <button
           type="submit"
-          className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-md)] bg-brand px-5 text-sm font-semibold text-fg-on-brand shadow-[var(--shadow-xs)] transition-all duration-200 hover:bg-brand-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2"
+          className="inline-flex min-h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-md)] bg-brand px-5 text-sm font-medium text-on-brand transition-colors duration-150 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2"
         >
           <span>{t("landing.searchButton")}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
