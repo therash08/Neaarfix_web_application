@@ -6,14 +6,14 @@ import {
   CalendarCheck,
   ChevronDown,
   ClipboardCheck,
+  Heart,
   LayoutDashboard,
   LogOut,
-  Settings,
   ShieldCheck,
   UserRound,
 } from "lucide-react";
 import { useAuth } from "@/components/auth/auth-provider";
-import { BilingualText } from "@/components/i18n/bilingual-text";
+import { useLanguage } from "@/components/i18n/language-provider";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -34,6 +34,8 @@ function getInitials(fullName: string): string {
 
 export function AccountDropdown() {
   const { user, logout } = useAuth();
+  const { mode, t } = useLanguage();
+
   if (!user) return null;
 
   const isAdmin = user.role === UserRole.ADMIN;
@@ -42,97 +44,75 @@ export function AccountDropdown() {
     isProvider &&
     user.providerApplication?.status === ProviderApplicationStatus.APPROVED;
 
-  const roleBadgeClass = isAdmin
-    ? "bg-role-admin-bg text-role-admin-fg"
-    : isProvider
-      ? "bg-role-provider-bg text-role-provider-fg"
-      : "bg-role-customer-bg text-role-customer-fg";
+  const firstName = user.fullName.trim().split(/\s+/)[0] || user.fullName;
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-md)] border border-border-default bg-surface px-2.5 py-1.5 text-sm font-medium text-fg-primary transition-colors hover:border-brand hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-[6px] border border-border-default bg-surface px-2.5 text-sm font-medium text-fg-primary transition-[background-color,border-color] duration-150 hover:border-border-strong hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
           {user.avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={user.avatarUrl}
               alt={user.fullName}
-              className="h-7 w-7 rounded-full object-cover"
+              className="h-6 w-6 rounded-full object-cover"
             />
           ) : (
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand text-xs font-bold text-fg-on-brand">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand text-[11px] font-medium text-on-brand">
               {getInitials(user.fullName)}
             </span>
           )}
-          <span className="max-w-[120px] truncate font-semibold">
-            {user.fullName}
+          <span className="hidden max-w-[100px] truncate text-xs font-medium sm:inline">
+            {firstName}
           </span>
-          <ChevronDown className="h-4 w-4 text-fg-muted" aria-hidden="true" />
+          <ChevronDown className="h-3.5 w-3.5 text-fg-muted" aria-hidden="true" />
         </button>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="end" className="w-64">
-        <DropdownMenuLabel className="font-normal">
-          <div className="flex flex-col gap-1">
-            <span className="truncate text-sm font-bold text-fg-primary">
-              {user.fullName}
-            </span>
-            <span className="truncate text-xs text-fg-muted">{user.email}</span>
-            <span
-              className={cn(
-                "mt-1 inline-flex w-fit items-center rounded-[var(--radius-sm)] px-2 py-0.5 text-[11px] font-semibold",
-                roleBadgeClass,
-              )}
-            >
-              <BilingualText
-                tKey={
-                  isAdmin
-                    ? "auth.administrator"
-                    : isProvider
-                      ? isApprovedProvider
-                        ? "auth.approved"
-                        : "auth.underReview"
-                      : "auth.customer"
-                }
-                bothLayout="inline"
-              />
-            </span>
-          </div>
+      <DropdownMenuContent
+        align="end"
+        className="w-56 rounded-[8px] border border-border-default bg-surface p-1 shadow-[var(--shadow-sm)]"
+      >
+        <DropdownMenuLabel className="px-2.5 py-2 font-normal">
+          <p className="truncate text-sm font-medium text-fg-primary">
+            {user.fullName}
+          </p>
+          <p className="truncate text-xs text-fg-muted">{user.email}</p>
         </DropdownMenuLabel>
 
         <DropdownMenuSeparator />
 
-        {/* Role-specific destinations */}
+        {/* Role-specific authorized destinations only */}
         {isAdmin ? (
           <>
             <DropdownMenuItem asChild>
-              <Link href="/admin/dashboard" className="flex items-center gap-2">
-                <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
-                <BilingualText tKey="auth.myDashboard" bothLayout="inline" />
+              <Link
+                href="/admin/dashboard"
+                className={cn("flex items-center gap-2", mode === "bn" && "font-bangla")}
+              >
+                <LayoutDashboard className="h-3.5 w-3.5 text-fg-muted" aria-hidden="true" />
+                <span>{t("navigation.dashboard")}</span>
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <Link
                 href="/admin/providers/applications"
-                className="flex items-center gap-2"
+                className={cn("flex items-center gap-2", mode === "bn" && "font-bangla")}
               >
-                <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
-                <BilingualText
-                  tKey="auth.providerApplications"
-                  bothLayout="inline"
-                />
+                <ClipboardCheck className="h-3.5 w-3.5 text-fg-muted" aria-hidden="true" />
+                <span>{t("auth.providerApplications")}</span>
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
-              <Link href="/admin/security" className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                <BilingualText
-                  tKey="auth.securitySettings"
-                  bothLayout="inline"
-                />
+              <Link
+                href="/admin/security"
+                className={cn("flex items-center gap-2", mode === "bn" && "font-bangla")}
+              >
+                <ShieldCheck className="h-3.5 w-3.5 text-fg-muted" aria-hidden="true" />
+                <span>{t("navigation.settings")}</span>
               </Link>
             </DropdownMenuItem>
           </>
@@ -142,23 +122,20 @@ export function AccountDropdown() {
               <DropdownMenuItem asChild>
                 <Link
                   href="/provider/dashboard"
-                  className="flex items-center gap-2"
+                  className={cn("flex items-center gap-2", mode === "bn" && "font-bangla")}
                 >
-                  <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
-                  <BilingualText tKey="auth.myDashboard" bothLayout="inline" />
+                  <LayoutDashboard className="h-3.5 w-3.5 text-fg-muted" aria-hidden="true" />
+                  <span>{t("navigation.dashboard")}</span>
                 </Link>
               </DropdownMenuItem>
             ) : (
               <DropdownMenuItem asChild>
                 <Link
                   href="/provider/application-status"
-                  className="flex items-center gap-2"
+                  className={cn("flex items-center gap-2", mode === "bn" && "font-bangla")}
                 >
-                  <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
-                  <BilingualText
-                    tKey="auth.applicationStatus"
-                    bothLayout="inline"
-                  />
+                  <ClipboardCheck className="h-3.5 w-3.5 text-fg-muted" aria-hidden="true" />
+                  <span>{t("auth.applicationStatus")}</span>
                 </Link>
               </DropdownMenuItem>
             )}
@@ -169,10 +146,10 @@ export function AccountDropdown() {
                     ? "/provider/settings"
                     : "/provider/application-status"
                 }
-                className="flex items-center gap-2"
+                className={cn("flex items-center gap-2", mode === "bn" && "font-bangla")}
               >
-                <UserRound className="h-4 w-4" aria-hidden="true" />
-                <BilingualText tKey="auth.myProfile" bothLayout="inline" />
+                <UserRound className="h-3.5 w-3.5 text-fg-muted" aria-hidden="true" />
+                <span>{t("navigation.myProfile")}</span>
               </Link>
             </DropdownMenuItem>
           </>
@@ -181,28 +158,37 @@ export function AccountDropdown() {
             <DropdownMenuItem asChild>
               <Link
                 href="/customer/dashboard"
-                className="flex items-center gap-2"
+                className={cn("flex items-center gap-2", mode === "bn" && "font-bangla")}
               >
-                <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
-                <BilingualText tKey="auth.myDashboard" bothLayout="inline" />
+                <LayoutDashboard className="h-3.5 w-3.5 text-fg-muted" aria-hidden="true" />
+                <span>{t("navigation.dashboard")}</span>
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <Link
                 href="/customer/bookings"
-                className="flex items-center gap-2"
+                className={cn("flex items-center gap-2", mode === "bn" && "font-bangla")}
               >
-                <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-                <BilingualText tKey="auth.myBookings" bothLayout="inline" />
+                <CalendarCheck className="h-3.5 w-3.5 text-fg-muted" aria-hidden="true" />
+                <span>{t("navigation.myBookings")}</span>
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link
+                href="/customer/favorites"
+                className={cn("flex items-center gap-2", mode === "bn" && "font-bangla")}
+              >
+                <Heart className="h-3.5 w-3.5 text-fg-muted" aria-hidden="true" />
+                <span>{t("navigation.savedServices")}</span>
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <Link
                 href="/customer/profile"
-                className="flex items-center gap-2"
+                className={cn("flex items-center gap-2", mode === "bn" && "font-bangla")}
               >
-                <Settings className="h-4 w-4" aria-hidden="true" />
-                <BilingualText tKey="auth.myProfile" bothLayout="inline" />
+                <UserRound className="h-3.5 w-3.5 text-fg-muted" aria-hidden="true" />
+                <span>{t("navigation.myProfile")}</span>
               </Link>
             </DropdownMenuItem>
           </>
@@ -211,14 +197,15 @@ export function AccountDropdown() {
         <DropdownMenuSeparator />
 
         <DropdownMenuItem
+          destructive
           onSelect={(e) => {
             e.preventDefault();
             void logout("/");
           }}
-          className="cursor-pointer text-danger-fg focus:text-danger-fg"
+          className={cn("flex items-center gap-2", mode === "bn" && "font-bangla")}
         >
-          <LogOut className="h-4 w-4" aria-hidden="true" />
-          <BilingualText tKey="auth.logout" bothLayout="inline" />
+          <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>{t("navigation.logout")}</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
