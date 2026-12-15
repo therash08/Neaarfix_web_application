@@ -120,7 +120,9 @@ export function FeaturedServices() {
                   </Link>
 
                   <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-fg-secondary">
-                    {service.summary}
+                    {mode === "bn"
+                      ? (service.summaryBn ?? service.summary)
+                      : service.summary}
                   </p>
 
                   {/* Pricing & Duration Row */}

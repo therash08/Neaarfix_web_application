@@ -122,11 +122,7 @@ export function SylhetCoverage() {
                       <MapPin className="h-3.5 w-3.5 text-fg-muted" aria-hidden="true" />
                     )}
                     <span>
-                      {mode === "bn"
-                        ? area.nameBn
-                        : mode === "en"
-                          ? area.name
-                          : `${area.name} · ${area.nameBn}`}
+                      {mode === "bn" ? area.nameBn : area.name}
                     </span>
                   </button>
                 );

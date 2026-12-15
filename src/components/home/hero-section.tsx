@@ -21,7 +21,7 @@ const HERO_QUICK_TRADES = [
 ] as const;
 
 export function HeroSection() {
-  const { mode, locale, pick } = useLanguage();
+  const { locale, pick } = useLanguage();
   const { selectedAreaId } = usePublicShell();
   const currentArea = getAreaById(selectedAreaId);
 
@@ -72,14 +72,6 @@ export function HeroSection() {
                     Good homes deserve{" "}
                     <span className="text-brand">good care.</span>
                   </span>
-                  {mode === "both" ? (
-                    <span
-                      lang="bn"
-                      className="mt-2.5 block font-bangla text-xl font-semibold leading-snug text-fg-secondary sm:text-2xl"
-                    >
-                      সিলেটের বাসাবাড়ির জন্য নির্ভরযোগ্য হোম সার্ভিস।
-                    </span>
-                  ) : null}
                 </>
               )}
             </h1>

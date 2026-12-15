@@ -59,7 +59,6 @@ export interface LocalizedStatusProps {
 export function LocalizedStatus({
   status,
   dot = true,
-  showBothInline = false,
   className,
 }: LocalizedStatusProps) {
   const { mode } = useLanguage();
@@ -71,14 +70,6 @@ export function LocalizedStatus({
       {mode === "bn" ? (
         <span lang="bn" className="font-bangla">
           {pair.bn}
-        </span>
-      ) : mode === "both" && showBothInline ? (
-        <span>
-          <span lang="en">{pair.en}</span>
-          {" · "}
-          <span lang="bn" className="font-bangla">
-            {pair.bn}
-          </span>
         </span>
       ) : (
         <span lang="en">{pair.en}</span>

@@ -121,12 +121,7 @@ export function ServiceSearch() {
     }
   };
 
-  const placeholderText =
-    mode === "bn"
-      ? t("landing.searchPlaceholder")
-      : mode === "en"
-        ? t("landing.searchPlaceholder")
-        : `${t("landing.searchPlaceholder")} / আপনার কী সেবা প্রয়োজন?`;
+  const placeholderText = t("landing.searchPlaceholder");
 
   return (
     <div ref={containerRef} className="relative w-full">
@@ -315,11 +310,7 @@ export function ServiceSearch() {
             onClick={() => navigateToSearch(item.query)}
             className="inline-flex min-h-8 cursor-pointer items-center rounded-[var(--radius-sm)] border border-border-subtle bg-surface px-2.5 py-1 font-medium text-fg-secondary transition-colors hover:border-brand hover:bg-brand-wash hover:text-brand-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
-            {mode === "bn"
-              ? item.bn
-              : mode === "en"
-                ? item.en
-                : `${item.en} · ${item.bn}`}
+            {mode === "bn" ? item.bn : item.en}
           </button>
         ))}
       </div>

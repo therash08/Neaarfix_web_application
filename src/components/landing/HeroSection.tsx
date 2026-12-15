@@ -80,16 +80,6 @@ export function HeroSection() {
                   </>
                 )}
               </h1>
-
-              {mode === "both" ? (
-                <p
-                  lang="bn"
-                  className="font-display mt-2.5 text-xl font-medium leading-snug text-fg-secondary sm:text-2xl"
-                >
-                  আপনার ঘর।{" "}
-                  <span className="text-brand-ink">আমাদের দক্ষতা।</span>
-                </p>
-              ) : null}
             </motion.div>
 
             {/* Supporting Description — 0.35s */}
