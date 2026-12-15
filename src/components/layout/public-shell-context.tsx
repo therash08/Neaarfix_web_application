@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
+import { useLanguage } from "@/components/i18n/language-provider";
 import {
   Button,
   Dialog,
@@ -17,6 +18,8 @@ import { DEFAULT_AREA_ID, MOCK_SERVICE_AREAS } from "@/data/mock-areas";
 import { MOCK_SAMPLE_SERVICES } from "@/data/mock-services";
 import type { ServiceCategorySlug } from "@/types/domain";
 
+export const LOCATION_STORAGE_KEY = "nearfix-location-area";
+
 export type LegalDocKey = "privacy" | "terms" | "guidelines";
 
 export interface BookingPrefill {
@@ -28,7 +31,9 @@ export interface BookingPrefill {
 interface PublicShellContextValue {
   selectedAreaId: string;
   setSelectedAreaId: (areaId: string) => void;
+  resetSelectedArea: () => void;
   selectedAreaName: string;
+  selectedAreaNameBn: string;
   openBooking: (prefill?: BookingPrefill) => void;
   openLogin: () => void;
   openLegalDoc: (doc: LegalDocKey) => void;
@@ -38,38 +43,84 @@ const PublicShellContext = React.createContext<PublicShellContextValue | null>(
   null,
 );
 
-const LEGAL_COPY: Record<LegalDocKey, { title: string; summary: string; points: string[] }> = {
+const LEGAL_COPY: Record<
+  LegalDocKey,
+  {
+    en: { title: string; summary: string; points: string[] };
+    bn: { title: string; summary: string; points: string[] };
+  }
+> = {
   privacy: {
-    title: "Privacy Policy (Prototype Notice)",
-    summary:
-      "This frontend prototype runs locally in your browser. No personal data is transmitted or stored on a backend server.",
-    points: [
-      "Contact details entered in prototype flows remain strictly in local browser memory.",
-      "Once backend integration begins, Nearfix will collect only address, contact, and service scope data required to coordinate visits in Sylhet.",
-      "Theme and language preferences are stored locally via localStorage (nearfix-theme and nearfix-lang).",
-    ],
+    en: {
+      title: "Privacy Policy",
+      summary:
+        "How NearFix handles customer contact, location, and browser preferences in Sylhet.",
+      points: [
+        "Only contact, address, and service scope information required to coordinate visits is requested when booking.",
+        "Theme, language, and selected Sylhet neighborhood preferences are stored locally in your browser.",
+        "Passwords and sensitive booking credentials are never stored in browser localStorage.",
+      ],
+    },
+    bn: {
+      title: "গোপনীয়তা নীতি",
+      summary:
+        "সিলেটে NearFix কীভাবে গ্রাহকের যোগাযোগ, এলাকা এবং ব্রাউজারের পছন্দ সংরক্ষণ করে।",
+      points: [
+        "সেবা বুকিং সমন্বয়ের জন্য শুধুমাত্র প্রয়োজনীয় যোগাযোগ, ঠিকানা ও কাজের বিবরণ সংগ্রহ করা হয়।",
+        "থিম, ভাষা এবং নির্বাচিত সিলেটের এলাকার পছন্দ আপনার ব্রাউজারে লোকালি সংরক্ষিত থাকে।",
+        "পাসওয়ার্ড বা সংবেদনশীল তথ্য কখনোই ব্রাউজারের localStorage-এ সংরক্ষণ করা হয় না।",
+      ],
+    },
   },
   terms: {
-    title: "Terms of Service (Prototype Notice)",
-    summary:
-      "Key operating principles for Nearfix's managed home service booking experience in Sylhet.",
-    points: [
-      "Online prices shown are illustrative sample estimates in BDT (৳); final scope and any spare parts are confirmed on site before work begins.",
-      "Neighborhood options shown in Sylhet are initial sample areas for frontend selection and do not confirm live technician availability.",
-      "Rescheduling or cancellation requests can be coordinated prior to technician dispatch.",
-    ],
+    en: {
+      title: "Terms and Conditions",
+      summary:
+        "Key operating principles for NearFix home service discovery and bookings in Sylhet.",
+      points: [
+        "Displayed BDT (৳) prices are starter estimates; final scope and spare parts are confirmed with you before work begins.",
+        "Sylhet neighborhood options assist location filtering and do not guarantee live technician availability in every area.",
+        "Rescheduling or cancellation can be coordinated prior to technician dispatch.",
+      ],
+    },
+    bn: {
+      title: "ব্যবহারের শর্তাবলি",
+      summary:
+        "সিলেটে NearFix হোম সার্ভিস অনুসন্ধান ও বুকিংয়ের মূল নীতিমালা।",
+      points: [
+        "প্রদর্শিত টাকার (৳) হার প্রাথমিক আনুমানিক মূল্য; কাজ শুরুর আগে চূড়ান্ত কাজ ও পার্টসের খরচ নিশ্চিত করা হয়।",
+        "সিলেটের এলাকা নির্বাচন সেবা খুঁজতে সহায়তা করে এবং সব এলাকায় তাৎক্ষণিক টেকনিশিয়ান উপস্থিতির নিশ্চয়তা দেয় না।",
+        "টেকনিশিয়ান রওনা হওয়ার আগে সময় পরিবর্তন বা বাতিলের অনুরোধ করা যায়।",
+      ],
+    },
   },
   guidelines: {
-    title: "Service & Safety Guidelines",
-    summary:
-      "How Nearfix aims to coordinate respectful, transparent home visits across Sylhet.",
-    points: [
-      "Service scope and timing updates are shared clearly ahead of the scheduled window.",
-      "Work areas are reviewed with the household before starting and tidied before wrap-up.",
-      "For specialized electrical, carpentry, or high-access AC tasks, technicians advise upfront if additional equipment is required.",
-    ],
+    en: {
+      title: "Service & Safety Guidelines",
+      summary:
+        "How NearFix coordinates respectful and transparent household service visits across Sylhet.",
+      points: [
+        "Service scope and timing updates are communicated clearly ahead of the visit.",
+        "Work areas are reviewed with the household before starting and kept tidy after completion.",
+        "Technicians advise upfront if specialized tools or replacement parts are required.",
+      ],
+    },
+    bn: {
+      title: "সেবা ও নিরাপত্তা নির্দেশিকা",
+      summary:
+        "সিলেটজুড়ে নিরাপদ ও স্বচ্ছ হোম সার্ভিস পরিচালনার নির্দেশিকা।",
+      points: [
+        "কাজের পরিধি ও সময়সূচি ভিজিটের আগেই স্পষ্টভাবে জানানো হয়।",
+        "কাজ শুরুর আগে স্থান পর্যালোচনা করা হয় এবং কাজ শেষে পরিচ্ছন্ন রাখা হয়।",
+        "বিশেষ সরঞ্জাম বা অতিরিক্ত পার্টসের প্রয়োজন হলে আগে থেকেই জানানো হয়।",
+      ],
+    },
   },
 };
+
+function isValidAreaId(value: string | null): value is string {
+  return Boolean(value && MOCK_SERVICE_AREAS.some((area) => area.id === value));
+}
 
 export function PublicShellProvider({
   children,
@@ -77,8 +128,35 @@ export function PublicShellProvider({
   children: React.ReactNode;
 }) {
   const router = useRouter();
-  const [selectedAreaId, setSelectedAreaId] = React.useState(DEFAULT_AREA_ID);
+  const { mode, pick } = useLanguage();
+  const [selectedAreaId, setSelectedAreaIdState] =
+    React.useState(DEFAULT_AREA_ID);
   const [legalDoc, setLegalDoc] = React.useState<LegalDocKey | null>(null);
+
+  React.useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem(LOCATION_STORAGE_KEY);
+      if (isValidAreaId(stored)) {
+        setSelectedAreaIdState(stored);
+      }
+    } catch {
+      // Storage unavailable
+    }
+  }, []);
+
+  const setSelectedAreaId = React.useCallback((areaId: string) => {
+    const resolved = isValidAreaId(areaId) ? areaId : DEFAULT_AREA_ID;
+    setSelectedAreaIdState(resolved);
+    try {
+      window.localStorage.setItem(LOCATION_STORAGE_KEY, resolved);
+    } catch {
+      // Storage unavailable
+    }
+  }, []);
+
+  const resetSelectedArea = React.useCallback(() => {
+    setSelectedAreaId(DEFAULT_AREA_ID);
+  }, [setSelectedAreaId]);
 
   const selectedArea = React.useMemo(
     () =>
@@ -119,13 +197,28 @@ export function PublicShellProvider({
     () => ({
       selectedAreaId,
       setSelectedAreaId,
+      resetSelectedArea,
       selectedAreaName: selectedArea.name,
+      selectedAreaNameBn: selectedArea.nameBn,
       openBooking,
       openLogin,
       openLegalDoc,
     }),
-    [selectedAreaId, selectedArea.name, openBooking, openLogin, openLegalDoc],
+    [
+      selectedAreaId,
+      setSelectedAreaId,
+      resetSelectedArea,
+      selectedArea.name,
+      selectedArea.nameBn,
+      openBooking,
+      openLogin,
+      openLegalDoc,
+    ],
   );
+
+  const activeLegalCopy = legalDoc
+    ? LEGAL_COPY[legalDoc][mode === "bn" ? "bn" : "en"]
+    : null;
 
   return (
     <PublicShellContext.Provider value={value}>
@@ -139,24 +232,22 @@ export function PublicShellProvider({
         }}
       >
         <DialogContent size="md">
-          {legalDoc ? (
+          {activeLegalCopy ? (
             <>
               <DialogHeader>
-                <DialogTitle>{LEGAL_COPY[legalDoc].title}</DialogTitle>
-                <DialogDescription>
-                  {LEGAL_COPY[legalDoc].summary}
-                </DialogDescription>
+                <DialogTitle>{activeLegalCopy.title}</DialogTitle>
+                <DialogDescription>{activeLegalCopy.summary}</DialogDescription>
               </DialogHeader>
               <DialogBody>
                 <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-fg-secondary">
-                  {LEGAL_COPY[legalDoc].points.map((point) => (
+                  {activeLegalCopy.points.map((point) => (
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
               </DialogBody>
               <DialogFooter>
                 <DialogClose asChild>
-                  <Button>Close</Button>
+                  <Button>{pick("Close", "বন্ধ করুন")}</Button>
                 </DialogClose>
               </DialogFooter>
             </>
