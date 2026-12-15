@@ -314,12 +314,14 @@ async function main() {
       }
     });
 
-    await runTest("TEST-15", "Phase 03 animated homepage & room links remain functional", async () => {
+    await runTest("TEST-15", "R03 warm minimal homepage & room browser routes remain functional", async () => {
       const res = await fetch(`${BASE}/`);
       assert.equal(res.status, 200);
       const html = await res.text();
-      assert.ok(html.includes("/services/rooms"));
+      assert.ok(html.includes("Home services, made simple."));
       assert.ok(html.includes("/services/category/ac-repair"));
+      const roomsRes = await fetch(`${BASE}/services/rooms`);
+      assert.equal(roomsRes.status, 200);
     });
 
     await runTest("TEST-16", "Running catalog seed twice in isolated DB produces zero duplicate records", async () => {
@@ -368,17 +370,17 @@ async function main() {
       assert.equal(stats.pricedStarterServices + stats.quoteOnlyServices, stats.totalCanonicalServices);
     });
 
-    await runTest("TEST-20", "Release history includes all phases (1.0.1 through 2.1.0 R02) & /updates renders", async () => {
-      assert.equal(CURRENT_RELEASE.version, "2.1.0");
-      assert.equal(CURRENT_RELEASE.phase, "R02");
-      assert.equal(RELEASE_HISTORY.length, 7);
+    await runTest("TEST-20", "Release history includes all phases (1.0.1 through 2.2.0 R03) & /updates renders", async () => {
+      assert.equal(CURRENT_RELEASE.version, "2.2.0");
+      assert.equal(CURRENT_RELEASE.phase, "R03");
+      assert.equal(RELEASE_HISTORY.length, 8);
       const versions = RELEASE_HISTORY.map((r) => r.version);
-      assert.deepEqual(versions, ["2.1.0", "2.0.0", "1.4.0", "1.3.0", "1.2.0", "1.1.0", "1.0.1"]);
+      assert.deepEqual(versions, ["2.2.0", "2.1.0", "2.0.0", "1.4.0", "1.3.0", "1.2.0", "1.1.0", "1.0.1"]);
       const res = await fetch(`${BASE}/updates`);
       assert.equal(res.status, 200);
       const html = await res.text();
-      assert.ok(html.includes("2.1.0"));
-      assert.ok(html.includes("Minimal Navigation and Language System"));
+      assert.ok(html.includes("2.2.0"));
+      assert.ok(html.includes("Simple and Elegant Landing Page"));
     });
   } finally {
     server.kill();

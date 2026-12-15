@@ -22,12 +22,12 @@ const LIVE_CATALOG_STATS = getCatalogStats();
 
 export const CURRENT_RELEASE = {
   project: "NearFix",
-  version: "2.1.0",
-  phase: "R02",
-  releaseName: "Minimal Navigation and Language System",
-  releaseNameBn: "সহজ নেভিগেশন ও ভাষা নির্বাচন",
-  status: "Compact Warm Navigation & Two-Language System Live",
-  statusBn: "সহজ ওয়ার্ম নেভিগেশন ও দুই-ভাষা ব্যবস্থা সক্রিয়",
+  version: "2.2.0",
+  phase: "R03",
+  releaseName: "Simple and Elegant Landing Page",
+  releaseNameBn: "সহজ ও সুন্দর হোমপেজ",
+  status: "Warm Minimal 6-Section Homepage Live",
+  statusBn: "সহজ ও সুন্দর ৬-সেকশনের হোমপেজ সক্রিয়",
 } as const;
 
 export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
@@ -38,6 +38,40 @@ export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
     releaseNameBn: CURRENT_RELEASE.releaseNameBn,
     status: CURRENT_RELEASE.status,
     statusBn: CURRENT_RELEASE.statusBn,
+    summary:
+      "Redesigned the NearFix public homepage into a calm, warm, 6-section landing page featuring an editorial two-column hero with a single genuine technician photograph, integrated multilingual service search, minimal 8-category Lucide icon navigation, 6 compact featured service cards with smaller photography (120px mobile / 152px desktop), a 3-step How It Works guide, factual Why NearFix highlights, and role-aware Customer & Provider account entry.",
+    summaryBn:
+      "NearFix পাবলিক হোমপেজটিকে সহজ, শান্ত ও সুন্দর ৬-সেকশনের লেআউটে পুনর্গঠন করা হয়েছে—যাতে রয়েছে বাস্তব টেকনিশিয়ান ফটোগ্রাফিসহ দুই-কলামের এডিটোরিয়াল হিরো, বাংলা/ইংরেজি/বাংলিশ স্মার্ট সার্চ, ৮টি মূল বিভাগের মিনিমাল আইকন নেভিগেশন, ছোট বাস্তব ছবিসহ ৬টি নির্বাচিত সার্ভিস কার্ড (মোবাইলে ১২০px ও ডেস্কটপে ১৫২px), ৩-ধাপের কীভাবে কাজ করে অংশ, বাস্তবভিত্তিক কেন নিয়ারফিক্স এবং রোল-সচেতন গ্রাহক ও সেবাদাতা প্রবেশ কার্ড।",
+    highlights: [
+      {
+        en: "Warm two-column editorial Hero ('Home services, made simple.' / 'ঘরের কাজ এখন আরও সহজ।') paired with one genuine Unsplash technician photograph without collages or floating overlays.",
+        bn: "দুই-কলামের এডিটোরিয়াল হিরো ('Home services, made simple.' / 'ঘরের কাজ এখন আরও সহজ।') এবং কোনো ফ্লোটিং ওভারলে ছাড়াই একটি বাস্তব টেকনিশিয়ান ফটোগ্রাফি।",
+      },
+      {
+        en: "Integrated compact Hero ServiceSearch supporting English, Bengali, and Banglish problem queries with 5 single-language suggestions and keyboard navigation.",
+        bn: "ইংরেজি, বাংলা ও বাংলিশ সমস্যাভিত্তিক সার্চ ও ৫টি একক-ভাষা সাজেশনসহ কমপ্যাক্ট হিরো সার্চ বার।",
+      },
+      {
+        en: "Minimal 8-category Browse Services row using Lucide line icons and 6 compact Featured Service cards (3 per desktop row, 2 per mobile row) using 8 distinct licensed photographs across the homepage.",
+        bn: "Lucide লাইন আইকনে ৮টি মূল বিভাগ এবং ৮টি আলাদা লাইসেন্সকৃত বাস্তব ছবিসহ ৬টি কমপ্যাক্ট নির্বাচিত সার্ভিস কার্ড (ডেস্কটপে ৩ কলাম, মোবাইলে ২ কলাম)।",
+      },
+      {
+        en: "Streamlined 3-step How It Works section (removed GSAP overhead from homepage), factual 4-point Why NearFix section, and role-aware Get Started Customer/Provider cards.",
+        bn: "সহজ ৩-ধাপের 'কীভাবে কাজ করে' অংশ, বাস্তবভিত্তিক ৪-পয়েন্ট 'কেন নিয়ারফিক্স' এবং লগইন অবস্থা অনুযায়ী রোল-সচেতন 'শুরু করুন' কার্ড।",
+      },
+      {
+        en: "Subtle reduced-motion-safe entrance transitions and full Light/Dark/System theme and English/Bengali support verified across 10 viewports (320px–1920px).",
+        bn: "পরিমিত ও reduced-motion-সমর্থিত অ্যানিমেশন এবং ১০টি ভিউপোর্টে (৩২০px–১৯২০px) লাইট/ডার্ক/সিস্টেম থিম ও ইংরেজি/বাংলা যাচাইকৃত।",
+      },
+    ],
+  },
+  {
+    version: "2.1.0",
+    phase: "R02",
+    releaseName: "Minimal Navigation and Language System",
+    releaseNameBn: "সহজ নেভিগেশন ও ভাষা নির্বাচন",
+    status: "Compact Warm Navigation & Two-Language System Live",
+    statusBn: "সহজ ওয়ার্ম নেভিগেশন ও দুই-ভাষা ব্যবস্থা সক্রিয়",
     summary:
       "Simplified the NearFix header, mobile drawer, footer, and language architecture into a calm, warm, single-language experience (English default or Bengali) with automatic legacy preference migration, searchable Sylhet location dropdown, compact theme selector, unified Login dropdown, and a minimal four-column warm footer.",
     summaryBn:

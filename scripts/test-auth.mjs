@@ -468,8 +468,8 @@ async function runSuite() {
     // TEST 15, 16, 17, 20 — Regression checks on Landing, Updates, Services, and zero secret leaks
     const homeRes = await fetch(`${BASE_URL}/`);
     const homeHtml = await homeRes.text();
-    assert(homeRes.status === 200 && homeHtml.includes("Your Home.") && homeHtml.includes("Every Room, Every Solution"), "Phase 03 landing regression");
-    pass("TEST 15", "Phase 03 landing page intact (HTTP 200)");
+    assert(homeRes.status === 200 && homeHtml.includes("Home services, made simple.") && homeHtml.includes("Browse services"), "R03 landing regression");
+    pass("TEST 15", "R03 warm minimal landing page intact (HTTP 200)");
 
     const updRes = await fetch(`${BASE_URL}/updates`);
     const updHtml = await updRes.text();
