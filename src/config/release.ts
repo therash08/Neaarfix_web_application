@@ -1,7 +1,7 @@
 /**
  * Centralized NearFix Release & Deployment Tracking Configuration.
- * Future phases must append to RELEASE_HISTORY and update CURRENT_RELEASE
- * while preserving previous release entries.
+ * Future phases append new entries to the top of RELEASE_HISTORY while preserving
+ * all previous phases.
  */
 
 export interface ReleaseEntry {
@@ -18,12 +18,12 @@ export interface ReleaseEntry {
 
 export const CURRENT_RELEASE = {
   project: "NearFix",
-  version: "1.0.1",
-  phase: "01",
-  releaseName: "Premium UI Foundation",
-  releaseNameBn: "প্রিমিয়াম UI ফাউন্ডেশন ও ব্র্যান্ড আইডেন্টিটি",
-  status: "Branding and Navigation Updated",
-  statusBn: "ব্র্যান্ডিং ও নেভিগেশন হালনাগাদ করা হয়েছে",
+  version: "1.1.0",
+  phase: "02",
+  releaseName: "Advanced Bilingual Language System",
+  releaseNameBn: "উন্নত দ্বিভাষিক ভাষা ব্যবস্থা",
+  status: "Three-Mode Bilingual System Live",
+  statusBn: "তিন-মোড দ্বিভাষিক ভাষা ব্যবস্থা সক্রিয়",
 } as const;
 
 export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
@@ -34,6 +34,44 @@ export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
     releaseNameBn: CURRENT_RELEASE.releaseNameBn,
     status: CURRENT_RELEASE.status,
     statusBn: CURRENT_RELEASE.statusBn,
+    summary:
+      "Implemented a centralized, TypeScript-safe Bengali and English internationalization system across NearFix with three display modes (English + বাংলা default, English only, বাংলা only), persistent cookie/localStorage preferences, canonical service terminology, Bengali & Banglish search, localized BDT/date formatting, and automated i18n quality checks.",
+    summaryBn:
+      "NearFix-জুড়ে টাইপ-সেফ দ্বিভাষিক (বাংলা ও ইংরেজি) ভাষা ব্যবস্থা চালু করা হয়েছে—তিনটি ডিসপ্লে মোড (English + বাংলা ডিফল্ট, English, বাংলা), পারসিস্টেন্ট কুকি ও লোকালস্টোরেজ, একক সার্ভিস পরিভাষা, বাংলা ও বাংলিশ সার্চ, লোকালাইজড টাকা ও তারিখ ফরম্যাটিং এবং স্বয়ংক্রিয় অনুবাদ যাচাইকরণসহ।",
+    highlights: [
+      {
+        en: "Three language display modes: English + বাংলা (default), English only, and বাংলা only — instant switching without refreshing or losing form input.",
+        bn: "তিনটি ডিসপ্লে মোড: English + বাংলা (ডিফল্ট), English এবং বাংলা — পেজ রিলোড বা ফর্মের তথ্য হারানো ছাড়াই তাৎক্ষণিক পরিবর্তন।",
+      },
+      {
+        en: "Persistent language preference stored via validated cookie and localStorage with pre-paint initialization to prevent hydration flash.",
+        bn: "ভ্যালিডেটেড কুকি ও লোকালস্টোরেজে ভাষা পছন্দ সংরক্ষণ এবং পেইন্ট-পূর্ব স্ক্রিপ্টের মাধ্যমে ফ্ল্যাশ প্রতিরোধ।",
+      },
+      {
+        en: "Premium accessible LanguageSwitcher dropdown with Lucide Languages icon, active checkmark, and dedicated mobile drawer control.",
+        bn: "Lucide আইকন ও অ্যাক্টিভ চেকমার্কসহ নতুন অ্যাক্সেসিবল LanguageSwitcher এবং মোবাইল ড্রয়ারে ডেডিকেটেড ভাষা নির্বাচন কন্ট্রোল।",
+      },
+      {
+        en: "Canonical bilingual service categories and upgraded service cards (e.g. AC Servicing & Repair / এসি সার্ভিসিং ও মেরামত) with shared numeric BDT pricing.",
+        bn: "সব সেবার বিভাগে একক মানসম্মত অনুবাদ (যেমন: AC Servicing & Repair / এসি সার্ভিসিং ও মেরামত) ও উন্নত দ্বিভাষিক সার্ভিস কার্ড।",
+      },
+      {
+        en: "Multilingual English, Bengali Unicode, and Banglish search (e.g. ac thanda hoy na, ফ্যান চলে না, pani mistiri, bathroom porishkar).",
+        bn: "ইংরেজি, বাংলা ইউনিকোড ও বাংলিশ সার্চ সাপোর্ট (যেমন: ac thanda hoy na, ফ্যান চলে না, pani mistiri, বাথরুম পরিষ্কার)।",
+      },
+      {
+        en: "Localized en-BD / bn-BD currency (৳1,200 / ৳১,২০০), Asia/Dhaka date/time helpers, Bengali digit normalization, translated dashboards, error/404 pages, and npm run i18n:check validator.",
+        bn: "en-BD / bn-BD টাকা ও তারিখ ফরম্যাটিং, বাংলা সংখ্যা নরমালাইজেশন, অনুবাদিত ড্যাশবোর্ড, 404/এরর পেজ এবং npm run i18n:check অনুবাদ যাচাই স্ক্রিপ্ট।",
+      },
+    ],
+  },
+  {
+    version: "1.0.1",
+    phase: "01",
+    releaseName: "Premium UI Foundation",
+    releaseNameBn: "প্রিমিয়াম UI ফাউন্ডেশন ও ব্র্যান্ড আইডেন্টিটি",
+    status: "Branding and Navigation Updated",
+    statusBn: "ব্র্যান্ডিং ও নেভিগেশন হালনাগাদ করা হয়েছে",
     summary:
       "Established the NearFix Sylhet brand design system, Plus Jakarta Sans & Hind Siliguri bilingual typography, Motion-powered UI controls, redesigned sticky navbar with accessible mobile sheet, deep navy bilingual footer, and visible Vercel release tracking.",
     summaryBn:
