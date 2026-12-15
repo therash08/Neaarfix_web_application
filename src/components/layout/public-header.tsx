@@ -4,14 +4,24 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  CaretDown,
-  List,
+  ArrowRight,
+  Briefcase,
+  ChevronDown,
+  HelpCircle,
+  Home,
+  ListChecks,
+  LogIn,
   MapPin,
+  Menu,
   ShieldCheck,
+  Sparkles,
   User,
+  UserPlus,
   Wrench,
-} from "@phosphor-icons/react";
-import { NearfixLogo } from "@/components/brand/nearfix-logo";
+} from "lucide-react";
+import { motion } from "motion/react";
+import { BrandLogo } from "@/components/brand/brand-logo";
+import { BilingualText } from "@/components/i18n/bilingual-text";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
@@ -39,27 +49,45 @@ import { MOCK_SERVICE_AREAS } from "@/data/mock-areas";
 import { cn } from "@/lib/cn";
 import { usePublicShell } from "./public-shell-context";
 
+const PRIMARY_NAV_ITEMS = [
+  { id: "home", en: "Home", bn: "হোম", href: "/", Icon: Home },
+  {
+    id: "services",
+    en: "Services",
+    bn: "সেবাসমূহ",
+    href: "/services",
+    Icon: Wrench,
+  },
+  {
+    id: "how-it-works",
+    en: "How It Works",
+    bn: "কীভাবে কাজ করে",
+    href: "/#how-it-works",
+    Icon: ListChecks,
+  },
+  {
+    id: "provider",
+    en: "Become a Provider",
+    bn: "সেবাদাতা হোন",
+    href: "/technician/apply",
+    Icon: Briefcase,
+  },
+] as const;
+
 export function PublicHeader() {
   const pathname = usePathname();
   const { locale, pick } = useLanguage();
   const { selectedAreaId, setSelectedAreaId } = usePublicShell();
+  const [scrolled, setScrolled] = React.useState(false);
 
-  const navLinks = React.useMemo(
-    () => [
-      { label: pick("Overview", "পরিচিতি"), href: "/#overview" },
-      { label: pick("Services", "সার্ভিস"), href: "/services" },
-      {
-        label: pick("How It Works", "কীভাবে কাজ করে"),
-        href: "/#how-it-works",
-      },
-      { label: pick("About", "আমাদের সম্পর্কে"), href: "/#why-nearfix" },
-      {
-        label: pick("Support & Contact", "সহায়তা ও যোগাযোগ"),
-        href: "/support",
-      },
-    ],
-    [pick],
-  );
+  React.useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 10);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const areaOptions = React.useMemo(
     () =>
@@ -73,73 +101,91 @@ export function PublicHeader() {
     [locale],
   );
 
+  const isRouteActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    if (href.startsWith("/#")) return false;
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border-subtle bg-canvas/95 backdrop-blur-sm">
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b transition-[background-color,box-shadow,border-color] duration-200",
+        scrolled
+          ? "border-border-subtle bg-surface/92 shadow-[var(--shadow-sm)] backdrop-blur-md"
+          : "border-border-subtle/80 bg-surface/98 backdrop-blur-sm",
+      )}
+    >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-[var(--radius-md)] focus:bg-brand focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-on-brand"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-[var(--radius-md)] focus:bg-brand focus:px-3.5 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-brand"
       >
-        {pick("Skip to main content", "মূল অংশে যান")}
+        <BilingualText en="Skip to main content" bn="মূল অংশে যান" />
       </a>
 
-      <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-6 xl:px-8">
-        {/* Left: Brand + Editorial Primary Navigation */}
-        <div className="flex min-w-0 items-center gap-4 xl:gap-8">
-          <Link
-            href="/"
-            aria-label={pick("Nearfix home", "Nearfix হোম")}
-            className="shrink-0 rounded-[var(--radius-sm)]"
-          >
-            <NearfixLogo size="md" layout="compact" />
-          </Link>
+      <div className="mx-auto flex h-[68px] max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-6 xl:h-[80px] xl:px-8">
+        {/* Left: Official NearFix Logo */}
+        <Link
+          href="/"
+          aria-label={pick("NearFix home", "NearFix হোম")}
+          className="inline-flex shrink-0 items-center rounded-[var(--radius-md)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+        >
+          <span className="hidden xl:inline-flex">
+            <BrandLogo variant="compact" placement="navbar-desktop" />
+          </span>
+          <span className="inline-flex xl:hidden">
+            <BrandLogo variant="compact" placement="navbar-mobile" />
+          </span>
+        </Link>
 
-          <nav
-            aria-label={pick("Primary navigation", "প্রধান নেভিগেশন")}
-            className="hidden items-center gap-3.5 lg:flex xl:gap-6"
-          >
-            {navLinks.map((item) => {
-              const isActive =
-                (item.href === "/services" && pathname.startsWith("/services")) ||
-                (item.href === "/support" &&
-                  (pathname === "/support" || pathname === "/contact"));
+        {/* Center: Bilingual Primary Navigation (xl+ to prevent Bengali overlap at 1024px) */}
+        <nav
+          aria-label={pick("Primary navigation", "প্রধান নেভিগেশন")}
+          className="hidden items-center gap-1 xl:flex"
+        >
+          {PRIMARY_NAV_ITEMS.map((item) => {
+            const active = isRouteActive(item.href);
+            return (
+              <Link
+                key={item.id}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "nearfix-nav-link relative rounded-[var(--radius-md)] px-3.5 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-150",
+                  active
+                    ? "text-brand-ink"
+                    : "text-fg-secondary hover:bg-brand-wash/60 hover:text-fg-primary",
+                )}
+              >
+                {active ? (
+                  <motion.span
+                    layoutId="nearfix-active-nav-pill"
+                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 -z-10 rounded-[var(--radius-md)] bg-brand-wash"
+                  />
+                ) : null}
+                <BilingualText en={item.en} bn={item.bn} />
+              </Link>
+            );
+          })}
+        </nav>
 
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className={cn(
-                    "nearfix-nav-link whitespace-nowrap py-1 text-[13px] font-medium transition-colors duration-150 xl:text-sm",
-                    isActive
-                      ? "text-fg-primary"
-                      : "text-fg-secondary hover:text-fg-primary",
-                  )}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
-
-        {/* Right: Sylhet Location Selector + Language + Theme + Login */}
-        <div className="hidden shrink-0 items-center gap-1.5 lg:flex xl:gap-2.5">
-          <div className="flex items-center gap-1 rounded-[var(--radius-md)] border border-border-subtle bg-surface pl-2 xl:gap-1.5 xl:pl-2.5">
+        {/* Right: Sylhet Location, Language, Theme, Login & Create Account (xl+) */}
+        <div className="hidden shrink-0 items-center gap-2 xl:flex">
+          <div className="flex items-center gap-1 rounded-[var(--radius-md)] border border-border-default bg-canvas pl-2.5 transition-colors hover:border-brand/50">
             <MapPin
-              size={14}
-              weight="fill"
-              className="shrink-0 text-brand"
-              aria-hidden={true}
+              className="h-3.5 w-3.5 shrink-0 text-brand"
+              aria-hidden="true"
             />
             <Select
               aria-label={pick(
-                "Select Sylhet sample neighborhood",
-                "সিলেটের নমুনা এলাকা নির্বাচন করুন",
+                "Select Sylhet neighborhood",
+                "সিলেটের এলাকা নির্বাচন করুন",
               )}
               value={selectedAreaId}
               onValueChange={setSelectedAreaId}
               options={areaOptions}
-              className="h-8 w-[112px] border-0 bg-transparent pl-1 pr-1.5 text-xs font-medium shadow-none focus-visible:outline-none xl:w-[154px] xl:pr-2"
+              className="h-9 w-[142px] border-0 bg-transparent pl-1 pr-2 text-xs font-semibold text-fg-primary shadow-none focus-visible:outline-none"
             />
           </div>
 
@@ -150,92 +196,105 @@ export function PublicHeader() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
-                size="sm"
-                rightIcon={<CaretDown size={13} aria-hidden={true} />}
+                variant="outline"
+                size="md"
+                className="h-9 px-3.5 text-xs font-semibold"
+                rightIcon={<ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />}
               >
-                {pick("Login", "লগইন")}
+                <BilingualText en="Login" bn="লগইন" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-60">
               <DropdownMenuLabel>
-                {pick("Select your portal", "আপনার পোর্টাল বেছে নিন")}
+                <BilingualText
+                  en="Choose your portal"
+                  bn="আপনার পোর্টাল বেছে নিন"
+                />
               </DropdownMenuLabel>
               <DropdownMenuItem asChild>
                 <Link href="/login/customer" className="flex items-center gap-2">
                   <User
-                    size={15}
-                    className="text-role-customer-fg"
-                    aria-hidden={true}
+                    className="h-4 w-4 text-role-customer-fg"
+                    aria-hidden="true"
                   />
-                  <span>{pick("Customer Login", "কাস্টমার লগইন")}</span>
+                  <BilingualText en="Customer Login" bn="কাস্টমার লগইন" />
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href="/login/provider" className="flex items-center gap-2">
                   <Wrench
-                    size={15}
-                    className="text-role-provider-fg"
-                    aria-hidden={true}
+                    className="h-4 w-4 text-role-provider-fg"
+                    aria-hidden="true"
                   />
-                  <span>
-                    {pick("Service Provider Login", "প্রোভাইডার লগইন")}
-                  </span>
+                  <BilingualText
+                    en="Provider Login"
+                    bn="প্রোভাইডার লগইন"
+                  />
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
                 <Link href="/login/admin" className="flex items-center gap-2">
                   <ShieldCheck
-                    size={15}
-                    className="text-role-admin-fg"
-                    aria-hidden={true}
+                    className="h-4 w-4 text-role-admin-fg"
+                    aria-hidden="true"
                   />
-                  <span>{pick("Admin Login", "অ্যাডমিন লগইন")}</span>
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                <Link href="/services" className="text-fg-secondary">
-                  {pick(
-                    "Browse services without signing in",
-                    "লগইন ছাড়াই সার্ভিস দেখুন",
-                  )}
+                  <BilingualText en="Admin Login" bn="অ্যাডমিন লগইন" />
                 </Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
+
+          <LinkButton
+            href="/register"
+            size="md"
+            className="h-9 rounded-full px-4 text-xs font-semibold"
+            rightIcon={<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />}
+          >
+            <BilingualText en="Create Account" bn="অ্যাকাউন্ট খুলুন" />
+          </LinkButton>
         </div>
 
-        {/* Tablet & Mobile Compact Controls + Navigation Drawer */}
-        <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
-          <span className="hidden items-center gap-1 rounded-[var(--radius-md)] bg-subtle px-2.5 py-1 text-xs font-medium text-fg-secondary sm:inline-flex">
-            <MapPin
-              size={13}
-              weight="fill"
-              className="text-brand"
-              aria-hidden={true}
-            />
-            <span>{pick("Sylhet", "সিলেট")}</span>
+        {/* Tablet & Mobile Controls (< xl) */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 xl:hidden">
+          <span className="hidden items-center gap-1.5 rounded-full border border-brand-border bg-brand-wash px-2.5 py-1 text-xs font-semibold text-brand-ink md:inline-flex">
+            <MapPin className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
+            <BilingualText en="Sylhet" bn="সিলেট" />
           </span>
 
-          <LanguageSwitcher />
+          <div className="hidden sm:inline-flex">
+            <LanguageSwitcher />
+          </div>
 
-          <ThemeSwitcher variant="compact" />
+          <div className="hidden sm:inline-flex">
+            <ThemeSwitcher variant="compact" />
+          </div>
+
+          <LinkButton
+            href="/login/customer"
+            variant="outline"
+            size="sm"
+            className="hidden md:inline-flex"
+          >
+            <BilingualText en="Login" bn="লগইন" />
+          </LinkButton>
 
           <Drawer>
             <DrawerTrigger asChild>
               <IconButton
                 aria-label={pick("Open navigation menu", "নেভিগেশন মেনু খুলুন")}
                 variant="outline"
-                size="sm"
+                size="md"
+                className="h-10 w-10"
               >
-                <List size={18} aria-hidden={true} />
+                <Menu className="h-5 w-5" aria-hidden="true" />
               </IconButton>
             </DrawerTrigger>
-            <DrawerContent side="right">
+
+            <DrawerContent side="right" className="max-w-sm">
               <DrawerHeader>
                 <DrawerTitle>
-                  <NearfixLogo size="sm" layout="compact" />
+                  <BrandLogo variant="compact" placement="navbar-mobile" />
                 </DrawerTitle>
               </DrawerHeader>
 
@@ -244,75 +303,109 @@ export function PublicHeader() {
                   aria-label={pick("Mobile navigation", "মোবাইল নেভিগেশন")}
                   className="flex flex-col gap-1"
                 >
+                  {PRIMARY_NAV_ITEMS.map(({ id, en, bn, href, Icon }) => {
+                    const active = isRouteActive(href);
+                    return (
+                      <DrawerClose asChild key={id}>
+                        <Link
+                          href={href}
+                          aria-current={active ? "page" : undefined}
+                          className={cn(
+                            "flex items-center gap-3 rounded-[var(--radius-md)] px-3 py-2.5 text-sm font-semibold transition-colors",
+                            active
+                              ? "bg-brand-wash text-brand-ink"
+                              : "text-fg-primary hover:bg-subtle",
+                          )}
+                        >
+                          <Icon
+                            className={cn(
+                              "h-4 w-4 shrink-0",
+                              active ? "text-brand" : "text-fg-muted",
+                            )}
+                            aria-hidden="true"
+                          />
+                          <BilingualText en={en} bn={bn} />
+                        </Link>
+                      </DrawerClose>
+                    );
+                  })}
+
+                  <div className="my-1.5 border-t border-border-subtle" />
+
                   <DrawerClose asChild>
                     <Link
-                      href="/"
-                      className="rounded-[var(--radius-md)] px-3 py-2.5 text-base font-medium text-fg-primary hover:bg-subtle"
+                      href="/support"
+                      className="flex items-center gap-3 rounded-[var(--radius-md)] px-3 py-2.5 text-sm font-medium text-fg-secondary transition-colors hover:bg-subtle hover:text-fg-primary"
                     >
-                      {pick("Home", "হোম")}
+                      <HelpCircle className="h-4 w-4 text-fg-muted" aria-hidden="true" />
+                      <BilingualText en="Help & Support" bn="সহায়তা ও যোগাযোগ" />
                     </Link>
                   </DrawerClose>
-                  {navLinks.map((item) => (
-                    <DrawerClose asChild key={item.href}>
-                      <Link
-                        href={item.href}
-                        className="rounded-[var(--radius-md)] px-3 py-2.5 text-base font-medium text-fg-primary hover:bg-subtle"
-                      >
-                        {item.label}
-                      </Link>
-                    </DrawerClose>
-                  ))}
+
                   <DrawerClose asChild>
                     <Link
-                      href="/contact"
-                      className="rounded-[var(--radius-md)] px-3 py-2.5 text-base font-medium text-fg-primary hover:bg-subtle"
+                      href="/updates"
+                      className="flex items-center gap-3 rounded-[var(--radius-md)] px-3 py-2.5 text-sm font-medium text-fg-secondary transition-colors hover:bg-subtle hover:text-fg-primary"
                     >
-                      {pick("Contact Details", "যোগাযোগের তথ্য")}
-                    </Link>
-                  </DrawerClose>
-                  <DrawerClose asChild>
-                    <Link
-                      href="/#faq"
-                      className="rounded-[var(--radius-md)] px-3 py-2.5 text-base font-medium text-fg-primary hover:bg-subtle"
-                    >
-                      {pick("FAQ", "সাধারণ প্রশ্ন")}
+                      <Sparkles className="h-4 w-4 text-brand" aria-hidden="true" />
+                      <BilingualText en="What's New" bn="নতুন কী" />
                     </Link>
                   </DrawerClose>
                 </nav>
 
+                {/* Location selector */}
                 <div className="border-t border-border-subtle pt-4">
                   <Select
                     label={pick(
-                      "Sylhet neighborhood (sample)",
-                      "সিলেটের এলাকা (নমুনা)",
+                      "Sylhet neighborhood",
+                      "সিলেটের এলাকা নির্বাচন",
                     )}
                     value={selectedAreaId}
                     onValueChange={setSelectedAreaId}
                     options={areaOptions}
                   />
-                  <p className="mt-1.5 text-[11px] text-fg-muted">
-                    {pick(
-                      "Sample location option — does not confirm live coverage.",
-                      "প্রাথমিক নমুনা এলাকা — লাইভ সার্ভিস প্রাপ্যতা নিশ্চিত করে না।",
-                    )}
-                  </p>
                 </div>
 
-                <div className="border-t border-border-subtle pt-4">
-                  <p className="mb-2 text-xs font-medium text-fg-muted">
-                    {pick("Color theme", "থিম নির্বাচন")}
-                  </p>
-                  <ThemeSwitcher variant="segmented" />
+                {/* Language & Theme controls (always accessible on 320px–1024px) */}
+                <div className="space-y-4 border-t border-border-subtle pt-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-fg-secondary">
+                      <BilingualText en="Language" bn="ভাষা" />
+                    </span>
+                    <LanguageSwitcher />
+                  </div>
+                  <div>
+                    <p className="mb-2 text-xs font-semibold text-fg-secondary">
+                      <BilingualText en="Theme" bn="থিম" />
+                    </p>
+                    <ThemeSwitcher variant="segmented" />
+                  </div>
                 </div>
               </DrawerBody>
 
-              <DrawerFooter className="flex-col items-stretch gap-2">
+              <DrawerFooter className="flex-col items-stretch gap-2.5">
                 <DrawerClose asChild>
-                  <LinkButton href="/login/customer" className="w-full">
-                    {pick("Customer Login", "কাস্টমার লগইন")}
+                  <LinkButton
+                    href="/register"
+                    size="md"
+                    className="w-full rounded-full"
+                    leftIcon={<UserPlus className="h-4 w-4" aria-hidden="true" />}
+                  >
+                    <BilingualText en="Create Account" bn="অ্যাকাউন্ট খুলুন" />
                   </LinkButton>
                 </DrawerClose>
                 <div className="grid grid-cols-2 gap-2">
+                  <DrawerClose asChild>
+                    <LinkButton
+                      href="/login/customer"
+                      variant="outline"
+                      size="sm"
+                      className="w-full"
+                      leftIcon={<LogIn className="h-3.5 w-3.5" aria-hidden="true" />}
+                    >
+                      <BilingualText en="Login" bn="লগইন" />
+                    </LinkButton>
+                  </DrawerClose>
                   <DrawerClose asChild>
                     <LinkButton
                       href="/login/provider"
@@ -320,20 +413,18 @@ export function PublicHeader() {
                       size="sm"
                       className="w-full"
                     >
-                      {pick("Provider Login", "প্রোভাইডার")}
-                    </LinkButton>
-                  </DrawerClose>
-                  <DrawerClose asChild>
-                    <LinkButton
-                      href="/login/admin"
-                      variant="outline"
-                      size="sm"
-                      className="w-full"
-                    >
-                      {pick("Admin Login", "অ্যাডমিন")}
+                      <BilingualText en="Provider" bn="প্রোভাইডার" />
                     </LinkButton>
                   </DrawerClose>
                 </div>
+                <DrawerClose asChild>
+                  <Link
+                    href="/login/admin"
+                    className="pt-1 text-center text-xs font-medium text-fg-muted hover:text-fg-primary hover:underline"
+                  >
+                    <BilingualText en="Admin Portal Login" bn="অ্যাডমিন পোর্টাল লগইন" />
+                  </Link>
+                </DrawerClose>
               </DrawerFooter>
             </DrawerContent>
           </Drawer>
