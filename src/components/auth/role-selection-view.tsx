@@ -97,7 +97,7 @@ export function RoleSelectionView({ mode, nextPath }: RoleSelectionViewProps) {
           </Link>
           <div className="flex items-center gap-2">
             <LanguageSwitcher />
-            <ThemeSwitcher />
+            <ThemeSwitcher variant="compact" />
           </div>
         </div>
       </header>

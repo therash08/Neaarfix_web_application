@@ -14,6 +14,7 @@ import {
   Trash,
   User,
 } from "@phosphor-icons/react";
+import { AccountProfilePanel } from "@/components/auth/account-profile-panel";
 import { BDPhoneInput } from "@/components/auth/bd-phone-input";
 import { useCustomerPortal } from "@/components/dashboard/customer-portal-context";
 import { useLanguage } from "@/components/i18n/language-provider";
@@ -260,6 +261,9 @@ export default function CustomerProfileSettingsPage() {
 
   return (
     <div className="-mx-4 -mt-6 sm:-mx-6 lg:-mx-8 lg:-mt-8">
+      <div className="mx-auto max-w-5xl px-4 pt-6 sm:px-6 lg:px-10">
+        <AccountProfilePanel />
+      </div>
       {/* Full-Width Warm Sand Editorial Profile Banner (Zero Rectangular Card Box) */}
       <header className="border-b border-border-default bg-subtle px-4 py-8 sm:px-6 sm:py-10 lg:px-10">
         <div className="mx-auto flex max-w-5xl flex-col justify-between gap-6 sm:flex-row sm:items-end">

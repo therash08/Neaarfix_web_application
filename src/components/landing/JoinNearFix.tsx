@@ -66,7 +66,7 @@ export function JoinNearFix() {
 
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
-                  href="/register"
+                  href="/register/customer"
                   className={buttonClasses({
                     size: "md",
                     className: "min-h-11 flex-1 sm:flex-none",
@@ -133,7 +133,7 @@ export function JoinNearFix() {
 
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
-                  href="/technician/apply"
+                  href="/register/provider"
                   className={buttonClasses({
                     size: "md",
                     className: "min-h-11 flex-1 sm:flex-none",

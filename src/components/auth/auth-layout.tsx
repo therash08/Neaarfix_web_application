@@ -94,7 +94,7 @@ export function AuthLayout({
           <Link href="/" aria-label="NearFix Home">
             <BrandLogo
               variant="compact"
-              surface={isAdminPanel ? "dark" : "auto"}
+              surface={isAdminPanel ? "on-dark" : "auto"}
             />
           </Link>
 
@@ -190,7 +190,7 @@ export function AuthLayout({
           </div>
           <div className="flex items-center gap-2">
             <LanguageSwitcher />
-            <ThemeSwitcher />
+            <ThemeSwitcher variant="compact" />
           </div>
         </div>
 

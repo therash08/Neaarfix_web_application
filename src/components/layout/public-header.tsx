@@ -20,6 +20,8 @@ import {
   Wrench,
 } from "lucide-react";
 import { motion } from "motion/react";
+import { AccountDropdown } from "@/components/auth/account-dropdown";
+import { useAuth } from "@/components/auth/auth-provider";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { BilingualText } from "@/components/i18n/bilingual-text";
 import { useLanguage } from "@/components/i18n/language-provider";
@@ -69,7 +71,7 @@ const PRIMARY_NAV_ITEMS = [
     id: "provider",
     en: "Become a Provider",
     bn: "সেবাদাতা হোন",
-    href: "/technician/apply",
+    href: "/register/provider",
     Icon: Briefcase,
   },
 ] as const;
@@ -77,6 +79,7 @@ const PRIMARY_NAV_ITEMS = [
 export function PublicHeader() {
   const pathname = usePathname();
   const { locale, pick } = useLanguage();
+  const { user, logout } = useAuth();
   const { selectedAreaId, setSelectedAreaId } = usePublicShell();
   const [scrolled, setScrolled] = React.useState(false);
 
@@ -193,66 +196,79 @@ export function PublicHeader() {
 
           <ThemeSwitcher variant="compact" />
 
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="outline"
-                size="md"
-                className="h-9 px-3.5 text-xs font-semibold"
-                rightIcon={<ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />}
-              >
-                <BilingualText en="Login" bn="লগইন" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-60">
-              <DropdownMenuLabel>
-                <BilingualText
-                  en="Choose your portal"
-                  bn="আপনার পোর্টাল বেছে নিন"
-                />
-              </DropdownMenuLabel>
-              <DropdownMenuItem asChild>
-                <Link href="/login/customer" className="flex items-center gap-2">
-                  <User
-                    className="h-4 w-4 text-role-customer-fg"
-                    aria-hidden="true"
-                  />
-                  <BilingualText en="Customer Login" bn="কাস্টমার লগইন" />
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/login/provider" className="flex items-center gap-2">
-                  <Wrench
-                    className="h-4 w-4 text-role-provider-fg"
-                    aria-hidden="true"
-                  />
-                  <BilingualText
-                    en="Provider Login"
-                    bn="প্রোভাইডার লগইন"
-                  />
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                <Link href="/login/admin" className="flex items-center gap-2">
-                  <ShieldCheck
-                    className="h-4 w-4 text-role-admin-fg"
-                    aria-hidden="true"
-                  />
-                  <BilingualText en="Admin Login" bn="অ্যাডমিন লগইন" />
-                </Link>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          {user ? (
+            <AccountDropdown />
+          ) : (
+            <>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="md"
+                    className="h-9 px-3.5 text-xs font-semibold"
+                    rightIcon={<ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />}
+                  >
+                    <BilingualText en="Login" bn="লগইন" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-60">
+                  <DropdownMenuLabel>
+                    <BilingualText
+                      en="Choose your portal"
+                      bn="আপনার পোর্টাল বেছে নিন"
+                    />
+                  </DropdownMenuLabel>
+                  <DropdownMenuItem asChild>
+                    <Link href="/login" className="flex items-center gap-2">
+                      <LogIn className="h-4 w-4 text-brand" aria-hidden="true" />
+                      <BilingualText en="All Login Options" bn="সকল লগইন অপশন" />
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link href="/login/customer" className="flex items-center gap-2">
+                      <User
+                        className="h-4 w-4 text-role-customer-fg"
+                        aria-hidden="true"
+                      />
+                      <BilingualText en="Customer Login" bn="কাস্টমার লগইন" />
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/login/provider" className="flex items-center gap-2">
+                      <Wrench
+                        className="h-4 w-4 text-role-provider-fg"
+                        aria-hidden="true"
+                      />
+                      <BilingualText
+                        en="Provider Login"
+                        bn="প্রোভাইডার লগইন"
+                      />
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link href="/login/admin" className="flex items-center gap-2">
+                      <ShieldCheck
+                        className="h-4 w-4 text-role-admin-fg"
+                        aria-hidden="true"
+                      />
+                      <BilingualText en="Admin Login" bn="অ্যাডমিন লগইন" />
+                    </Link>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
 
-          <LinkButton
-            href="/register"
-            size="md"
-            className="h-9 rounded-full px-4 text-xs font-semibold"
-            rightIcon={<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />}
-          >
-            <BilingualText en="Create Account" bn="অ্যাকাউন্ট খুলুন" />
-          </LinkButton>
+              <LinkButton
+                href="/register"
+                size="md"
+                className="h-9 rounded-full px-4 text-xs font-semibold"
+                rightIcon={<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />}
+              >
+                <BilingualText en="Create Account" bn="অ্যাকাউন্ট খুলুন" />
+              </LinkButton>
+            </>
+          )}
         </div>
 
         {/* Tablet & Mobile Controls (< xl) */}
@@ -396,47 +412,83 @@ export function PublicHeader() {
               </DrawerBody>
 
               <DrawerFooter className="flex-col items-stretch gap-2.5">
-                <DrawerClose asChild>
-                  <LinkButton
-                    href="/register"
-                    size="md"
-                    className="w-full rounded-full"
-                    leftIcon={<UserPlus className="h-4 w-4" aria-hidden="true" />}
-                  >
-                    <BilingualText en="Create Account" bn="অ্যাকাউন্ট খুলুন" />
-                  </LinkButton>
-                </DrawerClose>
-                <div className="grid grid-cols-2 gap-2">
-                  <DrawerClose asChild>
-                    <LinkButton
-                      href="/login/customer"
+                {user ? (
+                  <>
+                    <div className="rounded-[var(--radius-md)] border border-border-subtle bg-canvas px-3 py-2 text-xs">
+                      <p className="font-bold text-fg-primary">{user.fullName}</p>
+                      <p className="text-fg-muted">{user.email}</p>
+                    </div>
+                    <DrawerClose asChild>
+                      <LinkButton
+                        href={
+                          user.role === "ADMIN"
+                            ? "/admin/dashboard"
+                            : user.role === "PROVIDER"
+                              ? user.providerApplication?.status === "APPROVED"
+                                ? "/provider/dashboard"
+                                : "/provider/application-status"
+                              : "/customer/dashboard"
+                        }
+                        size="md"
+                        className="w-full"
+                      >
+                        <BilingualText tKey="auth.myDashboard" bothLayout="inline" />
+                      </LinkButton>
+                    </DrawerClose>
+                    <Button
                       variant="outline"
                       size="sm"
-                      className="w-full"
-                      leftIcon={<LogIn className="h-3.5 w-3.5" aria-hidden="true" />}
+                      onClick={() => void logout("/")}
+                      className="w-full text-danger-fg"
                     >
-                      <BilingualText en="Login" bn="লগইন" />
-                    </LinkButton>
-                  </DrawerClose>
-                  <DrawerClose asChild>
-                    <LinkButton
-                      href="/login/provider"
-                      variant="outline"
-                      size="sm"
-                      className="w-full"
-                    >
-                      <BilingualText en="Provider" bn="প্রোভাইডার" />
-                    </LinkButton>
-                  </DrawerClose>
-                </div>
-                <DrawerClose asChild>
-                  <Link
-                    href="/login/admin"
-                    className="pt-1 text-center text-xs font-medium text-fg-muted hover:text-fg-primary hover:underline"
-                  >
-                    <BilingualText en="Admin Portal Login" bn="অ্যাডমিন পোর্টাল লগইন" />
-                  </Link>
-                </DrawerClose>
+                      <BilingualText tKey="auth.logout" bothLayout="inline" />
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <DrawerClose asChild>
+                      <LinkButton
+                        href="/register"
+                        size="md"
+                        className="w-full rounded-full"
+                        leftIcon={<UserPlus className="h-4 w-4" aria-hidden="true" />}
+                      >
+                        <BilingualText en="Create Account" bn="অ্যাকাউন্ট খুলুন" />
+                      </LinkButton>
+                    </DrawerClose>
+                    <div className="grid grid-cols-2 gap-2">
+                      <DrawerClose asChild>
+                        <LinkButton
+                          href="/login"
+                          variant="outline"
+                          size="sm"
+                          className="w-full"
+                          leftIcon={<LogIn className="h-3.5 w-3.5" aria-hidden="true" />}
+                        >
+                          <BilingualText en="Login" bn="লগইন" />
+                        </LinkButton>
+                      </DrawerClose>
+                      <DrawerClose asChild>
+                        <LinkButton
+                          href="/login/provider"
+                          variant="outline"
+                          size="sm"
+                          className="w-full"
+                        >
+                          <BilingualText en="Provider" bn="প্রোভাইডার" />
+                        </LinkButton>
+                      </DrawerClose>
+                    </div>
+                    <DrawerClose asChild>
+                      <Link
+                        href="/login/admin"
+                        className="pt-1 text-center text-xs font-medium text-fg-muted hover:text-fg-primary hover:underline"
+                      >
+                        <BilingualText en="Admin Portal Login" bn="অ্যাডমিন পোর্টাল লগইন" />
+                      </Link>
+                    </DrawerClose>
+                  </>
+                )}
               </DrawerFooter>
             </DrawerContent>
           </Drawer>
