@@ -2,255 +2,178 @@
 
 import * as React from "react";
 import Link from "next/link";
-import {
-  EnvelopeSimple,
-  MapPin,
-  Phone,
-  UserCircle,
-} from "@phosphor-icons/react";
-import { NearfixLogo } from "@/components/brand/nearfix-logo";
-import { useLanguage } from "@/components/i18n/language-provider";
-import { MOCK_SERVICE_CATEGORIES } from "@/data/mock-services";
-import { NEARFIX_SUPPORT_CONTACT } from "@/data/support-contact";
+import { ArrowUpRight, MapPin, Sparkles } from "lucide-react";
+import { BrandLogo } from "@/components/brand/brand-logo";
+import { BilingualText } from "@/components/i18n/bilingual-text";
+import { CURRENT_RELEASE } from "@/config/release";
 import { usePublicShell } from "./public-shell-context";
 
+const QUICK_LINKS = [
+  { href: "/", en: "Home", bn: "হোম" },
+  { href: "/services", en: "Services", bn: "সেবাসমূহ" },
+  { href: "/#how-it-works", en: "How It Works", bn: "কীভাবে কাজ করে" },
+  { href: "/technician/apply", en: "Become a Provider", bn: "সেবাদাতা হোন" },
+] as const;
+
+const POPULAR_SERVICE_LINKS = [
+  { href: "/services/category/ac-repair", en: "AC Repair", bn: "এসি সার্ভিসিং ও মেরামত" },
+  { href: "/services/category/electrical", en: "Electrical Services", bn: "ইলেকট্রিক্যাল সার্ভিস" },
+  { href: "/services/category/plumbing", en: "Plumbing", bn: "প্লাম্বিং সার্ভিস" },
+  { href: "/services/category/home-cleaning", en: "Cleaning", bn: "হোম ক্লিনিং" },
+  { href: "/services/category/appliance-repair", en: "Appliance Repair", bn: "অ্যাপ্লায়েন্স মেরামত" },
+] as const;
+
 export function PublicFooter() {
-  const { locale, pick } = useLanguage();
   const { openLegalDoc } = usePublicShell();
+  const currentYear = new Date().getFullYear();
 
   return (
     <footer
       id="support-contact"
-      className="scroll-mt-16 border-t border-border-default bg-canvas text-fg-secondary"
+      className="scroll-mt-20 border-t border-[#1E4B7F] bg-[#123B67] text-[#E6EFFB] dark:border-[#1B3357] dark:bg-[#081326]"
     >
-      <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 lg:gap-12">
-          {/* Brand Column */}
+          {/* 1. Brand Information */}
           <div className="md:col-span-4">
-            <NearfixLogo size="md" showBanglaSub />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-fg-secondary">
-              {pick(
-                "A Sylhet-first home services platform connecting households with coordinated electrical, plumbing, AC, cleaning, carpentry, and appliance care.",
-                "সিলেটের বাসাবাড়ির ইলেকট্রিক্যাল, প্লাম্বিং, এসি, ক্লিনিং, কার্পেন্ট্রি ও অ্যাপ্লায়েন্স সার্ভিসের জন্য একটি সমন্বিত প্ল্যাটফর্ম।",
-              )}
+            <Link
+              href="/"
+              aria-label="NearFix Home"
+              className="inline-flex rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8DB6FF]"
+            >
+              <BrandLogo
+                variant="full"
+                placement="footer"
+                surface="light-pill"
+              />
+            </Link>
+
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#D6E4FA]">
+              <BilingualText
+                en="Trusted household maintenance, repair, cleaning, and installation marketplace built for Sylhet City."
+                bn="সিলেট সিটির বাসাবাড়ির রক্ষণাবেক্ষণ, মেরামত, ক্লিনিং ও ইনস্টলেশন সেবার নির্ভরযোগ্য মার্কেটপ্লেস।"
+              />
             </p>
-            <p className="mt-4 text-xs text-fg-muted">
-              {pick(
-                "Launch city: Sylhet City, Bangladesh · Currency: BDT (৳)",
-                "লঞ্চ সিটি: সিলেট সিটি, বাংলাদেশ · মুদ্রা: টাকা (৳)",
-              )}
-            </p>
+
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-xs font-medium text-[#FFFFFF]">
+              <MapPin className="h-3.5 w-3.5 text-[#8DB6FF]" aria-hidden="true" />
+              <BilingualText en="Sylhet, Bangladesh" bn="সিলেট, বাংলাদেশ" />
+            </div>
           </div>
 
-          {/* Service Navigation */}
-          <div className="md:col-span-3">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-fg-primary">
-              {pick("Services", "সার্ভিসসমূহ")}
+          {/* 2. Quick Links */}
+          <div className="md:col-span-2">
+            <h2 className="text-xs font-bold uppercase tracking-[0.1em] text-[#8DB6FF]">
+              <BilingualText en="Quick Links" bn="দ্রুত লিংক" />
             </h2>
-            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm md:grid-cols-1">
-              <li>
-                <Link
-                  href="/services"
-                  className="text-fg-secondary transition-colors duration-150 hover:text-fg-primary"
-                >
-                  {pick("All Home Services", "সকল হোম সার্ভিস")}
-                </Link>
-              </li>
-              {MOCK_SERVICE_CATEGORIES.map((category) => (
-                <li key={category.slug}>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {QUICK_LINKS.map((item) => (
+                <li key={item.href}>
                   <Link
-                    href={`/services/category/${category.slug}`}
-                    className="text-fg-secondary transition-colors duration-150 hover:text-fg-primary"
+                    href={item.href}
+                    className="text-[#E6EFFB] transition-colors duration-150 hover:text-[#FFFFFF] hover:underline underline-offset-4"
                   >
-                    {locale === "bn" ? category.nameBn : category.name}
+                    <BilingualText en={item.en} bn={item.bn} />
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Platform & Portals */}
-          <div className="md:col-span-2">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-fg-primary">
-              {pick("Platform", "প্ল্যাটফর্ম")}
+          {/* 3. Popular Services */}
+          <div className="md:col-span-3">
+            <h2 className="text-xs font-bold uppercase tracking-[0.1em] text-[#8DB6FF]">
+              <BilingualText en="Popular Services" bn="জনপ্রিয় সেবাসমূহ" />
+            </h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {POPULAR_SERVICE_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-[#E6EFFB] transition-colors duration-150 hover:text-[#FFFFFF] hover:underline underline-offset-4"
+                  >
+                    <BilingualText en={item.en} bn={item.bn} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* 4. Support & Legal */}
+          <div className="md:col-span-3">
+            <h2 className="text-xs font-bold uppercase tracking-[0.1em] text-[#8DB6FF]">
+              <BilingualText en="Support" bn="সহায়তা" />
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link
-                  href="/#overview"
-                  className="transition-colors duration-150 hover:text-fg-primary"
-                >
-                  {pick("Overview", "পরিচিতি")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#how-it-works"
-                  className="transition-colors duration-150 hover:text-fg-primary"
-                >
-                  {pick("How It Works", "কীভাবে কাজ করে")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#why-nearfix"
-                  className="transition-colors duration-150 hover:text-fg-primary"
-                >
-                  {pick("About Nearfix", "আমাদের সম্পর্কে")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#sylhet"
-                  className="transition-colors duration-150 hover:text-fg-primary"
-                >
-                  {pick("Sylhet Areas (Sample)", "সিলেটের এলাকা (নমুনা)")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/login/customer"
-                  className="transition-colors duration-150 hover:text-fg-primary"
-                >
-                  {pick("Customer Login", "কাস্টমার লগইন")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/login/provider"
-                  className="transition-colors duration-150 hover:text-fg-primary"
-                >
-                  {pick("Provider Login", "প্রোভাইডার লগইন")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/login/admin"
-                  className="transition-colors duration-150 hover:text-fg-primary"
-                >
-                  {pick("Admin Login", "অ্যাডমিন লগইন")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/technician/apply"
-                  className="transition-colors duration-150 hover:text-fg-primary"
-                >
-                  {pick("Apply as a Provider", "প্রোভাইডার আবেদন")}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Support & Contact (Centralized Approved Contact) */}
-          <div className="md:col-span-3">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-fg-primary">
-              {pick("Support & Contact", "সহায়তা ও যোগাযোগ")}
-            </h2>
-            <ul className="mt-4 space-y-3 text-sm text-fg-secondary">
-              <li className="flex items-start gap-2.5">
-                <UserCircle
-                  size={16}
-                  className="mt-0.5 shrink-0 text-brand-ink"
-                  aria-hidden={true}
-                />
-                <span>
-                  <span className="font-medium text-fg-primary">
-                    {locale === "bn"
-                      ? NEARFIX_SUPPORT_CONTACT.contactPersonBn
-                      : NEARFIX_SUPPORT_CONTACT.contactPerson}
-                  </span>
-                  <span className="block text-xs text-fg-muted">
-                    {pick("Sylhet Support Contact", "সিলেট সাপোর্ট যোগাযোগ")}
-                  </span>
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone
-                  size={16}
-                  className="mt-0.5 shrink-0 text-fg-muted"
-                  aria-hidden={true}
-                />
-                <a
-                  href={NEARFIX_SUPPORT_CONTACT.phoneHref}
-                  className="font-mono text-xs text-fg-primary transition-colors duration-150 hover:text-brand-ink hover:underline sm:text-sm"
-                >
-                  {NEARFIX_SUPPORT_CONTACT.phone}
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <EnvelopeSimple
-                  size={16}
-                  className="mt-0.5 shrink-0 text-fg-muted"
-                  aria-hidden={true}
-                />
-                <a
-                  href={NEARFIX_SUPPORT_CONTACT.emailHref}
-                  className="break-all text-fg-primary transition-colors duration-150 hover:text-brand-ink hover:underline"
-                >
-                  {NEARFIX_SUPPORT_CONTACT.email}
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <MapPin
-                  size={16}
-                  className="mt-0.5 shrink-0 text-fg-muted"
-                  aria-hidden={true}
-                />
-                <span>
-                  {locale === "bn"
-                    ? NEARFIX_SUPPORT_CONTACT.locationBn
-                    : NEARFIX_SUPPORT_CONTACT.location}
-                </span>
-              </li>
-              <li className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border-subtle pt-3 text-xs font-medium">
-                <Link
                   href="/support"
-                  className="text-brand-ink transition-colors duration-150 hover:underline underline-offset-4"
+                  className="text-[#E6EFFB] transition-colors duration-150 hover:text-[#FFFFFF] hover:underline underline-offset-4"
                 >
-                  {pick("Help Center", "হেল্প সেন্টার")}
+                  <BilingualText en="Help Center" bn="হেল্প সেন্টার" />
                 </Link>
+              </li>
+              <li>
                 <Link
                   href="/contact"
-                  className="text-brand-ink transition-colors duration-150 hover:underline underline-offset-4"
+                  className="text-[#E6EFFB] transition-colors duration-150 hover:text-[#FFFFFF] hover:underline underline-offset-4"
                 >
-                  {pick("Contact Page", "যোগাযোগ পেজ")}
+                  <BilingualText en="Contact" bn="যোগাযোগ" />
+                </Link>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => openLegalDoc("terms")}
+                  className="cursor-pointer text-left text-[#E6EFFB] transition-colors duration-150 hover:text-[#FFFFFF] hover:underline underline-offset-4"
+                >
+                  <BilingualText
+                    en="Terms and Conditions"
+                    bn="ব্যবহারের শর্তাবলি"
+                  />
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => openLegalDoc("privacy")}
+                  className="cursor-pointer text-left text-[#E6EFFB] transition-colors duration-150 hover:text-[#FFFFFF] hover:underline underline-offset-4"
+                >
+                  <BilingualText en="Privacy Policy" bn="গোপনীয়তা নীতি" />
+                </button>
+              </li>
+              <li className="pt-1">
+                <Link
+                  href="/updates"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8DB6FF] transition-colors duration-150 hover:text-[#FFFFFF]"
+                >
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  <BilingualText en="What's New" bn="নতুন কী" />
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Legal Bar */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border-subtle pt-6 text-xs text-fg-muted sm:flex-row sm:items-center">
+        {/* Bottom Copyright & Discreet Clickable Version Indicator */}
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 text-xs text-[#D6E4FA] sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} Nearfix ·{" "}
-            {locale === "bn"
-              ? NEARFIX_SUPPORT_CONTACT.locationBn
-              : NEARFIX_SUPPORT_CONTACT.location}
+            © {currentYear} {CURRENT_RELEASE.project} ·{" "}
+            <BilingualText en="Sylhet, Bangladesh" bn="সিলেট, বাংলাদেশ" />
           </p>
-          <div className="flex flex-wrap items-center gap-5">
-            <button
-              type="button"
-              onClick={() => openLegalDoc("privacy")}
-              className="cursor-pointer transition-colors duration-150 hover:text-fg-primary"
+
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/updates"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 font-mono text-[11px] text-[#E6EFFB] transition-colors duration-150 hover:border-[#8DB6FF] hover:bg-white/14 hover:text-[#FFFFFF]"
             >
-              {pick("Privacy Policy", "গোপনীয়তা নীতি")}
-            </button>
-            <button
-              type="button"
-              onClick={() => openLegalDoc("terms")}
-              className="cursor-pointer transition-colors duration-150 hover:text-fg-primary"
-            >
-              {pick("Terms of Service", "ব্যবহারের শর্তাবলি")}
-            </button>
-            <button
-              type="button"
-              onClick={() => openLegalDoc("guidelines")}
-              className="cursor-pointer transition-colors duration-150 hover:text-fg-primary"
-            >
-              {pick("Service Guidelines", "সার্ভিস নির্দেশিকা")}
-            </button>
+              <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+              <span>
+                {CURRENT_RELEASE.project} v{CURRENT_RELEASE.version} · Phase{" "}
+                {CURRENT_RELEASE.phase}
+              </span>
+            </Link>
           </div>
         </div>
       </div>
