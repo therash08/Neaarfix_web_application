@@ -42,7 +42,11 @@ export async function sendTransactionalEmail(
   payload: EmailPayload,
 ): Promise<EmailSendResult> {
   const testOutbox = process.env.NEARFIX_TEST_OUTBOX_FILE?.trim();
-  if (testOutbox && process.env.NODE_ENV !== "production") {
+  if (
+    testOutbox &&
+    process.env.VERCEL !== "1" &&
+    process.env.VERCEL_ENV !== "production"
+  ) {
     fs.mkdirSync(path.dirname(testOutbox), { recursive: true });
     const entry = {
       to: payload.to,

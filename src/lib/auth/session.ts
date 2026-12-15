@@ -156,11 +156,15 @@ export async function createSessionForUser(params: {
     ],
   );
 
+  const isSecureCookie =
+    process.env.VERCEL === "1" ||
+    process.env.VERCEL_ENV === "production" ||
+    (process.env.NEXT_PUBLIC_APP_URL ?? "").startsWith("https://");
+
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE_NAME, rawToken, {
     httpOnly: true,
-    secure:
-      process.env.NODE_ENV === "production" || process.env.VERCEL === "1",
+    secure: isSecureCookie,
     sameSite: "lax",
     path: "/",
     expires: expiresAt,
@@ -173,10 +177,14 @@ export async function destroyCurrentSession(): Promise<string | null> {
   const cookieStore = await cookies();
   const rawToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
 
+  const isSecureCookie =
+    process.env.VERCEL === "1" ||
+    process.env.VERCEL_ENV === "production" ||
+    (process.env.NEXT_PUBLIC_APP_URL ?? "").startsWith("https://");
+
   cookieStore.set(SESSION_COOKIE_NAME, "", {
     httpOnly: true,
-    secure:
-      process.env.NODE_ENV === "production" || process.env.VERCEL === "1",
+    secure: isSecureCookie,
     sameSite: "lax",
     path: "/",
     maxAge: 0,

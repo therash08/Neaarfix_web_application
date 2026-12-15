@@ -98,11 +98,12 @@ export async function GET(request: Request) {
       return NextResponse.redirect(`${origin}/login/customer?error=oauth_unverified`);
     }
 
+    const googleSub = profile.sub;
     const email = normalizeEmail(profile.email);
     const db = await getDb();
-    let userRow = await db.queryOne<GoogleUserRow>(
+    const userRow = await db.queryOne<GoogleUserRow>(
       `SELECT id, role, account_status, google_sub FROM users WHERE google_sub = $1 OR email = $2`,
-      [profile.sub, email],
+      [googleSub, email],
     );
 
     // Google OAuth must NEVER grant or log into an Administrator account directly
@@ -123,7 +124,7 @@ export async function GET(request: Request) {
       if (!userRow.google_sub) {
         await db.execute(
           `UPDATE users SET google_sub = $1, email_verified_at = COALESCE(email_verified_at, $2), updated_at = $3 WHERE id = $4`,
-          [profile.sub, nowIso, nowIso, userId],
+          [googleSub, nowIso, nowIso, userId],
         );
       }
     } else {
@@ -145,7 +146,7 @@ export async function GET(request: Request) {
             AccountStatus.ACTIVE,
             nowIso,
             profile.picture ?? null,
-            profile.sub,
+            googleSub,
             false,
             nowIso,
             nowIso,

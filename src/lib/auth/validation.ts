@@ -89,9 +89,7 @@ export const customerRegisterSchema = z
     password: strongPasswordSchema,
     confirmPassword: z.string(),
     acceptTerms: z.literal(true, {
-      errorMap: () => ({
-        message: "You must accept the Terms of Service and Privacy Policy.",
-      }),
+      message: "You must accept the Terms of Service and Privacy Policy.",
     }),
   })
   .refine((data) => data.password === data.confirmPassword, {
@@ -166,9 +164,7 @@ export const providerApplicationSubmitSchema = providerApplicationDraftSchema
         "Invalid Sylhet working area selected.",
       ),
     acceptTerms: z.literal(true, {
-      errorMap: () => ({
-        message: "Please confirm your application details and terms.",
-      }),
+      message: "Please confirm your application details and terms.",
     }),
   });
 
