@@ -22,10 +22,10 @@ export function HeroSection() {
   const { mode, t } = useLanguage();
   const prefersReduced = useReducedMotion();
 
-  const handleScrollToHowItWorks = (
+  const handleScrollToAccountTypes = (
     event: React.MouseEvent<HTMLAnchorElement>,
   ) => {
-    const target = document.getElementById("how-it-works");
+    const target = document.getElementById("account-types");
     if (target) {
       event.preventDefault();
       target.scrollIntoView({
@@ -113,8 +113,8 @@ export function HeroSection() {
               </Link>
 
               <a
-                href="#how-it-works"
-                onClick={handleScrollToHowItWorks}
+                href="#account-types"
+                onClick={handleScrollToAccountTypes}
                 lang={mode}
                 className={buttonClasses({
                   variant: "outline",
@@ -130,9 +130,9 @@ export function HeroSection() {
 
           {/* RIGHT COLUMN (~48%): One Genuine Rectangular Photograph */}
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0.94, scale: 1.02 }}
+            initial={prefersReduced ? false : { opacity: 0.94, scale: 1.015 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
           >
             <div className="relative h-[215px] w-full overflow-hidden rounded-[12px] border border-border-subtle bg-subtle sm:h-[300px] lg:ml-auto lg:h-[360px] lg:max-w-[520px]">
