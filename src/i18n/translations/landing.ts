@@ -19,16 +19,16 @@ export const LANDING_TRANSLATIONS = {
     bn: "এখন আরও সহজ।",
   },
   heroDescription: {
-    en: "Find the right help for your home in Sylhet. From everyday repairs to professional cleaning, explore services at your convenience.",
-    bn: "ছোটখাটো মেরামত থেকে শুরু করে ঘর পরিষ্কার — সিলেটে আপনার প্রয়োজনীয় সেবা খুঁজে নিন সহজেই।",
+    en: "Find reliable home repair and maintenance services for your home in Sylhet.",
+    bn: "সিলেটে আপনার ঘরের জন্য নির্ভরযোগ্য মেরামত ও রক্ষণাবেক্ষণ সেবা খুঁজে নিন।",
   },
   heroPrimaryCta: {
     en: "Explore Services",
     bn: "সেবা খুঁজুন",
   },
   heroSecondaryCta: {
-    en: "How It Works",
-    bn: "কীভাবে কাজ করে",
+    en: "Choose Account",
+    bn: "অ্যাকাউন্ট বেছে নিন",
   },
   heroShortcutsLabel: {
     en: "Popular searches:",
@@ -413,7 +413,107 @@ export const LANDING_TRANSLATIONS = {
     bn: "নির্ধারিত সময়ের আগে এসি, সিঙ্ক বা সুইচবোর্ডের কাছ থেকে ভঙ্গুর জিনিসপত্র সরিয়ে রাখুন।",
   },
 
-  // Join NearFix Account Section
+  // Join NearFix & Welcome Account Selection
+  welcomeFeature1Title: {
+    en: "AC servicing and repair",
+    bn: "এসি সার্ভিসিং ও মেরামত",
+  },
+  welcomeFeature1Desc: {
+    en: "Routine filter wash, master servicing, and cooling diagnostics.",
+    bn: "নিয়মিত ওয়াশ, মাস্টার সার্ভিসিং এবং কুলিং সমস্যা নির্ণয়।",
+  },
+  welcomeFeature2Title: {
+    en: "Electrical and fan repair",
+    bn: "বৈদ্যুতিক ও ফ্যান মেরামত",
+  },
+  welcomeFeature2Desc: {
+    en: "Switchboards, sockets, lighting, and ceiling fan servicing.",
+    bn: "সুইচবোর্ড, সকেট, লাইটিং এবং সিলিং ফ্যান মেরামত।",
+  },
+  welcomeFeature3Title: {
+    en: "Plumbing, kitchen and bathroom",
+    bn: "প্লাম্বিং, রান্নাঘর ও বাথরুম",
+  },
+  welcomeFeature3Desc: {
+    en: "Faucet fixes, pipe leaks, basin fittings, and bathroom care.",
+    bn: "ট্যাপ ও পাইপ লিক মেরামত, বেসিন ফিটিংস ও বাথরুম সেবা।",
+  },
+  welcomeFeature4Title: {
+    en: "Home cleaning",
+    bn: "বাসাবাড়ি পরিষ্কার",
+  },
+  welcomeFeature4Desc: {
+    en: "Deep bathroom, kitchen, and full apartment cleaning.",
+    bn: "বাথরুম, রান্নাঘর এবং সম্পূর্ণ বাসার ডিপ ক্লিনিং।",
+  },
+  welcomePillBooking: {
+    en: "Convenient service booking",
+    bn: "সহজ সেবা বুকিং",
+  },
+  welcomePillKitchenBath: {
+    en: "Kitchen and bathroom services",
+    bn: "রান্নাঘর ও বাথরুম সেবা",
+  },
+  welcomePillPlumbing: {
+    en: "Plumbing",
+    bn: "প্লাম্বিং",
+  },
+  accountSectionTitle: {
+    en: "Choose your account type",
+    bn: "অ্যাকাউন্টের ধরন নির্বাচন করুন",
+  },
+  accountSectionSubtitle: {
+    en: "Select your portal to sign in or create an account, or browse public services first.",
+    bn: "সাইন ইন বা অ্যাকাউন্ট খুলতে আপনার পোর্টাল নির্বাচন করুন, অথবা আগে পাবলিক সেবা দেখুন।",
+  },
+  accountGuestBrowse: {
+    en: "Browse public services",
+    bn: "পাবলিক সেবা দেখুন",
+  },
+  accountCustomerTitle: {
+    en: "Customer",
+    bn: "গ্রাহক",
+  },
+  accountCustomerDesc: {
+    en: "Find and book household services.",
+    bn: "ঘরোয়া সেবা খুঁজুন এবং বুক করুন।",
+  },
+  accountSignIn: {
+    en: "Sign In",
+    bn: "সাইন ইন",
+  },
+  accountCreateCustomer: {
+    en: "Create Account",
+    bn: "অ্যাকাউন্ট খুলুন",
+  },
+  accountProviderTitle: {
+    en: "Service Provider",
+    bn: "সেবাদাতা",
+  },
+  accountProviderDesc: {
+    en: "Offer professional services and manage jobs.",
+    bn: "পেশাদার সেবা দিন এবং কাজ পরিচালনা করুন।",
+  },
+  accountCreateProvider: {
+    en: "Create Provider Account",
+    bn: "সেবাদাতা অ্যাকাউন্ট খুলুন",
+  },
+  accountAdminTitle: {
+    en: "Admin",
+    bn: "অ্যাডমিন",
+  },
+  accountAdminDesc: {
+    en: "Authorized platform management.",
+    bn: "অনুমোদিত প্ল্যাটফর্ম পরিচালনা।",
+  },
+  accountAdminSignIn: {
+    en: "Admin Sign In",
+    bn: "অ্যাডমিন সাইন ইন",
+  },
+  accountAdminAcceptInvite: {
+    en: "Accept Admin Invitation",
+    bn: "অ্যাডমিন আমন্ত্রণ গ্রহণ",
+  },
   joinEyebrow: {
     en: "Get Started",
     bn: "শুরু করুন",
