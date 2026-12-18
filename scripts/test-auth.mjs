@@ -468,8 +468,28 @@ async function runSuite() {
     // TEST 15, 16, 17, 20 — Regression checks on Landing, Updates, Services, and zero secret leaks
     const homeRes = await fetch(`${BASE_URL}/`);
     const homeHtml = await homeRes.text();
-    assert(homeRes.status === 200 && homeHtml.includes("Home services, made simple.") && homeHtml.includes("Browse services"), "R03 landing regression");
-    pass("TEST 15", "R03 warm minimal landing page intact (HTTP 200)");
+    assert(
+      homeRes.status === 200 &&
+        homeHtml.includes("Home services, made simple.") &&
+        homeHtml.includes("Browse services") &&
+        homeHtml.includes("Choose your account type"),
+      "Welcome experience & 3-role entry regression",
+    );
+    // Verify customer credentials attempting Admin login are rejected with 403 + recoveryPortal
+    const wrongPortalLogin = await customerA.req("/api/auth/login", {
+      json: {
+        email: "customer.a@nearfix.test",
+        password: "NewPassword456!",
+        intendedRole: "ADMIN",
+      },
+    });
+    assert(
+      wrongPortalLogin.status === 403 &&
+        wrongPortalLogin.json?.code === "ADMIN_ACCESS_DENIED" &&
+        wrongPortalLogin.json?.recoveryPortal === "/login/customer",
+      "Customer attempting Admin login must be rejected with recoveryPortal",
+    );
+    pass("TEST 15", "Welcome page 3-role entry & strict admin portal rejection verified");
 
     const updRes = await fetch(`${BASE_URL}/updates`);
     const updHtml = await updRes.text();

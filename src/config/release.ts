@@ -22,12 +22,12 @@ const LIVE_CATALOG_STATS = getCatalogStats();
 
 export const CURRENT_RELEASE = {
   project: "NearFix",
-  version: "2.2.0",
-  phase: "R03",
-  releaseName: "Simple and Elegant Landing Page",
-  releaseNameBn: "সহজ ও সুন্দর হোমপেজ",
-  status: "Warm Minimal 6-Section Homepage Live",
-  statusBn: "সহজ ও সুন্দর ৬-সেকশনের হোমপেজ সক্রিয়",
+  version: "2.3.0",
+  phase: "R03.1",
+  releaseName: "Welcome Experience and Role-Based Entry",
+  releaseNameBn: "স্বাগতম অভিজ্ঞতা ও রোল-ভিত্তিক প্রবেশ",
+  status: "Animated Brand Splash & 3-Role Welcome Entry Live",
+  statusBn: "অ্যানিমেটেড ব্র্যান্ড স্প্ল্যাশ ও ৩-রোল স্বাগতম প্রবেশ সক্রিয়",
 } as const;
 
 export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
@@ -38,6 +38,36 @@ export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
     releaseNameBn: CURRENT_RELEASE.releaseNameBn,
     status: CURRENT_RELEASE.status,
     statusBn: CURRENT_RELEASE.statusBn,
+    summary:
+      "Introduced a 1-second session-scoped warm ivory NearFix brand splash screen, updated the house-and-technician favicon and unified BrandLogo across all public and dashboard portals, added a compact 4-photo service feature showcase, and placed three consistent role-based entry cards (Customer, Service Provider, and Admin) directly on the welcome page with strict server-side portal enforcement and recovery links.",
+    summaryBn:
+      "NearFix-এ ১-সেকেন্ডের সেশন-ভিত্তিক ওয়ার্ম আইভরি ব্র্যান্ড স্প্ল্যাশ স্ক্রিন, ঘর ও টেকনিশিয়ান প্রতীকসহ নতুন ফেভিকন ও সমন্বিত BrandLogo, ৪টি বাস্তব ফটোগ্রাফির কমপ্যাক্ট সার্ভিস ফিচার শোকেস এবং স্বাগতম পেজে তিনটি রোল-ভিত্তিক প্রবেশ কার্ড (গ্রাহক, সেবাদাতা ও অ্যাডমিন) যুক্ত করা হয়েছে—সার্ভার-ভিত্তিক রোল যাচাইকরণ ও রিকভারি লিংকসহ।",
+    highlights: [
+      {
+        en: "Updated house-and-technician favicon (/icon.svg) and unified BrandLogo with tagline ('SMART HOME REPAIR & MAINTENANCE') across Splash, Navbar, Footer, Auth, Customer, Provider, and Admin dashboards.",
+        bn: "ঘর ও টেকনিশিয়ান প্রতীকসহ নতুন ফেভিকন (/icon.svg) এবং সব পাবলিক ও ড্যাশবোর্ড পোর্টালে ট্যাগলাইনসহ সমন্বিত BrandLogo।",
+      },
+      {
+        en: "1-second session-only warm ivory (#F7F3EA) logo splash on first homepage visit—respects prefers-reduced-motion and never blocks direct auth or deep links.",
+        bn: "প্রথমবার হোমপেজ প্রবেশে ১-সেকেন্ডের ওয়ার্ম আইভরি (#F7F3EA) লোগো স্প্ল্যাশ—যা reduced-motion সম্মান করে এবং ডিপ লিংক বাধাগ্রস্ত করে না।",
+      },
+      {
+        en: "Compact 4-card welcome feature showcase with genuine licensed photography (AC, Electrical & Fan, Plumbing & Bathroom, Home Cleaning) and verified capability shortcuts.",
+        bn: "এসি, বৈদ্যুতিক ও ফ্যান, প্লাম্বিং ও বাথরুম এবং হোম ক্লিনিংয়ের বাস্তব ছবিসহ ৪-কার্ডের কমপ্যাক্ট সার্ভিস শোকেস।",
+      },
+      {
+        en: "Three role-based account cards (Customer, Service Provider, Admin with invitation-only creation) plus server-side portal mismatch rejection and recovery links.",
+        bn: "গ্রাহক, সেবাদাতা ও অ্যাডমিন (আমন্ত্রণ-ভিত্তিক) তিনটি অ্যাকাউন্ট কার্ড এবং সার্ভার-ভিত্তিক রোল যাচাইকরণ ও রিকভারি লিংক।",
+      },
+    ],
+  },
+  {
+    version: "2.2.0",
+    phase: "R03",
+    releaseName: "Simple and Elegant Landing Page",
+    releaseNameBn: "সহজ ও সুন্দর হোমপেজ",
+    status: "Warm Minimal 6-Section Homepage Live",
+    statusBn: "সহজ ও সুন্দর ৬-সেকশনের হোমপেজ সক্রিয়",
     summary:
       "Redesigned the NearFix public homepage into a calm, warm, 6-section landing page featuring an editorial two-column hero with a single genuine technician photograph, integrated multilingual service search, minimal 8-category Lucide icon navigation, 6 compact featured service cards with smaller photography (120px mobile / 152px desktop), a 3-step How It Works guide, factual Why NearFix highlights, and role-aware Customer & Provider account entry.",
     summaryBn:
