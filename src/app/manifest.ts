@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Location-based home service marketplace for Sylhet City, Bangladesh — household maintenance, repair, cleaning, and installation.",
     start_url: "/",
     display: "standalone",
-    background_color: "#F8FAFC",
-    theme_color: "#123B67",
+    background_color: "#F7F3EA",
+    theme_color: "#244E87",
     icons: [
       {
         src: "/icon.svg",

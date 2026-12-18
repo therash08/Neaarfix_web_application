@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" fill="none" role="img" aria-label="Nearfix">
-  <rect x="2" y="4" width="32" height="32" rx="7" fill="#4F8FF7"/>
-  <path d="M18 9.5L8.6 17.1C8.22 17.41 8 17.88 8 18.37V22.3C8 25.75 10.88 28.22 17.25 30.55C17.73 30.73 18.27 30.73 18.75 30.55C25.12 28.22 28 25.75 28 22.3V18.37C28 17.88 27.78 17.41 27.4 17.1L18 9.5Z" stroke="#09111E" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M18 16.1L21.65 18.2V22.45L18 24.55L14.35 22.45V18.2L18 16.1Z" stroke="#09111E" stroke-width="1.8" stroke-linejoin="round"/>
-  <circle cx="18" cy="20.35" r="1.5" fill="#09111E"/>
-  <text x="44" y="27" fill="#F0F3F7" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="600" letter-spacing="-0.6">Nearfix</text>
-</svg>
