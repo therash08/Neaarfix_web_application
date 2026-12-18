@@ -27,7 +27,7 @@ export interface RoleLoginFormProps {
 export function RoleLoginForm({ role }: RoleLoginFormProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { t } = useLanguage();
+  const { mode, t } = useLanguage();
   const { capabilities, refreshSession } = useAuth();
 
   const nextParam = searchParams.get("next");
@@ -40,6 +40,7 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
   const [mfaStep, setMfaStep] = React.useState(false);
   const [totpCode, setTotpCode] = React.useState("");
   const [submitting, setSubmitting] = React.useState(false);
+  const [recoveryPortal, setRecoveryPortal] = React.useState<string | null>(null);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(
     oauthError ? "Google sign-in could not be completed. Please try again." : null,
   );
@@ -103,6 +104,7 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
     e.preventDefault();
     if (submitting) return;
     setErrorMsg(null);
+    setRecoveryPortal(null);
     setSubmitting(true);
 
     try {
@@ -124,6 +126,7 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
         error?: string;
         mfaRequired?: boolean;
         destination?: string;
+        recoveryPortal?: string;
       };
 
       if (data.mfaRequired && !res.ok) {
@@ -139,6 +142,9 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
 
       if (!res.ok) {
         setErrorMsg(data.error ?? "Unable to sign in. Please check your credentials.");
+        if (data.recoveryPortal) {
+          setRecoveryPortal(data.recoveryPortal);
+        }
         return;
       }
 
@@ -153,20 +159,16 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
   };
 
   return (
-    <div className="rounded-[var(--radius-xl)] border border-border-subtle bg-surface p-6 shadow-[var(--shadow-sm)] sm:p-8">
+    <div className="rounded-[10px] border border-border-subtle bg-surface p-6 sm:p-8">
       <BilingualText
         as="h1"
         tKey={headingKey}
-        bothLayout="stacked"
-        className="text-2xl font-extrabold tracking-[-0.02em] text-fg-primary"
-        bnClassName="mt-0.5 text-base font-semibold text-fg-secondary"
+        className="font-display text-2xl font-medium text-fg-primary sm:text-[26px]"
       />
       <BilingualText
         as="p"
         tKey={subtitleKey}
-        bothLayout="stacked"
         className="mt-2 text-sm text-fg-secondary"
-        bnClassName="mt-0.5 text-xs text-fg-muted"
       />
 
       {/* Demo Mode Banner + One-Click Quick Login (auto-hides once real DATABASE_URL is added) */}
@@ -233,10 +235,35 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
       {errorMsg ? (
         <div
           role="alert"
-          className="mt-5 flex items-start gap-2.5 rounded-[var(--radius-md)] border border-danger-border bg-danger-bg px-3.5 py-3 text-sm text-danger-fg"
+          className="mt-5 flex flex-col gap-2 rounded-[var(--radius-md)] border border-danger-border bg-danger-bg px-3.5 py-3 text-sm text-danger-fg"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{errorMsg}</span>
+          <div className="flex items-start gap-2.5">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{errorMsg}</span>
+          </div>
+          {recoveryPortal ? (
+            <div className="pl-6 text-xs">
+              <Link
+                href={recoveryPortal}
+                className={cn(
+                  "font-medium text-brand underline underline-offset-4 hover:text-brand-hover",
+                  mode === "bn" && "font-bangla",
+                )}
+              >
+                {recoveryPortal === "/login/provider"
+                  ? mode === "bn"
+                    ? "সেবাদাতা সাইন ইন পেজে যান →"
+                    : "Go to Provider Sign In →"
+                  : recoveryPortal === "/login/admin"
+                    ? mode === "bn"
+                      ? "অ্যাডমিন সাইন ইন পেজে যান →"
+                      : "Go to Admin Sign In →"
+                    : mode === "bn"
+                      ? "গ্রাহক সাইন ইন পেজে যান →"
+                      : "Go to Customer Sign In →"}
+              </Link>
+            </div>
+          ) : null}
         </div>
       ) : null}
 
@@ -349,13 +376,7 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
         <button
           type="submit"
           disabled={submitting}
-          className={cn(
-            buttonClasses({ size: "lg", className: "min-h-12 w-full" }),
-            role === "provider" &&
-              "from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46]",
-            role === "admin" &&
-              "from-[#6D28D9] to-[#123B67] hover:from-[#5B21B6] hover:to-[#0F2F52]",
-          )}
+          className={buttonClasses({ size: "lg", className: "w-full" })}
         >
           {submitting ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -408,9 +429,22 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
             </Link>
           </p>
         ) : (
-          <p className="text-xs text-fg-muted">
-            <BilingualText tKey="auth.adminInviteOnlyNote" bothLayout="primary-only" />
-          </p>
+          <div className="space-y-1.5">
+            <p className="text-xs text-fg-muted">
+              <BilingualText tKey="auth.adminInviteOnlyNote" />
+            </p>
+            <p className="text-xs">
+              <Link
+                href="/admin/accept-invitation"
+                className={cn(
+                  "font-medium text-brand hover:underline underline-offset-4",
+                  mode === "bn" && "font-bangla",
+                )}
+              >
+                {mode === "bn" ? "অ্যাডমিন আমন্ত্রণ গ্রহণ করুন" : "Accept Admin Invitation"}
+              </Link>
+            </p>
+          </div>
         )}
 
         <p className="text-xs text-fg-muted">

@@ -130,7 +130,7 @@ const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     groupLabelBn: "পেমেন্ট ও কমিশন",
     items: [
       { label: "Payments", labelBn: "পেমেন্ট", href: "/admin/payments", Icon: CreditCard },
-      { label: "Commissions", labelBn: "কমিশন", href: "/admin/commissions", Icon: Percent },
+      { label: "Pricing & Commissions", labelBn: "মূল্য ও কমিশন", href: "/admin/commissions", Icon: Percent },
     ],
   },
   {
@@ -167,7 +167,7 @@ const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         badgeKey: "notifications",
       },
       { label: "Settings", labelBn: "সেটিংস", href: "/admin/settings", Icon: GearSix },
-      { label: "Audit Logs", labelBn: "অডিট লগ", href: "/admin/audit-log", Icon: ClockCounterClockwise },
+      { label: "Reports & Audit Logs", labelBn: "রিপোর্ট ও অডিট লগ", href: "/admin/audit-log", Icon: ClockCounterClockwise },
     ],
   },
 ];

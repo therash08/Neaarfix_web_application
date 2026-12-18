@@ -89,13 +89,26 @@ export async function POST(request: Request) {
     }
 
     if (
-      parsed.data.intendedRole === UserRole.ADMIN &&
-      matched.role !== UserRole.ADMIN
+      parsed.data.intendedRole &&
+      parsed.data.intendedRole !== matched.role
     ) {
+      const recoveryPortal =
+        matched.role === UserRole.PROVIDER
+          ? "/login/provider"
+          : matched.role === UserRole.ADMIN
+            ? "/login/admin"
+            : "/login/customer";
       return NextResponse.json(
         {
-          error: "This account does not have administrator authorization.",
-          code: "ADMIN_ACCESS_DENIED",
+          error:
+            parsed.data.intendedRole === UserRole.ADMIN
+              ? "This account does not have administrator authorization."
+              : `This account is registered under a different portal.`,
+          code:
+            parsed.data.intendedRole === UserRole.ADMIN
+              ? "ADMIN_ACCESS_DENIED"
+              : "ROLE_PORTAL_MISMATCH",
+          recoveryPortal,
         },
         { status: 403, headers: { "Cache-Control": "no-store" } },
       );
@@ -154,22 +167,38 @@ export async function POST(request: Request) {
       );
     }
 
-    // Strict portal separation for Administrator login
+    // Strict server-side portal separation when intendedRole is specified
     if (
-      parsed.data.intendedRole === UserRole.ADMIN &&
-      actualRole !== UserRole.ADMIN
+      parsed.data.intendedRole &&
+      parsed.data.intendedRole !== actualRole
     ) {
       await recordAuditLog({
         actorUserId: userRow.id,
         targetUserId: userRow.id,
-        eventType: "ADMIN_PORTAL_UNAUTHORIZED_ATTEMPT",
-        reason: `Role ${actualRole} attempted admin login`,
+        eventType:
+          parsed.data.intendedRole === UserRole.ADMIN
+            ? "ADMIN_PORTAL_UNAUTHORIZED_ATTEMPT"
+            : "ROLE_PORTAL_MISMATCH_ATTEMPT",
+        reason: `Role ${actualRole} attempted ${parsed.data.intendedRole} login`,
         ipAddress: ip,
       });
+      const recoveryPortal =
+        actualRole === UserRole.PROVIDER
+          ? "/login/provider"
+          : actualRole === UserRole.ADMIN
+            ? "/login/admin"
+            : "/login/customer";
       return NextResponse.json(
         {
-          error: "This account does not have administrator authorization.",
-          code: "ADMIN_ACCESS_DENIED",
+          error:
+            parsed.data.intendedRole === UserRole.ADMIN
+              ? "This account does not have administrator authorization."
+              : "This account belongs to a different portal.",
+          code:
+            parsed.data.intendedRole === UserRole.ADMIN
+              ? "ADMIN_ACCESS_DENIED"
+              : "ROLE_PORTAL_MISMATCH",
+          recoveryPortal,
         },
         { status: 403, headers: { "Cache-Control": "no-store" } },
       );

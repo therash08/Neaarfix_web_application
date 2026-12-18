@@ -6,9 +6,11 @@ import {
   CalendarCheck,
   ChevronDown,
   ClipboardCheck,
+  Compass,
   Heart,
   LayoutDashboard,
   LogOut,
+  MapPin,
   ShieldCheck,
   UserRound,
 } from "lucide-react";
@@ -166,6 +168,15 @@ export function AccountDropdown() {
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <Link
+                href="/services"
+                className={cn("flex items-center gap-2", mode === "bn" && "font-bangla")}
+              >
+                <Compass className="h-3.5 w-3.5 text-fg-muted" aria-hidden="true" />
+                <span>{t("navigation.allServices")}</span>
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link
                 href="/customer/bookings"
                 className={cn("flex items-center gap-2", mode === "bn" && "font-bangla")}
               >
@@ -180,6 +191,15 @@ export function AccountDropdown() {
               >
                 <Heart className="h-3.5 w-3.5 text-fg-muted" aria-hidden="true" />
                 <span>{t("navigation.savedServices")}</span>
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link
+                href="/customer/addresses"
+                className={cn("flex items-center gap-2", mode === "bn" && "font-bangla")}
+              >
+                <MapPin className="h-3.5 w-3.5 text-fg-muted" aria-hidden="true" />
+                <span>{mode === "bn" ? "ঠিকানা ব্যবস্থাপনা" : "Manage Addresses"}</span>
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
