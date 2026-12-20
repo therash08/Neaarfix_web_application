@@ -32,7 +32,7 @@ export interface BrandLogoProps {
 }
 
 const PLACEMENT_WIDTHS: Record<BrandLogoPlacement, string> = {
-  splash: "w-[248px] sm:w-[356px]",
+  splash: "w-[264px] sm:w-[392px]",
   "navbar-desktop": "w-[136px]",
   "navbar-mobile": "w-[126px]",
   footer: "w-[148px]",
@@ -141,7 +141,7 @@ export function BrandLogo({
   }
 
   const iconDims = isSplash
-    ? "h-14 w-14 sm:h-16 sm:w-16"
+    ? "h-[52px] w-[52px] sm:h-[78px] sm:w-[78px]"
     : placement === "navbar-mobile" || placement === "sidebar"
       ? "h-8 w-8"
       : placement === "auth" || placement === "loading"
@@ -151,7 +151,7 @@ export function BrandLogo({
           : "h-8 w-8";
 
   const wordmarkSize = isSplash
-    ? "text-[2rem] sm:text-[2.6rem]"
+    ? "text-[2.15rem] sm:text-[3.25rem]"
     : placement === "navbar-mobile" || placement === "sidebar"
       ? "text-[1.15rem]"
       : placement === "auth" || placement === "loading"
@@ -161,7 +161,7 @@ export function BrandLogo({
           : "text-[1.2rem]";
 
   const taglineSize = isSplash
-    ? "mt-1.5 text-[9.5px] sm:text-[11px] tracking-[0.14em]"
+    ? "mt-1.5 whitespace-nowrap text-[7.5px] sm:text-[10.5px] tracking-[0.09em] sm:tracking-[0.13em]"
     : "mt-1 text-[8px] tracking-[0.11em]";
 
   const isLightBadge = surface === "light-pill";
@@ -171,7 +171,7 @@ export function BrandLogo({
     <span
       className={cn(
         "inline-flex shrink-0 items-center select-none",
-        isSplash ? "gap-3.5 sm:gap-4" : "gap-2.5",
+        isSplash ? "w-[264px] justify-center gap-2.5 sm:w-[392px] sm:gap-4" : "gap-2.5",
         isLightBadge &&
           "rounded-[10px] bg-[#FFFCF7] px-3.5 py-2 ring-1 ring-black/10",
         className,
@@ -192,10 +192,10 @@ export function BrandLogo({
             <span
               className={
                 isLightBadge
-                  ? "text-[#183A66]"
+                  ? "text-[#123B67]"
                   : isOnDark
                     ? "text-[#FFFFFF]"
-                    : "text-[#183A66] dark:text-[#F4F0E7]"
+                    : "text-[#123B67] dark:text-[#F5F1E8]"
               }
             >
               Near
@@ -203,10 +203,10 @@ export function BrandLogo({
             <span
               className={
                 isLightBadge
-                  ? "text-[#244E87]"
+                  ? "text-[#2D6CDF]"
                   : isOnDark
-                    ? "text-[#9AC0F5]"
-                    : "text-[#244E87] dark:text-[#7EA6DE]"
+                    ? "text-[#7DD3FC]"
+                    : "text-[#2D6CDF] dark:text-[#5B93F5]"
               }
             >
               Fix
