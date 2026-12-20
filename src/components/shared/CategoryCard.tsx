@@ -130,11 +130,17 @@ export function CategoryCard({
           </div>
         )}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-slate-950/25 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-slate-950/30 to-transparent"
           aria-hidden="true"
         />
-        {/* Category icon */}
-        <span className="absolute bottom-2.5 left-3 inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] border border-border-subtle bg-surface/95 text-brand">
+        {/* Colourful category icon badge */}
+        <span
+          className="absolute bottom-2.5 left-3 inline-flex h-8 w-8 items-center justify-center rounded-[9px] shadow-[var(--shadow-xs)] transition-transform duration-200 group-hover:scale-110"
+          style={{
+            backgroundColor: accent.softBgHex,
+            color: accent.accentHex,
+          }}
+        >
           <Icon className="h-4 w-4" aria-hidden="true" />
         </span>
       </div>
@@ -147,17 +153,23 @@ export function CategoryCard({
             en={category.name}
             bn={category.nameBn}
             bothLayout="stacked"
-            className="font-display text-base font-medium leading-snug text-fg-primary"
+            className="font-display text-base font-semibold leading-snug text-fg-primary transition-colors group-hover:text-brand"
             bnClassName="mt-0.5 text-[13px] font-medium text-fg-secondary"
           />
         </div>
 
         <div className="mt-3 flex items-center justify-between gap-2 border-t border-border-subtle pt-2.5">
-          <span className="text-xs font-medium text-fg-muted">
+          <span
+            className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold"
+            style={{
+              backgroundColor: accent.softBgHex,
+              color: accent.accentHex,
+            }}
+          >
             {countText}
           </span>
           <ArrowUpRight
-            className="h-4 w-4 shrink-0 text-fg-muted transition-colors duration-150 group-hover:text-brand"
+            className="h-4 w-4 shrink-0 text-fg-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
             aria-hidden="true"
           />
         </div>
@@ -166,12 +178,12 @@ export function CategoryCard({
   );
 
   const sharedClass = cn(
-    "group flex h-full w-full flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-surface text-left transition-[border-color,transform,box-shadow] duration-200",
-    "hover:-translate-y-[2px] hover:shadow-[var(--shadow-xs)]",
+    "group flex h-full w-full flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-surface text-left shadow-[var(--shadow-xs)] transition-[border-color,transform,box-shadow] duration-250",
+    "hover:-translate-y-1 hover:shadow-[var(--shadow-md)]",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
     selected
-      ? "border-brand ring-1 ring-brand/30"
-      : "border-border-subtle hover:border-border-strong",
+      ? "border-brand ring-1 ring-brand/35"
+      : "border-border-subtle hover:border-brand-border",
   );
 
   return (

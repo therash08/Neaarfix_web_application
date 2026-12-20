@@ -48,17 +48,17 @@ export function ServiceCard({ service, view = "grid" }: ServiceCardProps) {
   return (
     <article
       className={cn(
-        "group flex overflow-hidden rounded-[var(--radius-lg)] border border-border-subtle bg-surface transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-[2px] hover:border-border-strong hover:shadow-[var(--shadow-xs)]",
+        "group flex overflow-hidden rounded-[14px] border border-border-subtle bg-surface shadow-[var(--shadow-xs)] transition-[border-color,transform,box-shadow] duration-250 hover:-translate-y-1 hover:border-brand-border hover:shadow-[var(--shadow-md)]",
         view === "list" ? "flex-col sm:flex-row" : "flex-col",
       )}
     >
-      {/* Service Photograph with Graceful Branded Fallback */}
+      {/* Service Photograph with Graceful Branded Fallback (120px mobile / 152px desktop in grid) */}
       <div
         className={cn(
           "relative shrink-0 overflow-hidden bg-subtle",
           view === "list"
-            ? "aspect-[16/10] w-full sm:aspect-auto sm:w-64"
-            : "aspect-[16/10] w-full",
+            ? "h-[130px] w-full sm:h-auto sm:w-64"
+            : "h-[120px] w-full sm:h-[148px] lg:h-[152px]",
         )}
         style={imgError ? { backgroundColor: accent.softBgHex } : undefined}
       >
@@ -76,13 +76,13 @@ export function ServiceCard({ service, view = "grid" }: ServiceCardProps) {
               sizes={
                 view === "list"
                   ? "(max-width: 640px) 100vw, 256px"
-                  : "(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                  : "(max-width: 640px) 50vw, (max-width: 1280px) 50vw, 33vw"
               }
               onError={() => setImgError(true)}
-              className="object-cover transition-transform duration-200 ease-[var(--ease-quiet)] group-hover:scale-[1.02]"
+              className="object-cover transition-transform duration-300 ease-[var(--ease-quiet)] group-hover:scale-[1.04]"
             />
           ) : (
-            <div className="flex h-full min-h-[160px] w-full flex-col items-center justify-center gap-2 px-4 text-center">
+            <div className="flex h-full min-h-[120px] w-full flex-col items-center justify-center gap-2 px-4 text-center">
               <CategoryIcon
                 className="h-9 w-9"
                 style={{ color: accent.accentHex }}
@@ -95,12 +95,16 @@ export function ServiceCard({ service, view = "grid" }: ServiceCardProps) {
           )}
         </Link>
 
-        {/* Category Label */}
+        {/* Colourful Category Badge */}
         <Link
           href={`/services/category/${service.category}`}
-          className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-border-subtle bg-surface/94 px-2.5 py-1 text-[11px] font-medium text-fg-primary backdrop-blur-xs transition-colors duration-150 hover:border-border-strong hover:text-brand"
+          className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold shadow-[var(--shadow-xs)] transition-transform duration-150 hover:scale-[1.03]"
+          style={{
+            backgroundColor: accent.softBgHex,
+            color: accent.accentHex,
+          }}
         >
-          <CategoryIcon className="h-3 w-3 text-brand" aria-hidden="true" />
+          <CategoryIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
           <span>{categoryLabel}</span>
         </Link>
 

@@ -76,8 +76,8 @@ export function FeaturedServices() {
 
         {/* 1 col on ultra-narrow 320px, 2 compact cols on mobile 360px+, 3 cols on desktop lg+ */}
         <div className="mt-6 grid grid-cols-1 gap-3.5 min-[360px]:grid-cols-2 sm:gap-5 lg:mt-8 lg:grid-cols-3 lg:gap-6">
-          {featured.map((service) => (
-            <CompactServiceCard key={service.id} service={service} />
+          {featured.map((service, index) => (
+            <CompactServiceCard key={service.id} service={service} index={index} />
           ))}
         </div>
       </div>
