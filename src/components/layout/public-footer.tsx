@@ -90,7 +90,7 @@ export function PublicFooter() {
                     href={item.href}
                     lang={mode}
                     className={cn(
-                      "text-fg-secondary transition-colors duration-150 hover:text-fg-primary hover:underline underline-offset-4",
+                      "text-fg-secondary transition-colors duration-150 hover:text-brand hover:underline underline-offset-4",
                       mode === "bn" && "font-bangla",
                     )}
                   >
@@ -184,7 +184,7 @@ export function PublicFooter() {
                     href={item.href}
                     lang={mode}
                     className={cn(
-                      "text-fg-secondary transition-colors duration-150 hover:text-fg-primary hover:underline underline-offset-4",
+                      "text-fg-secondary transition-colors duration-150 hover:text-brand hover:underline underline-offset-4",
                       mode === "bn" && "font-bangla",
                     )}
                   >

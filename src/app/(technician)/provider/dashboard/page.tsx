@@ -134,10 +134,10 @@ export default function ProviderDashboardPage() {
         </div>
       </header>
 
-      {/* Open 4-Metric Field Summary Strip (High-Contrast Mobile & Desktop) */}
+      {/* Colourful 4-Metric Field Summary Strip */}
       <section
         aria-label={pick("Work status summary", "কাজের সারসংক্ষেপ")}
-        className="grid grid-cols-2 divide-y divide-border-subtle rounded-[var(--radius-lg)] bg-surface lg:grid-cols-4 lg:divide-x lg:divide-y-0"
+        className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4"
       >
         {[
           {
@@ -148,38 +148,53 @@ export default function ProviderDashboardPage() {
               `${activeJobCount}টি এখন চলমান`,
             ),
             href: "/provider/active",
+            barClass: "bg-accent-emerald",
+            bgClass: "border-accent-emerald-border/80 bg-accent-emerald-bg/55",
+            valueClass: "text-accent-emerald-fg",
           },
           {
             label: pick("Job requests", "নতুন অনুরোধ"),
             value: String(pendingRequestCount),
             note: pick("Accept or decline", "গ্রহণ বা বাতিল করুন"),
             href: "/provider/requests",
+            barClass: "bg-accent-amber",
+            bgClass: "border-accent-amber-border/80 bg-accent-amber-bg/55",
+            valueClass: "text-accent-amber-fg",
           },
           {
             label: pick("Upcoming visits", "আসন্ন অ্যাপয়েন্টমেন্ট"),
             value: String(upcomingAppointments.length),
             note: pick("Scheduled ahead", "আগামী দিনের সময়সূচি"),
             href: "/provider/assigned",
+            barClass: "bg-accent-sky",
+            bgClass: "border-accent-sky-border/80 bg-accent-sky-bg/55",
+            valueClass: "text-accent-sky-fg",
           },
           {
             label: pick("Demo net earnings", "ডেমো মোট আয়"),
             value: formatBDT(totalNetBDT),
             note: pick("Sample payout summary", "নমুনা আয় হিসাব"),
             href: "/provider/earnings",
+            barClass: "bg-accent-lavender",
+            bgClass: "border-accent-lavender-border/80 bg-accent-lavender-bg/55",
+            valueClass: "text-accent-lavender-fg",
           },
-        ].map(({ label, value, note, href }) => (
+        ].map(({ label, value, note, href, barClass, bgClass, valueClass }) => (
           <Link
             key={label}
             href={href}
-            className="block p-4 transition-colors duration-150 hover:bg-subtle/50 sm:p-5"
+            className={`group overflow-hidden rounded-[14px] border shadow-[var(--shadow-xs)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-sm)] ${bgClass}`}
           >
-            <span className="text-xs font-medium text-fg-secondary">
-              {label}
-            </span>
-            <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-fg-primary">
-              {value}
-            </p>
-            <p className="mt-0.5 text-[11px] text-fg-muted">{note}</p>
+            <div className={`h-1 w-full ${barClass}`} aria-hidden="true" />
+            <div className="p-4 sm:p-5">
+              <span className="text-xs font-semibold text-fg-secondary">
+                {label}
+              </span>
+              <p className={`mt-1.5 font-mono text-2xl font-bold tabular-nums ${valueClass}`}>
+                {value}
+              </p>
+              <p className="mt-0.5 text-[11px] text-fg-muted">{note}</p>
+            </div>
           </Link>
         ))}
       </section>

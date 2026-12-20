@@ -15,26 +15,35 @@ const WHY_FEATURES: ReadonlyArray<{
   id: string;
   titleKey: TranslationKey;
   descKey: TranslationKey;
+  badgeClass: string;
 }> = [
   {
     id: "discovery",
     titleKey: "landing.whyFeature1Title",
     descKey: "landing.whyFeature1Desc",
+    badgeClass:
+      "border-accent-sky-border bg-accent-sky-bg text-accent-sky-fg",
   },
   {
     id: "local",
     titleKey: "landing.whyFeature3Title",
     descKey: "landing.whyFeature3Desc",
+    badgeClass:
+      "border-accent-emerald-border bg-accent-emerald-bg text-accent-emerald-fg",
   },
   {
     id: "languages",
     titleKey: "landing.whyFeature2Title",
     descKey: "landing.whyFeature2Desc",
+    badgeClass:
+      "border-accent-amber-border bg-accent-amber-bg text-accent-amber-fg",
   },
   {
     id: "booking",
     titleKey: "landing.whyFeature4Title",
     descKey: "landing.whyFeature4Desc",
+    badgeClass:
+      "border-accent-lavender-border bg-accent-lavender-bg text-accent-lavender-fg",
   },
 ];
 
@@ -54,7 +63,7 @@ export function WhyNearFix() {
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left: Medium-sized Natural Residential Photograph */}
           <div className="lg:col-span-5">
-            <div className="relative h-[220px] w-full overflow-hidden rounded-[12px] border border-border-subtle bg-subtle sm:h-[290px] lg:h-[340px]">
+            <div className="relative h-[220px] w-full overflow-hidden rounded-[16px] border border-surface bg-subtle shadow-[var(--shadow-sm)] ring-1 ring-border-subtle sm:h-[290px] lg:h-[340px]">
               <Image
                 src={WHY_PHOTO.localPath}
                 alt={mode === "bn" ? WHY_PHOTO.altBn : WHY_PHOTO.altEn}
@@ -84,9 +93,17 @@ export function WhyNearFix() {
 
             <ul className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
               {WHY_FEATURES.map((item) => (
-                <li key={item.id} className="flex items-start gap-3">
-                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] border border-brand-border bg-brand-wash text-brand">
-                    <Check className="h-3.5 w-3.5" strokeWidth={2.25} aria-hidden="true" />
+                <li
+                  key={item.id}
+                  className="flex items-start gap-3 rounded-[12px] border border-border-subtle/80 bg-surface/80 p-4 shadow-[var(--shadow-xs)] transition-transform duration-200 hover:-translate-y-0.5"
+                >
+                  <span
+                    className={cn(
+                      "mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] border",
+                      item.badgeClass,
+                    )}
+                  >
+                    <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <h3

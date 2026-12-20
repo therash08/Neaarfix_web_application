@@ -157,10 +157,10 @@ export default function AdminDashboardPage() {
         </p>
       </div>
 
-      {/* 5-Column Open Hairline Operational Summary Bar */}
+      {/* 5-Column Colourful Operational Summary Bar */}
       <section
         aria-label="Key operational indicators"
-        className="grid grid-cols-2 divide-y divide-border-subtle rounded-[var(--radius-lg)] bg-surface md:grid-cols-3 xl:grid-cols-5 xl:divide-x xl:divide-y-0"
+        className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5"
       >
         {[
           {
@@ -168,44 +168,62 @@ export default function AdminDashboardPage() {
             value: String(bookings.length),
             sub: `${unassignedCount} awaiting assignment`,
             href: "/admin/bookings",
+            barClass: "bg-brand",
+            bgClass: "border-brand-border/80 bg-brand-wash/60",
+            valueClass: "text-brand",
           },
           {
             label: "Customers & providers",
             value: `${customers.length} / ${technicians.length}`,
             sub: `${onDutyVerifiedCount} verified on duty`,
             href: "/admin/technicians",
+            barClass: "bg-accent-sky",
+            bgClass: "border-accent-sky-border/80 bg-accent-sky-bg/55",
+            valueClass: "text-accent-sky-fg",
           },
           {
             label: "Pending verification",
             value: String(pendingVerificationCount),
             sub: "NID & trade doc queue",
             href: "/admin/verification",
+            barClass: "bg-accent-amber",
+            bgClass: "border-accent-amber-border/80 bg-accent-amber-bg/55",
+            valueClass: "text-accent-amber-fg",
           },
           {
             label: "Support & complaints",
             value: String(openComplaintCount + openDisputeCount),
             sub: `${openComplaintCount} complaints · ${openDisputeCount} tickets`,
             href: "/admin/support",
+            barClass: "bg-accent-coral",
+            bgClass: "border-accent-coral-border/80 bg-accent-coral-bg/50",
+            valueClass: "text-accent-coral-fg",
           },
           {
             label: "Demo settled volume",
             value: formatBDT(settledDemoVolume),
             sub: `~${avgCommissionPct}% demo commission`,
             href: "/admin/payments",
+            barClass: "bg-accent-emerald",
+            bgClass: "border-accent-emerald-border/80 bg-accent-emerald-bg/55",
+            valueClass: "text-accent-emerald-fg",
           },
-        ].map(({ label, value, sub, href }) => (
+        ].map(({ label, value, sub, href, barClass, bgClass, valueClass }) => (
           <Link
             key={label}
             href={href}
-            className="block p-5 transition-colors duration-150 hover:bg-subtle/50"
+            className={`group overflow-hidden rounded-[14px] border shadow-[var(--shadow-xs)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-sm)] ${bgClass}`}
           >
-            <span className="text-xs font-medium text-fg-secondary">
-              {label}
-            </span>
-            <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-fg-primary">
-              {value}
-            </p>
-            <p className="mt-0.5 text-[11px] text-fg-muted">{sub}</p>
+            <div className={`h-1 w-full ${barClass}`} aria-hidden="true" />
+            <div className="p-4 sm:p-5">
+              <span className="text-xs font-semibold text-fg-secondary">
+                {label}
+              </span>
+              <p className={`mt-1.5 font-mono text-2xl font-bold tabular-nums ${valueClass}`}>
+                {value}
+              </p>
+              <p className="mt-0.5 text-[11px] text-fg-muted">{sub}</p>
+            </div>
           </Link>
         ))}
       </section>

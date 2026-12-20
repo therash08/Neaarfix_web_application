@@ -214,10 +214,10 @@ export default function CustomerDashboardOverviewPage() {
         </div>
       </header>
 
-      {/* Open 4-Column Status Ledger (No Repetitive Boxed KPI Cards) */}
+      {/* Colourful 4-Column Status Summary Strip */}
       <section
         aria-label={pick("Booking status overview", "বুকিং অবস্থার সারসংক্ষেপ")}
-        className="grid grid-cols-2 divide-y divide-border-subtle rounded-[var(--radius-lg)] bg-surface lg:grid-cols-4 lg:divide-x lg:divide-y-0"
+        className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4"
       >
         {[
           {
@@ -225,38 +225,53 @@ export default function CustomerDashboardOverviewPage() {
             value: upcomingBookings.length,
             note: pick("Scheduled & requested", "নির্ধারিত ও অনুরোধকৃত"),
             href: "/customer/bookings",
+            barClass: "bg-accent-sky",
+            bgClass: "border-accent-sky-border/80 bg-accent-sky-bg/50",
+            valueClass: "text-accent-sky-fg",
           },
           {
             label: pick("Active / assigned", "চলমান / নির্ধারিত"),
             value: activeInProgressCount,
             note: pick("With technician details", "টেকনিশিয়ান তথ্যসহ"),
             href: "/customer/tracking",
+            barClass: "bg-brand",
+            bgClass: "border-brand-border/80 bg-brand-wash/65",
+            valueClass: "text-brand",
           },
           {
             label: pick("Completed visits", "সম্পন্ন ভিজিট"),
             value: completedCount,
             note: pick("Ready to rebook or review", "পুনরায় বুক বা রিভিউ"),
             href: "/customer/bookings",
+            barClass: "bg-accent-emerald",
+            bgClass: "border-accent-emerald-border/80 bg-accent-emerald-bg/55",
+            valueClass: "text-accent-emerald-fg",
           },
           {
             label: pick("Saved favorites", "পছন্দের সার্ভিস"),
             value: favoriteServiceIds.length,
             note: pick("Quick booking list", "দ্রুত বুকিং তালিকা"),
             href: "/customer/favorites",
+            barClass: "bg-accent-amber",
+            bgClass: "border-accent-amber-border/80 bg-accent-amber-bg/55",
+            valueClass: "text-accent-amber-fg",
           },
-        ].map(({ label, value, note, href }) => (
+        ].map(({ label, value, note, href, barClass, bgClass, valueClass }) => (
           <Link
             key={label}
             href={href}
-            className="block p-5 transition-colors duration-150 hover:bg-subtle/50"
+            className={`group overflow-hidden rounded-[14px] border shadow-[var(--shadow-xs)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-sm)] ${bgClass}`}
           >
-            <span className="text-xs font-medium text-fg-secondary">
-              {label}
-            </span>
-            <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-fg-primary">
-              {value}
-            </p>
-            <p className="mt-0.5 text-[11px] text-fg-muted">{note}</p>
+            <div className={`h-1 w-full ${barClass}`} aria-hidden="true" />
+            <div className="p-4 sm:p-5">
+              <span className="text-xs font-semibold text-fg-secondary">
+                {label}
+              </span>
+              <p className={`mt-1.5 font-mono text-2xl font-bold tabular-nums ${valueClass}`}>
+                {value}
+              </p>
+              <p className="mt-0.5 text-[11px] text-fg-muted">{note}</p>
+            </div>
           </Link>
         ))}
       </section>

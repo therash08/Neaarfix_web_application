@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, LogOut, Menu } from "lucide-react";
+import { ChevronDown, LogOut, Menu, ShieldCheck, UserRound, Wrench } from "lucide-react";
 import { AccountDropdown } from "@/components/auth/account-dropdown";
 import { useAuth } from "@/components/auth/auth-provider";
 import { BrandLogo } from "@/components/brand/brand-logo";
@@ -174,7 +174,7 @@ export function PublicHeader() {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-brand transition-opacity duration-150",
+                    "pointer-events-none absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-gradient-to-r from-brand to-accent-sky transition-opacity duration-200",
                     active ? "opacity-100" : "opacity-0",
                   )}
                 />
@@ -215,30 +215,33 @@ export function PublicHeader() {
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
-                className="w-48 rounded-[8px] border border-border-default bg-surface p-1 shadow-[var(--shadow-sm)]"
+                className="w-52 rounded-[12px] border border-border-default bg-surface p-1.5 shadow-[var(--shadow-md)]"
               >
                 <DropdownMenuItem asChild>
                   <Link
                     href="/login/customer"
-                    className={cn(mode === "bn" && "font-bangla")}
+                    className={cn("flex items-center gap-2.5", mode === "bn" && "font-bangla")}
                   >
-                    {t("navigation.customerLogin")}
+                    <UserRound className="h-4 w-4 text-role-customer-fg" aria-hidden="true" />
+                    <span>{t("navigation.customerLogin")}</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link
                     href="/login/provider"
-                    className={cn(mode === "bn" && "font-bangla")}
+                    className={cn("flex items-center gap-2.5", mode === "bn" && "font-bangla")}
                   >
-                    {t("navigation.providerLogin")}
+                    <Wrench className="h-4 w-4 text-role-provider-fg" aria-hidden="true" />
+                    <span>{t("navigation.providerLogin")}</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link
                     href="/login/admin"
-                    className={cn(mode === "bn" && "font-bangla")}
+                    className={cn("flex items-center gap-2.5", mode === "bn" && "font-bangla")}
                   >
-                    {t("navigation.adminLogin")}
+                    <ShieldCheck className="h-4 w-4 text-role-admin-fg" aria-hidden="true" />
+                    <span>{t("navigation.adminLogin")}</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
@@ -246,7 +249,7 @@ export function PublicHeader() {
                   <Link
                     href="/register"
                     className={cn(
-                      "font-medium text-brand-ink",
+                      "font-semibold text-brand",
                       mode === "bn" && "font-bangla",
                     )}
                   >

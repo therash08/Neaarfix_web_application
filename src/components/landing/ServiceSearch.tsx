@@ -3,9 +3,11 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Search, X } from "lucide-react";
+import { ArrowRight, Search, Wrench, X } from "lucide-react";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { usePublicShell } from "@/components/layout/public-shell-context";
+import { CATEGORY_ICONS } from "@/components/shared/CategoryCard";
+import { CATEGORY_ACCENTS } from "@/data/landing-config";
 import { getCategoryBySlug, MOCK_SAMPLE_SERVICES } from "@/data/mock-services";
 import { matchesServiceMultilingualQuery } from "@/i18n/search-aliases";
 import { cn } from "@/lib/cn";
@@ -102,16 +104,16 @@ export function ServiceSearch() {
   const placeholderText = t("landing.searchPlaceholder");
 
   return (
-    <div ref={containerRef} className="relative w-full max-w-[500px]">
+    <div ref={containerRef} className="relative w-full max-w-[520px]">
       <form
         onSubmit={handleSubmit}
         role="search"
         aria-label={placeholderText}
-        className="flex h-12 items-center rounded-[8px] border border-border-default bg-surface p-1 transition-[border-color,box-shadow] duration-150 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/15"
+        className="flex h-[52px] items-center rounded-[12px] border border-border-default bg-surface p-1.5 shadow-[var(--shadow-sm)] transition-[border-color,box-shadow] duration-200 focus-within:border-brand focus-within:shadow-[0_0_0_3px_rgba(45,108,223,0.16)]"
       >
         <div className="relative flex min-w-0 flex-1 items-center gap-2.5 pl-2.5 pr-1">
           <Search
-            className="h-4 w-4 shrink-0 text-fg-muted"
+            className="h-4 w-4 shrink-0 text-brand"
             aria-hidden="true"
           />
           <input
@@ -159,7 +161,7 @@ export function ServiceSearch() {
           type="submit"
           lang={mode}
           className={cn(
-            "inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] bg-brand px-4 text-sm font-medium text-on-brand transition-colors duration-150 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
+            "inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[8px] bg-brand px-4 text-sm font-semibold text-on-brand transition-all duration-200 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
             mode === "bn" && "font-bangla",
           )}
         >
@@ -174,13 +176,15 @@ export function ServiceSearch() {
           id={listboxId}
           role="listbox"
           aria-label={t("landing.searchSuggestionsHeading")}
-          className="nearfix-dropdown absolute left-0 right-0 top-[calc(100%+6px)] z-40 overflow-hidden rounded-[8px] border border-border-default bg-surface shadow-[var(--shadow-sm)]"
+          className="nearfix-dropdown absolute left-0 right-0 top-[calc(100%+8px)] z-40 overflow-hidden rounded-[12px] border border-border-default bg-surface shadow-[var(--shadow-md)]"
         >
           {matchingServices.length > 0 ? (
             <ul className="divide-y divide-border-subtle">
               {matchingServices.map((service, idx) => {
                 const isActive = idx === activeIndex;
                 const category = getCategoryBySlug(service.category);
+                const accent = CATEGORY_ACCENTS[service.category];
+                const CategoryIcon = CATEGORY_ICONS[service.category] ?? Wrench;
                 const serviceTitle =
                   mode === "bn" ? service.titleBn : service.title;
                 const categoryTitle = category
@@ -202,23 +206,35 @@ export function ServiceSearch() {
                       onMouseEnter={() => setActiveIndex(idx)}
                       className={cn(
                         "flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm transition-colors duration-150",
-                        isActive ? "bg-muted text-fg-primary" : "hover:bg-muted/70",
+                        isActive ? "bg-brand-wash/70 text-fg-primary" : "hover:bg-subtle/75",
                       )}
                     >
-                      <span
-                        lang={mode}
-                        className={cn(
-                          "truncate font-medium text-fg-primary",
-                          mode === "bn" && "font-bangla",
-                        )}
-                      >
-                        {serviceTitle}
+                      <span className="flex min-w-0 items-center gap-2.5">
+                        <span
+                          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px]"
+                          style={{
+                            backgroundColor: accent.softBgHex,
+                            color: accent.accentHex,
+                          }}
+                          aria-hidden="true"
+                        >
+                          <CategoryIcon className="h-3.5 w-3.5" />
+                        </span>
+                        <span
+                          lang={mode}
+                          className={cn(
+                            "truncate font-medium text-fg-primary",
+                            mode === "bn" && "font-bangla",
+                          )}
+                        >
+                          {serviceTitle}
+                        </span>
                       </span>
                       {categoryTitle ? (
                         <span
                           lang={mode}
                           className={cn(
-                            "shrink-0 text-xs text-fg-muted",
+                            "shrink-0 rounded-full bg-subtle px-2 py-0.5 text-[11px] font-medium text-fg-secondary",
                             mode === "bn" && "font-bangla",
                           )}
                         >

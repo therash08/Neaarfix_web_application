@@ -9,7 +9,7 @@ export function Skeleton({
     <div
       aria-hidden="true"
       className={cn(
-        "nearfix-skeleton rounded-[var(--radius-sm)] bg-muted",
+        "nearfix-skeleton rounded-[var(--radius-sm)] bg-gradient-to-r from-muted via-brand-wash/70 to-muted",
         className,
       )}
       {...props}

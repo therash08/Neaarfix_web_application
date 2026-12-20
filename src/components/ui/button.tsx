@@ -16,15 +16,15 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand text-on-brand border border-transparent hover:bg-brand-hover",
+    "bg-brand text-on-brand border border-transparent shadow-[0_1px_2px_rgba(18,59,103,0.16)] hover:bg-brand-hover hover:-translate-y-[1px] hover:shadow-[var(--shadow-sm)] active:translate-y-0",
   secondary:
-    "bg-surface text-fg-primary border border-border-default hover:bg-muted hover:border-border-strong",
+    "bg-surface text-fg-primary border border-border-default shadow-[var(--shadow-xs)] hover:bg-muted hover:border-border-strong hover:-translate-y-[1px] active:translate-y-0",
   outline:
-    "bg-surface text-fg-primary border border-border-default hover:bg-muted hover:border-border-strong",
+    "bg-surface text-fg-primary border border-border-default hover:bg-brand-wash/60 hover:border-brand-border hover:text-brand-ink",
   ghost:
     "bg-transparent text-fg-secondary border border-transparent hover:bg-muted hover:text-fg-primary",
   destructive:
-    "bg-danger-solid text-on-danger border border-transparent hover:opacity-92",
+    "bg-danger-solid text-on-danger border border-transparent shadow-[var(--shadow-xs)] hover:opacity-92",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -49,7 +49,7 @@ export function buttonClasses({
   className?: string;
 } = {}) {
   return cn(
-    "group inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] font-medium whitespace-nowrap transition-[background-color,border-color,color,opacity] duration-150 ease-[var(--ease-quiet)] select-none",
+    "group inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] font-medium whitespace-nowrap transition-all duration-200 ease-[var(--ease-quiet)] select-none",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
     "disabled:pointer-events-none disabled:opacity-50",
     VARIANT_CLASSES[variant],
