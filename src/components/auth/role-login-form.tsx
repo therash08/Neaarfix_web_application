@@ -159,7 +159,16 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
   };
 
   return (
-    <div className="rounded-[10px] border border-border-subtle bg-surface p-6 sm:p-8">
+    <div
+      className={cn(
+        "rounded-[16px] border bg-surface p-6 shadow-[var(--shadow-sm)] sm:p-8",
+        role === "provider"
+          ? "border-role-provider-border"
+          : role === "admin"
+            ? "border-role-admin-border"
+            : "border-role-customer-border",
+      )}
+    >
       <BilingualText
         as="h1"
         tKey={headingKey}

@@ -50,7 +50,8 @@ export function RoleSelectionView({ mode, nextPath }: RoleSelectionViewProps) {
         mode === "login"
           ? `/login/customer${nextQuery}`
           : `/register/customer${nextQuery}`,
-      accentBg: "bg-role-customer-bg",
+      accentBg:
+        "bg-gradient-to-br from-[#123B67] via-[#2D6CDF] to-[#38BDF8] shadow-[0_6px_16px_rgba(45,108,223,0.28)]",
       accentText: "text-role-customer-fg",
       hoverBorder: "hover:border-brand focus-visible:border-brand",
       ctaKey: mode === "login" ? "auth.login" : "auth.createAccount",
@@ -64,9 +65,11 @@ export function RoleSelectionView({ mode, nextPath }: RoleSelectionViewProps) {
         mode === "login"
           ? `/login/provider${nextQuery}`
           : "/register/provider",
-      accentBg: "bg-role-provider-bg",
+      accentBg:
+        "bg-gradient-to-br from-[#047857] via-[#10B981] to-[#14B8A6] shadow-[0_6px_16px_rgba(16,185,129,0.28)]",
       accentText: "text-role-provider-fg",
-      hoverBorder: "hover:border-role-provider-fg focus-visible:border-role-provider-fg",
+      hoverBorder:
+        "hover:border-accent-emerald focus-visible:border-accent-emerald",
       ctaKey: mode === "login" ? "auth.login" : "auth.becomeProfessional",
     },
     {
@@ -78,9 +81,11 @@ export function RoleSelectionView({ mode, nextPath }: RoleSelectionViewProps) {
         mode === "login"
           ? `/login/admin${nextQuery}`
           : "/admin/accept-invitation",
-      accentBg: "bg-[#F5F3FF] dark:bg-violet-950/70",
-      accentText: "text-[#6D28D9] dark:text-violet-300",
-      hoverBorder: "hover:border-[#6D28D9] focus-visible:border-[#6D28D9]",
+      accentBg:
+        "bg-gradient-to-br from-[#123B67] via-[#5B21B6] to-[#8B5CF6] shadow-[0_6px_16px_rgba(139,92,246,0.26)]",
+      accentText: "text-role-admin-fg",
+      hoverBorder:
+        "hover:border-accent-lavender focus-visible:border-accent-lavender",
       ctaKey:
         mode === "login" ? "auth.login" : "auth.invitationRequired",
       badgeKey: mode === "register" ? "auth.invitationRequired" : undefined,
@@ -164,9 +169,8 @@ export function RoleSelectionView({ mode, nextPath }: RoleSelectionViewProps) {
                       <div className="flex items-start justify-between gap-2">
                         <span
                           className={cn(
-                            "inline-flex h-12 w-12 items-center justify-center rounded-[var(--radius-lg)] transition-transform duration-200 group-hover:scale-105",
+                            "inline-flex h-12 w-12 items-center justify-center rounded-[13px] text-white transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3",
                             card.accentBg,
-                            card.accentText,
                           )}
                         >
                           <Icon className="h-6 w-6" aria-hidden="true" />

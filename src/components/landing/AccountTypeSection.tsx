@@ -20,6 +20,11 @@ interface AccountCardDef {
   primaryHref: string;
   secondaryLabelKey: TranslationKey;
   secondaryHref: string;
+  cardSurfaceClass: string;
+  iconGradientClass: string;
+  primaryBtnClass: string;
+  secondaryBtnClass: string;
+  accentLabelClass: string;
 }
 
 const ACCOUNT_CARDS: readonly AccountCardDef[] = [
@@ -32,6 +37,15 @@ const ACCOUNT_CARDS: readonly AccountCardDef[] = [
     primaryHref: "/login/customer",
     secondaryLabelKey: "landing.accountCreateCustomer",
     secondaryHref: "/register/customer",
+    cardSurfaceClass:
+      "bg-gradient-to-br from-[#EEF5FF] via-[#FFFCF7] to-[#E7F6FE] dark:from-[#172844] dark:via-[#22252C] dark:to-[#12293A]",
+    iconGradientClass:
+      "bg-gradient-to-br from-[#123B67] via-[#2D6CDF] to-[#38BDF8] text-white shadow-[0_6px_16px_rgba(45,108,223,0.28)]",
+    primaryBtnClass:
+      "bg-gradient-to-r from-[#123B67] to-[#2D6CDF] text-white hover:brightness-108 shadow-[0_4px_12px_rgba(45,108,223,0.24)]",
+    secondaryBtnClass:
+      "border-role-customer-border bg-surface/90 text-role-customer-fg hover:bg-role-customer-bg",
+    accentLabelClass: "text-role-customer-fg",
   },
   {
     id: "provider",
@@ -42,6 +56,15 @@ const ACCOUNT_CARDS: readonly AccountCardDef[] = [
     primaryHref: "/login/provider",
     secondaryLabelKey: "landing.accountCreateProvider",
     secondaryHref: "/register/provider",
+    cardSurfaceClass:
+      "bg-gradient-to-br from-[#E7F9F1] via-[#FFFCF7] to-[#E6FAF6] dark:from-[#112E25] dark:via-[#22252C] dark:to-[#102928]",
+    iconGradientClass:
+      "bg-gradient-to-br from-[#047857] via-[#10B981] to-[#14B8A6] text-white shadow-[0_6px_16px_rgba(16,185,129,0.28)]",
+    primaryBtnClass:
+      "bg-gradient-to-r from-[#047857] to-[#10B981] text-white hover:brightness-108 shadow-[0_4px_12px_rgba(16,185,129,0.24)]",
+    secondaryBtnClass:
+      "border-role-provider-border bg-surface/90 text-role-provider-fg hover:bg-role-provider-bg",
+    accentLabelClass: "text-role-provider-fg",
   },
   {
     id: "admin",
@@ -52,12 +75,21 @@ const ACCOUNT_CARDS: readonly AccountCardDef[] = [
     primaryHref: "/login/admin",
     secondaryLabelKey: "landing.accountAdminAcceptInvite",
     secondaryHref: "/admin/accept-invitation",
+    cardSurfaceClass:
+      "bg-gradient-to-br from-[#F3EFFE] via-[#FFFCF7] to-[#EDF2FC] dark:from-[#261B40] dark:via-[#22252C] dark:to-[#19233B]",
+    iconGradientClass:
+      "bg-gradient-to-br from-[#123B67] via-[#5B21B6] to-[#8B5CF6] text-white shadow-[0_6px_16px_rgba(139,92,246,0.26)]",
+    primaryBtnClass:
+      "bg-gradient-to-r from-[#123B67] to-[#6D28D9] text-white hover:brightness-108 shadow-[0_4px_12px_rgba(91,33,182,0.24)]",
+    secondaryBtnClass:
+      "border-role-admin-border bg-surface/90 text-role-admin-fg hover:bg-role-admin-bg",
+    accentLabelClass: "text-role-admin-fg",
   },
 ];
 
 /**
- * Three consistent role-based account entry cards (Customer, Service Provider, Admin)
- * placed immediately below the welcome feature showcase, with guest browsing preserved.
+ * Three colourful, animated role-based account entry cards (Customer, Service Provider,
+ * Admin) placed immediately below the welcome feature showcase with guest browsing preserved.
  */
 export function AccountTypeSection() {
   const { mode, t } = useLanguage();
@@ -104,23 +136,23 @@ export function AccountTypeSection() {
             href="/services"
             lang={mode}
             className={cn(
-              "inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-colors duration-150 hover:text-brand-hover hover:underline underline-offset-4",
+              "group inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors duration-150 hover:text-brand-hover hover:underline underline-offset-4",
               mode === "bn" && "font-bangla",
             )}
           >
             <span>{t("landing.accountGuestBrowse")}</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </Link>
         </div>
 
         {/* Active session banner when signed in */}
         {user ? (
-          <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-[10px] border border-brand-border bg-surface p-4 sm:flex-row sm:items-center sm:px-5">
+          <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-[14px] border border-brand-border bg-surface p-4 shadow-[var(--shadow-xs)] sm:flex-row sm:items-center sm:px-5">
             <div className="min-w-0">
-              <p
-                lang={mode}
-                className="text-sm font-medium text-fg-primary"
-              >
+              <p lang={mode} className="text-sm font-semibold text-fg-primary">
                 {t("landing.joinSignedInTitle")}, {user.fullName}
               </p>
               <p
@@ -148,77 +180,117 @@ export function AccountTypeSection() {
           </div>
         ) : null}
 
-        {/* Three Consistent Role Cards (Customer, Service Provider, Admin) */}
-        <div className="mt-6 grid grid-cols-1 gap-4 lg:mt-8 lg:grid-cols-3 lg:gap-5">
+        {/* Three Colourful Role Cards with restrained Magic UI border wrapper */}
+        <div className="mt-6 grid grid-cols-1 gap-5 lg:mt-8 lg:grid-cols-3 lg:gap-6">
           {ACCOUNT_CARDS.map((card, index) => {
             const Icon = card.Icon;
             return (
-              <motion.article
+              <motion.div
                 key={card.id}
                 data-account-card={card.id}
-                initial={prefersReduced ? false : { opacity: 0.93, y: 8 }}
+                initial={prefersReduced ? false : { opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{
-                  duration: 0.32,
-                  delay: prefersReduced ? 0 : index * 0.05,
+                  duration: 0.42,
+                  delay: prefersReduced ? 0 : index * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="flex flex-col justify-between rounded-[10px] border border-border-subtle bg-surface p-5 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-[2px] hover:border-border-strong hover:shadow-[var(--shadow-xs)] sm:p-6"
+                className="nearfix-magic-border group rounded-[18px] p-[1px] shadow-[var(--shadow-sm)] transition-[transform,box-shadow] duration-250 hover:-translate-y-1 hover:shadow-[var(--shadow-md)]"
               >
-                <div>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-brand-border bg-brand-wash text-brand">
-                    <Icon className="h-[19px] w-[19px]" strokeWidth={1.85} aria-hidden="true" />
-                  </span>
+                <article
+                  className={cn(
+                    "flex h-full flex-col justify-between rounded-[17px] p-5 sm:p-6",
+                    card.cardSurfaceClass,
+                  )}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className={cn(
+                          "inline-flex h-12 w-12 items-center justify-center rounded-[13px] transition-transform duration-250 ease-[var(--ease-tactile)] group-hover:scale-105 group-hover:-rotate-3",
+                          card.iconGradientClass,
+                        )}
+                      >
+                        <Icon
+                          className="h-6 w-6"
+                          strokeWidth={2}
+                          aria-hidden="true"
+                        />
+                      </span>
+                      <span
+                        className={cn(
+                          "h-2 w-2 rounded-full opacity-75",
+                          card.id === "customer"
+                            ? "bg-brand"
+                            : card.id === "provider"
+                              ? "bg-accent-emerald"
+                              : "bg-accent-lavender",
+                        )}
+                        aria-hidden="true"
+                      />
+                    </div>
 
-                  <h3
-                    lang={mode}
-                    className={cn(
-                      "font-display mt-4 text-xl font-medium text-fg-primary",
-                      mode === "bn" && "leading-[1.35]",
-                    )}
-                  >
-                    {t(card.titleKey)}
-                  </h3>
+                    <h3
+                      lang={mode}
+                      className={cn(
+                        "font-display mt-5 text-[22px] font-semibold text-fg-primary",
+                        mode === "bn" && "leading-[1.35]",
+                      )}
+                    >
+                      {t(card.titleKey)}
+                    </h3>
 
-                  <p
-                    lang={mode}
-                    className={cn(
-                      "mt-1.5 text-sm leading-relaxed text-fg-secondary",
-                      mode === "bn" && "font-bangla",
-                    )}
-                  >
-                    {t(card.descKey)}
-                  </p>
-                </div>
+                    <p
+                      lang={mode}
+                      className={cn(
+                        "mt-1.5 text-sm leading-relaxed text-fg-secondary",
+                        mode === "bn" && "font-bangla",
+                      )}
+                    >
+                      {t(card.descKey)}
+                    </p>
+                  </div>
 
-                <div className="mt-6 flex flex-col gap-2.5">
-                  <Link
-                    href={card.primaryHref}
-                    lang={mode}
-                    className={buttonClasses({
-                      variant: "primary",
-                      size: "md",
-                      className: cn("w-full", mode === "bn" && "font-bangla"),
-                    })}
-                  >
-                    <span>{t(card.primaryLabelKey)}</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
+                  <div className="mt-6 flex flex-col gap-2.5">
+                    <Link
+                      href={card.primaryHref}
+                      lang={mode}
+                      className={buttonClasses({
+                        variant: "primary",
+                        size: "md",
+                        className: cn(
+                          "w-full border-0 transition-all duration-200 hover:-translate-y-0.5",
+                          card.primaryBtnClass,
+                          mode === "bn" && "font-bangla",
+                        ),
+                      })}
+                    >
+                      <span>{t(card.primaryLabelKey)}</span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </Link>
 
-                  <Link
-                    href={card.secondaryHref}
-                    lang={mode}
-                    className={buttonClasses({
-                      variant: "outline",
-                      size: "md",
-                      className: cn("w-full", mode === "bn" && "font-bangla"),
-                    })}
-                  >
-                    <span>{t(card.secondaryLabelKey)}</span>
-                  </Link>
-                </div>
-              </motion.article>
+                    <Link
+                      href={card.secondaryHref}
+                      lang={mode}
+                      className={buttonClasses({
+                        variant: "outline",
+                        size: "md",
+                        className: cn(
+                          "w-full transition-all duration-200",
+                          card.secondaryBtnClass,
+                          mode === "bn" && "font-bangla",
+                        ),
+                      })}
+                    >
+                      <span>{t(card.secondaryLabelKey)}</span>
+                    </Link>
+                  </div>
+                </article>
+              </motion.div>
             );
           })}
         </div>
