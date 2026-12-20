@@ -22,12 +22,12 @@ const LIVE_CATALOG_STATS = getCatalogStats();
 
 export const CURRENT_RELEASE = {
   project: "NearFix",
-  version: "2.3.0",
-  phase: "R03.1",
-  releaseName: "Welcome Experience and Role-Based Entry",
-  releaseNameBn: "স্বাগতম অভিজ্ঞতা ও রোল-ভিত্তিক প্রবেশ",
-  status: "Animated Brand Splash & 3-Role Welcome Entry Live",
-  statusBn: "অ্যানিমেটেড ব্র্যান্ড স্প্ল্যাশ ও ৩-রোল স্বাগতম প্রবেশ সক্রিয়",
+  version: "2.4.0",
+  phase: "R04",
+  releaseName: "Modern Colourful Animated Marketplace",
+  releaseNameBn: "আধুনিক রঙিন ও অ্যানিমেটেড মার্কেটপ্লেস",
+  status: "3.5s Brand Splash, Colourful Palette & GSAP Animations Live",
+  statusBn: "৩.৫ সেকেন্ড স্প্ল্যাশ, রঙিন প্যালেট ও GSAP অ্যানিমেশন সক্রিয়",
 } as const;
 
 export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
@@ -38,6 +38,36 @@ export const RELEASE_HISTORY: readonly ReleaseEntry[] = [
     releaseNameBn: CURRENT_RELEASE.releaseNameBn,
     status: CURRENT_RELEASE.status,
     statusBn: CURRENT_RELEASE.statusBn,
+    summary:
+      "Upgraded NearFix into a modern, warm, colourful, and smoothly animated home service marketplace. Introduced a 3.5-second session-scoped brand splash with subtle blue radial glow, splash-coordinated welcome hero entrance ('Your Home. Our Expertise.' / 'আপনার ঘর। আমাদের দক্ষতা।'), stronger Sky/Emerald/Amber/Lavender/Coral semantic accents across categories, service cards, auth portals, and dashboards, compact genuine-photo service cards (120px mobile / 152px desktop), a GSAP ScrollTrigger 3-step How It Works timeline, and vibrant role-based 'Get Started with NearFix' account entry cards.",
+    summaryBn:
+      "NearFix-কে আধুনিক, উষ্ণ, রঙিন ও মসৃণ অ্যানিমেটেড হোম সার্ভিস মার্কেটপ্লেসে উন্নীত করা হয়েছে। যুক্ত হয়েছে ৩.৫ সেকেন্ডের সেশন-ভিত্তিক ব্র্যান্ড স্প্ল্যাশ ও নীল গ্লো, স্প্ল্যাশ-সমন্বিত হিরো অ্যানিমেশন ('আপনার ঘর। আমাদের দক্ষতা।'), স্কাই/এমেরাল্ড/অ্যাম্বার/ল্যাভেন্ডার/কোরাল রঙিন অ্যাকসেন্ট, ছোট বাস্তব ছবিসহ আধুনিক সার্ভিস কার্ড (মোবাইলে ১২০px / ডেস্কটপে ১৫২px), GSAP ScrollTrigger ভিত্তিক ৩-ধাপের কাজের প্রক্রিয়া এবং রঙিন রোল-ভিত্তিক অ্যাকাউন্ট কার্ড।",
+    highlights: [
+      {
+        en: "3.5-second first-visit session-only animated NearFix brand splash (0–600ms scale/fade in, 600–2800ms breathing blue glow, 2800–3500ms smooth crossfade) with reduced-motion bypass.",
+        bn: "প্রথমবার হোমপেজ প্রবেশে ৩.৫ সেকেন্ডের অ্যানিমেটেড NearFix ব্র্যান্ড স্প্ল্যাশ (মৃদু নীল গ্লোসহ) এবং reduced-motion সমর্থন।",
+      },
+      {
+        en: "Splash-coordinated animated two-column welcome hero ('Your Home. Our Expertise.' / 'আপনার ঘর। আমাদের দক্ষতা।'), modern colourful search suggestions, and staggered 4-card feature showcase.",
+        bn: "স্প্ল্যাশ-সমন্বিত অ্যানিমেটেড দুই-কলাম হিরো ('আপনার ঘর। আমাদের দক্ষতা।'), রঙিন সার্চ সাজেশন এবং ৪টি বাস্তব ছবির ফিচার কার্ড।",
+      },
+      {
+        en: "Vibrant warm colour system (#F7F3EA canvas, #123B67 navy, #2D6CDF blue, Sky, Emerald, Amber, Lavender, Coral) applied across all 8 Browse Services categories, compact service cards, global UI controls, and dashboards.",
+        bn: "ওয়ার্ম আইভরি পটভূমির সাথে নেভি, রয়্যাল ব্লু, স্কাই, এমেরাল্ড, অ্যাম্বার, ল্যাভেন্ডার ও কোরাল রঙের আধুনিক সমন্বয়।",
+      },
+      {
+        en: "GSAP ScrollTrigger 3-step How It Works workflow (horizontal desktop progress rail & vertical mobile timeline) and gradient-tinted Customer, Provider, and Admin entry cards with Magic UI border accents.",
+        bn: "GSAP ScrollTrigger ভিত্তিক ৩-ধাপের 'কীভাবে কাজ করে' টাইমলাইন এবং গ্রেডিয়েন্ট-টিন্টেড গ্রাহক, সেবাদাতা ও অ্যাডমিন অ্যাকাউন্ট কার্ড।",
+      },
+    ],
+  },
+  {
+    version: "2.3.0",
+    phase: "R03.1",
+    releaseName: "Welcome Experience and Role-Based Entry",
+    releaseNameBn: "স্বাগতম অভিজ্ঞতা ও রোল-ভিত্তিক প্রবেশ",
+    status: "Animated Brand Splash & 3-Role Welcome Entry Live",
+    statusBn: "অ্যানিমেটেড ব্র্যান্ড স্প্ল্যাশ ও ৩-রোল স্বাগতম প্রবেশ সক্রিয়",
     summary:
       "Introduced a 1-second session-scoped warm ivory NearFix brand splash screen, updated the house-and-technician favicon and unified BrandLogo across all public and dashboard portals, added a compact 4-photo service feature showcase, and placed three consistent role-based entry cards (Customer, Service Provider, and Admin) directly on the welcome page with strict server-side portal enforcement and recovery links.",
     summaryBn:

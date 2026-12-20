@@ -470,9 +470,10 @@ async function runSuite() {
     const homeHtml = await homeRes.text();
     assert(
       homeRes.status === 200 &&
-        homeHtml.includes("Home services, made simple.") &&
+        homeHtml.includes("Your Home.") &&
+        homeHtml.includes("Our Expertise.") &&
         homeHtml.includes("Browse services") &&
-        homeHtml.includes("Choose your account type"),
+        homeHtml.includes("Get Started with NearFix"),
       "Welcome experience & 3-role entry regression",
     );
     // Verify customer credentials attempting Admin login are rejected with 403 + recoveryPortal
