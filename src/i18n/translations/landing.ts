@@ -7,20 +7,20 @@ export const LANDING_TRANSLATIONS = {
     bn: "সিলেট শহর, বাংলাদেশ",
   },
   heroHeadline: {
-    en: "Home services, made simple.",
-    bn: "ঘরের কাজ এখন আরও সহজ।",
+    en: "Your Home. Our Expertise.",
+    bn: "আপনার ঘর। আমাদের দক্ষতা।",
   },
   heroHeadlineLine1: {
-    en: "Home services,",
-    bn: "ঘরের কাজ",
+    en: "Your Home.",
+    bn: "আপনার ঘর।",
   },
   heroHeadlineLine2: {
-    en: "made simple.",
-    bn: "এখন আরও সহজ।",
+    en: "Our Expertise.",
+    bn: "আমাদের দক্ষতা।",
   },
   heroDescription: {
-    en: "Find reliable home repair and maintenance services for your home in Sylhet.",
-    bn: "সিলেটে আপনার ঘরের জন্য নির্ভরযোগ্য মেরামত ও রক্ষণাবেক্ষণ সেবা খুঁজে নিন।",
+    en: "From everyday repairs to complete home care, find the services you need in Sylhet.",
+    bn: "দৈনন্দিন মেরামত থেকে ঘরের সম্পূর্ণ যত্ন—সিলেটে আপনার প্রয়োজনীয় সব সেবা খুঁজে নিন।",
   },
   heroPrimaryCta: {
     en: "Explore Services",
@@ -458,9 +458,17 @@ export const LANDING_TRANSLATIONS = {
     en: "Plumbing",
     bn: "প্লাম্বিং",
   },
+  welcomeHighlightsTitle: {
+    en: "Everyday Home Care, Ready to Explore",
+    bn: "প্রতিদিনের ঘরের যত্ন, হাতের নাগালে",
+  },
+  welcomeHighlightsSubtitle: {
+    en: "Quick access to Sylhet's most requested residential repair and maintenance trades.",
+    bn: "সিলেটে সবচেয়ে বেশি প্রয়োজনীয় ঘরোয়া মেরামত ও রক্ষণাবেক্ষণ সেবায় দ্রুত প্রবেশ করুন।",
+  },
   accountSectionTitle: {
-    en: "Choose your account type",
-    bn: "অ্যাকাউন্টের ধরন নির্বাচন করুন",
+    en: "Get Started with NearFix",
+    bn: "নিয়ারফিক্সের সাথে শুরু করুন",
   },
   accountSectionSubtitle: {
     en: "Select your portal to sign in or create an account, or browse public services first.",
@@ -641,8 +649,8 @@ export const LANDING_TRANSLATIONS = {
     bn: "আমি কি বাংলায় নিয়ারফিক্স ব্যবহার করতে পারি?",
   },
   faq5A: {
-    en: "Yes. Use the language selector in the navigation bar to switch between English, Bengali (বাংলা), or Both languages displayed together—your choice stays saved across pages and refreshes.",
-    bn: "হ্যাঁ। উপরের নেভিগেশন বারের ভাষা সিলেক্টর থেকে আপনি ইংরেজি, সম্পূর্ণ বাংলা অথবা উভয় ভাষা একসাথে বেছে নিতে পারবেন এবং আপনার পছন্দ সংরক্ষিত থাকবে।",
+    en: "Yes. Use the language switcher in the navigation bar to switch cleanly between English and Bengali (বাংলা)—your choice stays saved across pages and refreshes.",
+    bn: "হ্যাঁ। উপরের নেভিগেশন বারের ভাষা সুইচার থেকে আপনি ইংরেজি অথবা বাংলা বেছে নিতে পারবেন এবং আপনার পছন্দ পেজ পরিবর্তন ও রিলোডের পরেও সংরক্ষিত থাকবে।",
   },
   faq6Q: {
     en: "How do I become a service provider?",

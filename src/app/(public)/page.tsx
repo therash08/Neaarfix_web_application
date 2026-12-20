@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import * as React from "react";
 import { AccountTypeSection } from "@/components/landing/AccountTypeSection";
+import { FeaturedServices } from "@/components/landing/FeaturedServices";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { HowItWorks } from "@/components/landing/HowItWorks";
+import { ServiceCategories } from "@/components/landing/ServiceCategories";
 import { WelcomeFeatureShowcase } from "@/components/landing/WelcomeFeatureShowcase";
 import { WelcomeSplash } from "@/components/landing/WelcomeSplash";
 import { WhyNearFix } from "@/components/landing/WhyNearFix";
@@ -12,11 +14,11 @@ export const metadata: Metadata = {
     absolute: "NearFix | Home Services in Sylhet",
   },
   description:
-    "Find reliable home repair and maintenance services for your home in Sylhet. Explore AC servicing, electrical, plumbing, and home cleaning.",
+    "Your Home. Our Expertise. From everyday repairs to complete home care, find the services you need in Sylhet.",
   openGraph: {
     title: "NearFix | Home Services in Sylhet",
     description:
-      "Home services, made simple. Find reliable home repair and maintenance services for your home in Sylhet.",
+      "Your Home. Our Expertise. From everyday repairs to complete home care, find the services you need in Sylhet.",
     type: "website",
     locale: "en_US",
     alternateLocale: ["bn_BD"],
@@ -39,12 +41,15 @@ const LOCAL_BUSINESS_JSON_LD = {
 };
 
 /**
- * NearFix Welcome & Role-Based Entry Page:
- * 1. First-visit ~1.05s session BrandLogo splash
- * 2. Warm editorial Welcome Hero + integrated multilingual search
- * 3. Compact genuine-photography service feature showcase
- * 4. Three role-based Account Entry cards (Customer, Service Provider, Admin)
- * 5. Concise How It Works (#how-it-works) & Why NearFix (#about) sections
+ * NearFix Modern Warm & Colourful Animated Marketplace Homepage:
+ * 1. First-visit ~3.5s session-scoped BrandLogo splash screen
+ * 2. Two-column animated Welcome Hero with genuine technician photo
+ * 3. Compact colourful 4-photo feature showcase (enters at 650ms)
+ * 4. Three colourful role-based Account Entry cards (Get Started with NearFix)
+ * 5. Colourful 8-category Browse Services grid
+ * 6. Modern compact Featured Services cards (3 desktop / 2 mobile)
+ * 7. GSAP ScrollTrigger animated 3-step How It Works workflow
+ * 8. Warm editorial Why NearFix highlights
  */
 export default function HomePage() {
   return (
@@ -59,6 +64,8 @@ export default function HomePage() {
       <HeroSection />
       <WelcomeFeatureShowcase />
       <AccountTypeSection />
+      <ServiceCategories />
+      <FeaturedServices />
       <HowItWorks />
       <WhyNearFix />
     </>
