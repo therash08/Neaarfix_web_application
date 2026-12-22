@@ -7,20 +7,20 @@ export const LANDING_TRANSLATIONS = {
     bn: "সিলেট শহর, বাংলাদেশ",
   },
   heroHeadline: {
-    en: "Your Home. Our Expertise.",
-    bn: "আপনার ঘর। আমাদের দক্ষতা।",
+    en: "Home repairs, made easy.",
+    bn: "ঘরের কাজ, এখন আরও সহজ।",
   },
   heroHeadlineLine1: {
-    en: "Your Home.",
-    bn: "আপনার ঘর।",
+    en: "Home repairs,",
+    bn: "ঘরের কাজ,",
   },
   heroHeadlineLine2: {
-    en: "Our Expertise.",
-    bn: "আমাদের দক্ষতা।",
+    en: "made easy.",
+    bn: "এখন আরও সহজ।",
   },
   heroDescription: {
-    en: "From everyday repairs to complete home care, find the services you need in Sylhet.",
-    bn: "দৈনন্দিন মেরামত থেকে ঘরের সম্পূর্ণ যত্ন—সিলেটে আপনার প্রয়োজনীয় সব সেবা খুঁজে নিন।",
+    en: "Find the right help for your home in Sylhet. From everyday repairs to professional cleaning.",
+    bn: "সিলেটে আপনার ঘরের প্রয়োজনীয় মেরামত ও পরিচ্ছন্নতার সেবা খুঁজে নিন সহজেই।",
   },
   heroPrimaryCta: {
     en: "Explore Services",
@@ -49,8 +49,8 @@ export const LANDING_TRANSLATIONS = {
 
   // Smart Service Search
   searchPlaceholder: {
-    en: "Search AC servicing, plumbing, cleaning...",
-    bn: "এসি সার্ভিসিং, প্লাম্বিং, পরিষ্কার...",
+    en: "What needs fixing today?",
+    bn: "আপনার কী সেবা প্রয়োজন?",
   },
   searchButton: {
     en: "Search",
@@ -83,8 +83,8 @@ export const LANDING_TRANSLATIONS = {
     bn: "সেবার বিভাগসমূহ",
   },
   categoriesTitle: {
-    en: "Browse services",
-    bn: "সেবা খুঁজুন",
+    en: "What do you need?",
+    bn: "আপনার কোন সেবা প্রয়োজন?",
   },
   categoriesSubtitle: {
     en: "Explore essential home maintenance and repair categories across Sylhet.",
@@ -105,8 +105,8 @@ export const LANDING_TRANSLATIONS = {
     bn: "নির্বাচিত সেবা",
   },
   featuredTitle: {
-    en: "Featured services",
-    bn: "নির্বাচিত সেবা",
+    en: "Popular services",
+    bn: "জনপ্রিয় সেবাসমূহ",
   },
   featuredSubtitle: {
     en: "Clear descriptions and starter estimates for everyday home care in Sylhet.",
@@ -189,24 +189,24 @@ export const LANDING_TRANSLATIONS = {
     bn: "সেবা খুঁজুন",
   },
   howStep1Desc: {
-    en: "Search for the service you need.",
-    bn: "আপনার প্রয়োজনীয় সেবাটি খুঁজে নিন।",
+    en: "Search or browse categories to choose the repair or cleaning you need.",
+    bn: "সার্চ করে অথবা বিভাগ থেকে প্রয়োজনীয় মেরামত বা পরিষ্কারের সেবা বেছে নিন।",
   },
   howStep2Title: {
-    en: "Choose your details",
-    bn: "প্রয়োজনীয় তথ্য দিন",
+    en: "Choose your time",
+    bn: "সময় নির্বাচন করুন",
   },
   howStep2Desc: {
-    en: "Select the available options and provide your service information.",
-    bn: "সেবার ধরন ও প্রয়োজনীয় তথ্য নির্বাচন করুন।",
+    en: "Pick your Sylhet neighborhood and preferred visit window.",
+    bn: "আপনার সিলেটের এলাকা এবং সুবিধামতো ভিজিটের সময় নির্বাচন করুন।",
   },
   howStep3Title: {
-    en: "Request your service",
-    bn: "সেবার অনুরোধ করুন",
+    en: "Get the job done",
+    bn: "নিশ্চিন্তে কাজ সম্পন্ন করুন",
   },
   howStep3Desc: {
-    en: "Submit your request and follow its progress.",
-    bn: "অনুরোধ জমা দিন এবং অগ্রগতি দেখুন।",
+    en: "Submit your request and follow clear status updates from start to finish.",
+    bn: "অনুরোধ জমা দিন এবং শুরু থেকে শেষ পর্যন্ত স্পষ্ট আপডেট অনুসরণ করুন।",
   },
   howStep4Title: {
     en: "Get Your Service",
@@ -678,6 +678,30 @@ export const LANDING_TRANSLATIONS = {
   },
 
   // Final CTA Section
+  promoAcTitle: {
+    en: "Keep your AC running smoothly.",
+    bn: "আপনার এসি রাখুন সচল ও ঠান্ডা।",
+  },
+  promoAcDesc: {
+    en: "Book routine filter wash, deep coil cleaning, or cooling diagnosis for your home in Sylhet.",
+    bn: "সিলেটের বাসাবাড়ির জন্য নিয়মিত ফিল্টার ওয়াশ, ডিপ ক্লিনিং বা কুলিং পরীক্ষা সহজেই বুক করুন।",
+  },
+  promoAcCta: {
+    en: "Explore AC Services",
+    bn: "এসি সেবা দেখুন",
+  },
+  browseByRoomTitle: {
+    en: "Browse by room",
+    bn: "ঘর অনুযায়ী সেবা খুঁজুন",
+  },
+  browseByRoomSubtitle: {
+    en: "Select a space in your home to explore relevant repair and cleaning services.",
+    bn: "আপনার বাসার নির্দিষ্ট অংশ বেছে নিয়ে প্রাসঙ্গিক মেরামত ও পরিষ্কারের সেবা দেখুন।",
+  },
+  browseByRoomViewAll: {
+    en: "View all rooms",
+    bn: "সব ঘর দেখুন",
+  },
   finalCtaTitle: {
     en: "Ready to Make Home Maintenance Easier?",
     bn: "ঘরের কাজ আরও সহজ করতে প্রস্তুত?",

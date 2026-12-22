@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
 import * as React from "react";
-import { AccountTypeSection } from "@/components/landing/AccountTypeSection";
+import { BrowseByRoom } from "@/components/landing/BrowseByRoom";
 import { FeaturedServices } from "@/components/landing/FeaturedServices";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { HowItWorks } from "@/components/landing/HowItWorks";
+import { PromoBanner } from "@/components/landing/PromoBanner";
 import { ServiceCategories } from "@/components/landing/ServiceCategories";
-import { WelcomeFeatureShowcase } from "@/components/landing/WelcomeFeatureShowcase";
 import { WelcomeSplash } from "@/components/landing/WelcomeSplash";
-import { WhyNearFix } from "@/components/landing/WhyNearFix";
 
 export const metadata: Metadata = {
   title: {
     absolute: "NearFix | Home Services in Sylhet",
   },
   description:
-    "Your Home. Our Expertise. From everyday repairs to complete home care, find the services you need in Sylhet.",
+    "Home repairs, made easy. Find the right help for your home in Sylhet. From everyday repairs to professional cleaning.",
   openGraph: {
     title: "NearFix | Home Services in Sylhet",
     description:
-      "Your Home. Our Expertise. From everyday repairs to complete home care, find the services you need in Sylhet.",
+      "Home repairs, made easy. Find the right help for your home in Sylhet. From everyday repairs to professional cleaning.",
     type: "website",
     locale: "en_US",
     alternateLocale: ["bn_BD"],
@@ -41,15 +40,16 @@ const LOCAL_BUSINESS_JSON_LD = {
 };
 
 /**
- * NearFix Modern Warm & Colourful Animated Marketplace Homepage:
- * 1. First-visit ~3.5s session-scoped BrandLogo splash screen
- * 2. Two-column animated Welcome Hero with genuine technician photo
- * 3. Compact colourful 4-photo feature showcase (enters at 650ms)
- * 4. Three colourful role-based Account Entry cards (Get Started with NearFix)
- * 5. Colourful 8-category Browse Services grid
- * 6. Modern compact Featured Services cards (3 desktop / 2 mobile)
- * 7. GSAP ScrollTrigger animated 3-step How It Works workflow
- * 8. Warm editorial Why NearFix highlights
+ * NearFix Phase 1 Homepage Order:
+ * 1. Animated splash screen (3.5s, first visit per tab session)
+ * 2. Sticky navbar (provided by PublicLayout)
+ * 3. Hero section with primary search
+ * 4. Colourful circular service categories
+ * 5. Popular services (6 compact cards)
+ * 6. Compact promotional banner (AC servicing)
+ * 7. Browse by room (4 functional room cards)
+ * 8. How it works (3 pastel steps)
+ * 9. Footer & Mobile bottom navigation (provided by PublicLayout)
  */
 export default function HomePage() {
   return (
@@ -62,12 +62,11 @@ export default function HomePage() {
       />
       <WelcomeSplash />
       <HeroSection />
-      <WelcomeFeatureShowcase />
-      <AccountTypeSection />
       <ServiceCategories />
       <FeaturedServices />
+      <PromoBanner />
+      <BrowseByRoom />
       <HowItWorks />
-      <WhyNearFix />
     </>
   );
 }

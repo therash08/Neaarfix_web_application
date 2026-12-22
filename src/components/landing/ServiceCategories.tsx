@@ -19,101 +19,96 @@ import { getCategoryBySlug } from "@/data/mock-services";
 import { cn } from "@/lib/cn";
 import type { ServiceCategorySlug } from "@/types/domain";
 
-interface ColourfulCategoryTile {
+interface CircularCategoryItem {
   slug: ServiceCategorySlug;
   shortEn: string;
   shortBn: string;
   Icon: React.ElementType;
-  cardClass: string;
-  iconClass: string;
+  circleClass: string;
 }
 
-const HOMEPAGE_CATEGORY_ITEMS: readonly ColourfulCategoryTile[] = [
+/**
+ * Exact Phase 1 circular colourful categories (order & pastel hues per design brief):
+ * 1. AC Repair — Light blue / deep blue
+ * 2. Plumbing — Mint / teal
+ * 3. Electrical — Light yellow / amber
+ * 4. Cleaning — Lavender / purple
+ * 5. Painting — Peach / coral
+ * 6. Carpentry — Soft orange / brown
+ * 7. Appliances — Light cyan / blue
+ * 8. Pest Control — Soft pink / dark rose
+ */
+const HOMEPAGE_CATEGORY_ITEMS: readonly CircularCategoryItem[] = [
   {
-    slug: "electrical",
-    shortEn: "Electrical",
-    shortBn: "বৈদ্যুতিক",
-    Icon: Zap,
-    cardClass:
-      "border-[#FCD34D]/65 bg-[#FEF4E2] hover:border-[#D97706] dark:border-[#6B4A14] dark:bg-[#2F2411]",
-    iconClass:
-      "bg-white text-[#B45309] ring-1 ring-[#FDE68A] dark:bg-[#3F2E14] dark:text-[#FCD34D] dark:ring-[#6B4A14]",
+    slug: "ac-repair",
+    shortEn: "AC Repair",
+    shortBn: "এসি মেরামত",
+    Icon: Wind,
+    circleClass:
+      "bg-[#E1EEFF] text-[#1E4E9E] dark:bg-[#1A2D4A] dark:text-[#93C5FD]",
   },
   {
     slug: "plumbing",
     shortEn: "Plumbing",
     shortBn: "প্লাম্বিং",
     Icon: Droplets,
-    cardClass:
-      "border-[#67E8F9]/65 bg-[#E6F9FC] hover:border-[#0891B2] dark:border-[#1E5668] dark:bg-[#0D2C36]",
-    iconClass:
-      "bg-white text-[#0E7490] ring-1 ring-[#A5F3FC] dark:bg-[#123D4A] dark:text-[#67E8F9] dark:ring-[#1E5668]",
+    circleClass:
+      "bg-[#DDF4E8] text-[#0F766E] dark:bg-[#15312C] dark:text-[#6EE7B7]",
   },
   {
-    slug: "ac-repair",
-    shortEn: "AC Repair",
-    shortBn: "এসি সেবা",
-    Icon: Wind,
-    cardClass:
-      "border-[#7DD3FC]/70 bg-[#E9F6FE] hover:border-[#0284C7] dark:border-[#1E4B69] dark:bg-[#112A3E]",
-    iconClass:
-      "bg-white text-[#0284C7] ring-1 ring-[#BAE6FD] dark:bg-[#173A54] dark:text-[#7DD3FC] dark:ring-[#1E4B69]",
+    slug: "electrical",
+    shortEn: "Electrical",
+    shortBn: "বৈদ্যুতিক",
+    Icon: Zap,
+    circleClass:
+      "bg-[#FFF0CC] text-[#B45309] dark:bg-[#342912] dark:text-[#FCD34D]",
   },
   {
     slug: "home-cleaning",
     shortEn: "Cleaning",
     shortBn: "পরিষ্কার",
     Icon: Sparkles,
-    cardClass:
-      "border-[#6EE7B7]/70 bg-[#E7F9F1] hover:border-[#059669] dark:border-[#1E5242] dark:bg-[#112D24]",
-    iconClass:
-      "bg-white text-[#047857] ring-1 ring-[#A7F3D0] dark:bg-[#163D30] dark:text-[#6EE7B7] dark:ring-[#1E5242]",
-  },
-  {
-    slug: "appliance-repair",
-    shortEn: "Appliances",
-    shortBn: "অ্যাপ্লায়েন্স",
-    Icon: Microwave,
-    cardClass:
-      "border-[#C4B5FD]/75 bg-[#F3EFFE] hover:border-[#7C3AED] dark:border-[#443370] dark:bg-[#251D3C]",
-    iconClass:
-      "bg-white text-[#6D28D9] ring-1 ring-[#DDD6FE] dark:bg-[#332654] dark:text-[#C4B5FD] dark:ring-[#443370]",
+    circleClass:
+      "bg-[#EEE5FD] text-[#6D28D9] dark:bg-[#2A2042] dark:text-[#C4B5FD]",
   },
   {
     slug: "painting",
     shortEn: "Painting",
     shortBn: "রং করা",
     Icon: Paintbrush,
-    cardClass:
-      "border-[#FDBA74]/70 bg-[#FFEBE6] hover:border-[#E0523D] dark:border-[#6B2D24] dark:bg-[#361B16]",
-    iconClass:
-      "bg-white text-[#C2410C] ring-1 ring-[#FECACA] dark:bg-[#4A251D] dark:text-[#FDBA74] dark:ring-[#6B2D24]",
+    circleClass:
+      "bg-[#FFE4D5] text-[#C2410C] dark:bg-[#382218] dark:text-[#FDBA74]",
   },
   {
     slug: "carpentry",
     shortEn: "Carpentry",
-    shortBn: "কাঠমিস্ত্রি",
+    shortBn: "কাঠের কাজ",
     Icon: Hammer,
-    cardClass:
-      "border-[#D6B496]/75 bg-[#F7EAE0] hover:border-[#8C4A1C] dark:border-[#5D3B22] dark:bg-[#2F1E12]",
-    iconClass:
-      "bg-white text-[#78350F] ring-1 ring-[#E4C7AD] dark:bg-[#422B1A] dark:text-[#F0C9A2] dark:ring-[#5D3B22]",
+    circleClass:
+      "bg-[#FFEBD6] text-[#8C4A1C] dark:bg-[#362417] dark:text-[#F0C9A2]",
+  },
+  {
+    slug: "appliance-repair",
+    shortEn: "Appliances",
+    shortBn: "যন্ত্রপাতি",
+    Icon: Microwave,
+    circleClass:
+      "bg-[#DDF4F6] text-[#0369A1] dark:bg-[#143039] dark:text-[#7DD3FC]",
   },
   {
     slug: "pest-control",
     shortEn: "Pest Control",
     shortBn: "পোকামাকড়",
     Icon: Bug,
-    cardClass:
-      "border-[#BEF264]/75 bg-[#F1F8E7] hover:border-[#65A30D] dark:border-[#3D5718] dark:bg-[#1E2B0E]",
-    iconClass:
-      "bg-white text-[#3F6212] ring-1 ring-[#D9F99D] dark:bg-[#293D12] dark:text-[#BEF264] dark:ring-[#3D5718]",
+    circleClass:
+      "bg-[#FCE3ED] text-[#BE123C] dark:bg-[#391C29] dark:text-[#FDA4AF]",
   },
 ];
 
 /**
- * Modern colourful 8-category Browse Services grid with staggered Motion reveal
- * and individual category colour identities matching NearFix's warm palette.
+ * Phase 1 Colourful Circular Service Categories row.
+ * Desktop: 8 balanced categories in one row.
+ * Mobile: 4 per row (2 crisp rows).
  */
 export function ServiceCategories() {
   const { mode, t } = useLanguage();
@@ -123,48 +118,40 @@ export function ServiceCategories() {
     <section
       id="categories"
       aria-labelledby="browse-categories-heading"
-      className="border-b border-border-subtle bg-surface py-10 sm:py-14 lg:py-16"
+      className="border-b border-border-subtle bg-surface py-8 sm:py-11 lg:py-13"
     >
       <div className="nf-container">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <div>
-            <h2
-              id="browse-categories-heading"
-              lang={mode}
-              className="nf-h2 text-fg-primary"
-            >
-              {t("landing.categoriesTitle")}
-            </h2>
-            <p
-              lang={mode}
-              className={cn(
-                "mt-1 text-sm text-fg-secondary sm:text-[15px]",
-                mode === "bn" && "font-bangla",
-              )}
-            >
-              {t("landing.categoriesSubtitle")}
-            </p>
-          </div>
+          <h2
+            id="browse-categories-heading"
+            lang={mode}
+            className={cn(
+              "font-display text-[26px] font-semibold leading-tight text-fg-primary sm:text-[30px]",
+              mode === "bn" && "leading-[1.3]",
+            )}
+          >
+            {t("landing.categoriesTitle")}
+          </h2>
 
           <Link
             href="/services"
             lang={mode}
             className={cn(
-              "group inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors duration-150 hover:text-brand-hover hover:underline underline-offset-4",
+              "group inline-flex items-center gap-1.5 text-sm font-semibold text-brand-button transition-colors duration-150 hover:text-brand dark:text-brand-ink",
               mode === "bn" && "font-bangla",
             )}
           >
             <span>{t("landing.categoriesViewAll")}</span>
             <ArrowRight
-              className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+              className="h-3.5 w-3.5 transition-transform duration-[180ms] group-hover:translate-x-[3px]"
               aria-hidden="true"
             />
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-3 min-[420px]:grid-cols-4 sm:gap-3.5 lg:mt-8 lg:grid-cols-8 lg:gap-4">
+        <div className="mt-6 grid grid-cols-4 gap-x-2 gap-y-5 sm:gap-x-4 lg:mt-8 lg:grid-cols-8 lg:gap-x-3">
           {HOMEPAGE_CATEGORY_ITEMS.map(
-            ({ slug, shortEn, shortBn, Icon, cardClass, iconClass }, index) => {
+            ({ slug, shortEn, shortBn, Icon, circleClass }, index) => {
               const category = getCategoryBySlug(slug);
               const label = mode === "bn" ? shortBn : shortEn;
               const ariaName = category
@@ -180,8 +167,8 @@ export function ServiceCategories() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.1 }}
                   transition={{
-                    duration: 0.36,
-                    delay: prefersReduced ? 0 : index * 0.04,
+                    duration: 0.35,
+                    delay: prefersReduced ? 0 : index * 0.05,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >
@@ -189,29 +176,28 @@ export function ServiceCategories() {
                     href={`/services/category/${slug}`}
                     aria-label={ariaName}
                     className={cn(
-                      "group flex h-full flex-col items-center justify-center gap-2.5 rounded-[14px] border px-2.5 py-4 text-center shadow-[var(--shadow-xs)] transition-[border-color,transform,box-shadow] duration-200",
-                      "hover:-translate-y-1 hover:shadow-[var(--shadow-sm)]",
+                      "group flex flex-col items-center gap-2 rounded-[12px] px-1 py-1.5 text-center transition-transform duration-[180ms] ease-[var(--ease-quiet)]",
+                      "hover:-translate-y-1 active:scale-[0.95] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100",
                       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
-                      cardClass,
                     )}
                   >
                     <span
                       className={cn(
-                        "inline-flex h-11 w-11 items-center justify-center rounded-[12px] shadow-[var(--shadow-xs)] transition-transform duration-200 ease-[var(--ease-tactile)] group-hover:scale-110 group-hover:-rotate-3",
-                        iconClass,
+                        "inline-flex h-[58px] w-[58px] items-center justify-center rounded-full shadow-[var(--shadow-xs)] transition-transform duration-[200ms] ease-[var(--ease-tactile)] group-hover:scale-108 sm:h-[68px] sm:w-[68px] lg:h-[72px] lg:w-[72px]",
+                        circleClass,
                       )}
                     >
                       <Icon
-                        className="h-[22px] w-[22px]"
-                        strokeWidth={2}
+                        className="h-6 w-6 sm:h-[26px] sm:w-[26px] lg:h-7 lg:w-7"
+                        strokeWidth={1.85}
                         aria-hidden="true"
                       />
                     </span>
                     <span
                       lang={mode}
                       className={cn(
-                        "text-[13px] font-semibold leading-snug text-fg-primary",
-                        mode === "bn" && "font-bangla text-[13.5px]",
+                        "text-[12px] font-medium leading-tight text-fg-primary transition-colors group-hover:text-brand-button dark:group-hover:text-brand-ink sm:text-[13.5px]",
+                        mode === "bn" && "font-bangla text-[12px] sm:text-[13.5px]",
                       )}
                     >
                       {label}

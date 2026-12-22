@@ -161,7 +161,7 @@ export function ServiceSearch() {
           type="submit"
           lang={mode}
           className={cn(
-            "inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[8px] bg-brand px-4 text-sm font-semibold text-on-brand transition-all duration-200 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
+            "inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[9px] bg-brand-button px-4 text-sm font-semibold text-white transition-[background-color,transform] duration-[180ms] hover:bg-brand-button-hover active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
             mode === "bn" && "font-bangla",
           )}
         >

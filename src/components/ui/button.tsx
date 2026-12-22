@@ -16,11 +16,11 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand text-on-brand border border-transparent shadow-[0_1px_2px_rgba(18,59,103,0.16)] hover:bg-brand-hover hover:-translate-y-[1px] hover:shadow-[var(--shadow-sm)] active:translate-y-0",
+    "bg-brand-button text-white border border-transparent shadow-[0_2px_6px_rgba(23,61,101,0.16)] hover:bg-brand-button-hover hover:shadow-[0_6px_14px_rgba(23,61,101,0.2)]",
   secondary:
-    "bg-surface text-fg-primary border border-border-default shadow-[var(--shadow-xs)] hover:bg-muted hover:border-border-strong hover:-translate-y-[1px] active:translate-y-0",
+    "bg-surface text-fg-primary border border-border-default shadow-[var(--shadow-xs)] hover:bg-subtle hover:border-border-strong",
   outline:
-    "bg-surface text-fg-primary border border-border-default hover:bg-brand-wash/60 hover:border-brand-border hover:text-brand-ink",
+    "bg-surface text-fg-primary border border-border-default hover:bg-brand-wash hover:border-brand-border hover:text-brand-navy dark:hover:text-brand-ink",
   ghost:
     "bg-transparent text-fg-secondary border border-transparent hover:bg-muted hover:text-fg-primary",
   destructive:
@@ -28,14 +28,14 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-9 px-3.5 text-xs gap-1.5",
-  md: "h-10 px-4 text-sm gap-2",
-  lg: "h-11 px-5 text-sm gap-2",
+  sm: "min-h-10 px-3.5 text-[13px] gap-1.5",
+  md: "min-h-11 px-4.5 text-[14px] gap-2",
+  lg: "min-h-11 px-5.5 text-[15px] gap-2",
 };
 
 const ICON_SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-9 w-9",
-  md: "h-10 w-10",
+  sm: "h-10 w-10",
+  md: "h-11 w-11",
   lg: "h-11 w-11",
 };
 
@@ -49,7 +49,9 @@ export function buttonClasses({
   className?: string;
 } = {}) {
   return cn(
-    "group inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] font-medium whitespace-nowrap transition-all duration-200 ease-[var(--ease-quiet)] select-none",
+    "group inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[11px] font-semibold whitespace-nowrap select-none",
+    "transition-[background-color,border-color,color,transform,box-shadow,opacity] duration-[180ms] ease-[var(--ease-quiet)]",
+    "hover:-translate-y-[2px] active:scale-[0.97] active:translate-y-0 motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
     "disabled:pointer-events-none disabled:opacity-50",
     VARIANT_CLASSES[variant],
@@ -110,7 +112,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         )}
         <span>{children}</span>
         {!loading && rightIcon ? (
-          <span className="inline-flex transition-transform duration-150 group-hover:translate-x-0.5">
+          <span className="inline-flex transition-transform duration-[180ms] ease-[var(--ease-quiet)] group-hover:translate-x-[3px] motion-reduce:group-hover:translate-x-0">
             {rightIcon}
           </span>
         ) : null}

@@ -822,9 +822,9 @@ export const LEGACY_PRESERVED_SERVICES: ServiceItem[] = [
       "At-home inspection for weak cooling, heavy frost buildup, water leakage, door seal wear, or compressor relay faults.",
     detailedDescription:
       "Structured home troubleshooting for single-door, double-door, and inverter refrigerators. Checks thermostat response, defrost heater/timer, compressor start relay, and door gasket sealing before quoting any repair.",
-    imageSrc: "/images/services/appliance-repair.jpg",
+    imageSrc: "/images/categories/refrigerator.jpg",
     imageAlt:
-      "Technician inspecting a household appliance with diagnostic test tools",
+      "Modern residential kitchen refrigerator and cabinetry ready for cooling inspection",
     estimatedMinBDT: 400,
     estimatedMaxBDT: 500,
     pricingModel: "inspection",

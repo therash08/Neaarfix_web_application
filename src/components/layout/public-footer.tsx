@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
 import { usePublicShell } from "./public-shell-context";
 
 const QUICK_LINKS: ReadonlyArray<{ href: string; labelKey: TranslationKey }> = [
-  { href: "/", labelKey: "navigation.overview" },
+  { href: "/", labelKey: "navigation.home" },
   { href: "/services", labelKey: "navigation.services" },
   { href: "/#how-it-works", labelKey: "navigation.howItWorks" },
   { href: "/#about", labelKey: "navigation.about" },
@@ -35,8 +35,8 @@ export function PublicFooter() {
 
   return (
     <footer
-      id="support-contact"
-      className="scroll-mt-20 border-t border-border-subtle bg-subtle text-fg-primary"
+      id="about"
+      className="scroll-mt-20 border-t border-border-subtle bg-subtle pb-24 text-fg-primary lg:pb-0"
     >
       <div className="nf-container py-10 sm:py-12">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-12 md:gap-8">

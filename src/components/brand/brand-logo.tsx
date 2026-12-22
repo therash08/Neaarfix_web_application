@@ -65,8 +65,8 @@ export function BrandMarkSvg({ className }: { className?: string }) {
           y2="44"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#183A66" />
-          <stop offset="100%" stopColor="#244E87" />
+          <stop offset="0%" stopColor="#173D65" />
+          <stop offset="100%" stopColor="#2458AC" />
         </linearGradient>
       </defs>
       <rect width="48" height="48" rx="11" fill={`url(#${gradId})`} />
@@ -192,10 +192,10 @@ export function BrandLogo({
             <span
               className={
                 isLightBadge
-                  ? "text-[#123B67]"
+                  ? "text-[#173D65]"
                   : isOnDark
                     ? "text-[#FFFFFF]"
-                    : "text-[#123B67] dark:text-[#F5F1E8]"
+                    : "text-[#173D65] dark:text-[#F7F3EA]"
               }
             >
               Near
@@ -203,10 +203,10 @@ export function BrandLogo({
             <span
               className={
                 isLightBadge
-                  ? "text-[#2D6CDF]"
+                  ? "text-[#3269D7]"
                   : isOnDark
                     ? "text-[#7DD3FC]"
-                    : "text-[#2D6CDF] dark:text-[#5B93F5]"
+                    : "text-[#3269D7] dark:text-[#5B93F5]"
               }
             >
               Fix

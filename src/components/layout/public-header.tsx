@@ -40,7 +40,7 @@ interface NavLinkDef {
 }
 
 const PRIMARY_NAV_ITEMS: readonly NavLinkDef[] = [
-  { id: "overview", labelKey: "navigation.overview", href: "/" },
+  { id: "home", labelKey: "navigation.home", href: "/" },
   { id: "services", labelKey: "navigation.services", href: "/services" },
   {
     id: "how-it-works",
@@ -49,16 +49,16 @@ const PRIMARY_NAV_ITEMS: readonly NavLinkDef[] = [
   },
   { id: "about", labelKey: "navigation.about", href: "/#about" },
   {
-    id: "support-contact",
-    labelKey: "navigation.supportContact",
-    href: "/contact",
+    id: "support",
+    labelKey: "navigation.support",
+    href: "/support",
   },
 ];
 
 export function PublicHeader() {
   const pathname = usePathname();
   const { mode, t, pick } = useLanguage();
-  const { user, logout } = useAuth();
+  const { user, capabilities, logout } = useAuth();
   const [activeHash, setActiveHash] = React.useState<string>("");
 
   React.useEffect(() => {
@@ -71,7 +71,7 @@ export function PublicHeader() {
   }, [pathname]);
 
   const isRouteActive = (item: NavLinkDef) => {
-    if (item.id === "overview") {
+    if (item.id === "home") {
       return pathname === "/" && activeHash !== "#how-it-works" && activeHash !== "#about";
     }
     if (item.id === "how-it-works") {
@@ -87,7 +87,7 @@ export function PublicHeader() {
         pathname === "/search"
       );
     }
-    if (item.id === "support-contact") {
+    if (item.id === "support") {
       return (
         pathname === "/contact" ||
         pathname === "/support" ||
@@ -204,19 +204,29 @@ export function PublicHeader() {
                 <button
                   type="button"
                   className={cn(
-                    "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-[6px] bg-brand px-3.5 text-sm font-medium text-on-brand transition-colors duration-150 hover:bg-brand-hover",
+                    "inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-[11px] bg-brand-button px-4 text-sm font-semibold text-white shadow-[0_2px_6px_rgba(23,61,101,0.16)] transition-[background-color,transform,box-shadow] duration-[180ms] hover:-translate-y-[1px] hover:bg-brand-button-hover active:scale-[0.97]",
                     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
                     mode === "bn" && "font-bangla",
                   )}
                 >
-                  <span>{t("navigation.login")}</span>
+                  <span>{t("navigation.signIn")}</span>
                   <ChevronDown className="h-3.5 w-3.5 opacity-90" aria-hidden="true" />
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
-                className="w-52 rounded-[12px] border border-border-default bg-surface p-1.5 shadow-[var(--shadow-md)]"
+                className="w-56 rounded-[12px] border border-border-default bg-surface p-1.5 shadow-[var(--shadow-md)]"
               >
+                {capabilities.demoMode ? (
+                  <div className="mb-1 flex items-center justify-between rounded-[8px] bg-subtle px-2.5 py-1.5 text-[11px] font-medium text-fg-secondary">
+                    <span lang={mode} className={cn(mode === "bn" && "font-bangla")}>
+                      {t("navigation.choosePortal")}
+                    </span>
+                    <span className="rounded-full bg-pastel-yellow px-2 py-0.5 text-[10px] font-semibold text-[#B45309] dark:text-[#FCD34D]">
+                      {t("navigation.demoModeBadge")}
+                    </span>
+                  </div>
+                ) : null}
                 <DropdownMenuItem asChild>
                   <Link
                     href="/login/customer"
@@ -273,8 +283,11 @@ export function PublicHeader() {
           </div>
         </div>
 
-        {/* Mobile & Tablet Header Controls (< lg): Single Language Switcher + Menu Button */}
-        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+        {/* Mobile & Tablet Header Controls (< lg): Compact Location (sm+), Language Switcher, Menu */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
+          <div className="hidden sm:block">
+            <LocationSelector variant="compact" />
+          </div>
           <LanguageSwitcher variant="compact" />
           <MobileNavDrawer
             pathname={pathname}

@@ -1,9 +1,8 @@
 "use client";
 
 import * as React from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { CalendarCheck2, ClipboardList, Search } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { CalendarClock, CheckCircle2, Search } from "lucide-react";
 import { useLanguage } from "@/components/i18n/language-provider";
 import type { TranslationKey } from "@/i18n";
 import { cn } from "@/lib/cn";
@@ -14,9 +13,7 @@ interface WorkflowStep {
   titleKey: TranslationKey;
   descKey: TranslationKey;
   Icon: React.ElementType;
-  cardClass: string;
-  iconBgClass: string;
-  numBadgeClass: string;
+  circleClass: string;
 }
 
 const STEPS: readonly WorkflowStep[] = [
@@ -26,135 +23,59 @@ const STEPS: readonly WorkflowStep[] = [
     titleKey: "landing.howStep1Title",
     descKey: "landing.howStep1Desc",
     Icon: Search,
-    cardClass:
-      "border-accent-sky-border bg-accent-sky-bg/85 dark:border-[#1E4B69] dark:bg-[#112A3E]/85",
-    iconBgClass:
-      "bg-gradient-to-br from-[#123B67] to-[#2D6CDF] text-white shadow-[0_6px_16px_rgba(45,108,223,0.28)]",
-    numBadgeClass:
-      "bg-surface/90 text-accent-sky-fg border border-accent-sky-border",
+    circleClass:
+      "bg-[#E1EEFF] text-[#2458AC] dark:bg-[#1A2D4A] dark:text-[#93C5FD]",
   },
   {
     numEn: "02",
     numBn: "০২",
     titleKey: "landing.howStep2Title",
     descKey: "landing.howStep2Desc",
-    Icon: ClipboardList,
-    cardClass:
-      "border-accent-amber-border bg-accent-amber-bg/85 dark:border-[#59431D] dark:bg-[#2F2512]/85",
-    iconBgClass:
-      "bg-gradient-to-br from-[#D97706] to-[#F59E0B] text-white shadow-[0_6px_16px_rgba(245,158,11,0.28)]",
-    numBadgeClass:
-      "bg-surface/90 text-accent-amber-fg border border-accent-amber-border",
+    Icon: CalendarClock,
+    circleClass:
+      "bg-[#FFF0CC] text-[#B45309] dark:bg-[#342912] dark:text-[#FCD34D]",
   },
   {
     numEn: "03",
     numBn: "০৩",
     titleKey: "landing.howStep3Title",
     descKey: "landing.howStep3Desc",
-    Icon: CalendarCheck2,
-    cardClass:
-      "border-accent-emerald-border bg-accent-emerald-bg/85 dark:border-[#1E5242] dark:bg-[#112D24]/85",
-    iconBgClass:
-      "bg-gradient-to-br from-[#047857] to-[#10B981] text-white shadow-[0_6px_16px_rgba(16,185,129,0.28)]",
-    numBadgeClass:
-      "bg-surface/90 text-accent-emerald-fg border border-accent-emerald-border",
+    Icon: CheckCircle2,
+    circleClass:
+      "bg-[#DDF4E8] text-[#0F766E] dark:bg-[#15312C] dark:text-[#6EE7B7]",
   },
 ];
 
 /**
- * Animated 3-step How It Works workflow using GSAP ScrollTrigger.
- * Desktop: horizontal connecting progress rail (blue -> amber -> emerald).
- * Mobile: compact vertical timeline rail.
+ * Clean 3-step How It Works section with distinct pastel icon circles,
+ * subtle desktop connecting lines, and scroll-triggered entrance animations.
  */
 export function HowItWorks() {
   const { mode, t } = useLanguage();
-  const sectionRef = React.useRef<HTMLElement>(null);
-
-  React.useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".nf-hiw-progress-h",
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 0.9,
-          ease: "power2.out",
-          transformOrigin: "left center",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 78%",
-            once: true,
-          },
-        },
-      );
-
-      gsap.fromTo(
-        ".nf-hiw-progress-v",
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          duration: 0.9,
-          ease: "power2.out",
-          transformOrigin: "top center",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 80%",
-            once: true,
-          },
-        },
-      );
-
-      gsap.fromTo(
-        ".nf-hiw-step",
-        { opacity: 0, y: 18 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          stagger: 0.14,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 78%",
-            once: true,
-          },
-        },
-      );
-    }, el);
-
-    return () => ctx.revert();
-  }, []);
+  const prefersReduced = useReducedMotion();
 
   return (
     <section
-      ref={sectionRef}
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="scroll-mt-20 border-b border-border-subtle bg-surface py-12 sm:py-16 lg:py-20"
+      className="scroll-mt-20 bg-surface py-11 sm:py-14 lg:py-16"
     >
       <div className="nf-container">
         <div className="max-w-xl">
           <h2
             id="how-it-works-heading"
             lang={mode}
-            className="nf-h2 text-fg-primary"
+            className={cn(
+              "font-display text-[26px] font-semibold leading-tight text-fg-primary sm:text-[32px]",
+              mode === "bn" && "leading-[1.3]",
+            )}
           >
             {t("landing.howTitle")}
           </h2>
           <p
             lang={mode}
             className={cn(
-              "mt-1.5 text-sm text-fg-secondary sm:text-[15px]",
+              "mt-1.5 text-[15px] text-fg-secondary",
               mode === "bn" && "font-bangla",
             )}
           >
@@ -162,116 +83,69 @@ export function HowItWorks() {
           </p>
         </div>
 
-        <div className="relative mt-9 sm:mt-11">
-          {/* Desktop horizontal connecting progress rail */}
+        <ol className="relative mt-8 grid grid-cols-1 gap-6 md:mt-10 md:grid-cols-3 md:gap-8">
+          {/* Subtle connecting dashed line on desktop */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-[16%] right-[16%] top-[-14px] hidden h-[4px] overflow-hidden rounded-full bg-border-subtle md:block"
-          >
-            <div
-              className="nf-hiw-progress-h h-full w-full origin-left rounded-full"
-              style={{
-                background:
-                  "linear-gradient(90deg, #2D6CDF 0%, #F59E0B 50%, #10B981 100%)",
-              }}
-            />
-          </div>
+            className="pointer-events-none absolute left-[16%] right-[16%] top-7 hidden border-t-2 border-dashed border-border-default md:block"
+          />
 
-          {/* Mobile vertical connecting timeline rail */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-6 left-[27px] top-6 w-[3px] overflow-hidden rounded-full bg-border-subtle md:hidden"
-          >
-            <div
-              className="nf-hiw-progress-v h-full w-full origin-top rounded-full"
-              style={{
-                background:
-                  "linear-gradient(180deg, #2D6CDF 0%, #F59E0B 50%, #10B981 100%)",
+          {STEPS.map(({ numEn, numBn, titleKey, descKey, Icon, circleClass }, idx) => (
+            <motion.li
+              key={numEn}
+              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.35,
+                delay: prefersReduced ? 0 : idx * 0.08,
+                ease: [0.22, 1, 0.36, 1],
               }}
-            />
-          </div>
-
-          <ol className="relative z-10 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
-            {STEPS.map(
-              ({
-                numEn,
-                numBn,
-                titleKey,
-                descKey,
-                Icon,
-                cardClass,
-                iconBgClass,
-                numBadgeClass,
-              }) => (
-                <li
-                  key={numEn}
+              className="relative flex items-start gap-4 md:flex-col md:items-center md:text-center"
+            >
+              <div className="relative z-10 flex shrink-0 flex-col items-center">
+                <span
                   className={cn(
-                    "nf-hiw-step group relative flex gap-4 rounded-[16px] border p-5 shadow-[var(--shadow-xs)] transition-[transform,box-shadow] duration-250 hover:-translate-y-1 hover:shadow-[var(--shadow-md)] md:flex-col md:gap-0 md:p-6",
-                    cardClass,
+                    "inline-flex h-14 w-14 items-center justify-center rounded-full border-4 border-surface shadow-[var(--shadow-xs)]",
+                    circleClass,
                   )}
                 >
-                  <div className="flex shrink-0 items-center justify-between gap-3 md:w-full">
-                    <span
-                      className={cn(
-                        "relative z-10 inline-flex h-12 w-12 items-center justify-center rounded-full transition-transform duration-250 ease-[var(--ease-tactile)] group-hover:scale-110 group-hover:-rotate-3",
-                        iconBgClass,
-                      )}
-                    >
-                      <Icon
-                        className="h-[22px] w-[22px]"
-                        strokeWidth={2}
-                        aria-hidden="true"
-                      />
-                    </span>
+                  <Icon className="h-6 w-6" strokeWidth={1.9} aria-hidden="true" />
+                </span>
+              </div>
 
-                    <span
-                      lang={mode}
-                      className={cn(
-                        "hidden rounded-full px-2.5 py-0.5 font-mono text-xs font-bold md:inline-flex",
-                        numBadgeClass,
-                        mode === "bn" && "font-bangla text-sm",
-                      )}
-                    >
-                      {mode === "bn" ? numBn : numEn}
-                    </span>
-                  </div>
-
-                  <div className="min-w-0 md:mt-5">
-                    <span
-                      lang={mode}
-                      className={cn(
-                        "mb-1 inline-flex rounded-full px-2 py-0.5 font-mono text-[11px] font-bold md:hidden",
-                        numBadgeClass,
-                        mode === "bn" && "font-bangla text-xs",
-                      )}
-                    >
-                      {mode === "bn" ? numBn : numEn}
-                    </span>
-                    <h3
-                      lang={mode}
-                      className={cn(
-                        "font-display text-lg font-semibold text-fg-primary sm:text-[19px]",
-                        mode === "bn" && "leading-[1.35]",
-                      )}
-                    >
-                      {t(titleKey)}
-                    </h3>
-
-                    <p
-                      lang={mode}
-                      className={cn(
-                        "mt-1.5 text-sm leading-relaxed text-fg-secondary",
-                        mode === "bn" && "font-bangla",
-                      )}
-                    >
-                      {t(descKey)}
-                    </p>
-                  </div>
-                </li>
-              ),
-            )}
-          </ol>
-        </div>
+              <div className="min-w-0 pt-0.5 md:pt-1">
+                <span
+                  lang={mode}
+                  className={cn(
+                    "text-xs font-bold tracking-[0.06em] text-fg-muted",
+                    mode === "bn" ? "font-bangla text-sm" : "font-mono",
+                  )}
+                >
+                  {mode === "bn" ? numBn : numEn}
+                </span>
+                <h3
+                  lang={mode}
+                  className={cn(
+                    "mt-1 text-[17px] font-semibold text-fg-primary sm:text-[18px]",
+                    mode === "bn" && "font-bangla leading-[1.35]",
+                  )}
+                >
+                  {t(titleKey)}
+                </h3>
+                <p
+                  lang={mode}
+                  className={cn(
+                    "mt-1 max-w-[32ch] text-[14px] leading-relaxed text-fg-secondary md:mx-auto",
+                    mode === "bn" && "font-bangla",
+                  )}
+                >
+                  {t(descKey)}
+                </p>
+              </div>
+            </motion.li>
+          ))}
+        </ol>
       </div>
     </section>
   );

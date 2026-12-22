@@ -1,4 +1,5 @@
 import * as React from "react";
+import { MobileBottomNav } from "./mobile-bottom-nav";
 import { PublicHeader } from "./public-header";
 import { PublicFooter } from "./public-footer";
 import { PublicShellProvider } from "./public-shell-context";
@@ -12,6 +13,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
           {children}
         </main>
         <PublicFooter />
+        <MobileBottomNav />
       </div>
     </PublicShellProvider>
   );
