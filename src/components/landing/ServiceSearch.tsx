@@ -8,9 +8,14 @@ import { useLanguage } from "@/components/i18n/language-provider";
 import { usePublicShell } from "@/components/layout/public-shell-context";
 import { CATEGORY_ICONS } from "@/components/shared/CategoryCard";
 import { CATEGORY_ACCENTS } from "@/data/landing-config";
-import { getCategoryBySlug, MOCK_SAMPLE_SERVICES } from "@/data/mock-services";
-import { matchesServiceMultilingualQuery } from "@/i18n/search-aliases";
+import {
+  getCategoryBySlug,
+  MOCK_SAMPLE_SERVICES,
+  MOCK_SERVICE_CATEGORIES,
+} from "@/data/mock-services";
+import { highlightSearchText, searchServices } from "@/lib/search";
 import { cn } from "@/lib/cn";
+import type { ServiceCategorySlug } from "@/types/domain";
 
 /**
  * Compact hero service search reusing NearFix's existing English, Bengali,
@@ -22,6 +27,7 @@ export function ServiceSearch() {
   const { selectedAreaId } = usePublicShell();
 
   const [query, setQuery] = React.useState("");
+  const [debouncedQuery, setDebouncedQuery] = React.useState("");
   const [isOpen, setIsOpen] = React.useState(false);
   const [activeIndex, setActiveIndex] = React.useState(-1);
 
@@ -29,21 +35,28 @@ export function ServiceSearch() {
   const inputRef = React.useRef<HTMLInputElement>(null);
   const listboxId = React.useId();
 
+  React.useEffect(() => {
+    const t = window.setTimeout(() => setDebouncedQuery(query), 150);
+    return () => window.clearTimeout(t);
+  }, [query]);
+
+  const categoryLookup = React.useMemo(() => {
+    const map = new Map<ServiceCategorySlug, { en: string; bn: string }>();
+    for (const c of MOCK_SERVICE_CATEGORIES) {
+      map.set(c.slug, { en: c.name, bn: c.nameBn });
+    }
+    return map;
+  }, []);
+
   const matchingServices = React.useMemo(() => {
-    const trimmed = query.trim();
+    const trimmed = debouncedQuery.trim();
     if (!trimmed) {
       return MOCK_SAMPLE_SERVICES.filter((svc) => svc.featured).slice(0, 5);
     }
-
-    return MOCK_SAMPLE_SERVICES.filter((svc) => {
-      const cat = getCategoryBySlug(svc.category);
-      return matchesServiceMultilingualQuery(
-        svc,
-        trimmed,
-        cat ? { en: cat.name, bn: cat.nameBn } : undefined,
-      );
-    }).slice(0, 5);
-  }, [query]);
+    return searchServices(MOCK_SAMPLE_SERVICES, trimmed, categoryLookup, 5).map(
+      (hit) => hit.service,
+    );
+  }, [debouncedQuery, categoryLookup]);
 
   React.useEffect(() => {
     const handlePointerDown = (event: MouseEvent) => {
@@ -64,7 +77,7 @@ export function ServiceSearch() {
     if (cleaned) params.set("q", cleaned);
     if (selectedAreaId) params.set("area", selectedAreaId);
     setIsOpen(false);
-    router.push(params.toString() ? `/search?${params.toString()}` : "/services");
+    router.push(params.toString() ? `/services?${params.toString()}` : "/services");
   };
 
   const handleSubmit = (event: React.FormEvent) => {
@@ -227,7 +240,18 @@ export function ServiceSearch() {
                             mode === "bn" && "font-bangla",
                           )}
                         >
-                          {serviceTitle}
+                          {highlightSearchText(serviceTitle, debouncedQuery).map((seg, sIdx) =>
+                            seg.highlighted ? (
+                              <mark
+                                key={sIdx}
+                                className="rounded-[3px] bg-brand-wash px-0.5 text-brand-ink"
+                              >
+                                {seg.text}
+                              </mark>
+                            ) : (
+                              <React.Fragment key={sIdx}>{seg.text}</React.Fragment>
+                            ),
+                          )}
                         </span>
                       </span>
                       {categoryTitle ? (

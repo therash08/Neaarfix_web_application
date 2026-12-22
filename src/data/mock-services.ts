@@ -17,19 +17,10 @@ import {
   getSubcategoriesForCategory,
   type CatalogStatsSummary,
 } from "./catalog";
+import { ALL_SYLHET_AREA_IDS } from "./mock-areas";
 import { STANDARD_INSPECTION_FEE_BDT } from "./service-pricing";
 
-const ALL_SYLHET_SAMPLE_AREAS = [
-  "zindabazar",
-  "ambarkhana",
-  "uposhohor",
-  "subidbazar",
-  "mirabazar",
-  "shibganj",
-  "tilagor",
-  "pathantula",
-  "akhalia",
-];
+const ALL_SYLHET_SAMPLE_AREAS = ALL_SYLHET_AREA_IDS;
 
 const CENTRAL_SYLHET_SAMPLE_AREAS = [
   "zindabazar",

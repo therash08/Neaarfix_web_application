@@ -162,9 +162,12 @@ for (const rule of SEARCH_ALIAS_RULES) {
   }
 }
 
-// Check legacy preserved route
+// Check legacy preserved route and Phase 2 100+ catalog minimum
 if (!categorySlugSet.has("ac-repair")) {
   errors.push("Required legacy category slug 'ac-repair' is missing!");
+}
+if (MOCK_SAMPLE_SERVICES.length < 100) {
+  errors.push(`Catalog must contain at least 100 distinct services; found ${MOCK_SAMPLE_SERVICES.length}`);
 }
 
 const stats = getCatalogStats();

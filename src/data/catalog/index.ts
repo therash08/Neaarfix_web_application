@@ -26,6 +26,7 @@ import { EXPANSION_SERVICES_B } from "./services-expansion-b";
 import { EXPANSION_SERVICES_C } from "./services-expansion-c";
 import { EXPANSION_SERVICES_D } from "./services-expansion-d";
 import { EXPANSION_SERVICES_E } from "./services-expansion-e";
+import { EXPANSION_SERVICES_F } from "./services-expansion-f";
 
 export {
   CATALOG_CATEGORY_DEFS,
@@ -60,6 +61,21 @@ export function buildFullCatalogServices(
       detailedDescriptionBn: extra.detailedDescriptionBn,
       pricingMode: extra.pricingMode,
       pricingUnit: extra.pricingUnit,
+      priceSource:
+        svc.priceSource ??
+        (svc.pricingModel === "quote"
+          ? "Quote after scope review"
+          : "NearFix starter demo estimate (Sylhet)"),
+      priceSourceBn:
+        svc.priceSourceBn ??
+        (svc.pricingModel === "quote"
+          ? "কাজের পরিধি পর্যালোচনার পর কোটেশন"
+          : "NearFix প্রাথমিক ডেমো আনুমানিক মূল্য (সিলেট)"),
+      priceCheckedAt: svc.priceCheckedAt ?? "2026-12-22",
+      pricingConfidence:
+        svc.pricingConfidence ??
+        (svc.pricingModel === "quote" ? "quote-required" : "starter"),
+      bookingMode: svc.pricingModel === "quote" ? "quote-request" : "instant-demo",
       fulfillmentState: extra.fulfillmentState,
       publicationStatus: "PUBLISHED",
       requiresQualification: extra.requiresQualification ?? false,
@@ -87,6 +103,7 @@ export function buildFullCatalogServices(
     ...EXPANSION_SERVICES_C,
     ...EXPANSION_SERVICES_D,
     ...EXPANSION_SERVICES_E,
+    ...EXPANSION_SERVICES_F,
   ];
 }
 

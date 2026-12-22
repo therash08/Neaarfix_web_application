@@ -53,9 +53,11 @@ import {
 } from "@/data/mock-services";
 import { STANDARD_INSPECTION_FEE_BDT } from "@/data/service-pricing";
 import {
-  scoreServiceForQuery,
-  SEARCH_ALIAS_RULES,
-} from "@/i18n/search-aliases";
+  highlightSearchText,
+  QUICK_SEARCH_CHIPS,
+  searchServices,
+} from "@/lib/search";
+import { getSortableMaxPrice, getSortableMinPrice } from "@/lib/pricing";
 import { cn } from "@/lib/cn";
 import { formatBDT, formatLocalizedNumber } from "@/lib/format";
 import type {
@@ -102,12 +104,12 @@ const FULFILLMENT_OPTIONS: Array<{
   { value: "REQUEST_ONLY", en: "Quote / Request Only", bn: "কোটেশন / অনুরোধ ভিত্তিক" },
 ];
 
-const POPULAR_SEARCHES = SEARCH_ALIAS_RULES.slice(0, 8).map((rule) => ({
-  id: rule.id,
-  en: rule.suggestion.en,
-  bn: rule.suggestion.bn,
-  queryEn: rule.aliases[0],
-  queryBn: rule.aliases.find((a) => /[\u0980-\u09FF]/.test(a)) ?? rule.aliases[0],
+const POPULAR_SEARCHES = QUICK_SEARCH_CHIPS.map((chip, idx) => ({
+  id: `quick-${idx}`,
+  en: chip.en,
+  bn: chip.bn,
+  queryEn: chip.queryEn,
+  queryBn: chip.queryBn,
 }));
 
 export interface ServiceDiscoveryViewProps {
@@ -142,6 +144,9 @@ export function ServiceDiscoveryView({
       : "all";
 
   const [searchQuery, setSearchQuery] = React.useState(
+    searchParams.get("q") ?? initialQuery,
+  );
+  const [debouncedQuery, setDebouncedQuery] = React.useState(
     searchParams.get("q") ?? initialQuery,
   );
   const [selectedCategory, setSelectedCategory] = React.useState<
@@ -225,10 +230,40 @@ export function ServiceDiscoveryView({
     }
   };
 
+  // Debounce search query for smooth typing over 120+ services
+  React.useEffect(() => {
+    const t = window.setTimeout(() => setDebouncedQuery(searchQuery), 160);
+    return () => window.clearTimeout(t);
+  }, [searchQuery]);
+
+  // Sync URL query params into state when navigating via browser Back/Forward
+  React.useEffect(() => {
+    const urlQ = searchParams.get("q") ?? "";
+    const urlCat = searchParams.get("category");
+    const urlRoom = searchParams.get("room") as RoomId | null;
+    const urlArea = searchParams.get("area");
+    if (urlQ !== searchQuery && document.activeElement?.getAttribute("role") !== "combobox") {
+      setSearchQuery(urlQ);
+      setDebouncedQuery(urlQ);
+    }
+    if (!lockedCategory) {
+      const resolvedCat =
+        urlCat && getCategoryBySlug(urlCat)
+          ? (urlCat as ServiceCategorySlug)
+          : "all";
+      if (resolvedCat !== selectedCategory) setSelectedCategory(resolvedCat);
+    }
+    const resolvedRoom = urlRoom ?? "all";
+    if (resolvedRoom !== selectedRoom) setSelectedRoom(resolvedRoom);
+    const resolvedArea = urlArea ?? "all";
+    if (resolvedArea !== areaFilter && urlArea !== null) setAreaFilter(resolvedArea);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+
   // Sync key filters cleanly to URL query params for shareable URLs & Back/Forward
   React.useEffect(() => {
     const params = new URLSearchParams();
-    if (searchQuery.trim()) params.set("q", searchQuery.trim());
+    if (debouncedQuery.trim()) params.set("q", debouncedQuery.trim());
     if (!lockedCategory && selectedCategory !== "all") {
       params.set("category", selectedCategory);
     }
@@ -246,7 +281,7 @@ export function ServiceDiscoveryView({
       router.replace(nextUrl, { scroll: false });
     }
   }, [
-    searchQuery,
+    debouncedQuery,
     selectedCategory,
     selectedSubcategory,
     selectedRoom,
@@ -288,55 +323,49 @@ export function ServiceDiscoveryView({
 
   // Live ranked suggestions for search dropdown
   const liveSuggestions = React.useMemo(() => {
-    const q = searchQuery.trim();
+    const q = debouncedQuery.trim();
     if (q.length < 2) return [];
-    const scored = [];
-    for (const svc of MOCK_SAMPLE_SERVICES) {
-      const hit = scoreServiceForQuery(svc, q, categoryLookup.get(svc.category));
-      if (hit) scored.push(hit);
-    }
-    scored.sort((a, b) => b.score - a.score);
-    return scored.slice(0, 6).map((x) => x.service);
-  }, [searchQuery, categoryLookup]);
+    return searchServices(MOCK_SAMPLE_SERVICES, q, categoryLookup, 6).map(
+      (x) => x.service,
+    );
+  }, [debouncedQuery, categoryLookup]);
 
   const filteredServices = React.useMemo(() => {
-    const q = searchQuery.trim();
-    const scored: Array<{ service: (typeof MOCK_SAMPLE_SERVICES)[number]; score: number }> = [];
-
-    for (const service of MOCK_SAMPLE_SERVICES) {
+    const q = debouncedQuery.trim();
+    const basePool = MOCK_SAMPLE_SERVICES.filter((service) => {
       if (effectiveCategory !== "all") {
         const matchesCat =
           service.category === effectiveCategory ||
           (service.secondaryCategories?.includes(effectiveCategory) ?? false);
-        if (!matchesCat) continue;
+        if (!matchesCat) return false;
       }
 
       if (
         selectedSubcategory !== "all" &&
         service.subcategorySlug !== selectedSubcategory
       ) {
-        continue;
+        return false;
       }
 
       if (
         selectedRoom !== "all" &&
         !(service.rooms?.includes(selectedRoom) ?? false)
       ) {
-        continue;
+        return false;
       }
 
       if (
         areaFilter !== "all" &&
         !service.availableAreaIds.includes(areaFilter)
       ) {
-        continue;
+        return false;
       }
 
       const svcPricingMode: ServicePricingMode =
         service.pricingMode ??
         (service.pricingModel === "quote" ? "QUOTE_ONLY" : "FIXED");
       if (pricingModes.length > 0 && !pricingModes.includes(svcPricingMode)) {
-        continue;
+        return false;
       }
 
       const svcFulfillment: ServiceFulfillmentState =
@@ -346,52 +375,31 @@ export function ServiceDiscoveryView({
         fulfillmentFilters.length > 0 &&
         !fulfillmentFilters.includes(svcFulfillment)
       ) {
-        continue;
+        return false;
       }
 
-      if (durationFilter === "quick" && service.durationMinutes > 45) continue;
+      if (durationFilter === "quick" && service.durationMinutes > 45) return false;
       if (
         durationFilter === "standard" &&
         (service.durationMinutes <= 45 || service.durationMinutes > 90)
       ) {
-        continue;
+        return false;
       }
-      if (durationFilter === "extended" && service.durationMinutes <= 90) continue;
+      if (durationFilter === "extended" && service.durationMinutes <= 90) return false;
+      return true;
+    });
 
-      if (q) {
-        const hit = scoreServiceForQuery(
-          service,
-          q,
-          categoryLookup.get(service.category),
-        );
-        if (!hit) continue;
-        scored.push({ service, score: hit.score });
-      } else {
-        scored.push({ service, score: service.featured ? 10 : 1 });
-      }
-    }
+    const scored = searchServices(basePool, q, categoryLookup);
 
     if (sortBy === "price-asc") {
       // Never treat quote-only services as ৳0 / free — always place after priced services
-      scored.sort((a, b) => {
-        const aVal =
-          a.service.pricingModel === "quote" || a.service.estimatedMinBDT <= 0
-            ? Number.MAX_SAFE_INTEGER
-            : a.service.estimatedMinBDT;
-        const bVal =
-          b.service.pricingModel === "quote" || b.service.estimatedMinBDT <= 0
-            ? Number.MAX_SAFE_INTEGER
-            : b.service.estimatedMinBDT;
-        return aVal - bVal;
-      });
+      scored.sort(
+        (a, b) => getSortableMinPrice(a.service) - getSortableMinPrice(b.service),
+      );
     } else if (sortBy === "price-desc") {
-      scored.sort((a, b) => {
-        const aVal =
-          a.service.pricingModel === "quote" ? -1 : a.service.estimatedMaxBDT;
-        const bVal =
-          b.service.pricingModel === "quote" ? -1 : b.service.estimatedMaxBDT;
-        return bVal - aVal;
-      });
+      scored.sort(
+        (a, b) => getSortableMaxPrice(b.service) - getSortableMaxPrice(a.service),
+      );
     } else if (sortBy === "duration-asc") {
       scored.sort(
         (a, b) => a.service.durationMinutes - b.service.durationMinutes,
@@ -421,7 +429,7 @@ export function ServiceDiscoveryView({
     pricingModes,
     fulfillmentFilters,
     durationFilter,
-    searchQuery,
+    debouncedQuery,
     sortBy,
     categoryLookup,
     locale,
@@ -814,40 +822,64 @@ export function ServiceDiscoveryView({
                   role="listbox"
                   className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 overflow-hidden rounded-[var(--radius-lg)] border border-border-subtle bg-surface shadow-[var(--shadow-lg)]"
                 >
-                  {liveSuggestions.map((svc, idx) => (
-                    <li
-                      key={svc.id}
-                      role="option"
-                      aria-selected={idx === activeSuggestionIdx}
-                    >
-                      <button
-                        type="button"
-                        onMouseDown={(e) => {
-                          e.preventDefault();
-                          saveRecentSearch(svc.title);
-                          router.push(`/services/${svc.slug}`);
-                        }}
-                        className={cn(
-                          "flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-left text-sm transition-colors",
-                          idx === activeSuggestionIdx
-                            ? "bg-brand-wash text-brand-ink"
-                            : "hover:bg-subtle",
-                        )}
+                  {liveSuggestions.map((svc, idx) => {
+                    const activeTitle = mode === "bn" ? svc.titleBn : svc.title;
+                    const catLabel = categoryLookup.get(svc.category)?.[locale] ?? "";
+                    const segments = highlightSearchText(activeTitle, searchQuery);
+                    return (
+                      <li
+                        key={svc.id}
+                        role="option"
+                        aria-selected={idx === activeSuggestionIdx}
                       >
-                        <div className="min-w-0">
-                          <p className="truncate font-semibold text-fg-primary">
-                            {mode === "bn" ? svc.titleBn : svc.title}
-                          </p>
-                          <p className="truncate text-xs text-fg-muted">
-                            {mode === "bn" ? svc.title : svc.titleBn}
-                          </p>
-                        </div>
-                        <span className="shrink-0 text-xs font-semibold text-brand">
-                          {pick("View", "দেখুন")}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
+                        <button
+                          type="button"
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            saveRecentSearch(activeTitle);
+                            router.push(`/services/${svc.slug}`);
+                          }}
+                          className={cn(
+                            "flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-left text-sm transition-colors",
+                            idx === activeSuggestionIdx
+                              ? "bg-brand-wash text-brand-ink"
+                              : "hover:bg-subtle",
+                          )}
+                        >
+                          <div className="min-w-0">
+                            <p
+                              lang={mode}
+                              className={cn(
+                                "truncate font-semibold text-fg-primary",
+                                mode === "bn" && "font-bangla",
+                              )}
+                            >
+                              {segments.map((seg, sIdx) =>
+                                seg.highlighted ? (
+                                  <mark
+                                    key={sIdx}
+                                    className="rounded-[3px] bg-brand-wash px-0.5 text-brand-ink"
+                                  >
+                                    {seg.text}
+                                  </mark>
+                                ) : (
+                                  <React.Fragment key={sIdx}>{seg.text}</React.Fragment>
+                                ),
+                              )}
+                            </p>
+                            {catLabel ? (
+                              <p className="truncate text-xs text-fg-muted">
+                                {catLabel}
+                              </p>
+                            ) : null}
+                          </div>
+                          <span className="shrink-0 text-xs font-semibold text-brand">
+                            {pick("View", "দেখুন")}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
                 </ul>
               ) : null}
             </div>
@@ -866,7 +898,7 @@ export function ServiceDiscoveryView({
                       {activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
                     </Button>
                   </DrawerTrigger>
-                  <DrawerContent side="right">
+                  <DrawerContent side="bottom" className="pb-[env(safe-area-inset-bottom)]">
                     <DrawerHeader>
                       <DrawerTitle>
                         {pick("Refine Sylhet services", "সিলেটের সেবা ফিল্টার")}
@@ -1103,8 +1135,8 @@ export function ServiceDiscoveryView({
             )}
           </strong>{" "}
           {pick(
-            `Starter BDT estimates are preserved for select services (standard inspection ${formatBDT(STANDARD_INSPECTION_FEE_BDT)}, never charged twice). Newly added marketplace services use honest Request Quote pricing until local Sylhet market tariffs are finalized in Phase 07.`,
-            `নির্বাচিত সেবায় প্রাথমিক নমুনা মূল্য (৳) দেওয়া আছে (স্ট্যান্ডার্ড পরিদর্শন ${formatBDT(STANDARD_INSPECTION_FEE_BDT)})। নতুন যুক্ত সেবাগুলোতে চূড়ান্ত বাজারদর নির্ধারিত না হওয়া পর্যন্ত স্পষ্ট কোটেশন ব্যবস্থা রাখা হয়েছে।`,
+            `Starter demo estimates and preliminary Bangladesh marketplace ranges are shown in BDT (standard inspection ${formatBDT(STANDARD_INSPECTION_FEE_BDT)}, never charged twice). Quote-based services confirm final Sylhet pricing after reviewing scope.`,
+            `প্রাথমিক ডেমো মূল্য ও তুলনামূলক বাংলাদেশি বাজারদরের ধারণা টাকায় (৳) দেখানো হয়েছে (স্ট্যান্ডার্ড পরিদর্শন ${formatBDT(STANDARD_INSPECTION_FEE_BDT)}, দুইবার ধরা হয় না)। কোটেশন-ভিত্তিক সেবায় কাজের পরিধি দেখে সিলেটের চূড়ান্ত মূল্য জানানো হয়।`,
           )}
         </p>
       </div>
@@ -1239,6 +1271,7 @@ export function ServiceDiscoveryView({
                     key={service.id}
                     service={service}
                     view={viewMode}
+                    highlightQuery={debouncedQuery}
                   />
                 ))}
               </div>

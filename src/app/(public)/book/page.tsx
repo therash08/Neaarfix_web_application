@@ -6,12 +6,12 @@ import { BookingFlowClient } from "@/components/booking/booking-flow-client";
 export const metadata: Metadata = {
   title: "Book a Home Service in Sylhet",
   description:
-    "Request electrical, plumbing, AC repair, appliance, cleaning, painting, carpentry, or pest control services in Sylhet.",
+    "Complete a 3-step guest demo booking request for home repairs, cleaning, AC, plumbing, and electrical services in Sylhet.",
 };
 
 export default function BookServicePage() {
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+    <div className="nf-container py-8 sm:py-10 lg:py-12">
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
@@ -20,14 +20,13 @@ export default function BookServicePage() {
         ]}
       />
 
-      <header className="mt-5 mb-8 max-w-2xl">
-        <h1 className="font-display text-3xl font-medium leading-tight text-fg-primary sm:text-4xl">
+      <header className="mt-4 mb-6 max-w-2xl">
+        <h1 className="font-display text-3xl font-semibold leading-tight text-fg-primary sm:text-4xl">
           Book a home service in Sylhet
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-fg-secondary sm:text-base">
-          Complete your demo request across seven clear steps. Sample Sylhet
-          neighborhoods help illustrate the flow, and exact scope is always
-          confirmed before work begins.
+          Complete your guest demo booking in three simple steps — no login,
+          advance payment, or real personal details required.
         </p>
       </header>
 

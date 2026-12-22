@@ -9,7 +9,7 @@
 **Project:** Nearfix (Managed local home services & repair booking platform — Bangladesh)
 **Base Research:** Generated via `ui-ux-pro-max` (`local home services repair booking editorial minimal trust`) + calibrated with `frontend-design` anti-cliché discipline.
 
----
+
 
 ## Global Rules
 

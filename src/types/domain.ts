@@ -162,6 +162,15 @@ export interface ServiceItem {
   pricingModel: ServicePricingModel;
   pricingMode?: ServicePricingMode;
   pricingUnit?: ServicePricingUnit;
+  /** Phase 2 honest pricing transparency metadata. */
+  priceSource?: string;
+  priceSourceBn?: string;
+  priceCheckedAt?: string;
+  pricingConfidence?: "starter" | "preliminary-bd" | "quote-required";
+  bookingMode?: "instant-demo" | "quote-request";
+  inspectionFeeBDT?: number;
+  banglaKeywords?: string[];
+  banglishKeywords?: string[];
   fulfillmentState?: ServiceFulfillmentState;
   publicationStatus?: PublicationStatus;
   /** True when replacement parts, hardware, or major materials are billed separately upon approval. */
@@ -221,6 +230,12 @@ export interface ServiceArea {
   status: "active" | "upcoming";
   /** Explicitly flags initial sample location options (not verified live coverage). */
   isSampleOption: boolean;
+  /** Official SCC ward number when verified; null when multi-ward or newly reorganized. */
+  wardNumber?: number | null;
+  wardVerified?: boolean;
+  alternativeSpellings?: string[];
+  searchAliases?: string[];
+  isOtherManual?: boolean;
 }
 
 export type BookingStatus =

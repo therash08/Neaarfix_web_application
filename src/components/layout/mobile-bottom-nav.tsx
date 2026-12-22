@@ -36,7 +36,7 @@ export function MobileBottomNav() {
           ? "/provider/assigned"
           : "/provider/application-status"
         : "/customer/bookings"
-    : "/login/customer?next=%2Fcustomer%2Fbookings";
+    : "/bookings";
 
   const items = [
     {
@@ -62,6 +62,7 @@ export function MobileBottomNav() {
       href: bookingsHref,
       Icon: CalendarCheck,
       active:
+        pathname.startsWith("/bookings") ||
         pathname.startsWith("/customer/bookings") ||
         pathname.startsWith("/provider/assigned") ||
         pathname.startsWith("/admin/bookings") ||

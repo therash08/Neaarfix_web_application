@@ -12,6 +12,8 @@ export interface LocalizedPriceProps {
   pricingModel?: ServicePricingModel;
   /** Optional subtitle such as "Parts excl." */
   materialsExcluded?: boolean;
+  /** Compact spacing for dense mobile/grid cards. */
+  compact?: boolean;
   className?: string;
 }
 
@@ -23,6 +25,7 @@ export function LocalizedPrice({
   maxBDT = minBDT,
   pricingModel = "fixed",
   materialsExcluded = false,
+  compact = false,
   className,
 }: LocalizedPriceProps) {
   const { mode } = useLanguage();
@@ -43,7 +46,8 @@ export function LocalizedPrice({
         <span
           lang={mode}
           className={cn(
-            "mt-0.5 block text-sm font-semibold text-fg-primary",
+            "mt-0.5 block font-semibold text-fg-primary",
+            compact ? "text-[13px] sm:text-sm" : "text-sm",
             mode === "bn" && "font-bangla",
           )}
         >
@@ -81,7 +85,10 @@ export function LocalizedPrice({
         </span>
         <span
           lang="bn"
-          className="mt-0.5 block font-bangla text-base font-semibold tabular-nums text-fg-primary"
+          className={cn(
+            "mt-0.5 block font-bangla font-semibold tabular-nums text-fg-primary",
+            compact ? "text-[14.5px] sm:text-[15.5px]" : "text-base",
+          )}
         >
           {formatted}
         </span>
@@ -99,7 +106,12 @@ export function LocalizedPrice({
         {label.en}
         {materialsExcluded ? " · Parts excl." : ""}
       </span>
-      <span className="nf-price mt-0.5 block text-base text-fg-primary">
+      <span
+        className={cn(
+          "nf-price mt-0.5 block text-fg-primary",
+          compact ? "text-[14.5px] sm:text-[15.5px]" : "text-base",
+        )}
+      >
         {formatted}
       </span>
     </div>

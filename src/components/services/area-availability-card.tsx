@@ -13,7 +13,7 @@ import {
 import { BilingualText } from "@/components/i18n/bilingual-text";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { usePublicShell } from "@/components/layout/public-shell-context";
-import { Button, Select } from "@/components/ui";
+import { Button, LinkButton, Select } from "@/components/ui";
 import {
   DEFAULT_CITY_ID,
   getAreaById,
@@ -25,10 +25,13 @@ import {
   AVAILABILITY_LABELS_BN,
 } from "@/data/mock-services";
 import {
-  formatServicePrice,
   PRICING_MODEL_LABELS,
   STANDARD_INSPECTION_FEE_BDT,
 } from "@/data/service-pricing";
+import {
+  calculateDemoBookingPrice,
+  formatPriceBreakdownTotal,
+} from "@/lib/pricing";
 import { formatBDT, formatDurationMinutes } from "@/lib/format";
 import type { ServiceItem, ServiceVariant } from "@/types/domain";
 
@@ -51,7 +54,7 @@ export function AreaAvailabilityCard({
   onQuantityChange,
 }: AreaAvailabilityCardProps) {
   const { mode, locale, pick } = useLanguage();
-  const { selectedAreaId, setSelectedAreaId, openBooking } = usePublicShell();
+  const { selectedAreaId, setSelectedAreaId } = usePublicShell();
 
   const city = getCityById(DEFAULT_CITY_ID);
   const cityAreas = React.useMemo(() => getAreasByCity(city.id), [city.id]);
@@ -71,27 +74,19 @@ export function AreaAvailabilityCard({
   const selectedArea = getAreaById(selectedAreaId);
   const areaLabel = locale === "bn" ? selectedArea.nameBn : selectedArea.name;
 
-  const isQuote =
-    selectedVariant?.pricingMode === "QUOTE_ONLY" ||
-    service.pricingModel === "quote" ||
-    service.pricingMode === "QUOTE_ONLY";
+  const breakdown = calculateDemoBookingPrice({
+    service,
+    quantity,
+    variant: selectedVariant ?? null,
+  });
+  const isQuote = breakdown.isQuoteOnly;
 
   const fulfillment =
     service.fulfillmentState ?? (isQuote ? "REQUEST_ONLY" : "AVAILABLE");
   const isUnavailable =
     fulfillment === "UNAVAILABLE" || fulfillment === "COMING_SOON";
 
-  const effectiveMin =
-    selectedVariant && selectedVariant.priceBDT !== null
-      ? selectedVariant.priceBDT * quantity
-      : service.estimatedMinBDT * quantity;
-  const effectiveMax =
-    selectedVariant && selectedVariant.priceBDT !== null
-      ? (selectedVariant.maxPriceBDT ?? selectedVariant.priceBDT) * quantity
-      : service.estimatedMaxBDT * quantity;
-
-  const effectiveDuration =
-    selectedVariant?.durationMinutes ?? service.durationMinutes;
+  const effectiveDuration = breakdown.estimatedDurationMinutes;
 
   const tierLabel =
     locale === "bn"
@@ -100,8 +95,15 @@ export function AreaAvailabilityCard({
 
   const pricingTypeLabel = PRICING_MODEL_LABELS[service.pricingModel][locale];
   const priceDisplay = isQuote
-    ? pick("Request Quote", "মূল্য জানতে অনুরোধ করুন")
-    : formatServicePrice(effectiveMin, effectiveMax, service.pricingModel, locale);
+    ? pick("Request a Quote", "কোটেশন অনুরোধ করুন")
+    : formatPriceBreakdownTotal(breakdown, locale);
+
+  const bookParams = new URLSearchParams();
+  bookParams.set("service", service.slug);
+  bookParams.set("qty", String(breakdown.quantity));
+  if (selectedVariant?.slug) bookParams.set("variant", selectedVariant.slug);
+  if (selectedAreaId) bookParams.set("area", selectedAreaId);
+  const bookHref = `/book?${bookParams.toString()}`;
 
   return (
     <div className="rounded-[var(--radius-xl)] border border-border-subtle border-t-2 border-t-brand bg-surface p-6 shadow-[var(--shadow-sm)]">
@@ -257,22 +259,23 @@ export function AreaAvailabilityCard({
             {pick("Currently Unavailable", "বর্তমানে উপলব্ধ নয়")}
           </Button>
         ) : isQuote || fulfillment === "REQUEST_ONLY" ? (
-          <a
-            href="#request-quote"
-            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-brand px-5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-brand-hover"
-          >
-            <span>{pick("Request Quote", "মূল্য জানতে অনুরোধ করুন")}</span>
-            <ArrowRight size={16} aria-hidden={true} />
-          </a>
-        ) : (
-          <Button
+          <LinkButton
+            href={bookHref}
             size="lg"
             className="w-full"
             rightIcon={<ArrowRight size={16} aria-hidden={true} />}
-            onClick={() => openBooking({ serviceId: service.id })}
           >
-            {pick("Book Now", "এখনই বুক করুন")}
-          </Button>
+            {pick("Request Demo Quote", "ডেমো কোটেশন অনুরোধ")}
+          </LinkButton>
+        ) : (
+          <LinkButton
+            href={bookHref}
+            size="lg"
+            className="w-full"
+            rightIcon={<ArrowRight size={16} aria-hidden={true} />}
+          >
+            {pick("Book This Service", "এই সেবাটি বুক করুন")}
+          </LinkButton>
         )}
 
         <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[11px] text-fg-muted">

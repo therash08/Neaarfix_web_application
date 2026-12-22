@@ -1,3 +1,4 @@
+import { ALL_SYLHET_AREA_IDS } from "@/data/mock-areas";
 import { MEDIA_REGISTRY, type MediaAssetKey } from "@/data/media-registry";
 import type {
   RoomId,
@@ -6,21 +7,13 @@ import type {
   ServiceFaqItem,
   ServiceFulfillmentState,
   ServiceItem,
+  ServicePricingMode,
+  ServicePricingModel,
   ServicePricingUnit,
   ServiceVariant,
 } from "@/types/domain";
 
-export const ALL_SYLHET_SAMPLE_AREAS = [
-  "zindabazar",
-  "ambarkhana",
-  "uposhohor",
-  "subidbazar",
-  "mirabazar",
-  "shibganj",
-  "tilagor",
-  "pathantula",
-  "akhalia",
-];
+export const ALL_SYLHET_SAMPLE_AREAS = ALL_SYLHET_AREA_IDS;
 
 export interface CompactVariantInput {
   slug: string;
@@ -49,6 +42,19 @@ export interface CompactServiceInput {
   galleryKeys?: MediaAssetKey[];
   durationMinutes: number;
   pricingUnit?: ServicePricingUnit;
+  /** Optional Phase 2 priced estimate overrides; defaults to honest QUOTE_ONLY when omitted. */
+  estimatedMinBDT?: number;
+  estimatedMaxBDT?: number;
+  pricingModel?: ServicePricingModel;
+  pricingMode?: ServicePricingMode;
+  priceSource?: string;
+  priceSourceBn?: string;
+  priceCheckedAt?: string;
+  pricingConfidence?: "starter" | "preliminary-bd" | "quote-required";
+  inspectionFeeIncluded?: boolean;
+  inspectionFeeBDT?: number;
+  banglaKeywords?: string[];
+  banglishKeywords?: string[];
   fulfillmentState?: ServiceFulfillmentState;
   availabilityTier?: ServiceAvailabilityTier;
   materialsExcluded?: boolean;
@@ -74,8 +80,31 @@ export interface CompactServiceInput {
 export function buildCatalogService(input: CompactServiceInput): ServiceItem {
   const media = MEDIA_REGISTRY[input.mediaKey];
   const unit = input.pricingUnit ?? "CUSTOM_ASSESSMENT";
-  const fulfillment = input.fulfillmentState ?? "REQUEST_ONLY";
+  const hasPrice =
+    typeof input.estimatedMinBDT === "number" && input.estimatedMinBDT > 0;
+  const resolvedPricingMode: ServicePricingMode =
+    input.pricingMode ?? (hasPrice ? "FIXED" : "QUOTE_ONLY");
+  const resolvedPricingModel: ServicePricingModel =
+    input.pricingModel ?? (hasPrice ? "range" : "quote");
+  const fulfillment =
+    input.fulfillmentState ?? (hasPrice ? "AVAILABLE" : "REQUEST_ONLY");
   const materialsExcluded = input.materialsExcluded ?? true;
+  const minBDT = hasPrice ? input.estimatedMinBDT! : 0;
+  const maxBDT = hasPrice
+    ? Math.max(input.estimatedMinBDT!, input.estimatedMaxBDT ?? input.estimatedMinBDT!)
+    : 0;
+  const resolvedConfidence =
+    input.pricingConfidence ?? (hasPrice ? "preliminary-bd" : "quote-required");
+  const resolvedSource =
+    input.priceSource ??
+    (hasPrice
+      ? "Comparable BD marketplace estimate (preliminary for Sylhet)"
+      : "Quote after scope review");
+  const resolvedSourceBn =
+    input.priceSourceBn ??
+    (hasPrice
+      ? "তুলনামূলক বাংলাদেশি বাজার অনুমান (সিলেটে প্রাথমিক)"
+      : "কাজের পরিধি পর্যালোচনার পর কোটেশন");
 
   const variants: ServiceVariant[] = input.variants.map((v, i) => ({
     id: `${input.id}-var-${i + 1}`,
@@ -164,20 +193,30 @@ export function buildCatalogService(input: CompactServiceInput): ServiceItem {
     imageAlt: media.altEn,
     imageAltBn: media.altBn,
     galleryImages,
-    estimatedMinBDT: 0,
-    estimatedMaxBDT: 0,
-    pricingModel: "quote",
-    pricingMode: "QUOTE_ONLY",
+    estimatedMinBDT: minBDT,
+    estimatedMaxBDT: maxBDT,
+    pricingModel: resolvedPricingModel,
+    pricingMode: resolvedPricingMode,
     pricingUnit: unit,
+    priceSource: resolvedSource,
+    priceSourceBn: resolvedSourceBn,
+    priceCheckedAt: input.priceCheckedAt ?? "2026-12-22",
+    pricingConfidence: resolvedConfidence,
+    bookingMode: hasPrice ? "instant-demo" : "quote-request",
+    inspectionFeeBDT: input.inspectionFeeBDT,
+    banglaKeywords: input.banglaKeywords ?? [],
+    banglishKeywords: input.banglishKeywords ?? [],
     fulfillmentState: fulfillment,
     publicationStatus: "PUBLISHED",
     materialsExcluded,
-    inspectionFeeIncluded: false,
+    inspectionFeeIncluded: input.inspectionFeeIncluded ?? hasPrice,
     durationMinutes: input.durationMinutes,
-    pricingNote:
-      "Quote-based catalog service — pricing is confirmed after reviewing your task scope. Parts and materials are billed only upon approval.",
-    pricingNoteBn:
-      "কোটেশন-ভিত্তিক সেবা — কাজের পরিধি পর্যালোচনার পর চূড়ান্ত মূল্য জানানো হয়। যন্ত্রাংশ ও উপকরণ আপনার সম্মতি সাপেক্ষে।",
+    pricingNote: hasPrice
+      ? "Preliminary demo estimate (BDT). Materials, spare parts, or gas refills are excluded and require your approval before work starts."
+      : "Quote-based catalog service — pricing is confirmed after reviewing your task scope. Parts and materials are billed only upon approval.",
+    pricingNoteBn: hasPrice
+      ? "প্রাথমিক ডেমো আনুমানিক মূল্য (টাকা)। পার্টস, উপকরণ বা গ্যাস রিফিল আলাদা এবং আপনার সম্মতি সাপেক্ষে।"
+      : "কোটেশন-ভিত্তিক সেবা — কাজের পরিধি পর্যালোচনার পর চূড়ান্ত মূল্য জানানো হয়। যন্ত্রাংশ ও উপকরণ আপনার সম্মতি সাপেক্ষে।",
     availabilityTier: input.availabilityTier ?? "scheduled",
     availableAreaIds: ALL_SYLHET_SAMPLE_AREAS,
     featured: input.featured ?? false,

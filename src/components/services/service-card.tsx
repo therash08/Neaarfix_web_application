@@ -4,7 +4,6 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, Layers, ShieldAlert, Wrench } from "lucide-react";
-import { BilingualText } from "@/components/i18n/bilingual-text";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { usePublicShell } from "@/components/layout/public-shell-context";
 import { CATEGORY_ICONS } from "@/components/shared/CategoryCard";
@@ -14,15 +13,49 @@ import { CATEGORY_ACCENTS } from "@/data/landing-config";
 import { getCategoryBySlug } from "@/data/mock-services";
 import { cn } from "@/lib/cn";
 import { formatDurationMinutes } from "@/lib/format";
+import { highlightSearchText } from "@/lib/search";
 import type { ServiceItem } from "@/types/domain";
 import { FavouriteButton } from "./favourite-button";
 
 export interface ServiceCardProps {
   service: ServiceItem;
   view?: "grid" | "list";
+  /** Optional active search query for subtle matched-term highlighting in title. */
+  highlightQuery?: string;
 }
 
-export function ServiceCard({ service, view = "grid" }: ServiceCardProps) {
+function HighlightedTitle({
+  text,
+  query,
+}: {
+  text: string;
+  query?: string;
+}) {
+  if (!query || query.trim().length < 2) return <>{text}</>;
+  const segments = highlightSearchText(text, query);
+  return (
+    <>
+      {segments.map((seg, idx) =>
+        seg.highlighted ? (
+          <mark
+            key={idx}
+            className="rounded-[3px] bg-brand-wash px-0.5 text-brand-ink"
+          >
+            {seg.text}
+          </mark>
+        ) : (
+          <React.Fragment key={idx}>{seg.text}</React.Fragment>
+        ),
+      )}
+    </>
+  );
+}
+
+export function ServiceCard({
+  service,
+  view = "grid",
+  highlightQuery,
+}: ServiceCardProps) {
   const { mode, locale, pick } = useLanguage();
   const { openBooking } = usePublicShell();
   const [imgError, setImgError] = React.useState(false);
@@ -37,143 +70,173 @@ export function ServiceCard({ service, view = "grid" }: ServiceCardProps) {
       : category.name
     : service.category;
 
-  const fulfillment = service.fulfillmentState ?? (service.pricingModel === "quote" ? "REQUEST_ONLY" : "AVAILABLE");
-  const isQuote = service.pricingModel === "quote" || service.pricingMode === "QUOTE_ONLY";
-  const isUnavailable = fulfillment === "UNAVAILABLE" || fulfillment === "COMING_SOON";
+  const fulfillment =
+    service.fulfillmentState ??
+    (service.pricingModel === "quote" ? "REQUEST_ONLY" : "AVAILABLE");
+  const isQuote =
+    service.pricingModel === "quote" || service.pricingMode === "QUOTE_ONLY";
+  const isUnavailable =
+    fulfillment === "UNAVAILABLE" || fulfillment === "COMING_SOON";
   const variantCount = service.variants?.length ?? 0;
 
+  const activeTitle = mode === "bn" ? service.titleBn : service.title;
   const summaryText =
     mode === "bn" ? (service.summaryBn ?? service.summary) : service.summary;
 
   return (
     <article
       className={cn(
-        "group flex overflow-hidden rounded-[14px] border border-border-subtle bg-surface shadow-[var(--shadow-xs)] transition-[border-color,transform,box-shadow] duration-250 hover:-translate-y-1 hover:border-brand-border hover:shadow-[var(--shadow-md)]",
-        view === "list" ? "flex-col sm:flex-row" : "flex-col",
+        "group overflow-hidden rounded-[14px] border border-border-subtle bg-surface shadow-[var(--shadow-xs)] transition-[border-color,transform,box-shadow] duration-[220ms] hover:-translate-y-[3px] hover:border-brand-border hover:shadow-[var(--shadow-md)] motion-reduce:hover:translate-y-0",
+        view === "list"
+          ? "flex flex-row"
+          : "flex flex-row sm:flex-col",
       )}
     >
-      {/* Service Photograph with Graceful Branded Fallback (120px mobile / 152px desktop in grid) */}
+      {/* Thumbnail: Mobile compact horizontal (96px x 96px+) | Desktop grid (136px-144px tall) */}
       <div
         className={cn(
           "relative shrink-0 overflow-hidden bg-subtle",
           view === "list"
-            ? "h-[130px] w-full sm:h-auto sm:w-64"
-            : "h-[120px] w-full sm:h-[148px] lg:h-[152px]",
+            ? "w-[100px] min-h-[108px] sm:w-52 sm:h-auto"
+            : "w-[98px] min-h-[104px] sm:h-[136px] sm:w-full lg:h-[144px]",
         )}
         style={imgError ? { backgroundColor: accent.softBgHex } : undefined}
       >
         <Link
           href={`/services/${service.slug}`}
-          aria-label={mode === "bn" ? service.titleBn : service.title}
+          aria-label={activeTitle}
           className="relative block h-full w-full"
         >
           {!imgError && service.imageSrc ? (
             <Image
               src={service.imageSrc}
-              alt={mode === "bn" ? (service.imageAltBn ?? service.titleBn) : service.imageAlt}
+              alt={
+                mode === "bn"
+                  ? (service.imageAltBn ?? service.titleBn)
+                  : service.imageAlt
+              }
               fill
               loading="lazy"
               sizes={
                 view === "list"
-                  ? "(max-width: 640px) 100vw, 256px"
-                  : "(max-width: 640px) 50vw, (max-width: 1280px) 50vw, 33vw"
+                  ? "(max-width: 640px) 104px, 208px"
+                  : "(max-width: 640px) 104px, (max-width: 1280px) 50vw, 33vw"
               }
               onError={() => setImgError(true)}
               className="object-cover transition-transform duration-300 ease-[var(--ease-quiet)] group-hover:scale-[1.04]"
             />
           ) : (
-            <div className="flex h-full min-h-[120px] w-full flex-col items-center justify-center gap-2 px-4 text-center">
+            <div className="flex h-full min-h-[96px] w-full flex-col items-center justify-center gap-1.5 px-2 text-center">
               <CategoryIcon
-                className="h-9 w-9"
+                className="h-7 w-7 sm:h-8 sm:w-8"
                 style={{ color: accent.accentHex }}
                 aria-hidden="true"
               />
-              <span className="text-xs font-semibold text-fg-secondary">
+              <span className="hidden text-[11px] font-semibold text-fg-secondary sm:inline">
                 {categoryLabel}
               </span>
             </div>
           )}
         </Link>
 
-        {/* Colourful Category Badge */}
+        {/* Colourful Category Badge (desktop/sm+ overlay; mobile shows inline label cleanly) */}
         <Link
           href={`/services/category/${service.category}`}
-          className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold shadow-[var(--shadow-xs)] transition-transform duration-150 hover:scale-[1.03]"
+          className="hidden sm:inline-flex absolute left-2.5 top-2.5 items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold shadow-[var(--shadow-xs)] transition-transform duration-150 hover:scale-[1.03]"
           style={{
             backgroundColor: accent.softBgHex,
             color: accent.accentHex,
           }}
         >
           <CategoryIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
-          <span>{categoryLabel}</span>
+          <span className="truncate max-w-[140px]">{categoryLabel}</span>
         </Link>
 
         {/* Favourite Action */}
-        <div className="absolute right-3 top-3">
+        <div
+          className={cn(
+            "absolute right-1.5 top-1.5 sm:right-2.5 sm:top-2.5",
+            view === "grid" && "scale-[0.85] sm:scale-100 origin-top-right",
+          )}
+        >
           <FavouriteButton
             serviceId={service.id}
-            serviceTitle={mode === "bn" ? service.titleBn : service.title}
+            serviceTitle={activeTitle}
           />
         </div>
       </div>
 
-      {/* Card Body */}
-      <div className="flex flex-1 flex-col p-5">
-        {/* Metadata Strip */}
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-fg-muted">
+      {/* Card Content */}
+      <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-4">
+        {/* Category pill on mobile only + metadata */}
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-fg-muted sm:text-xs">
+          <span
+            className="inline-flex sm:hidden items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
+            style={{
+              backgroundColor: accent.softBgHex,
+              color: accent.accentHex,
+            }}
+          >
+            {categoryLabel}
+          </span>
           <span className="inline-flex items-center gap-1">
-            <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <Clock className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
             {formatDurationMinutes(service.durationMinutes, mode)}
           </span>
           {variantCount > 0 ? (
-            <>
+            <span className="hidden sm:inline-flex items-center gap-1">
               <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1">
-                <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                {pick(
-                  `${variantCount} ${variantCount === 1 ? "option" : "options"}`,
-                  `${variantCount}টি ধরন`,
-                )}
-              </span>
-            </>
+              <Layers className="h-3 w-3 shrink-0" aria-hidden="true" />
+              {pick(
+                `${variantCount} ${variantCount === 1 ? "option" : "options"}`,
+                `${variantCount}টি ধরন`,
+              )}
+            </span>
           ) : null}
           {service.requiresQualification ? (
-            <>
+            <span className="hidden sm:inline-flex items-center gap-1 text-amber-700 dark:text-amber-300">
               <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300">
-                <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                {pick("Qualified specialist", "দক্ষ বিশেষজ্ঞ")}
-              </span>
-            </>
+              <ShieldAlert className="h-3 w-3 shrink-0" aria-hidden="true" />
+              {pick("Specialist", "বিশেষজ্ঞ")}
+            </span>
           ) : null}
         </div>
 
-        {/* Bilingual Title */}
-        <h3 className="nf-service-title mt-2 text-fg-primary">
+        {/* Single-language Title (matching active locale strictly) */}
+        <h3
+          lang={mode}
+          className={cn(
+            "nf-service-title mt-1 line-clamp-2 text-[14.5px] font-semibold leading-snug text-fg-primary sm:mt-1.5 sm:text-[15.5px]",
+            mode === "bn" && "font-bangla leading-[1.35]",
+          )}
+        >
           <Link
             href={`/services/${service.slug}`}
-            className="block transition-colors duration-150 hover:text-brand"
+            className="transition-colors duration-150 hover:text-brand"
           >
-            <BilingualText
-              en={service.title}
-              bn={service.titleBn}
-              bothLayout="stacked"
-              bnClassName="mt-0.5 text-xs font-medium text-fg-secondary"
-            />
+            <HighlightedTitle text={activeTitle} query={highlightQuery} />
           </Link>
         </h3>
 
-        <p className="mt-2 flex-1 line-clamp-2 text-sm leading-relaxed text-fg-secondary">
+        {/* Summary (compact on mobile, 2 lines on desktop) */}
+        <p
+          lang={mode}
+          className={cn(
+            "mt-1 hidden flex-1 line-clamp-2 text-[13px] leading-relaxed text-fg-secondary sm:block",
+            mode === "bn" && "font-bangla",
+          )}
+        >
           {summaryText}
         </p>
 
-        {/* Localized Price & Truthful Action Row */}
-        <div className="mt-4 flex flex-wrap items-end justify-between gap-3 border-t border-border-subtle pt-4">
+        {/* Price & Action Row */}
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-2 border-t border-border-subtle/80 pt-2.5 sm:mt-3.5 sm:pt-3">
           <LocalizedPrice
             minBDT={service.estimatedMinBDT}
             maxBDT={service.estimatedMaxBDT}
             pricingModel={service.pricingModel}
             materialsExcluded={service.materialsExcluded}
+            compact
           />
 
           <div className="flex items-center gap-1.5">
@@ -181,38 +244,34 @@ export function ServiceCard({ service, view = "grid" }: ServiceCardProps) {
               href={`/services/${service.slug}`}
               variant="ghost"
               size="sm"
-              className="min-h-10"
+              className="hidden sm:inline-flex min-h-9 px-2.5 text-xs"
             >
-              <BilingualText
-                en="View Details"
-                bn="বিস্তারিত দেখুন"
-                bothLayout="primary-only"
-              />
+              {pick("Details", "বিস্তারিত")}
             </LinkButton>
 
             {isUnavailable ? (
-              <span className="inline-flex min-h-10 items-center rounded-[var(--radius-md)] border border-border-subtle bg-subtle px-3 text-xs font-semibold text-fg-muted">
-                {pick("Currently Unavailable", "বর্তমানে উপলব্ধ নয়")}
+              <span className="inline-flex min-h-8 items-center rounded-[var(--radius-md)] border border-border-subtle bg-subtle px-2.5 text-[11px] font-semibold text-fg-muted sm:min-h-9 sm:text-xs">
+                {pick("Unavailable", "উপলব্ধ নয়")}
               </span>
             ) : isQuote || fulfillment === "REQUEST_ONLY" ? (
               <LinkButton
-                href={`/services/${service.slug}#request-quote`}
+                href={`/book?service=${service.slug}`}
                 variant="outline"
                 size="sm"
-                className="min-h-10"
-                rightIcon={<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />}
+                className="min-h-8 px-2.5 text-[11.5px] sm:min-h-9 sm:px-3 sm:text-xs"
+                rightIcon={<ArrowRight className="h-3 w-3" aria-hidden="true" />}
               >
-                {pick("Request Quote", "কোটেশন অনুরোধ")}
+                {pick("Quote", "কোটেশন")}
               </LinkButton>
             ) : (
               <Button
                 variant="primary"
                 size="sm"
-                className="min-h-10"
-                rightIcon={<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />}
+                className="min-h-8 px-2.5 text-[11.5px] sm:min-h-9 sm:px-3.5 sm:text-xs"
+                rightIcon={<ArrowRight className="h-3 w-3" aria-hidden="true" />}
                 onClick={() => openBooking({ serviceId: service.id })}
               >
-                {pick("Book Now", "এখনই বুক করুন")}
+                {pick("Book", "বুক")}
               </Button>
             )}
           </div>

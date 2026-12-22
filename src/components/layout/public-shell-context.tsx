@@ -14,11 +14,17 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui";
-import { DEFAULT_AREA_ID, MOCK_SERVICE_AREAS } from "@/data/mock-areas";
+import {
+  DEFAULT_AREA_ID,
+  MOCK_SERVICE_AREAS,
+  OTHER_SYLHET_AREA_ID,
+} from "@/data/mock-areas";
 import { MOCK_SAMPLE_SERVICES } from "@/data/mock-services";
 import type { ServiceCategorySlug } from "@/types/domain";
 
 export const LOCATION_STORAGE_KEY = "nearfix-location-area";
+export const CUSTOM_LOCATION_STORAGE_KEY = "nearfix-custom-area-text";
+export const RECENT_AREAS_STORAGE_KEY = "nearfix-recent-areas";
 
 export type LegalDocKey = "privacy" | "terms" | "guidelines";
 
@@ -31,6 +37,9 @@ export interface BookingPrefill {
 interface PublicShellContextValue {
   selectedAreaId: string;
   setSelectedAreaId: (areaId: string) => void;
+  customAreaText: string;
+  setCustomAreaText: (text: string) => void;
+  recentAreaIds: string[];
   resetSelectedArea: () => void;
   selectedAreaName: string;
   selectedAreaNameBn: string;
@@ -131,6 +140,8 @@ export function PublicShellProvider({
   const { mode, pick } = useLanguage();
   const [selectedAreaId, setSelectedAreaIdState] =
     React.useState(DEFAULT_AREA_ID);
+  const [customAreaText, setCustomAreaTextState] = React.useState("");
+  const [recentAreaIds, setRecentAreaIds] = React.useState<string[]>([]);
   const [legalDoc, setLegalDoc] = React.useState<LegalDocKey | null>(null);
 
   React.useEffect(() => {
@@ -138,6 +149,19 @@ export function PublicShellProvider({
       const stored = window.localStorage.getItem(LOCATION_STORAGE_KEY);
       if (isValidAreaId(stored)) {
         setSelectedAreaIdState(stored);
+      }
+      const storedCustom = window.localStorage.getItem(CUSTOM_LOCATION_STORAGE_KEY);
+      if (storedCustom) {
+        setCustomAreaTextState(storedCustom);
+      }
+      const storedRecent = window.localStorage.getItem(RECENT_AREAS_STORAGE_KEY);
+      if (storedRecent) {
+        const parsed = JSON.parse(storedRecent);
+        if (Array.isArray(parsed)) {
+          setRecentAreaIds(
+            parsed.filter((id): id is string => typeof id === "string" && isValidAreaId(id)).slice(0, 4),
+          );
+        }
       }
     } catch {
       // Storage unavailable
@@ -147,6 +171,16 @@ export function PublicShellProvider({
   const setSelectedAreaId = React.useCallback((areaId: string) => {
     const resolved = isValidAreaId(areaId) ? areaId : DEFAULT_AREA_ID;
     setSelectedAreaIdState(resolved);
+    setRecentAreaIds((prev) => {
+      if (resolved === OTHER_SYLHET_AREA_ID) return prev;
+      const next = [resolved, ...prev.filter((id) => id !== resolved)].slice(0, 4);
+      try {
+        window.localStorage.setItem(RECENT_AREAS_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Storage unavailable
+      }
+      return next;
+    });
     try {
       window.localStorage.setItem(LOCATION_STORAGE_KEY, resolved);
     } catch {
@@ -154,9 +188,20 @@ export function PublicShellProvider({
     }
   }, []);
 
+  const setCustomAreaText = React.useCallback((text: string) => {
+    const cleaned = text.slice(0, 80);
+    setCustomAreaTextState(cleaned);
+    try {
+      window.localStorage.setItem(CUSTOM_LOCATION_STORAGE_KEY, cleaned);
+    } catch {
+      // Storage unavailable
+    }
+  }, []);
+
   const resetSelectedArea = React.useCallback(() => {
     setSelectedAreaId(DEFAULT_AREA_ID);
-  }, [setSelectedAreaId]);
+    setCustomAreaText("");
+  }, [setSelectedAreaId, setCustomAreaText]);
 
   const selectedArea = React.useMemo(
     () =>
@@ -164,6 +209,15 @@ export function PublicShellProvider({
       MOCK_SERVICE_AREAS[0],
     [selectedAreaId],
   );
+
+  const selectedAreaName =
+    selectedArea.id === OTHER_SYLHET_AREA_ID && customAreaText.trim()
+      ? customAreaText.trim()
+      : selectedArea.name;
+  const selectedAreaNameBn =
+    selectedArea.id === OTHER_SYLHET_AREA_ID && customAreaText.trim()
+      ? customAreaText.trim()
+      : selectedArea.nameBn;
 
   const openBooking = React.useCallback(
     (prefill?: BookingPrefill) => {
@@ -197,9 +251,12 @@ export function PublicShellProvider({
     () => ({
       selectedAreaId,
       setSelectedAreaId,
+      customAreaText,
+      setCustomAreaText,
+      recentAreaIds,
       resetSelectedArea,
-      selectedAreaName: selectedArea.name,
-      selectedAreaNameBn: selectedArea.nameBn,
+      selectedAreaName,
+      selectedAreaNameBn,
       openBooking,
       openLogin,
       openLegalDoc,
@@ -207,9 +264,12 @@ export function PublicShellProvider({
     [
       selectedAreaId,
       setSelectedAreaId,
+      customAreaText,
+      setCustomAreaText,
+      recentAreaIds,
       resetSelectedArea,
-      selectedArea.name,
-      selectedArea.nameBn,
+      selectedAreaName,
+      selectedAreaNameBn,
       openBooking,
       openLogin,
       openLegalDoc,

@@ -110,7 +110,7 @@ export function ServiceDetailView({
     service.pricingModel === "quote" || service.pricingMode === "QUOTE_ONLY";
 
   return (
-    <div className="pb-28 lg:pb-16">
+    <div className="pb-40 lg:pb-16">
       <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
         {/* Breadcrumb Navigation */}
         <Breadcrumbs
@@ -185,7 +185,7 @@ export function ServiceDetailView({
               {/* Service Image Gallery with Honest Branded Fallback */}
               <figure className="space-y-3">
                 <div
-                  className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-xl)] border border-border-subtle bg-subtle shadow-[var(--shadow-sm)]"
+                  className="relative aspect-[16/10] max-h-[320px] w-full overflow-hidden rounded-[var(--radius-xl)] border border-border-subtle bg-subtle shadow-[var(--shadow-sm)] sm:max-h-[350px]"
                   style={imgError ? { backgroundColor: accent.softBgHex } : undefined}
                 >
                   {!imgError && activePhoto?.src ? (
@@ -477,6 +477,18 @@ export function ServiceDetailView({
                   </div>
                 ))}
               </div>
+
+              {service.priceSource ? (
+                <p className="mt-3 text-[11.5px] leading-relaxed text-fg-muted">
+                  <strong className="font-semibold text-fg-secondary">
+                    {pick("Pricing basis:", "মূল্যের ভিত্তি:")}
+                  </strong>{" "}
+                  {mode === "bn"
+                    ? (service.priceSourceBn ?? service.priceSource)
+                    : service.priceSource}
+                  {service.priceCheckedAt ? ` (${service.priceCheckedAt})` : ""}
+                </p>
+              ) : null}
             </section>
 
             {/* Preparation Guidance */}
