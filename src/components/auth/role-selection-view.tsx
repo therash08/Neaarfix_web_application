@@ -6,16 +6,17 @@ import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
-  Lock,
+  Loader2,
   ShieldCheck,
+  Sparkles,
   UserRound,
   Wrench,
 } from "lucide-react";
+import { useAuth, type DemoSwitchTarget } from "@/components/auth/auth-provider";
 import { BrandLogo } from "@/components/brand/brand-logo";
-import { BilingualText } from "@/components/i18n/bilingual-text";
+import { useLanguage } from "@/components/i18n/language-provider";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
-import type { TranslationKey } from "@/i18n";
 import { cn } from "@/lib/cn";
 
 export interface RoleSelectionViewProps {
@@ -25,77 +26,118 @@ export interface RoleSelectionViewProps {
 
 interface RoleCardDef {
   id: "customer" | "provider" | "admin";
+  demoTarget: DemoSwitchTarget;
   icon: React.ElementType;
-  titleKey: TranslationKey;
-  descKey: TranslationKey;
-  href: string;
-  accentBg: string;
-  accentText: string;
-  hoverBorder: string;
-  ctaKey: TranslationKey;
-  badgeKey?: TranslationKey;
+  titleEn: string;
+  titleBn: string;
+  descEn: string;
+  descBn: string;
+  primaryHref: string;
+  primaryEn: string;
+  primaryBn: string;
+  secondaryHref?: string;
+  secondaryEn?: string;
+  secondaryBn?: string;
+  demoCtaEn: string;
+  demoCtaBn: string;
+  iconWrapClass: string;
+  cardHoverClass: string;
+  demoBtnClass: string;
 }
 
 export function RoleSelectionView({ mode, nextPath }: RoleSelectionViewProps) {
   const prefersReduced = useReducedMotion();
+  const { mode: lang, pick } = useLanguage();
+  const { capabilities, switchDemoRole } = useAuth();
+  const [busyRole, setBusyRole] = React.useState<string | null>(null);
+  const [demoError, setDemoError] = React.useState<string | null>(null);
+
   const nextQuery = nextPath ? `?next=${encodeURIComponent(nextPath)}` : "";
+
+  const handleTryDemo = async (roleId: string, target: DemoSwitchTarget) => {
+    if (busyRole) return;
+    setDemoError(null);
+    setBusyRole(roleId);
+    const res = await switchDemoRole(target, nextPath ?? undefined);
+    if (!res.ok) {
+      setDemoError(res.error ?? pick("Demo sign-in unavailable.", "ডেমো লগইন উপলব্ধ নয়।"));
+      setBusyRole(null);
+    }
+  };
 
   const cards: RoleCardDef[] = [
     {
       id: "customer",
+      demoTarget: "customer",
       icon: UserRound,
-      titleKey: "auth.customer",
-      descKey: "auth.customerRoleDesc",
-      href:
+      titleEn: "Customer",
+      titleBn: "গ্রাহক",
+      descEn: "Book and manage home services across Sylhet.",
+      descBn: "সিলেটে হোম সার্ভিস বুক ও পরিচালনা করুন।",
+      primaryHref:
         mode === "login"
           ? `/login/customer${nextQuery}`
           : `/register/customer${nextQuery}`,
-      accentBg:
-        "bg-gradient-to-br from-[#123B67] via-[#2D6CDF] to-[#38BDF8] shadow-[0_6px_16px_rgba(45,108,223,0.28)]",
-      accentText: "text-role-customer-fg",
-      hoverBorder: "hover:border-brand focus-visible:border-brand",
-      ctaKey: mode === "login" ? "auth.login" : "auth.createAccount",
+      primaryEn: mode === "login" ? "Sign In" : "Create Account",
+      primaryBn: mode === "login" ? "সাইন ইন" : "অ্যাকাউন্ট তৈরি করুন",
+      secondaryHref: mode === "login" ? `/register/customer${nextQuery}` : `/login/customer${nextQuery}`,
+      secondaryEn: mode === "login" ? "Create Account" : "Sign In",
+      secondaryBn: mode === "login" ? "অ্যাকাউন্ট তৈরি করুন" : "সাইন ইন",
+      demoCtaEn: "Try Customer Demo",
+      demoCtaBn: "গ্রাহক ডেমো দেখুন",
+      iconWrapClass: "bg-pastel-blue text-brand-button dark:bg-brand-wash/40 dark:text-brand-ink",
+      cardHoverClass: "hover:border-brand-border",
+      demoBtnClass:
+        "bg-brand-button text-white hover:bg-brand-button-hover",
     },
     {
       id: "provider",
+      demoTarget: "provider",
       icon: Wrench,
-      titleKey: "auth.serviceProvider",
-      descKey: "auth.providerRoleDesc",
-      href:
+      titleEn: "Service Provider",
+      titleBn: "সেবাদাতা",
+      descEn: "Manage jobs, schedule, availability, and earnings.",
+      descBn: "কাজ, সময়সূচি, প্রাপ্যতা ও আয় পরিচালনা করুন।",
+      primaryHref:
         mode === "login"
           ? `/login/provider${nextQuery}`
           : "/register/provider",
-      accentBg:
-        "bg-gradient-to-br from-[#047857] via-[#10B981] to-[#14B8A6] shadow-[0_6px_16px_rgba(16,185,129,0.28)]",
-      accentText: "text-role-provider-fg",
-      hoverBorder:
-        "hover:border-accent-emerald focus-visible:border-accent-emerald",
-      ctaKey: mode === "login" ? "auth.login" : "auth.becomeProfessional",
+      primaryEn: mode === "login" ? "Sign In" : "Create Provider Account",
+      primaryBn: mode === "login" ? "সাইন ইন" : "সেবাদাতা হিসেবে যোগ দিন",
+      secondaryHref: mode === "login" ? "/register/provider" : `/login/provider${nextQuery}`,
+      secondaryEn: mode === "login" ? "Create Provider Account" : "Sign In",
+      secondaryBn: mode === "login" ? "সেবাদাতা আবেদন" : "সাইন ইন",
+      demoCtaEn: "Try Provider Demo",
+      demoCtaBn: "সেবাদাতা ডেমো দেখুন",
+      iconWrapClass: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300",
+      cardHoverClass: "hover:border-emerald-300 dark:hover:border-emerald-700",
+      demoBtnClass:
+        "bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500",
     },
     {
       id: "admin",
+      demoTarget: "admin",
       icon: ShieldCheck,
-      titleKey: "auth.administrator",
-      descKey: "auth.adminRoleDesc",
-      href:
-        mode === "login"
-          ? `/login/admin${nextQuery}`
-          : "/admin/accept-invitation",
-      accentBg:
-        "bg-gradient-to-br from-[#123B67] via-[#5B21B6] to-[#8B5CF6] shadow-[0_6px_16px_rgba(139,92,246,0.26)]",
-      accentText: "text-role-admin-fg",
-      hoverBorder:
-        "hover:border-accent-lavender focus-visible:border-accent-lavender",
-      ctaKey:
-        mode === "login" ? "auth.login" : "auth.invitationRequired",
-      badgeKey: mode === "register" ? "auth.invitationRequired" : undefined,
+      titleEn: "Admin",
+      titleBn: "প্রশাসক",
+      descEn: "Manage bookings, providers, catalog, and operations.",
+      descBn: "বুকিং, সেবাদাতা, ক্যাটালগ ও প্ল্যাটফর্ম পরিচালনা করুন।",
+      primaryHref: `/login/admin${nextQuery}`,
+      primaryEn: "Admin Sign In",
+      primaryBn: "অ্যাডমিন সাইন ইন",
+      demoCtaEn: "Try Admin Demo",
+      demoCtaBn: "অ্যাডমিন ডেমো দেখুন",
+      iconWrapClass: "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300",
+      cardHoverClass: "hover:border-indigo-300 dark:hover:border-indigo-700",
+      demoBtnClass:
+        "bg-indigo-700 text-white hover:bg-indigo-800 dark:bg-indigo-600 dark:hover:bg-indigo-500",
     },
   ];
 
   return (
     <div className="min-h-screen bg-canvas">
       {/* Top Bar */}
-      <header className="border-b border-border-subtle bg-surface/90 backdrop-blur-sm">
+      <header className="border-b border-border-subtle bg-surface/92 backdrop-blur-sm">
         <div className="nf-container flex h-16 items-center justify-between gap-4">
           <Link href="/" aria-label="NearFix Home">
             <BrandLogo variant="compact" />
@@ -107,155 +149,159 @@ export function RoleSelectionView({ mode, nextPath }: RoleSelectionViewProps) {
         </div>
       </header>
 
-      <main className="nf-container py-12 sm:py-16">
+      <main className="nf-container py-10 sm:py-14">
         <div className="mx-auto max-w-4xl">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-fg-secondary transition-colors hover:text-brand"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <BilingualText tKey="auth.backToHome" bothLayout="inline" />
-          </Link>
-
-          <div className="mt-6 text-center">
-            <span className="inline-flex items-center rounded-[var(--radius-sm)] border border-brand-border bg-brand-wash px-3 py-1 text-xs font-semibold text-brand-ink">
-              <BilingualText
-                tKey={mode === "login" ? "auth.login" : "auth.createAccount"}
-                bothLayout="inline"
-              />
-            </span>
-
-            <BilingualText
-              as="h1"
-              tKey="auth.welcomeToNearfix"
-              bothLayout="stacked"
-              className="mt-4 text-3xl font-extrabold tracking-[-0.03em] text-fg-primary sm:text-4xl"
-              bnClassName="mt-1.5 text-xl font-bold text-fg-secondary sm:text-2xl"
-            />
-
-            <BilingualText
-              as="p"
-              tKey="auth.chooseHowToContinue"
-              bothLayout="stacked"
-              className="mt-3 text-base text-fg-secondary"
-              bnClassName="mt-1 text-sm text-fg-muted"
-            />
-          </div>
-
-          {/* 3 Interactive Role Cards */}
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {cards.map((card, idx) => {
-              const Icon = card.icon;
-              return (
-                <motion.div
-                  key={card.id}
-                  initial={prefersReduced ? false : { opacity: 0.9, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.36,
-                    delay: prefersReduced ? 0 : idx * 0.07,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
-                  <Link
-                    href={card.href}
-                    className={cn(
-                      "group flex h-full flex-col justify-between rounded-[var(--radius-xl)] border border-border-subtle bg-surface p-6 shadow-[var(--shadow-sm)] transition-all duration-250",
-                      "hover:-translate-y-1 hover:shadow-[var(--shadow-md)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
-                      card.hoverBorder,
-                    )}
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <span
-                          className={cn(
-                            "inline-flex h-12 w-12 items-center justify-center rounded-[13px] text-white transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3",
-                            card.accentBg,
-                          )}
-                        >
-                          <Icon className="h-6 w-6" aria-hidden="true" />
-                        </span>
-                        {card.badgeKey ? (
-                          <span className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-violet-300/70 bg-[#F5F3FF] px-2 py-0.5 text-[11px] font-semibold text-[#6D28D9] dark:border-violet-800 dark:bg-violet-950/70 dark:text-violet-300">
-                            <Lock className="h-3 w-3" aria-hidden="true" />
-                            <BilingualText
-                              tKey={card.badgeKey}
-                              bothLayout="primary-only"
-                            />
-                          </span>
-                        ) : null}
-                      </div>
-
-                      <BilingualText
-                        as="h2"
-                        tKey={card.titleKey}
-                        bothLayout="stacked"
-                        className="mt-5 text-xl font-bold text-fg-primary"
-                        bnClassName="mt-0.5 text-sm font-semibold text-fg-secondary"
-                      />
-
-                      <BilingualText
-                        as="p"
-                        tKey={card.descKey}
-                        bothLayout="stacked"
-                        className="mt-2 text-sm leading-relaxed text-fg-secondary"
-                        bnClassName="mt-1 text-xs leading-relaxed text-fg-muted"
-                      />
-
-                      {card.id === "admin" && mode === "register" ? (
-                        <p className="mt-3 rounded-[var(--radius-md)] bg-subtle px-3 py-2 text-xs text-fg-muted">
-                          <BilingualText
-                            tKey="auth.adminInviteOnlyNote"
-                            bothLayout="primary-only"
-                          />
-                        </p>
-                      ) : null}
-                    </div>
-
-                    <div
-                      className={cn(
-                        "mt-6 flex items-center justify-between border-t border-border-subtle pt-4 text-sm font-semibold",
-                        card.accentText,
-                      )}
-                    >
-                      <BilingualText tKey={card.ctaKey} bothLayout="inline" />
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </div>
-                  </Link>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* Toggle between Login and Register */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm text-fg-secondary">
-            {mode === "login" ? (
-              <Link
-                href={`/register${nextQuery}`}
-                className="font-semibold text-brand hover:underline"
-              >
-                <BilingualText tKey="auth.createAccount" bothLayout="inline" />
-              </Link>
-            ) : (
-              <Link
-                href={`/login${nextQuery}`}
-                className="font-semibold text-brand hover:underline"
-              >
-                <BilingualText tKey="auth.login" bothLayout="inline" />
-              </Link>
-            )}
-            <span aria-hidden="true" className="text-border-strong">
-              ·
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/services"
-              className="text-fg-muted transition-colors hover:text-fg-primary hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-fg-secondary transition-colors hover:text-brand-button dark:hover:text-brand-ink"
             >
-              <BilingualText tKey="auth.browseAsGuest" bothLayout="inline" />
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span lang={lang} className={cn(lang === "bn" && "font-bangla")}>
+                {pick("Continue browsing services", "সেবা ব্রাউজ করতে থাকুন")}
+              </span>
             </Link>
+
+            {capabilities.demoMode ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-pastel-blue/50 px-2.5 py-1 text-[11px] font-semibold text-brand-button dark:bg-brand-wash/35 dark:text-brand-ink">
+                <Sparkles className="h-3 w-3" aria-hidden="true" />
+                {pick("Demo Mode · Local Synthetic Data", "ডেমো মোড · লোকাল নমুনা ডেটা")}
+              </span>
+            ) : null}
+          </div>
+
+          <div className="mt-8 text-center">
+            <h1
+              lang={lang}
+              className={cn(
+                "font-display text-3xl font-semibold tracking-tight text-fg-primary sm:text-4xl",
+                lang === "bn" && "font-bangla",
+              )}
+            >
+              {pick("Welcome to NearFix", "NearFix-এ স্বাগতম")}
+            </h1>
+            <p
+              lang={lang}
+              className={cn(
+                "mx-auto mt-2.5 max-w-lg text-sm leading-relaxed text-fg-secondary sm:text-base",
+                lang === "bn" && "font-bangla",
+              )}
+            >
+              {pick(
+                "Choose how you want to continue.",
+                "আপনি কীভাবে এগিয়ে যেতে চান তা নির্বাচন করুন।",
+              )}
+            </p>
+          </div>
+
+          {demoError ? (
+            <p
+              role="alert"
+              className="mx-auto mt-5 max-w-md rounded-[10px] border border-danger-border bg-danger-bg px-4 py-2.5 text-center text-xs font-medium text-danger-fg"
+            >
+              {demoError}
+            </p>
+          ) : null}
+
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {cards.map((card, idx) => {
+              const Icon = card.icon;
+              const isBusy = busyRole === card.id;
+              return (
+                <motion.section
+                  key={card.id}
+                  initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: prefersReduced ? 0 : idx * 0.06,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={cn(
+                    "flex flex-col rounded-[16px] border border-border-subtle bg-surface p-5 shadow-[var(--shadow-xs)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-md)] motion-reduce:hover:translate-y-0",
+                    card.cardHoverClass,
+                  )}
+                >
+                  <div
+                    className={cn(
+                      "inline-flex h-12 w-12 items-center justify-center rounded-[12px]",
+                      card.iconWrapClass,
+                    )}
+                  >
+                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  </div>
+
+                  <h2
+                    lang={lang}
+                    className={cn(
+                      "mt-4 font-display text-xl font-semibold text-fg-primary",
+                      lang === "bn" && "font-bangla",
+                    )}
+                  >
+                    {lang === "bn" ? card.titleBn : card.titleEn}
+                  </h2>
+
+                  <p
+                    lang={lang}
+                    className={cn(
+                      "mt-1.5 flex-1 text-sm leading-relaxed text-fg-secondary",
+                      lang === "bn" && "font-bangla",
+                    )}
+                  >
+                    {lang === "bn" ? card.descBn : card.descEn}
+                  </p>
+
+                  <div className="mt-5 space-y-2">
+                    {capabilities.demoMode ? (
+                      <button
+                        type="button"
+                        disabled={Boolean(busyRole)}
+                        onClick={() => void handleTryDemo(card.id, card.demoTarget)}
+                        className={cn(
+                          "inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[10px] px-4 text-sm font-semibold shadow-[var(--shadow-xs)] transition-[transform,background-color,opacity] duration-150 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60",
+                          card.demoBtnClass,
+                          lang === "bn" && "font-bangla",
+                        )}
+                      >
+                        {isBusy ? (
+                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <Sparkles className="h-4 w-4" aria-hidden="true" />
+                        )}
+                        <span>{lang === "bn" ? card.demoCtaBn : card.demoCtaEn}</span>
+                      </button>
+                    ) : null}
+
+                    <Link
+                      href={card.primaryHref}
+                      className={cn(
+                        "inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-[10px] border border-border-default bg-canvas px-3 text-xs font-semibold text-fg-primary transition-colors hover:border-border-strong hover:bg-subtle",
+                        lang === "bn" && "font-bangla",
+                      )}
+                    >
+                      <span>{lang === "bn" ? card.primaryBn : card.primaryEn}</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+
+                    {card.secondaryHref ? (
+                      <Link
+                        href={card.secondaryHref}
+                        className={cn(
+                          "block py-1 text-center text-xs font-medium text-fg-secondary transition-colors hover:text-brand-button dark:hover:text-brand-ink",
+                          lang === "bn" && "font-bangla",
+                        )}
+                      >
+                        {lang === "bn" ? card.secondaryBn : card.secondaryEn}
+                      </Link>
+                    ) : (
+                      <p className="py-1 text-center text-[11px] text-fg-muted">
+                        {pick("No public admin signup", "পাবলিক অ্যাডমিন সাইনআপ নেই")}
+                      </p>
+                    )}
+                  </div>
+                </motion.section>
+              );
+            })}
           </div>
         </div>
       </main>

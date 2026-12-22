@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { NextResponse } from "next/server";
+import { isDemoAuthMode } from "./demo-store";
 import { getCurrentSession } from "./session";
 import {
   AccountStatus,
@@ -70,6 +71,11 @@ export async function requirePageRole(
   }
 
   if (!allowedRoles.includes(user.role)) {
+    // In isolated Demo Mode, redirect wrong-role navigation cleanly to the user's own demo dashboard.
+    // Production DB mode strictly keeps /forbidden enforcement.
+    if (isDemoAuthMode()) {
+      redirect(getPostLoginDestination(user));
+    }
     redirect("/forbidden");
   }
 

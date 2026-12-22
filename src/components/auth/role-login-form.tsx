@@ -196,7 +196,7 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
                 type="button"
                 disabled={submitting}
                 onClick={() =>
-                  void handleDemoQuickLogin("customer@nearfix.demo", "Nearfix123!")
+                  void handleDemoQuickLogin("customer@nearfix.test", "Nearfix123!")
                 }
                 className="cursor-pointer rounded-[var(--radius-sm)] border border-brand-border bg-surface px-2.5 py-1.5 font-semibold text-brand-ink transition-colors hover:bg-brand hover:text-fg-on-brand"
               >
@@ -208,7 +208,7 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
                   type="button"
                   disabled={submitting}
                   onClick={() =>
-                    void handleDemoQuickLogin("provider@nearfix.demo", "Nearfix123!")
+                    void handleDemoQuickLogin("provider@nearfix.test", "Nearfix123!")
                   }
                   className="cursor-pointer rounded-[var(--radius-sm)] border border-emerald-400/70 bg-surface px-2.5 py-1.5 font-semibold text-emerald-700 transition-colors hover:bg-emerald-600 hover:text-white dark:text-emerald-300"
                 >
@@ -230,7 +230,7 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
                 type="button"
                 disabled={submitting}
                 onClick={() =>
-                  void handleDemoQuickLogin("admin@nearfix.demo", "NearfixAdmin123!")
+                  void handleDemoQuickLogin("admin@nearfix.test", "NearfixAdmin123!")
                 }
                 className="cursor-pointer rounded-[var(--radius-sm)] border border-violet-400/70 bg-surface px-2.5 py-1.5 font-semibold text-violet-800 transition-colors hover:bg-violet-700 hover:text-white dark:text-violet-300"
               >

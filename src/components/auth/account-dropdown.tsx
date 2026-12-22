@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import {
+  ArrowLeftRight,
   CalendarCheck,
   ChevronDown,
   ClipboardCheck,
@@ -13,6 +14,7 @@ import {
   MapPin,
   ShieldCheck,
   UserRound,
+  Wrench,
 } from "lucide-react";
 import { useAuth } from "@/components/auth/auth-provider";
 import { useLanguage } from "@/components/i18n/language-provider";
@@ -35,8 +37,8 @@ function getInitials(fullName: string): string {
 }
 
 export function AccountDropdown() {
-  const { user, logout } = useAuth();
-  const { mode, t } = useLanguage();
+  const { user, capabilities, logout, switchDemoRole } = useAuth();
+  const { mode, t, pick } = useLanguage();
 
   if (!user) return null;
 
@@ -213,6 +215,48 @@ export function AccountDropdown() {
             </DropdownMenuItem>
           </>
         )}
+
+        {capabilities.demoMode ? (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel className="px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wide text-fg-muted">
+              {pick("Switch Demo Role", "ডেমো ভূমিকা বদলান")}
+            </DropdownMenuLabel>
+            <DropdownMenuItem
+              disabled={user.role === UserRole.CUSTOMER}
+              onSelect={(e) => {
+                e.preventDefault();
+                void switchDemoRole("customer");
+              }}
+              className="flex items-center gap-2"
+            >
+              <UserRound className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
+              <span>{pick("Customer Demo", "গ্রাহক ডেমো")}</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              disabled={isApprovedProvider}
+              onSelect={(e) => {
+                e.preventDefault();
+                void switchDemoRole("provider");
+              }}
+              className="flex items-center gap-2"
+            >
+              <Wrench className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+              <span>{pick("Provider Demo", "সেবাদাতা ডেমো")}</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              disabled={isAdmin}
+              onSelect={(e) => {
+                e.preventDefault();
+                void switchDemoRole("admin");
+              }}
+              className="flex items-center gap-2"
+            >
+              <ArrowLeftRight className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
+              <span>{pick("Admin Demo", "অ্যাডমিন ডেমো")}</span>
+            </DropdownMenuItem>
+          </>
+        ) : null}
 
         <DropdownMenuSeparator />
 

@@ -29,6 +29,10 @@ import {
 } from "@phosphor-icons/react";
 import { cn } from "@/lib/cn";
 import { NearfixLogo } from "@/components/brand/nearfix-logo";
+import {
+  DemoNotificationBell,
+  DemoRoleSwitcher,
+} from "@/components/demo/demo-role-switcher";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
@@ -405,9 +409,8 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2">
-            <Badge variant="neutral" className="hidden xl:inline-flex">
-              Demo Operations
-            </Badge>
+            <DemoRoleSwitcher currentRole="admin" />
+            <DemoNotificationBell role="admin" allHref="/admin/notifications" />
 
             <LanguageSwitcher />
             <ThemeSwitcher variant="compact" />

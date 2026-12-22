@@ -14,6 +14,7 @@ import {
   Tray,
 } from "@phosphor-icons/react";
 import { useLanguage } from "@/components/i18n/language-provider";
+import { DemoProviderLivePanel } from "@/components/demo/demo-provider-live-panel";
 import { DeclineRequestDialog } from "@/components/technician/decline-request-dialog";
 import { FieldJobCard } from "@/components/technician/field-job-card";
 import { useTechnicianPortal } from "@/components/technician/technician-portal-context";
@@ -133,6 +134,8 @@ export default function ProviderDashboardPage() {
           </Button>
         </div>
       </header>
+
+      <DemoProviderLivePanel />
 
       {/* Colourful 4-Metric Field Summary Strip */}
       <section

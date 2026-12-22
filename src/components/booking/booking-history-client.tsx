@@ -10,6 +10,7 @@ import {
   Trash2,
   XCircle,
 } from "lucide-react";
+import { useDemoMarketplace } from "@/components/demo/demo-marketplace-provider";
 import { useLanguage } from "@/components/i18n/language-provider";
 import {
   Button,
@@ -32,7 +33,6 @@ import {
   generateUpcomingDhakaDates,
   getAvailableDhakaTimeSlots,
   getStatusLabel,
-  loadDemoBookings,
   rescheduleDemoBooking,
   type DemoBookingRecord,
   type DemoBookingStatus,
@@ -64,8 +64,55 @@ function statusTone(status: DemoBookingStatus): string {
 
 export function BookingHistoryClient() {
   const { mode, locale, pick } = useLanguage();
-  const [bookings, setBookings] = React.useState<DemoBookingRecord[]>([]);
-  const [loaded, setLoaded] = React.useState(false);
+  const {
+    state: marketplace,
+    hydrated,
+    rescheduleBooking: rescheduleShared,
+    cancelBooking: cancelShared,
+    resetDemoData,
+  } = useDemoMarketplace();
+  const bookings = React.useMemo<DemoBookingRecord[]>(
+    () =>
+      marketplace.bookings.map((b) => ({
+        id: b.id,
+        status: b.status,
+        serviceId: b.serviceId,
+        serviceSlug: b.serviceSlug,
+        serviceTitleEn: b.serviceTitleEn,
+        serviceTitleBn: b.serviceTitleBn,
+        categorySlug: b.categorySlug,
+        variantSlug: b.variantSlug,
+        variantNameEn: b.variantNameEn,
+        variantNameBn: b.variantNameBn,
+        visitMode: b.visitMode,
+        quantity: b.quantity,
+        isQuoteOnly: b.isQuoteOnly,
+        estimatedMinBDT: b.agreedPriceBDT ?? b.estimatedMinBDT,
+        estimatedMaxBDT: b.agreedPriceBDT ?? b.estimatedMaxBDT,
+        inspectionFeeIncluded: !b.isQuoteOnly,
+        estimatedDurationMinutes: b.estimatedDurationMinutes,
+        areaId: b.areaId,
+        areaNameEn: b.areaNameEn,
+        areaNameBn: b.areaNameBn,
+        customAreaLabel: b.customAreaLabel,
+        address: b.address,
+        landmark: b.landmark,
+        notes: b.notes,
+        scheduledDate: b.scheduledDate,
+        slotId: b.slotId,
+        slotLabelEn: b.slotLabelEn,
+        slotLabelBn: b.slotLabelBn,
+        contactName: b.customerName,
+        contactPhone: b.customerPhone,
+        paymentLabelEn: b.paymentLabelEn,
+        paymentLabelBn: b.paymentLabelBn,
+        createdAt: b.createdAt,
+        updatedAt: b.updatedAt,
+        cancelReason: b.cancelReason,
+      })),
+    [marketplace.bookings],
+  );
+  const loaded = hydrated;
   const [filter, setFilter] = React.useState<HistoryFilter>("all");
 
   // Dialog states
@@ -78,11 +125,6 @@ export function BookingHistoryClient() {
   const [cancelTarget, setCancelTarget] =
     React.useState<DemoBookingRecord | null>(null);
   const [showClearConfirm, setShowClearConfirm] = React.useState(false);
-
-  React.useEffect(() => {
-    setBookings(loadDemoBookings());
-    setLoaded(true);
-  }, []);
 
   const upcomingDates = React.useMemo(() => generateUpcomingDhakaDates(7), []);
   const rescheduleSlots = React.useMemo(
@@ -115,25 +157,26 @@ export function BookingHistoryClient() {
       (s) => s.id === newSlotId && s.available,
     );
     if (!chosenSlot) return;
-    const updated = rescheduleDemoBooking(
+    rescheduleDemoBooking(rescheduleTarget.id, newDate, chosenSlot);
+    rescheduleShared(
       rescheduleTarget.id,
       newDate,
       chosenSlot,
+      rescheduleTarget.contactName || "Customer",
     );
-    setBookings(updated);
     setRescheduleTarget(null);
   };
 
   const handleConfirmCancel = () => {
     if (!cancelTarget) return;
-    const updated = cancelDemoBooking(cancelTarget.id);
-    setBookings(updated);
+    cancelDemoBooking(cancelTarget.id);
+    cancelShared(cancelTarget.id, "customer", cancelTarget.contactName || "Customer");
     setCancelTarget(null);
   };
 
   const handleClearAll = () => {
     clearDemoBookings();
-    setBookings([]);
+    resetDemoData();
     setShowClearConfirm(false);
   };
 

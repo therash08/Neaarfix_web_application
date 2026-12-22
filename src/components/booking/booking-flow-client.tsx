@@ -19,6 +19,8 @@ import {
   Sparkles,
   UserRound,
 } from "lucide-react";
+import { useAuth } from "@/components/auth/auth-provider";
+import { useDemoMarketplace } from "@/components/demo/demo-marketplace-provider";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { usePublicShell } from "@/components/layout/public-shell-context";
 import { Button, Input, LinkButton, Select, Textarea } from "@/components/ui";
@@ -78,6 +80,8 @@ export function BookingFlowClient() {
   const searchParams = useSearchParams();
   const { mode, locale, pick } = useLanguage();
   const prefersReduced = useReducedMotion();
+  const { user } = useAuth();
+  const { createBooking } = useDemoMarketplace();
   const {
     selectedAreaId,
     setSelectedAreaId,
@@ -316,6 +320,47 @@ export function BookingFlowClient() {
     setIsSubmitting(true);
 
     window.setTimeout(() => {
+      const areaNameEn =
+        isManualArea && manualAreaLabel.trim()
+          ? manualAreaLabel.trim()
+          : activeArea.name;
+      const areaNameBn =
+        isManualArea && manualAreaLabel.trim()
+          ? manualAreaLabel.trim()
+          : activeArea.nameBn;
+
+      // Save into the centralized shared DemoMarketplace (visible to Customer, Provider, and Admin)
+      const sharedRes = createBooking({
+        customerId: user?.id ?? "demo-customer-001",
+        customerName: contactName.trim(),
+        customerPhone: contactPhone.trim(),
+        serviceId: service.id,
+        serviceSlug: service.slug,
+        serviceTitleEn: service.title,
+        serviceTitleBn: service.titleBn,
+        categorySlug: service.category,
+        variantSlug: selectedVariant?.slug ?? null,
+        variantNameEn: selectedVariant?.name ?? null,
+        variantNameBn: selectedVariant?.nameBn ?? null,
+        visitMode,
+        quantity: breakdown.quantity,
+        isQuoteOnly: breakdown.isQuoteOnly,
+        estimatedMinBDT: breakdown.minTotalBDT,
+        estimatedMaxBDT: breakdown.maxTotalBDT,
+        estimatedDurationMinutes: breakdown.estimatedDurationMinutes,
+        areaId: activeArea.id,
+        areaNameEn,
+        areaNameBn,
+        customAreaLabel: isManualArea ? manualAreaLabel.trim() : undefined,
+        address: address.trim(),
+        landmark: landmark.trim() || undefined,
+        notes: notes.trim() || undefined,
+        scheduledDate,
+        slotId: activeSlot.id,
+        slotLabelEn: activeSlot.labelEn,
+        slotLabelBn: activeSlot.labelBn,
+      });
+
       const saved = createDemoBooking({
         serviceId: service.id,
         serviceSlug: service.slug,
@@ -333,14 +378,8 @@ export function BookingFlowClient() {
         inspectionFeeIncluded: breakdown.inspectionFeeIncluded,
         estimatedDurationMinutes: breakdown.estimatedDurationMinutes,
         areaId: activeArea.id,
-        areaNameEn:
-          isManualArea && manualAreaLabel.trim()
-            ? manualAreaLabel.trim()
-            : activeArea.name,
-        areaNameBn:
-          isManualArea && manualAreaLabel.trim()
-            ? manualAreaLabel.trim()
-            : activeArea.nameBn,
+        areaNameEn,
+        areaNameBn,
         customAreaLabel: isManualArea ? manualAreaLabel.trim() : undefined,
         address: address.trim(),
         landmark: landmark.trim() || undefined,
@@ -354,7 +393,11 @@ export function BookingFlowClient() {
         paymentLabelEn: "Pay after service — Demo only",
         paymentLabelBn: "সেবার পর পেমেন্ট — শুধুমাত্র ডেমো",
       });
-      setConfirmedBooking(saved);
+
+      // Align confirmation reference with the shared marketplace record ID
+      setConfirmedBooking(
+        sharedRes.createdId ? { ...saved, id: sharedRes.createdId } : saved,
+      );
       setIsSubmitting(false);
       submitGuardRef.current = false;
       window.scrollTo({ top: 0, behavior: "smooth" });

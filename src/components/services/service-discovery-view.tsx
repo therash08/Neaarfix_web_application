@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { BilingualText } from "@/components/i18n/bilingual-text";
+import { useDemoMarketplace } from "@/components/demo/demo-marketplace-provider";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { usePublicShell } from "@/components/layout/public-shell-context";
 import { CategoryCard } from "@/components/shared/CategoryCard";
@@ -57,6 +58,7 @@ import {
   QUICK_SEARCH_CHIPS,
   searchServices,
 } from "@/lib/search";
+import { getEffectiveCatalogServices } from "@/lib/demo-marketplace";
 import { getSortableMaxPrice, getSortableMinPrice } from "@/lib/pricing";
 import { cn } from "@/lib/cn";
 import { formatBDT, formatLocalizedNumber } from "@/lib/format";
@@ -133,7 +135,16 @@ export function ServiceDiscoveryView({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { mode, locale, pick } = useLanguage();
+  const { state: marketplace } = useDemoMarketplace();
   const { setSelectedAreaId } = usePublicShell();
+  const effectiveServices = React.useMemo(
+    () =>
+      getEffectiveCatalogServices(
+        MOCK_SAMPLE_SERVICES,
+        marketplace.serviceOverrides,
+      ),
+    [marketplace.serviceOverrides],
+  );
 
   const city = getCityById(DEFAULT_CITY_ID);
   const cityAreas = React.useMemo(() => getAreasByCity(city.id), [city.id]);
@@ -325,14 +336,14 @@ export function ServiceDiscoveryView({
   const liveSuggestions = React.useMemo(() => {
     const q = debouncedQuery.trim();
     if (q.length < 2) return [];
-    return searchServices(MOCK_SAMPLE_SERVICES, q, categoryLookup, 6).map(
+    return searchServices(effectiveServices, q, categoryLookup, 6).map(
       (x) => x.service,
     );
-  }, [debouncedQuery, categoryLookup]);
+  }, [debouncedQuery, categoryLookup, effectiveServices]);
 
   const filteredServices = React.useMemo(() => {
     const q = debouncedQuery.trim();
-    const basePool = MOCK_SAMPLE_SERVICES.filter((service) => {
+    const basePool = effectiveServices.filter((service) => {
       if (effectiveCategory !== "all") {
         const matchesCat =
           service.category === effectiveCategory ||
@@ -422,6 +433,7 @@ export function ServiceDiscoveryView({
 
     return scored.map((item) => item.service);
   }, [
+    effectiveServices,
     effectiveCategory,
     selectedSubcategory,
     selectedRoom,

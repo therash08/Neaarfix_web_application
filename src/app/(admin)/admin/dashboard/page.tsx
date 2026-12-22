@@ -12,6 +12,7 @@ import {
 } from "@phosphor-icons/react";
 import { Badge, LinkButton } from "@/components/ui";
 import { useAdminPortal } from "@/components/admin/admin-portal-context";
+import { DemoAdminLivePanel } from "@/components/demo/demo-admin-live-panel";
 import {
   CategoryDemandChart,
   WeeklyBookingsChart,
@@ -139,6 +140,8 @@ export default function AdminDashboardPage() {
           </LinkButton>
         </div>
       </header>
+
+      <DemoAdminLivePanel />
 
       {/* Honest Demo Dataset Banner (Quiet Left Accent Strip) */}
       <div className="flex items-start gap-2.5 border-l-2 border-brand bg-subtle/80 py-3 pr-4 pl-4 text-xs leading-relaxed text-fg-secondary">

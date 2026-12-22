@@ -21,6 +21,7 @@ import {
 } from "@/components/dashboard/booking-action-dialogs";
 import { BookingStatusBadge } from "@/components/dashboard/booking-status-badge";
 import { useCustomerPortal } from "@/components/dashboard/customer-portal-context";
+import { DemoCustomerLivePanel } from "@/components/demo/demo-customer-live-panel";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { Button, EmptyState, LinkButton } from "@/components/ui";
 import { getAreaById } from "@/data/mock-areas";
@@ -149,6 +150,7 @@ export default function CustomerDashboardOverviewPage() {
 
   return (
     <div className="space-y-10">
+      <DemoCustomerLivePanel />
       {/* Personalized Welcome + Profile Summary Band */}
       <header className="flex flex-col justify-between gap-6 border-b border-border-subtle pb-7 lg:flex-row lg:items-end">
         <div className="flex items-start gap-4">

@@ -24,6 +24,10 @@ import {
 } from "@phosphor-icons/react";
 import { NearfixLogo } from "@/components/brand/nearfix-logo";
 import { useCustomerPortal } from "@/components/dashboard/customer-portal-context";
+import {
+  DemoNotificationBell,
+  DemoRoleSwitcher,
+} from "@/components/demo/demo-role-switcher";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
@@ -478,6 +482,11 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
               {pick("Book service", "সার্ভিস বুক করুন")}
             </LinkButton>
 
+            <DemoRoleSwitcher currentRole="customer" />
+            <DemoNotificationBell
+              role="customer"
+              allHref="/customer/notifications"
+            />
             <div className="hidden sm:block">
               <LanguageSwitcher />
             </div>

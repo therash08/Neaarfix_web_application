@@ -26,6 +26,10 @@ import {
 } from "@phosphor-icons/react";
 import { cn } from "@/lib/cn";
 import { NearfixLogo } from "@/components/brand/nearfix-logo";
+import {
+  DemoNotificationBell,
+  DemoRoleSwitcher,
+} from "@/components/demo/demo-role-switcher";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
@@ -489,6 +493,11 @@ export function TechnicianLayout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
+            <DemoRoleSwitcher currentRole="provider" />
+            <DemoNotificationBell
+              role="provider"
+              allHref="/provider/notifications"
+            />
             {/* Large-target On-Duty Toggle */}
             <button
               type="button"
