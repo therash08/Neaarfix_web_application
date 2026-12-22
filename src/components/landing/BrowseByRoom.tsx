@@ -111,7 +111,7 @@ export function BrowseByRoom() {
             return (
               <motion.div
                 key={room.id}
-                initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{

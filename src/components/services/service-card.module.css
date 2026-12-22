@@ -1,0 +1,222 @@
+/* Scoped ServiceCard & ServiceGrid layout module.
+ * Uses pure normal document flow for card body content and avoids
+ * overflow clipping on <article>, flex-grow on descriptions, and
+ * -webkit-box/line-clamp conflicts that can collapse or hide content.
+ */
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+  grid-auto-rows: auto;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .serviceGrid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 20px;
+  }
+}
+
+.serviceList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.serviceCard {
+  display: flex;
+  flex-direction: row;
+  align-self: start;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+  box-sizing: border-box;
+  opacity: 1;
+  visibility: visible;
+  overflow: visible;
+  transition:
+    border-color 200ms var(--ease-quiet),
+    transform 200ms var(--ease-quiet),
+    box-shadow 200ms var(--ease-quiet);
+}
+
+.serviceCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-border);
+  box-shadow: var(--shadow-md);
+}
+
+.serviceCardGrid {
+  flex-direction: row;
+}
+
+@media (min-width: 640px) {
+  .serviceCardGrid {
+    flex-direction: column;
+  }
+}
+
+.serviceCardList {
+  flex-direction: row;
+}
+
+.serviceImage {
+  position: relative;
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 96px;
+  min-height: 112px;
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+  border-radius: 13px 0 0 13px;
+}
+
+@media (min-width: 640px) {
+  .serviceCardGrid .serviceImage {
+    align-self: auto;
+    width: 100%;
+    height: 140px;
+    min-height: 140px;
+    border-radius: 13px 13px 0 0;
+  }
+
+  .serviceCardList .serviceImage {
+    width: 200px;
+    min-height: 144px;
+    border-radius: 13px 0 0 13px;
+  }
+}
+
+.serviceImageLink {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.serviceImageImg {
+  object-fit: cover;
+  transition: transform 300ms var(--ease-quiet);
+}
+
+.serviceCard:hover .serviceImageImg {
+  transform: scale(1.04);
+}
+
+.serviceBody {
+  display: block;
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+  padding: 12px 14px;
+  opacity: 1;
+  visibility: visible;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .serviceCardGrid .serviceBody {
+    flex: none;
+    padding: 14px 16px 16px;
+  }
+
+  .serviceCardList .serviceBody {
+    flex: 1 1 auto;
+    padding: 16px 18px;
+  }
+}
+
+.serviceMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--fg-muted);
+}
+
+.serviceTitle {
+  display: block;
+  margin: 6px 0;
+  font-size: 15.5px;
+  line-height: 1.36;
+  font-weight: 600;
+  color: var(--fg-primary);
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (min-width: 640px) {
+  .serviceTitle {
+    font-size: 16px;
+  }
+}
+
+.serviceTitleLink {
+  color: inherit;
+  transition: color 150ms var(--ease-quiet);
+}
+
+.serviceTitleLink:hover {
+  color: var(--brand-primary);
+}
+
+.serviceDescription {
+  display: block;
+  margin: 6px 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fg-secondary);
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (min-width: 640px) {
+  .serviceDescription {
+    font-size: 13.5px;
+  }
+}
+
+.serviceFooter {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  opacity: 1;
+  visibility: visible;
+}
+
+.serviceActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .serviceCard,
+  .serviceImageImg {
+    transition: none;
+  }
+
+  .serviceCard:hover,
+  .serviceCard:hover .serviceImageImg {
+    transform: none;
+  }
+}

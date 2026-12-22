@@ -71,6 +71,7 @@ import type {
 import { CustomServiceRequest } from "./custom-service-request";
 import { RecentlyViewedServices } from "./recently-viewed";
 import { ServiceCard } from "./service-card";
+import cardStyles from "./service-card.module.css";
 import { ServiceProblemFinder } from "./service-problem-finder";
 
 type SortOption =
@@ -199,6 +200,8 @@ export function ServiceDiscoveryView({
   );
   const [viewMode, setViewMode] = React.useState<"grid" | "list">("grid");
   const [showAllCategories, setShowAllCategories] = React.useState(false);
+  const [showAllSidebarCategories, setShowAllSidebarCategories] =
+    React.useState(false);
   const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE);
   const [isRefreshing, setIsRefreshing] = React.useState(false);
   const [showSuggestions, setShowSuggestions] = React.useState(false);
@@ -542,41 +545,71 @@ export function ServiceDiscoveryView({
       : currentAreaObj.name
     : null;
 
+  const selectedSidebarCatIndex = MOCK_SERVICE_CATEGORIES.findIndex(
+    (c) => c.slug === selectedCategory,
+  );
+  const sidebarCategoriesToShow =
+    showAllSidebarCategories || selectedSidebarCatIndex >= 10
+      ? MOCK_SERVICE_CATEGORIES
+      : MOCK_SERVICE_CATEGORIES.slice(0, 10);
+
   const renderFilterControls = () => (
-    <div className="space-y-6">
+    <div className="divide-y divide-border-subtle">
       {/* Sylhet Location */}
-      <div>
-        <Select
-          label={pick("Sylhet neighborhood", "সিলেটের এলাকা")}
-          value={areaFilter}
-          onValueChange={(next) => {
-            triggerBriefSkeleton();
-            setAreaFilter(next);
-            if (next !== "all") setSelectedAreaId(next);
-          }}
-          options={areaOptions}
-        />
-      </div>
+      <details open className="group pb-4">
+        <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-bold uppercase tracking-[0.07em] text-fg-primary [&::-webkit-details-marker]:hidden">
+          <span>{pick("Sylhet neighborhood", "সিলেটের এলাকা")}</span>
+          <ChevronDown
+            className="h-3.5 w-3.5 text-fg-muted transition-transform duration-150 group-open:rotate-180"
+            aria-hidden="true"
+          />
+        </summary>
+        <div className="mt-2.5">
+          <Select
+            aria-label={pick("Sylhet neighborhood", "সিলেটের এলাকা")}
+            value={areaFilter}
+            onValueChange={(next) => {
+              triggerBriefSkeleton();
+              setAreaFilter(next);
+              if (next !== "all") setSelectedAreaId(next);
+            }}
+            options={areaOptions}
+          />
+        </div>
+      </details>
 
       {/* Room Filter */}
-      <div className="border-t border-border-subtle pt-5">
-        <Select
-          label={pick("Filter by room", "ঘর অনুযায়ী ফিল্টার")}
-          value={selectedRoom}
-          onValueChange={(v) => {
-            triggerBriefSkeleton();
-            setSelectedRoom(v as RoomId | "all");
-          }}
-          options={roomOptions}
-        />
-      </div>
+      <details open className="group py-4">
+        <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-bold uppercase tracking-[0.07em] text-fg-primary [&::-webkit-details-marker]:hidden">
+          <span>{pick("Filter by room", "ঘর অনুযায়ী ফিল্টার")}</span>
+          <ChevronDown
+            className="h-3.5 w-3.5 text-fg-muted transition-transform duration-150 group-open:rotate-180"
+            aria-hidden="true"
+          />
+        </summary>
+        <div className="mt-2.5">
+          <Select
+            aria-label={pick("Filter by room", "ঘর অনুযায়ী ফিল্টার")}
+            value={selectedRoom}
+            onValueChange={(v) => {
+              triggerBriefSkeleton();
+              setSelectedRoom(v as RoomId | "all");
+            }}
+            options={roomOptions}
+          />
+        </div>
+      </details>
 
       {/* Subcategories when category is selected */}
       {activeSubcategories.length > 0 ? (
-        <div className="border-t border-border-subtle pt-5">
-          <p className="text-xs font-bold uppercase tracking-[0.07em] text-fg-primary">
-            {pick("Subcategories", "উপ-বিভাগ")}
-          </p>
+        <details open className="group py-4">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-bold uppercase tracking-[0.07em] text-fg-primary [&::-webkit-details-marker]:hidden">
+            <span>{pick("Subcategories", "উপ-বিভাগ")}</span>
+            <ChevronDown
+              className="h-3.5 w-3.5 text-fg-muted transition-transform duration-150 group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
           <div className="mt-2.5 flex flex-col gap-1">
             <button
               type="button"
@@ -612,15 +645,22 @@ export function ServiceDiscoveryView({
               </button>
             ))}
           </div>
-        </div>
+        </details>
       ) : null}
 
       {/* Pricing Mode */}
-      <fieldset className="border-t border-border-subtle pt-5">
-        <legend className="text-xs font-bold uppercase tracking-[0.07em] text-fg-primary">
-          {pick("Pricing mode", "মূল্যের ধরন")}
-        </legend>
-        <div className="mt-3 space-y-2.5">
+      <details open className="group py-4">
+        <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-bold uppercase tracking-[0.07em] text-fg-primary [&::-webkit-details-marker]:hidden">
+          <span>{pick("Pricing mode", "মূল্যের ধরন")}</span>
+          <ChevronDown
+            className="h-3.5 w-3.5 text-fg-muted transition-transform duration-150 group-open:rotate-180"
+            aria-hidden="true"
+          />
+        </summary>
+        <fieldset className="mt-2.5 space-y-2">
+          <legend className="sr-only">
+            {pick("Pricing mode", "মূল্যের ধরন")}
+          </legend>
           {PRICING_MODE_OPTIONS.map((opt) => (
             <Checkbox
               key={opt.value}
@@ -629,15 +669,22 @@ export function ServiceDiscoveryView({
               onCheckedChange={() => togglePricingMode(opt.value)}
             />
           ))}
-        </div>
-      </fieldset>
+        </fieldset>
+      </details>
 
       {/* Availability / Fulfillment State */}
-      <fieldset className="border-t border-border-subtle pt-5">
-        <legend className="text-xs font-bold uppercase tracking-[0.07em] text-fg-primary">
-          {pick("Service availability", "সেবার অবস্থা")}
-        </legend>
-        <div className="mt-3 space-y-2.5">
+      <details open className="group py-4">
+        <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-bold uppercase tracking-[0.07em] text-fg-primary [&::-webkit-details-marker]:hidden">
+          <span>{pick("Service availability", "সেবার অবস্থা")}</span>
+          <ChevronDown
+            className="h-3.5 w-3.5 text-fg-muted transition-transform duration-150 group-open:rotate-180"
+            aria-hidden="true"
+          />
+        </summary>
+        <fieldset className="mt-2.5 space-y-2">
+          <legend className="sr-only">
+            {pick("Service availability", "সেবার অবস্থা")}
+          </legend>
           {FULFILLMENT_OPTIONS.map((opt) => (
             <Checkbox
               key={opt.value}
@@ -646,14 +693,18 @@ export function ServiceDiscoveryView({
               onCheckedChange={() => toggleFulfillment(opt.value)}
             />
           ))}
-        </div>
-      </fieldset>
+        </fieldset>
+      </details>
 
       {/* Duration */}
-      <div className="border-t border-border-subtle pt-5">
-        <p className="text-xs font-bold uppercase tracking-[0.07em] text-fg-primary">
-          {pick("Estimated duration", "আনুমানিক সময়")}
-        </p>
+      <details open className="group py-4">
+        <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-bold uppercase tracking-[0.07em] text-fg-primary [&::-webkit-details-marker]:hidden">
+          <span>{pick("Estimated duration", "আনুমানিক সময়")}</span>
+          <ChevronDown
+            className="h-3.5 w-3.5 text-fg-muted transition-transform duration-150 group-open:rotate-180"
+            aria-hidden="true"
+          />
+        </summary>
         <div className="mt-2.5 flex flex-wrap gap-1.5">
           {(
             [
@@ -681,15 +732,24 @@ export function ServiceDiscoveryView({
             </button>
           ))}
         </div>
-      </div>
+      </details>
 
-      {/* Category List (when not locked) */}
+      {/* Category List (when not locked) — expandable without nested scrollbar */}
       {!lockedCategory ? (
-        <div className="border-t border-border-subtle pt-5">
-          <p className="text-xs font-bold uppercase tracking-[0.07em] text-fg-primary">
-            {pick(`Categories (${MOCK_SERVICE_CATEGORIES.length})`, `বিভাগসমূহ (${formatLocalizedNumber(MOCK_SERVICE_CATEGORIES.length, "bn")})`)}
-          </p>
-          <div className="mt-2.5 flex max-h-72 flex-col gap-0.5 overflow-y-auto pr-1">
+        <details open className="group pt-4">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-bold uppercase tracking-[0.07em] text-fg-primary [&::-webkit-details-marker]:hidden">
+            <span>
+              {pick(
+                `Categories (${MOCK_SERVICE_CATEGORIES.length})`,
+                `বিভাগসমূহ (${formatLocalizedNumber(MOCK_SERVICE_CATEGORIES.length, "bn")})`,
+              )}
+            </span>
+            <ChevronDown
+              className="h-3.5 w-3.5 text-fg-muted transition-transform duration-150 group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+          <div className="mt-2.5 flex flex-col gap-0.5">
             <button
               type="button"
               onClick={() => {
@@ -709,7 +769,7 @@ export function ServiceDiscoveryView({
                 {MOCK_SAMPLE_SERVICES.length}
               </span>
             </button>
-            {MOCK_SERVICE_CATEGORIES.map((category) => {
+            {sidebarCategoriesToShow.map((category) => {
               const count = getServicesInCategory(category.slug).length;
               const isSelected = selectedCategory === category.slug;
               return (
@@ -737,12 +797,34 @@ export function ServiceDiscoveryView({
                 </button>
               );
             })}
+            {MOCK_SERVICE_CATEGORIES.length > 10 &&
+            selectedSidebarCatIndex < 10 ? (
+              <button
+                type="button"
+                onClick={() => setShowAllSidebarCategories((prev) => !prev)}
+                className="mt-1.5 flex cursor-pointer items-center justify-center gap-1 rounded-[var(--radius-sm)] border border-border-subtle px-2.5 py-1.5 text-xs font-semibold text-brand transition-colors hover:border-brand-border hover:bg-brand-wash/60"
+              >
+                <span>
+                  {showAllSidebarCategories
+                    ? pick("Show fewer", "কম দেখুন")
+                    : pick(
+                        `Show all ${MOCK_SERVICE_CATEGORIES.length} categories`,
+                        `সকল ${formatLocalizedNumber(MOCK_SERVICE_CATEGORIES.length, "bn")}টি বিভাগ`,
+                      )}
+                </span>
+                {showAllSidebarCategories ? (
+                  <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+              </button>
+            ) : null}
           </div>
-        </div>
+        </details>
       ) : null}
 
       {activeFilterCount > 0 ? (
-        <div className="border-t border-border-subtle pt-4">
+        <div className="pt-4">
           <Button
             variant="outline"
             size="sm"
@@ -1154,13 +1236,13 @@ export function ServiceDiscoveryView({
       </div>
 
       {/* 4. Main Split: Sidebar Filters + Paginated Service Results */}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-9">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-7">
         <aside
           aria-label={pick("Service filters", "সার্ভিস ফিল্টার")}
-          className="hidden lg:col-span-3 lg:block"
+          className="hidden lg:block"
         >
-          <div className="sticky top-24 rounded-[var(--radius-xl)] border border-border-subtle bg-surface p-5 shadow-[var(--shadow-xs)]">
-            <div className="mb-5 flex items-center justify-between border-b border-border-subtle pb-3">
+          <div className="sticky top-24 rounded-[var(--radius-xl)] border border-border-subtle bg-surface p-4 shadow-[var(--shadow-xs)]">
+            <div className="mb-4 flex items-center justify-between border-b border-border-subtle pb-3">
               <h2 className="text-sm font-bold text-fg-primary">
                 {pick("Filter Services", "সেবা ফিল্টার")}
               </h2>
@@ -1174,7 +1256,7 @@ export function ServiceDiscoveryView({
           </div>
         </aside>
 
-        <div className="space-y-6 lg:col-span-9">
+        <div className="min-w-0 space-y-6">
           {/* Result Count & Active Filter Chips */}
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-fg-muted">
             <p role="status" aria-live="polite">
@@ -1260,10 +1342,7 @@ export function ServiceDiscoveryView({
 
           {/* Service Results Grid / List / Skeleton / Empty */}
           {isRefreshing ? (
-            <div
-              aria-busy="true"
-              className="grid grid-cols-1 gap-6 sm:grid-cols-2"
-            >
+            <div aria-busy="true" className={cardStyles.serviceGrid}>
               <SkeletonCard />
               <SkeletonCard />
               <SkeletonCard />
@@ -1274,8 +1353,8 @@ export function ServiceDiscoveryView({
               <div
                 className={
                   viewMode === "list"
-                    ? "flex flex-col gap-5"
-                    : "grid grid-cols-1 gap-6 sm:grid-cols-2"
+                    ? cardStyles.serviceList
+                    : cardStyles.serviceGrid
                 }
               >
                 {displayedServices.map((service) => (
@@ -1295,7 +1374,7 @@ export function ServiceDiscoveryView({
                     variant="outline"
                     size="lg"
                     onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                    className="min-h-11 px-8"
+                    className="min-h-11 px-5 sm:px-8"
                   >
                     {pick(
                       `Load more services (${filteredServices.length - visibleCount} remaining)`,
@@ -1355,7 +1434,7 @@ export function ServiceDiscoveryView({
             </LinkButton>
           </div>
 
-          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {featuredHighlights.map((svc) => (
               <ServiceCard key={`feat-${svc.id}`} service={svc} />
             ))}

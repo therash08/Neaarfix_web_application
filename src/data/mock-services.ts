@@ -305,7 +305,7 @@ export const LEGACY_PRESERVED_SERVICES: ServiceItem[] = [
       "Fix loose or sparking wall switches, power sockets, multi-plug points, and worn modular plates safely.",
     detailedDescription:
       "Quick, tidy repair or replacement labor for faulty light switches, loose 3-pin sockets, warm power outlets, or cracked switchboard plates. Tested for proper polarity and snug terminal connections.",
-    imageSrc: "/images/services/electrical-panel.jpg",
+    imageSrc: "/images/services/electrical-outlet.jpg",
     imageAlt:
       "Electrician carefully servicing a modular wall switchboard with insulated screwdrivers",
     estimatedMinBDT: 250,
@@ -361,7 +361,7 @@ export const LEGACY_PRESERVED_SERVICES: ServiceItem[] = [
       "Install LED tube lights, wall sconces, panel lights, holders, or replace faulty ballasts and drivers.",
     detailedDescription:
       "Clean, level fitting for household indoor lighting—covering LED battens, ceiling panel lights, balcony bulkheads, and lamp holders using insulated tools and clean wire joints.",
-    imageSrc: "/images/services/electrical-outlet.jpg",
+    imageSrc: "/images/services/lighting-fixture.jpg",
     imageAlt:
       "Electrician verifying residential lighting wiring inside a Sylhet apartment",
     estimatedMinBDT: 250,
@@ -416,7 +416,7 @@ export const LEGACY_PRESERVED_SERVICES: ServiceItem[] = [
       "Mount ceiling fans, wire regulators, replace weak fan capacitors, and check for smooth wobble-free operation.",
     detailedDescription:
       "Safe installation and assembly for standard ceiling fans in Sylhet bedrooms and living areas. Includes hook check, downrod assembly, regulator wiring inside the existing switchboard, and balance check.",
-    imageSrc: "/images/services/electrical-outlet.jpg",
+    imageSrc: "/images/categories/fan-services.jpg",
     imageAlt:
       "Technician testing electrical connections cleanly inside a contemporary Sylhet apartment",
     estimatedMinBDT: 350,
@@ -529,7 +529,7 @@ export const LEGACY_PRESERVED_SERVICES: ServiceItem[] = [
       "Book a standalone on-site visit to assess an electrical, plumbing, or household issue and receive a written work quote.",
     detailedDescription:
       "Not sure what repair or spare parts your home issue requires? Request a transparent ৳300 technician inspection visit. The technician diagnoses the fault on site and gives you an itemized labor and parts estimate with no obligation to proceed.",
-    imageSrc: "/images/services/electrical-outlet.jpg",
+    imageSrc: "/images/categories/handyman.jpg",
     imageAlt:
       "Home service technician reviewing an on-site inspection checklist with a homeowner",
     estimatedMinBDT: STANDARD_INSPECTION_FEE_BDT,
@@ -644,7 +644,7 @@ export const LEGACY_PRESERVED_SERVICES: ServiceItem[] = [
       "Reseal exposed under-sink joints, leaking angle valves, braided hoses, and accessible PVC/uPVC pipe couplings.",
     detailedDescription:
       "Stops damp kitchen cabinets, dripping under-basin joints, and leaking utility water lines. Focuses on accessible exposed plumbing connections with clean sealing and pressure testing.",
-    imageSrc: "/images/services/plumbing-sink.jpg",
+    imageSrc: "/images/hero/plumber-work.jpg",
     imageAlt:
       "Plumber checking under-sink pipe joints and angle stop valves",
     estimatedMinBDT: 500,
@@ -699,7 +699,7 @@ export const LEGACY_PRESERVED_SERVICES: ServiceItem[] = [
       "Clear clogged kitchen sinks, slow bathroom floor traps, balcony drains, and grease-blocked waste pipes.",
     detailedDescription:
       "Restores smooth water flow in blocked apartment sinks, washbasins, and bathroom floor drains using manual drain augers, trap disassembly, and safe flushing—leaving the floor clean afterward.",
-    imageSrc: "/images/services/plumbing-sink.jpg",
+    imageSrc: "/images/categories/water-pump-tank.jpg",
     imageAlt:
       "Technician clearing and testing a residential sink drainage trap",
     estimatedMinBDT: 500,
@@ -754,7 +754,7 @@ export const LEGACY_PRESERVED_SERVICES: ServiceItem[] = [
       "Repair running commode cisterns, replace hand or push showers, and reseal leaking shower mixers.",
     detailedDescription:
       "Stops water waste from running commode flush tanks and fixes loose hand showers, bib cocks, or mixer joints using chrome-safe tools.",
-    imageSrc: "/images/services/plumbing-sink.jpg",
+    imageSrc: "/images/services/shower-fixture.jpg",
     imageAlt:
       "Close-up of plumbing fittings adjustment on clean ceramic tilework",
     estimatedMinBDT: 500,
@@ -869,7 +869,7 @@ export const LEGACY_PRESERVED_SERVICES: ServiceItem[] = [
       "On-site troubleshooting for drainage faults, spin vibration, water inlet errors, door lock issues, or blinking error codes.",
     detailedDescription:
       "Covers front-load and top-load automatic washing machines. Our technician checks error codes, cleans inlet mesh and drain pump traps, tests motor/lid switches, and explains any required replacement parts clearly.",
-    imageSrc: "/images/services/appliance-repair.jpg",
+    imageSrc: "/images/categories/washing-machine.jpg",
     imageAlt:
       "Technician inspecting a front-loading washing machine in an apartment utility area",
     estimatedMinBDT: 400,
@@ -926,7 +926,7 @@ export const LEGACY_PRESERVED_SERVICES: ServiceItem[] = [
       "Heating element check, thermostat reset, safety valve inspection, and microwave heating diagnostics.",
     detailedDescription:
       "Safe at-home servicing for bathroom electric water heaters and kitchen microwaves, covering earth-leakage testing, heating element continuity, and pressure-relief checks.",
-    imageSrc: "/images/services/appliance-repair.jpg",
+    imageSrc: "/images/services/microwave-oven.jpg",
     imageAlt:
       "Appliance technician checking electrical components with a digital clamp meter",
     estimatedMinBDT: 500,
@@ -1218,7 +1218,7 @@ export const LEGACY_PRESERVED_SERVICES: ServiceItem[] = [
       "Level wall drilling and secure mounting for curtain rods, wall shelves, mirrors, and home furniture assembly.",
     detailedDescription:
       "Spirit-level wall mounting and flat-pack fitting across Sylhet apartments—checking wall surfaces carefully before drilling, fitting masonry plugs cleanly, and wiping dust around anchor points.",
-    imageSrc: "/images/services/carpentry-wood.jpg",
+    imageSrc: "/images/services/shelf-mounting.jpg",
     imageAlt:
       "Carpenter using a screwdriver and spirit level to align wooden interior fixtures cleanly",
     estimatedMinBDT: 400,
@@ -1336,7 +1336,7 @@ export const LEGACY_PRESERVED_SERVICES: ServiceItem[] = [
       "Custom square-foot quote for full-room wall prep, putty leveling, primer, and two clean matte coats.",
     detailedDescription:
       "Because room dimensions, ceiling heights, and wall damp conditions differ widely, full-room repainting is confirmed via a clear on-site measurement and written BDT quote before work begins.",
-    imageSrc: "/images/services/painting-wall.jpg",
+    imageSrc: "/images/categories/interior-decoration.jpg",
     imageAlt:
       "Cleanly masked interior apartment wall prepped with smooth matte finish",
     estimatedMinBDT: 0,

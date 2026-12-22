@@ -49,7 +49,7 @@ export default async function ServiceCategoryPage({
   }
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
       <CategoryPageHeader category={category} />
 
       <div className="mt-8">

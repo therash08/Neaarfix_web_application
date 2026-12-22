@@ -3,7 +3,6 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Clock, Wrench } from "lucide-react";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { CATEGORY_ICONS } from "@/components/shared/CategoryCard";
@@ -27,10 +26,8 @@ export interface CompactServiceCardProps {
  */
 export function CompactServiceCard({
   service,
-  index = 0,
 }: CompactServiceCardProps) {
   const { mode, t } = useLanguage();
-  const prefersReduced = useReducedMotion();
   const [imgError, setImgError] = React.useState(false);
 
   const category = getCategoryBySlug(service.category);
@@ -69,16 +66,8 @@ export function CompactServiceCard({
     : t("navigation.bookNow");
 
   return (
-    <motion.article
-      initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{
-        duration: 0.35,
-        delay: prefersReduced ? 0 : Math.min((index % 3) * 0.05, 0.15),
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="group flex h-full flex-col overflow-hidden rounded-[14px] border border-border-subtle bg-surface shadow-[var(--shadow-xs)] transition-[border-color,transform,box-shadow] duration-[200ms] hover:-translate-y-1 hover:border-brand-border hover:shadow-[var(--shadow-md)]"
+    <article
+      className="group flex h-full flex-col overflow-hidden rounded-[14px] border border-border-subtle bg-surface shadow-[var(--shadow-xs)] transition-[border-color,transform,box-shadow] duration-[200ms] hover:-translate-y-1 hover:border-brand-border hover:shadow-[var(--shadow-md)] motion-reduce:hover:translate-y-0"
     >
       {/* Compact Real Photograph (108px mobile, 136px tablet, 144px desktop) */}
       <Link
@@ -116,62 +105,64 @@ export function CompactServiceCard({
       </Link>
 
       {/* Card Body */}
-      <div className="flex flex-1 flex-col p-4 sm:p-4.5">
-        <div className="flex items-center justify-between gap-2 text-xs text-fg-muted">
-          <span
-            lang={mode}
-            className={cn(
-              "inline-flex min-w-0 items-center gap-1 font-medium text-fg-secondary",
-              mode === "bn" && "font-bangla",
-            )}
-          >
-            <CategoryIcon
-              className="h-3.5 w-3.5 shrink-0"
-              style={{ color: accent.accentHex }}
-              aria-hidden="true"
-            />
-            <span className="truncate">{categoryLabel}</span>
-          </span>
-
-          {service.durationMinutes > 0 ? (
+      <div className="flex flex-1 flex-col justify-between gap-3 p-4 sm:p-4.5">
+        <div className="min-w-0">
+          <div className="flex items-center justify-between gap-2 text-xs text-fg-muted">
             <span
               lang={mode}
               className={cn(
-                "inline-flex shrink-0 items-center gap-1 whitespace-nowrap",
+                "inline-flex min-w-0 items-center gap-1 font-medium text-fg-secondary",
                 mode === "bn" && "font-bangla",
               )}
             >
-              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-              {formatDurationMinutes(service.durationMinutes, mode)}
+              <CategoryIcon
+                className="h-3.5 w-3.5 shrink-0"
+                style={{ color: accent.accentHex }}
+                aria-hidden="true"
+              />
+              <span className="truncate">{categoryLabel}</span>
             </span>
-          ) : null}
-        </div>
 
-        <h3 className="mt-2">
-          <Link
-            href={`/services/${service.slug}`}
+            {service.durationMinutes > 0 ? (
+              <span
+                lang={mode}
+                className={cn(
+                  "inline-flex shrink-0 items-center gap-1 whitespace-nowrap",
+                  mode === "bn" && "font-bangla",
+                )}
+              >
+                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                {formatDurationMinutes(service.durationMinutes, mode)}
+              </span>
+            ) : null}
+          </div>
+
+          <h3 className="mt-2">
+            <Link
+              href={`/services/${service.slug}`}
+              lang={mode}
+              className={cn(
+                "block text-[16px] font-semibold leading-snug text-fg-primary transition-colors duration-150 group-hover:text-brand-button dark:group-hover:text-brand-ink sm:text-[17.5px]",
+                mode === "bn" && "font-bangla leading-[1.35]",
+              )}
+            >
+              {title}
+            </Link>
+          </h3>
+
+          <p
             lang={mode}
             className={cn(
-              "block text-[16px] font-semibold leading-snug text-fg-primary transition-colors duration-150 group-hover:text-brand-button dark:group-hover:text-brand-ink sm:text-[17.5px]",
-              mode === "bn" && "font-bangla leading-[1.35]",
+              "mt-1.5 line-clamp-2 text-[13.5px] leading-relaxed text-fg-secondary sm:text-[14px]",
+              mode === "bn" && "font-bangla",
             )}
           >
-            {title}
-          </Link>
-        </h3>
-
-        <p
-          lang={mode}
-          className={cn(
-            "mt-1.5 flex-1 line-clamp-2 text-[13.5px] leading-relaxed text-fg-secondary sm:text-[14px]",
-            mode === "bn" && "font-bangla",
-          )}
-        >
-          {description}
-        </p>
+            {description}
+          </p>
+        </div>
 
         {/* Price & Action Button Row */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-border-subtle pt-3.5">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2.5 border-t border-border-subtle pt-3.5">
           <div className="min-w-0">
             <span
               lang={mode}
@@ -203,6 +194,6 @@ export function CompactServiceCard({
           </Link>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

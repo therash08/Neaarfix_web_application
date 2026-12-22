@@ -16,6 +16,7 @@ import { formatDurationMinutes } from "@/lib/format";
 import { highlightSearchText } from "@/lib/search";
 import type { ServiceItem } from "@/types/domain";
 import { FavouriteButton } from "./favourite-button";
+import styles from "./service-card.module.css";
 
 export interface ServiceCardProps {
   service: ServiceItem;
@@ -86,26 +87,19 @@ export function ServiceCard({
   return (
     <article
       className={cn(
-        "group overflow-hidden rounded-[14px] border border-border-subtle bg-surface shadow-[var(--shadow-xs)] transition-[border-color,transform,box-shadow] duration-[220ms] hover:-translate-y-[3px] hover:border-brand-border hover:shadow-[var(--shadow-md)] motion-reduce:hover:translate-y-0",
-        view === "list"
-          ? "flex flex-row"
-          : "flex flex-row sm:flex-col",
+        styles.serviceCard,
+        view === "list" ? styles.serviceCardList : styles.serviceCardGrid,
       )}
     >
-      {/* Thumbnail: Mobile compact horizontal (96px x 96px+) | Desktop grid (136px-144px tall) */}
+      {/* Thumbnail: Mobile compact horizontal | Desktop grid 140px tall | Clipped here only */}
       <div
-        className={cn(
-          "relative shrink-0 overflow-hidden bg-subtle",
-          view === "list"
-            ? "w-[100px] min-h-[108px] sm:w-52 sm:h-auto"
-            : "w-[98px] min-h-[104px] sm:h-[136px] sm:w-full lg:h-[144px]",
-        )}
+        className={styles.serviceImage}
         style={imgError ? { backgroundColor: accent.softBgHex } : undefined}
       >
         <Link
           href={`/services/${service.slug}`}
           aria-label={activeTitle}
-          className="relative block h-full w-full"
+          className={styles.serviceImageLink}
         >
           {!imgError && service.imageSrc ? (
             <Image
@@ -123,7 +117,7 @@ export function ServiceCard({
                   : "(max-width: 640px) 104px, (max-width: 1280px) 50vw, 33vw"
               }
               onError={() => setImgError(true)}
-              className="object-cover transition-transform duration-300 ease-[var(--ease-quiet)] group-hover:scale-[1.04]"
+              className={styles.serviceImageImg}
             />
           ) : (
             <div className="flex h-full min-h-[96px] w-full flex-col items-center justify-center gap-1.5 px-2 text-center">
@@ -166,10 +160,10 @@ export function ServiceCard({
         </div>
       </div>
 
-      {/* Card Content */}
-      <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-4">
+      {/* Card Body: pure normal document flow, never clipped, always visible */}
+      <div className={styles.serviceBody}>
         {/* Category pill on mobile only + metadata */}
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-fg-muted sm:text-xs">
+        <div className={styles.serviceMeta}>
           <span
             className="inline-flex sm:hidden items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
             style={{
@@ -206,23 +200,24 @@ export function ServiceCard({
         <h3
           lang={mode}
           className={cn(
-            "nf-service-title mt-1 line-clamp-2 text-[14.5px] font-semibold leading-snug text-fg-primary sm:mt-1.5 sm:text-[15.5px]",
-            mode === "bn" && "font-bangla leading-[1.35]",
+            "nf-service-title",
+            styles.serviceTitle,
+            mode === "bn" && "font-bangla leading-[1.38]",
           )}
         >
           <Link
             href={`/services/${service.slug}`}
-            className="transition-colors duration-150 hover:text-brand"
+            className={styles.serviceTitleLink}
           >
             <HighlightedTitle text={activeTitle} query={highlightQuery} />
           </Link>
         </h3>
 
-        {/* Summary (compact on mobile, 2 lines on desktop) */}
+        {/* Summary (always visible in normal document flow) */}
         <p
           lang={mode}
           className={cn(
-            "mt-1 hidden flex-1 line-clamp-2 text-[13px] leading-relaxed text-fg-secondary sm:block",
+            styles.serviceDescription,
             mode === "bn" && "font-bangla",
           )}
         >
@@ -230,7 +225,7 @@ export function ServiceCard({
         </p>
 
         {/* Price & Action Row */}
-        <div className="mt-auto flex flex-wrap items-end justify-between gap-2 border-t border-border-subtle/80 pt-2.5 sm:mt-3.5 sm:pt-3">
+        <div className={styles.serviceFooter}>
           <LocalizedPrice
             minBDT={service.estimatedMinBDT}
             maxBDT={service.estimatedMaxBDT}
@@ -239,7 +234,7 @@ export function ServiceCard({
             compact
           />
 
-          <div className="flex items-center gap-1.5">
+          <div className={styles.serviceActions}>
             <LinkButton
               href={`/services/${service.slug}`}
               variant="ghost"

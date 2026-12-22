@@ -188,7 +188,7 @@ export function CategoryCard({
 
   return (
     <motion.div
-      initial={prefersReduced ? false : { opacity: 0.96, y: 4 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
       transition={{
