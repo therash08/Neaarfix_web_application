@@ -71,6 +71,7 @@ import type {
 import { CustomServiceRequest } from "./custom-service-request";
 import { RecentlyViewedServices } from "./recently-viewed";
 import { ServiceCard } from "./service-card";
+import { ServiceCardsDiagnostics } from "./service-cards-diagnostics";
 import cardStyles from "./service-card.module.css";
 import { ServiceProblemFinder } from "./service-problem-finder";
 
@@ -274,6 +275,8 @@ export function ServiceDiscoveryView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
+  const debugCardsEnabled = searchParams.get("debugCards") === "1";
+
   // Sync key filters cleanly to URL query params for shareable URLs & Back/Forward
   React.useEffect(() => {
     const params = new URLSearchParams();
@@ -286,6 +289,7 @@ export function ServiceDiscoveryView({
     if (areaFilter !== "all") params.set("area", areaFilter);
     if (pricingModes.length === 1) params.set("pricing", pricingModes[0]);
     if (sortBy !== "relevance") params.set("sort", sortBy);
+    if (debugCardsEnabled) params.set("debugCards", "1");
 
     const qs = params.toString();
     const nextUrl = qs ? `${pathname}?${qs}` : pathname;
@@ -306,6 +310,7 @@ export function ServiceDiscoveryView({
     pathname,
     router,
     searchParams,
+    debugCardsEnabled,
   ]);
 
   const effectiveCategory = lockedCategory ?? selectedCategory;
@@ -1257,6 +1262,13 @@ export function ServiceDiscoveryView({
         </aside>
 
         <div className="min-w-0 space-y-6">
+          {debugCardsEnabled ? (
+            <ServiceCardsDiagnostics
+              layoutMode={viewMode}
+              renderedCount={displayedServices.length}
+            />
+          ) : null}
+
           {/* Result Count & Active Filter Chips */}
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-fg-muted">
             <p role="status" aria-live="polite">
@@ -1351,6 +1363,7 @@ export function ServiceDiscoveryView({
           ) : displayedServices.length > 0 ? (
             <>
               <div
+                data-nf-service-grid={viewMode}
                 className={
                   viewMode === "list"
                     ? cardStyles.serviceList

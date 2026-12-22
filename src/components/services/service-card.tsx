@@ -86,6 +86,7 @@ export function ServiceCard({
 
   return (
     <article
+      data-nf-service-card={service.slug}
       className={cn(
         styles.serviceCard,
         view === "list" ? styles.serviceCardList : styles.serviceCardGrid,
@@ -93,6 +94,7 @@ export function ServiceCard({
     >
       {/* Thumbnail: Mobile compact horizontal | Desktop grid 140px tall | Clipped here only */}
       <div
+        data-nf-service-image="true"
         className={styles.serviceImage}
         style={imgError ? { backgroundColor: accent.softBgHex } : undefined}
       >
@@ -161,7 +163,7 @@ export function ServiceCard({
       </div>
 
       {/* Card Body: pure normal document flow, never clipped, always visible */}
-      <div className={styles.serviceBody}>
+      <div data-nf-service-body="true" className={styles.serviceBody}>
         {/* Category pill on mobile only + metadata */}
         <div className={styles.serviceMeta}>
           <span
@@ -199,6 +201,7 @@ export function ServiceCard({
         {/* Single-language Title (matching active locale strictly) */}
         <h3
           lang={mode}
+          data-nf-service-title="true"
           className={cn(
             "nf-service-title",
             styles.serviceTitle,
@@ -216,6 +219,7 @@ export function ServiceCard({
         {/* Summary (always visible in normal document flow) */}
         <p
           lang={mode}
+          data-nf-service-description="true"
           className={cn(
             styles.serviceDescription,
             mode === "bn" && "font-bangla",
@@ -226,15 +230,17 @@ export function ServiceCard({
 
         {/* Price & Action Row */}
         <div className={styles.serviceFooter}>
-          <LocalizedPrice
-            minBDT={service.estimatedMinBDT}
-            maxBDT={service.estimatedMaxBDT}
-            pricingModel={service.pricingModel}
-            materialsExcluded={service.materialsExcluded}
-            compact
-          />
+          <div data-nf-service-price="true">
+            <LocalizedPrice
+              minBDT={service.estimatedMinBDT}
+              maxBDT={service.estimatedMaxBDT}
+              pricingModel={service.pricingModel}
+              materialsExcluded={service.materialsExcluded}
+              compact
+            />
+          </div>
 
-          <div className={styles.serviceActions}>
+          <div data-nf-service-action="true" className={styles.serviceActions}>
             <LinkButton
               href={`/services/${service.slug}`}
               variant="ghost"

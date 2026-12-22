@@ -397,3 +397,25 @@ export function getServerDeploymentInfo(): PublicDeploymentInfo {
     branch,
   };
 }
+
+export interface PublicBuildInfo {
+  version: string;
+  phase: string;
+  shortCommitSha: string;
+}
+
+/**
+ * Safe client-readable public build metadata injected via next.config.ts env.
+ * Exposes only version, phase, and a validated 7-char public commit SHA (or "local-dev").
+ */
+export function getPublicBuildInfo(): PublicBuildInfo {
+  const raw = process.env.NEXT_PUBLIC_BUILD_SHA?.trim();
+  const shortCommitSha =
+    raw && /^[a-f0-9]{7,40}$/i.test(raw) ? raw.slice(0, 7) : "local-dev";
+
+  return {
+    version: CURRENT_RELEASE.version,
+    phase: CURRENT_RELEASE.phase,
+    shortCommitSha,
+  };
+}
