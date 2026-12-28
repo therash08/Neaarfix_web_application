@@ -901,7 +901,7 @@ export function ServiceDiscoveryView({
                     setShowSuggestions(false);
                   }
                 }}
-                className="min-h-12 w-full rounded-[var(--radius-lg)] border border-border-default bg-surface pl-11 pr-10 text-sm text-fg-primary shadow-[var(--shadow-xs)] focus:border-brand focus:outline-none focus:ring-2 focus:ring-focus-ring/30"
+                className="min-h-12 w-full rounded-[var(--radius-md)] border border-border-default bg-surface pl-11 pr-10 text-sm text-fg-primary placeholder:text-fg-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
               />
               {searchQuery ? (
                 <button
@@ -1050,7 +1050,7 @@ export function ServiceDiscoveryView({
                   className={cn(
                     "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] transition-colors",
                     viewMode === "grid"
-                      ? "bg-brand text-white"
+                      ? "bg-brand-button text-white"
                       : "text-fg-secondary hover:bg-subtle",
                   )}
                 >
@@ -1064,7 +1064,7 @@ export function ServiceDiscoveryView({
                   className={cn(
                     "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] transition-colors",
                     viewMode === "list"
-                      ? "bg-brand text-white"
+                      ? "bg-brand-button text-white"
                       : "text-fg-secondary hover:bg-subtle",
                   )}
                 >
@@ -1075,11 +1075,11 @@ export function ServiceDiscoveryView({
           </div>
 
           {/* Popular Suggestions & Recent Searches */}
-          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-semibold text-fg-muted">
+          <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 text-xs">
+            <span className="font-medium text-fg-muted">
               {pick("Popular:", "জনপ্রিয়:")}
             </span>
-            {POPULAR_SEARCHES.map((term) => (
+            {POPULAR_SEARCHES.slice(0, 5).map((term) => (
               <button
                 key={term.id}
                 type="button"
@@ -1088,7 +1088,7 @@ export function ServiceDiscoveryView({
                   setSearchQuery(q);
                   saveRecentSearch(q);
                 }}
-                className="cursor-pointer rounded-full border border-border-subtle bg-surface px-2.5 py-1 text-fg-secondary transition-colors hover:border-brand-border hover:bg-brand-wash hover:text-brand-ink"
+                className="cursor-pointer rounded-[var(--radius-sm)] bg-subtle px-2.5 py-1.5 text-fg-secondary transition-colors hover:bg-brand-soft hover:text-brand-ink"
               >
                 {mode === "bn" ? term.bn : term.en}
               </button>
@@ -1194,9 +1194,9 @@ export function ServiceDiscoveryView({
               setSelectedSubcategory("all");
             }}
             className={cn(
-              "min-h-10 cursor-pointer rounded-full border px-4 text-xs font-bold transition-colors",
+              "min-h-10 cursor-pointer rounded-[var(--radius-md)] border px-3.5 text-xs font-semibold transition-colors",
               selectedSubcategory === "all"
-                ? "border-brand bg-brand text-white"
+                ? "border-brand-button bg-brand-button text-white"
                 : "border-border-subtle bg-surface text-fg-secondary hover:border-brand-border",
             )}
           >
@@ -1211,9 +1211,9 @@ export function ServiceDiscoveryView({
                 setSelectedSubcategory(sub.slug);
               }}
               className={cn(
-                "min-h-10 cursor-pointer rounded-full border px-4 text-xs font-semibold transition-colors",
+                "min-h-10 cursor-pointer rounded-[var(--radius-md)] border px-3.5 text-xs font-medium transition-colors",
                 selectedSubcategory === sub.slug
-                  ? "border-brand bg-brand text-white"
+                  ? "border-brand-button bg-brand-button text-white"
                   : "border-border-subtle bg-surface text-fg-secondary hover:border-brand-border",
               )}
             >
@@ -1246,7 +1246,7 @@ export function ServiceDiscoveryView({
           aria-label={pick("Service filters", "সার্ভিস ফিল্টার")}
           className="hidden lg:block"
         >
-          <div className="sticky top-24 rounded-[var(--radius-xl)] border border-border-subtle bg-surface p-4 shadow-[var(--shadow-xs)]">
+          <div className="sticky top-24 rounded-[var(--radius-lg)] border border-border-subtle bg-surface p-4">
             <div className="mb-4 flex items-center justify-between border-b border-border-subtle pb-3">
               <h2 className="text-sm font-bold text-fg-primary">
                 {pick("Filter Services", "সেবা ফিল্টার")}

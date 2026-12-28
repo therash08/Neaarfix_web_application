@@ -17,36 +17,36 @@
 
 ---
 
-## 2. Color Tokens (Semantic CSS Variables)
+## 2. Color Tokens (Phase 01B.2 — Warm Neutral, Forest Green & Charcoal Dark)
 
-All components consume semantic tokens defined in `src/app/globals.css`. Hardcoded per-component hex colors are prohibited.
+All components consume semantic tokens defined in `src/app/globals.css` and mapped through Tailwind CSS v4 `@theme inline`. Default theme for first-time visitors is Light Mode (`#FAF9F6`); Dark Mode uses pure neutral charcoal (`#191919`) with zero navy blue.
 
-| Semantic Token | Light Mode | Dark Mode | Usage |
+### Core Surfaces, Brand, Text & Borders
+| Semantic Token | Light Mode | Dark Mode | Intended Usage |
 |---|---|---|---|
-| `--bg-canvas` | `#F7F3EB` | `#171A20` | Primary page background (warm ivory / warm charcoal) |
-| `--bg-surface` | `#FFFCF7` | `#22262D` | Primary elevated surfaces, forms, inputs, panels |
-| `--bg-subtle` | `#EFEAE1` | `#2B3038` | Secondary beige / slate bands, sidebars, tonal pills |
-| `--bg-muted` | `#E5DDD0` | `#343A45` | Skeletons, disabled tracks, inset wells |
-| `--fg-primary` | `#252B32` | `#F2EFE8` | Primary text & headings (`>12.9:1` contrast) |
-| `--fg-secondary` | `#68665F` | `#B2B7C0` | Body copy & descriptions (`≥4.78:1` AA on all surfaces) |
-| `--fg-muted` | `#6E6B63` | `#9299A5` | Captions, metadata, placeholders (`≥4.55:1` AA) |
-| `--brand-primary` | `#244F91` | `#9CB9EE` | Primary CTA buttons, active indicators |
-| `--brand-hover` | `#1B3E75` | `#B2CAF3` | Primary CTA hover state |
-| `--fg-on-brand` | `#FFFCF7` | `#121720` | Foreground on `--brand-primary` (`>7.9:1` AAA) |
-| `--brand-subtle` | `#E9EFF8` | `#202A3B` | Selected backgrounds, soft brand highlights |
-| `--brand-border` | `#C5D4EC` | `#384966` | Brand-tinted structural outlines |
-| `--brand-ink` | `#1E437D` | `#9CB9EE` | Brand text links & accents (`>8.5:1`) |
-| `--border-subtle` | `#E0D9CE` | `#363D48` | Hairline rules & section dividers |
-| `--border-default` | `#CFC6B8` | `#454E5C` | Interactive control borders |
-| `--border-strong` | `#A89E8E` | `#5E697A` | Hover borders & emphasized outlines |
-| `--focus-ring` | `#244F91` | `#9CB9EE` | Keyboard focus indicator (`2px solid`, `2px` offset) |
-| `--scrim` | `rgba(37, 43, 50, 0.44)` | `rgba(10, 12, 16, 0.72)` | Modal & drawer backdrop scrim |
+| `--bg-canvas` / `--bg-public` | `#FAF9F6` | `#191919` | Primary public marketplace canvas (warm off-white / neutral charcoal) |
+| `--bg-surface` / `--bg-card` | `#FFFFFF` | `#252525` | Primary card, search input, form, and modal surface |
+| `--bg-elevated` | `#FFFFFF` | `#2D2D2D` | Popovers, menus, elevated controls |
+| `--bg-subtle` / `--bg-secondary` | `#F4F3EF` | `#2D2D2D` | Secondary bands, subtle filters, dashboard canvas (`--bg-dashboard`) |
+| `--bg-nav` | `#FFFFFF` | `#202020` | Sticky top header, sidebar rail, mobile bottom nav |
+| `--bg-muted` | `#EBE9E4` | `#2D2D2D` | Skeletons, inset tracks, muted wells |
+| `--fg-primary` | `#202124` | `#F5F5F3` | Headings & primary copy (`15.29:1` L / `16.11:1` D) |
+| `--fg-secondary` | `#60646C` | `#C4C4C0` | Body copy & descriptions (`5.64:1` L / `8.76:1` D) |
+| `--fg-muted` | `#666B70` (`--fg-muted-soft`: `#70757A`) | `#A3A3A0` | Metadata & captions (`>=4.85:1` L / `>=5.45:1` D) |
+| `--brand-primary` / `--brand-button` | `#176B52` | `#65C49A` (accent) / `#176B52` (CTA) | Primary CTAs, active nav, selected filters (`6.44:1` white on `#176B52`) |
+| `--brand-hover` / `--brand-active` | `#10533F` / `#0D4434` | `#7FD3AE` / `#4FB387` | Hover & pressed states |
+| `--brand-soft` / `--brand-subtle` / `--brand-wash` | `#EAF4EF` | `#1C2E27` | Soft green selected/highlight surfaces (`--brand-border: #C2DFD1` / `#2C4A3E`) |
+| `--accent-warm` / `--accent-warm-subtle` | `#D98B43` (fg `#9A5518`) / `#FFF2E5` | `#E6A45C` (fg `#F0BC80`) / `#33251B` | Restrained warm orange accent & promo bands |
+| `--border-subtle` / `--border-default` / `--border-strong` | `#E8E6E1` / `#DCDAD5` / `#C2BFB8` | `#2F2F2F` / `#383838` / `#4D4D4D` | Hairlines, input borders, hover outlines |
+| `--focus-ring` | `#176B52` | `#65C49A` | Keyboard focus indicator (`2px solid`, `2px` offset) |
 
-### Semantic Status Tokens
-- **Success:** Light (`#166534` text / `#ECFDF3` bg / `#BBF7D0` border / `#15803D` solid) | Dark (`#6EE7B7` text / `#0E291C` bg / `#1F5139` border / `#34D399` solid)
-- **Warning:** Light (`#92400E` text / `#FEF7E6` bg / `#F2D08A` border / `#B45309` solid) | Dark (`#FCD34D` text / `#2B1F0B` bg / `#594014` border / `#FBBF24` solid)
-- **Danger:** Light (`#B91C1C` text / `#FEF2F2` bg / `#FECACA` border / `#DC2626` solid) | Dark (`#FCA5A5` text / `#2D1215` bg / `#66252B` border / `#F87171` solid)
-- **Info:** Light (`#164080` text / `#EAF0FA` bg / `#C3D5F0` border / `#1B4F9C` solid) | Dark (`#93C5FD` text / `#10223D` bg / `#264373` border / `#60A5FA` solid)
+### Typography Summary (Phase 01B.2)
+- **English Headings:** `Plus Jakarta Sans` (`--font-plus-jakarta-sans`) — Hero `30–56px`, Page `26–40px`, Section `22–32px`, Card `16–20px` via responsive `clamp()`.
+- **English Body & UI:** `DM Sans` (`--font-dm-sans`) — `15–17px` body, `12–14px` small text.
+- **Bengali Headings & Body:** `Noto Serif Bengali` (headings, `line-height: 1.38`) + `Hind Siliguri` (body, `line-height: 1.72`, `letter-spacing: 0`).
+- **Numbers & Prices:** `JetBrains Mono` + `tabular-nums`.
+
+*(See `design-system/nearfix/MASTER.md` for full token tables and the mandatory Future Phase Deployment Workflow.)*
 
 ---
 

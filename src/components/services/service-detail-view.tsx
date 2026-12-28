@@ -332,7 +332,7 @@ export function ServiceDetailView({
                             bnClassName="mt-0.5 text-xs font-medium text-fg-secondary"
                           />
                           {isSelected ? (
-                            <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+                            <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-button text-white">
                               <Check className="h-3 w-3" aria-hidden="true" />
                             </span>
                           ) : null}

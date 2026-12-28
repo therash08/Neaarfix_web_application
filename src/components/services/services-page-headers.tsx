@@ -52,23 +52,26 @@ export function AllServicesHeader() {
         ]}
       />
 
-      {/* Calm Warm Editorial Marketplace Header */}
-      <header className="mt-5 overflow-hidden rounded-[var(--radius-lg)] border border-border-subtle bg-subtle p-6 sm:p-8">
-        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+      {/* Open, Clean Editorial Marketplace Header (No Heavy Boxed Card) */}
+      <header className="mt-5 border-b border-border-subtle pb-6 sm:mt-6 sm:pb-8">
+        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-8">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-surface/90 px-3 py-1 text-xs font-semibold text-brand-ink">
-                <MapPin className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg-secondary sm:text-[13px]">
+              <span className="inline-flex items-center gap-1.5 font-medium text-brand-ink">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden="true" />
                 <BilingualText
                   en={`${city.name}, ${city.district}`}
                   bn={`${city.nameBn}, ${city.districtBn}`}
                   bothLayout="inline"
                 />
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface/80 px-3 py-1 text-xs font-semibold text-fg-secondary">
-                <Layers className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
+              <span aria-hidden="true" className="hidden text-border-strong sm:inline">
+                ·
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-fg-muted tabular-nums">
+                <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {pick(
-                  `${formatLocalizedNumber(stats.totalCategories, numLocale)} Categories · ${formatLocalizedNumber(stats.totalCanonicalServices, numLocale)} Services · ${formatLocalizedNumber(stats.totalVariants, numLocale)} Options`,
+                  `${formatLocalizedNumber(stats.totalCategories, numLocale)} categories · ${formatLocalizedNumber(stats.totalCanonicalServices, numLocale)} services · ${formatLocalizedNumber(stats.totalVariants, numLocale)} options`,
                   `${formatLocalizedNumber(stats.totalCategories, "bn")}টি বিভাগ · ${formatLocalizedNumber(stats.totalCanonicalServices, "bn")}টি সেবা · ${formatLocalizedNumber(stats.totalVariants, "bn")}টি ধরন`,
                 )}
               </span>
@@ -80,18 +83,18 @@ export function AllServicesHeader() {
               bn="আপনার ঘরের প্রয়োজনীয় সকল সেবা"
               bothLayout="stacked"
               className="nf-h1 mt-3 text-fg-primary"
-              bnClassName="mt-1.5 text-xl font-bold text-brand-ink sm:text-2xl"
+              bnClassName="mt-1.5 text-xl font-semibold text-fg-secondary sm:text-2xl"
             />
 
-            <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-fg-secondary sm:text-base">
+            <p className="mt-2.5 max-w-[58ch] text-[15px] leading-relaxed text-fg-secondary sm:text-base">
               <BilingualText
                 en="From small repairs to complete home maintenance, discover the right service for every room."
                 bn="ছোটখাটো মেরামত থেকে সম্পূর্ণ বাসার রক্ষণাবেক্ষণ — ঘরের প্রতিটি কাজের জন্য প্রয়োজনীয় সেবা খুঁজুন।"
               />
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <div className="w-full max-w-[260px]">
+            <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+              <div className="w-full sm:w-[230px]">
                 <Select
                   aria-label={pick(
                     "Select Sylhet neighborhood",
@@ -104,7 +107,7 @@ export function AllServicesHeader() {
               </div>
               <Link
                 href="/services/rooms"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-md)] border border-border-default bg-surface px-4 text-xs font-bold text-fg-primary transition-colors hover:border-brand hover:text-brand"
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[var(--radius-md)] border border-border-default bg-surface px-4 text-xs font-semibold text-fg-primary transition-colors hover:border-brand-border hover:bg-brand-soft hover:text-brand-ink sm:justify-start"
               >
                 <Sparkles className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
                 <span>{pick("Browse by 11 Rooms", "১১টি ঘর অনুযায়ী খুঁজুন")}</span>
@@ -113,9 +116,9 @@ export function AllServicesHeader() {
             </div>
           </div>
 
-          {/* Authentic Service Photography Mosaic */}
+          {/* Authentic Service Photography Mosaic (Desktop Only) */}
           <div className="hidden grid-cols-2 gap-2.5 lg:col-span-4 lg:grid">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] border border-white/60 shadow-xs">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] bg-subtle">
               <Image
                 src="/images/hero/electrician-work.jpg"
                 alt="Electrician servicing a residential switchboard"
@@ -125,7 +128,7 @@ export function AllServicesHeader() {
                 className="object-cover"
               />
             </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] border border-white/60 shadow-xs">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] bg-subtle">
               <Image
                 src="/images/services/ac-servicing.jpg"
                 alt="Technician servicing a residential air conditioner"
@@ -135,7 +138,7 @@ export function AllServicesHeader() {
                 className="object-cover"
               />
             </div>
-            <div className="relative col-span-2 aspect-[21/9] overflow-hidden rounded-[var(--radius-lg)] border border-white/60 shadow-xs">
+            <div className="relative col-span-2 aspect-[21/9] overflow-hidden rounded-[var(--radius-lg)] bg-subtle">
               <Image
                 src="/images/services/home-cleaning.jpg"
                 alt="Home cleaning specialist maintaining a bright living room floor"
@@ -176,31 +179,28 @@ export function CategoryPageHeader({
         ]}
       />
 
-      <header className="mt-5 grid grid-cols-1 items-center gap-8 rounded-[var(--radius-lg)] border border-border-subtle bg-surface p-6 sm:p-8 lg:grid-cols-12">
+      <header className="mt-5 grid grid-cols-1 items-center gap-6 border-b border-border-subtle pb-7 sm:mt-6 sm:pb-8 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-7">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold"
-              style={{
-                backgroundColor: accent.softBgHex,
-                color: accent.accentHex,
-              }}
-            >
-              {Icon ? <Icon className="h-3.5 w-3.5" aria-hidden="true" /> : null}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg-secondary">
+            <span className="inline-flex items-center gap-1.5 font-medium text-brand-ink">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden="true" />
+              <BilingualText
+                en="Sylhet City, Bangladesh"
+                bn="সিলেট সিটি, বাংলাদেশ"
+                bothLayout="inline"
+              />
+            </span>
+            <span aria-hidden="true" className="text-border-strong">
+              ·
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-fg-muted tabular-nums">
+              {Icon ? <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> : null}
               <span>
                 {pick(
                   `${count} catalog ${count === 1 ? "service" : "services"}`,
                   `${formatLocalizedNumber(count, "bn")}টি ক্যাটালগ সেবা`,
                 )}
               </span>
-            </span>
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-fg-muted">
-              <MapPin className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
-              <BilingualText
-                en="Sylhet City, Bangladesh"
-                bn="সিলেট সিটি, বাংলাদেশ"
-                bothLayout="inline"
-              />
             </span>
           </div>
 

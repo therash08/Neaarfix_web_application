@@ -44,64 +44,56 @@ const HOMEPAGE_CATEGORY_ITEMS: readonly CircularCategoryItem[] = [
     shortEn: "AC Repair",
     shortBn: "এসি মেরামত",
     Icon: Wind,
-    circleClass:
-      "bg-[#E1EEFF] text-[#1E4E9E] dark:bg-[#1A2D4A] dark:text-[#93C5FD]",
+    circleClass: "bg-cat-ac-bg text-cat-ac-accent",
   },
   {
     slug: "plumbing",
     shortEn: "Plumbing",
     shortBn: "প্লাম্বিং",
     Icon: Droplets,
-    circleClass:
-      "bg-[#DDF4E8] text-[#0F766E] dark:bg-[#15312C] dark:text-[#6EE7B7]",
+    circleClass: "bg-cat-plumbing-bg text-cat-plumbing-accent",
   },
   {
     slug: "electrical",
     shortEn: "Electrical",
     shortBn: "বৈদ্যুতিক",
     Icon: Zap,
-    circleClass:
-      "bg-[#FFF0CC] text-[#B45309] dark:bg-[#342912] dark:text-[#FCD34D]",
+    circleClass: "bg-cat-electrical-bg text-cat-electrical-accent",
   },
   {
     slug: "home-cleaning",
     shortEn: "Cleaning",
     shortBn: "পরিষ্কার",
     Icon: Sparkles,
-    circleClass:
-      "bg-[#EEE5FD] text-[#6D28D9] dark:bg-[#2A2042] dark:text-[#C4B5FD]",
+    circleClass: "bg-cat-cleaning-bg text-cat-cleaning-accent",
   },
   {
     slug: "painting",
     shortEn: "Painting",
     shortBn: "রং করা",
     Icon: Paintbrush,
-    circleClass:
-      "bg-[#FFE4D5] text-[#C2410C] dark:bg-[#382218] dark:text-[#FDBA74]",
+    circleClass: "bg-cat-painting-bg text-cat-painting-accent",
   },
   {
     slug: "carpentry",
     shortEn: "Carpentry",
     shortBn: "কাঠের কাজ",
     Icon: Hammer,
-    circleClass:
-      "bg-[#FFEBD6] text-[#8C4A1C] dark:bg-[#362417] dark:text-[#F0C9A2]",
+    circleClass: "bg-cat-carpentry-bg text-cat-carpentry-accent",
   },
   {
     slug: "appliance-repair",
     shortEn: "Appliances",
     shortBn: "যন্ত্রপাতি",
     Icon: Microwave,
-    circleClass:
-      "bg-[#DDF4F6] text-[#0369A1] dark:bg-[#143039] dark:text-[#7DD3FC]",
+    circleClass: "bg-cat-appliance-bg text-cat-appliance-accent",
   },
   {
     slug: "pest-control",
     shortEn: "Pest Control",
     shortBn: "পোকামাকড়",
     Icon: Bug,
-    circleClass:
-      "bg-[#FCE3ED] text-[#BE123C] dark:bg-[#391C29] dark:text-[#FDA4AF]",
+    circleClass: "bg-cat-pest-bg text-cat-pest-accent",
   },
 ];
 

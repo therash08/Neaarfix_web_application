@@ -22,8 +22,8 @@ export default function GlobalError({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#fbf6ed",
-          color: "#172b43",
+          backgroundColor: "#faf9f6",
+          color: "#202124",
           fontFamily: "system-ui, -apple-system, sans-serif",
           padding: "24px",
         }}
@@ -34,9 +34,9 @@ export default function GlobalError({
               margin: 0,
               fontSize: "12px",
               fontWeight: 700,
-              letterSpacing: "0.12em",
+              letterSpacing: "0.1em",
               textTransform: "uppercase",
-              color: "#2458ac",
+              color: "#176b52",
             }}
           >
             NearFix
@@ -56,7 +56,7 @@ export default function GlobalError({
               margin: "0 0 24px",
               fontSize: "15px",
               lineHeight: 1.6,
-              color: "#566475",
+              color: "#60646c",
             }}
           >
             An unexpected error interrupted this page. Your saved demo bookings
@@ -75,9 +75,9 @@ export default function GlobalError({
               onClick={() => reset()}
               style={{
                 cursor: "pointer",
-                borderRadius: "11px",
+                borderRadius: "8px",
                 border: "none",
-                backgroundColor: "#2458ac",
+                backgroundColor: "#176b52",
                 color: "#ffffff",
                 padding: "10px 20px",
                 fontSize: "14px",
@@ -89,10 +89,10 @@ export default function GlobalError({
             <Link
               href="/"
               style={{
-                borderRadius: "11px",
-                border: "1px solid #dfd6c7",
-                backgroundColor: "#fffdf9",
-                color: "#172b43",
+                borderRadius: "8px",
+                border: "1px solid #dcdad5",
+                backgroundColor: "#ffffff",
+                color: "#202124",
                 padding: "10px 20px",
                 fontSize: "14px",
                 fontWeight: 600,

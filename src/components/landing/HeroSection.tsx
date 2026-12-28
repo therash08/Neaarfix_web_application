@@ -120,10 +120,8 @@ export function HeroSection() {
               }
               transition={{ duration: 0.5, ease }}
               className={cn(
-                "font-display mt-3 font-semibold text-fg-primary",
-                mode === "bn"
-                  ? "text-[34px] leading-[1.24] sm:text-[44px] lg:text-[52px]"
-                  : "text-[34px] leading-[1.09] tracking-[-0.022em] sm:text-[46px] lg:text-[56px]",
+                "nf-hero mt-3 font-semibold text-fg-primary",
+                mode === "bn" && "leading-[1.24] tracking-normal",
               )}
             >
               <span className="block">{t("landing.heroHeadlineLine1")}</span>
@@ -187,7 +185,7 @@ export function HeroSection() {
                     href={`/search?q=${encodeURIComponent(chip.query)}`}
                     lang={mode}
                     className={cn(
-                      "rounded-full border border-border-subtle bg-surface px-2.5 py-1 font-medium text-fg-secondary transition-colors duration-150 hover:border-brand-border hover:bg-pastel-blue hover:text-brand-navy dark:hover:text-brand-ink",
+                      "rounded-[var(--radius-sm)] border border-border-subtle bg-surface px-2.5 py-1 font-medium text-fg-secondary transition-colors duration-150 hover:border-brand-border hover:bg-brand-soft hover:text-brand-ink",
                       mode === "bn" && "font-bangla text-[12.5px]",
                     )}
                   >

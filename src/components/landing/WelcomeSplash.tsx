@@ -89,7 +89,7 @@ export function WelcomeSplash() {
       animate={phase === "fading" ? { opacity: 0 } : { opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        "nearfix-splash-veil fixed inset-0 z-[70] flex items-center justify-center overflow-hidden bg-[#FBF6ED] px-6 dark:bg-[#181A1F]",
+        "nearfix-splash-veil fixed inset-0 z-[70] flex items-center justify-center overflow-hidden bg-canvas px-6",
         phase === "fading" && "pointer-events-none",
       )}
     >

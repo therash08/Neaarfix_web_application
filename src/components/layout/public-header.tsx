@@ -174,7 +174,7 @@ export function PublicHeader() {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "pointer-events-none absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-gradient-to-r from-brand to-accent-sky transition-opacity duration-200",
+                    "pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-brand transition-opacity duration-200",
                     active ? "opacity-100" : "opacity-0",
                   )}
                 />
@@ -204,7 +204,7 @@ export function PublicHeader() {
                 <button
                   type="button"
                   className={cn(
-                    "inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-[11px] bg-brand-button px-4 text-sm font-semibold text-white shadow-[0_2px_6px_rgba(23,61,101,0.16)] transition-[background-color,transform,box-shadow] duration-[180ms] hover:-translate-y-[1px] hover:bg-brand-button-hover active:scale-[0.97]",
+                    "inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-[var(--radius-md)] bg-brand-button px-4 text-sm font-semibold text-white transition-[background-color,transform] duration-[180ms] hover:bg-brand-button-hover active:bg-brand-button-active active:scale-[0.98]",
                     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
                     mode === "bn" && "font-bangla",
                   )}

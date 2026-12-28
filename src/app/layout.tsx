@@ -12,13 +12,13 @@ import { LANGUAGE_INIT_SCRIPT } from "@/i18n/config";
 import { THEME_INIT_SCRIPT } from "@/lib/theme-script";
 import "./globals.css";
 
-const lora = localFont({
-  src: "./fonts/lora-latin-wght-normal.woff2",
+const plusJakartaSans = localFont({
+  src: "./fonts/plus-jakarta-sans-latin-wght-normal.woff2",
   weight: "400 700",
   style: "normal",
-  variable: "--font-lora",
+  variable: "--font-plus-jakarta-sans",
   display: "swap",
-  adjustFontFallback: "Times New Roman",
+  adjustFontFallback: "Arial",
 });
 
 const dmSans = localFont({
@@ -113,8 +113,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FBF6ED" },
-    { media: "(prefers-color-scheme: dark)", color: "#101B2A" },
+    { media: "(prefers-color-scheme: light)", color: "#FAF9F6" },
+    { media: "(prefers-color-scheme: dark)", color: "#191919" },
   ],
 };
 
@@ -129,7 +129,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${lora.variable} ${dmSans.variable} ${notoSerifBengali.variable} ${hindSiliguri.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakartaSans.variable} ${dmSans.variable} ${notoSerifBengali.variable} ${hindSiliguri.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

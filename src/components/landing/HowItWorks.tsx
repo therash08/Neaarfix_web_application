@@ -23,8 +23,7 @@ const STEPS: readonly WorkflowStep[] = [
     titleKey: "landing.howStep1Title",
     descKey: "landing.howStep1Desc",
     Icon: Search,
-    circleClass:
-      "bg-[#E1EEFF] text-[#2458AC] dark:bg-[#1A2D4A] dark:text-[#93C5FD]",
+    circleClass: "bg-brand-soft text-brand-ink",
   },
   {
     numEn: "02",
@@ -32,8 +31,7 @@ const STEPS: readonly WorkflowStep[] = [
     titleKey: "landing.howStep2Title",
     descKey: "landing.howStep2Desc",
     Icon: CalendarClock,
-    circleClass:
-      "bg-[#FFF0CC] text-[#B45309] dark:bg-[#342912] dark:text-[#FCD34D]",
+    circleClass: "bg-accent-warm-subtle text-accent-warm-fg",
   },
   {
     numEn: "03",
@@ -41,8 +39,7 @@ const STEPS: readonly WorkflowStep[] = [
     titleKey: "landing.howStep3Title",
     descKey: "landing.howStep3Desc",
     Icon: CheckCircle2,
-    circleClass:
-      "bg-[#DDF4E8] text-[#0F766E] dark:bg-[#15312C] dark:text-[#6EE7B7]",
+    circleClass: "bg-success-bg text-success-fg",
   },
 ];
 

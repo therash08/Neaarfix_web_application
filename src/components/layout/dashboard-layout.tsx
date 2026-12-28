@@ -332,7 +332,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
       {CUSTOMER_NAV_GROUPS.map((group) => (
         <div key={group.id} className="space-y-1">
           {!isCompact ? (
-            <p className="px-3 pb-1 text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#64748B] dark:text-fg-muted">
+            <p className="px-3 pb-1 text-[11px] font-semibold text-fg-muted">
               {pick(group.headingEn, group.headingBn)}
             </p>
           ) : null}
@@ -355,10 +355,10 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                   aria-current={isActive ? "page" : undefined}
                   title={isCompact ? label : undefined}
                   className={cn(
-                    "group flex items-center gap-3 rounded-[12px] px-3 py-2.5 text-[13.5px] font-medium transition-all duration-150 motion-reduce:transition-none",
+                    "group flex items-center gap-3 rounded-[var(--radius-md)] px-3 py-2.5 text-[13.5px] font-medium transition-colors duration-150 motion-reduce:transition-none",
                     isActive
-                      ? "bg-[#EFF6FF] font-semibold text-[#2563EB] shadow-[0_1px_2px_rgba(37,99,235,0.08)] dark:bg-brand-wash dark:text-brand-ink"
-                      : "text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A] dark:text-fg-secondary dark:hover:bg-muted dark:hover:text-fg-primary",
+                      ? "bg-brand-soft font-semibold text-brand-ink"
+                      : "text-fg-secondary hover:bg-subtle hover:text-fg-primary",
                     isCompact && "justify-center px-2",
                   )}
                 >
@@ -367,15 +367,15 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                       className={cn(
                         "h-[18px] w-[18px] transition-colors",
                         isActive
-                          ? "text-[#2563EB] dark:text-brand-ink"
-                          : "text-[#64748B] group-hover:text-[#0F172A] dark:text-fg-muted dark:group-hover:text-fg-primary",
+                          ? "text-brand"
+                          : "text-fg-muted group-hover:text-fg-primary",
                       )}
                       aria-hidden={true}
                     />
                     {isCompact && badgeCount > 0 ? (
                       <span
                         aria-hidden="true"
-                        className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#2563EB]"
+                        className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-brand"
                       />
                     ) : null}
                   </span>
@@ -414,7 +414,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
               onClick={handleLogout}
               title={isCompact ? pick("Logout", "লগআউট") : undefined}
               className={cn(
-                "flex w-full cursor-pointer items-center gap-3 rounded-[12px] px-3 py-2.5 text-[13.5px] font-medium text-rose-600 transition-colors duration-150 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/35",
+                "flex w-full cursor-pointer items-center gap-3 rounded-[var(--radius-md)] px-3 py-2.5 text-[13.5px] font-medium text-danger-fg transition-colors duration-150 hover:bg-danger-bg",
                 isCompact && "justify-center px-2",
               )}
             >
@@ -432,10 +432,10 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC] text-[#0F172A] dark:bg-canvas dark:text-fg-primary">
+    <div className="flex min-h-screen bg-dashboard text-fg-primary">
       <a
         href="#dashboard-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-[10px] focus:bg-[#2563EB] focus:px-3.5 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-[var(--radius-md)] focus:bg-brand-button focus:px-3.5 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         {pick("Skip to customer portal", "কাস্টমার পোর্টালে যান")}
       </a>
@@ -443,11 +443,11 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
       {/* Desktop Collapsible Sidebar */}
       <aside
         className={cn(
-          "hidden shrink-0 flex-col border-r border-slate-200/80 bg-white transition-[width] duration-200 motion-reduce:transition-none dark:border-border-subtle dark:bg-nav lg:flex",
+          "hidden shrink-0 flex-col border-r border-border-subtle bg-nav transition-[width] duration-200 motion-reduce:transition-none lg:flex",
           collapsed ? "w-[76px]" : "w-[260px]",
         )}
       >
-        <div className="flex h-16 items-center justify-between border-b border-slate-200/80 px-4 dark:border-border-subtle">
+        <div className="flex h-16 items-center justify-between border-b border-border-subtle px-4">
           <Link
             href="/"
             aria-label={pick("NearFix home", "NearFix হোম")}
@@ -474,12 +474,12 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
         </div>
 
         {!collapsed ? (
-          <div className="border-t border-slate-200/80 p-3.5 dark:border-border-subtle">
+          <div className="border-t border-border-subtle p-3.5">
             <Link
               href="/customer/profile"
-              className="flex items-center gap-3 rounded-[14px] bg-[#F8FAFC] p-2.5 transition-colors hover:bg-[#EFF6FF] dark:bg-surface dark:hover:bg-muted"
+              className="flex items-center gap-3 rounded-[var(--radius-md)] bg-subtle p-2.5 transition-colors hover:bg-brand-soft"
             >
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#2563EB]/12 text-xs font-bold text-[#2563EB] dark:bg-brand-wash dark:text-brand-ink">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-soft text-xs font-bold text-brand-ink">
                 {profile.avatarPreviewUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -492,10 +492,10 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                 )}
               </span>
               <span className="min-w-0">
-                <span className="block truncate text-xs font-semibold text-[#0F172A] dark:text-fg-primary">
+                <span className="block truncate text-xs font-semibold text-fg-primary">
                   {displayName}
                 </span>
-                <span className="block truncate text-[11px] text-[#64748B] dark:text-fg-muted">
+                <span className="block truncate text-[11px] text-fg-muted">
                   {pick("Sylhet Customer · Demo", "সিলেট কাস্টমার · ডেমো")}
                 </span>
               </span>
@@ -506,7 +506,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
 
       {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-sm dark:border-border-subtle dark:bg-nav/95 sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border-subtle bg-nav/95 px-4 backdrop-blur-xs sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             {/* Mobile Sidebar Drawer */}
             <div className="lg:hidden">
@@ -530,8 +530,8 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                     </DrawerTitle>
                   </DrawerHeader>
                   <DrawerBody className="space-y-5">
-                    <div className="flex items-center justify-between gap-2 rounded-[12px] bg-[#F8FAFC] px-3 py-2 text-xs dark:bg-subtle sm:hidden">
-                      <span className="font-medium text-[#64748B] dark:text-fg-secondary">
+                    <div className="flex items-center justify-between gap-2 rounded-[var(--radius-md)] bg-subtle px-3 py-2 text-xs sm:hidden">
+                      <span className="font-medium text-fg-secondary">
                         {pick("Language", "ভাষা")}
                       </span>
                       <LanguageSwitcher />
@@ -542,7 +542,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                         <LinkButton
                           href="/book"
                           size="md"
-                          className="w-full rounded-[12px] bg-[#2563EB] hover:bg-[#1E40AF]"
+                          className="w-full"
                           leftIcon={<Plus className="h-4 w-4" aria-hidden={true} />}
                         >
                           {pick("Book a service", "সার্ভিস বুক করুন")}
@@ -567,7 +567,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <LinkButton
               href="/book"
-              className="hidden rounded-[12px] bg-[#2563EB] hover:bg-[#1E40AF] sm:inline-flex"
+              className="hidden sm:inline-flex"
               size="sm"
               leftIcon={<Plus className="h-4 w-4" aria-hidden={true} />}
             >
@@ -589,9 +589,9 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   aria-label={pick("Customer account menu", "অ্যাকাউন্ট মেনু")}
-                  className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-[12px] border border-slate-200 bg-white px-2.5 text-sm font-medium text-[#0F172A] transition-colors duration-150 hover:bg-[#F8FAFC] dark:border-border-subtle dark:bg-surface dark:text-fg-primary dark:hover:bg-subtle"
+                  className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-[var(--radius-md)] border border-border-default bg-surface px-2.5 text-sm font-medium text-fg-primary transition-colors duration-150 hover:bg-subtle"
                 >
-                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#EFF6FF] text-[11px] font-bold text-[#2563EB] dark:bg-brand-wash dark:text-brand-ink">
+                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-soft text-[11px] font-bold text-brand-ink">
                     {profile.avatarPreviewUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -607,7 +607,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                     {displayName}
                   </span>
                   <ChevronDown
-                    className="h-3.5 w-3.5 text-[#64748B] dark:text-fg-muted"
+                    className="h-3.5 w-3.5 text-fg-muted"
                     aria-hidden={true}
                   />
                 </button>
@@ -665,7 +665,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
       {/* Mobile Bottom Navigation (Home, Services, Bookings, Saved, Profile) */}
       <nav
         aria-label={pick("Quick customer navigation", "মোবাইল নেভিগেশন")}
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/90 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm dark:border-border-default dark:bg-nav/95 lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-border-subtle bg-nav/95 pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
         <ul className="grid grid-cols-5">
           {MOBILE_BOTTOM_TABS.map(({ href, en, bn, Icon, badgeType }) => {
@@ -686,14 +686,14 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                   className={cn(
                     "relative flex h-[60px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors duration-150",
                     isActive
-                      ? "font-semibold text-[#2563EB] dark:text-brand-ink"
-                      : "text-[#64748B] hover:text-[#0F172A] dark:text-fg-muted dark:hover:text-fg-primary",
+                      ? "font-semibold text-brand-ink"
+                      : "text-fg-muted hover:text-fg-primary",
                   )}
                 >
                   <span className="relative">
                     <Icon className="h-5 w-5" aria-hidden={true} />
                     {count > 0 ? (
-                      <span className="absolute -top-1 -right-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#2563EB] px-1 font-mono text-[10px] font-bold text-white">
+                      <span className="absolute -top-1 -right-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-button px-1 font-mono text-[10px] font-bold text-white">
                         {count}
                       </span>
                     ) : null}

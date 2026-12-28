@@ -26,8 +26,7 @@ const ROLE_STYLES: Record<
   }
 > = {
   customer: {
-    panelBg:
-      "bg-gradient-to-br from-[#EEF5FF] via-[#F7F3EA] to-[#E9F6FE] dark:from-[#172844] dark:via-[#181A1F] dark:to-[#12293A]",
+    panelBg: "bg-subtle",
     badgeBg: "bg-role-customer-bg border-role-customer-border",
     badgeText: "text-role-customer-fg",
     roleKey: "auth.customer",
@@ -35,8 +34,7 @@ const ROLE_STYLES: Record<
     defaultMedia: "featureJoinCustomer",
   },
   provider: {
-    panelBg:
-      "bg-gradient-to-br from-[#E7F9F1] via-[#F7F3EA] to-[#E6FAF6] dark:from-[#112E25] dark:via-[#181A1F] dark:to-[#102928]",
+    panelBg: "bg-subtle",
     badgeBg: "bg-role-provider-bg border-role-provider-border",
     badgeText: "text-role-provider-fg",
     roleKey: "auth.serviceProvider",
@@ -44,8 +42,7 @@ const ROLE_STYLES: Record<
     defaultMedia: "heroElectrician",
   },
   admin: {
-    panelBg:
-      "bg-gradient-to-br from-[#123B67] via-[#1C2A5A] to-[#2E1E59]",
+    panelBg: "bg-[#202020] text-[#F5F5F3]",
     badgeBg: "bg-role-admin-bg border-role-admin-border",
     badgeText: "text-role-admin-fg",
     roleKey: "auth.administrator",

@@ -122,7 +122,7 @@ export function ServiceSearch() {
         onSubmit={handleSubmit}
         role="search"
         aria-label={placeholderText}
-        className="flex h-[52px] items-center rounded-[12px] border border-border-default bg-surface p-1.5 shadow-[var(--shadow-sm)] transition-[border-color,box-shadow] duration-200 focus-within:border-brand focus-within:shadow-[0_0_0_3px_rgba(45,108,223,0.16)]"
+        className="flex h-[52px] items-center rounded-[var(--radius-md)] border border-border-default bg-surface p-1.5 shadow-[var(--shadow-xs)] transition-[border-color,box-shadow] duration-200 focus-within:border-brand focus-within:ring-2 focus-within:ring-focus-ring/20"
       >
         <div className="relative flex min-w-0 flex-1 items-center gap-2.5 pl-2.5 pr-1">
           <Search

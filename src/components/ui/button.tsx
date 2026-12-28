@@ -17,17 +17,17 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand-button text-white border border-transparent shadow-[0_2px_6px_rgba(23,61,101,0.16)] hover:bg-brand-button-hover hover:shadow-[0_6px_14px_rgba(23,61,101,0.2)]",
+    "bg-brand-button text-white border border-transparent shadow-[var(--shadow-xs)] hover:bg-brand-button-hover active:bg-brand-button-active",
   secondary:
-    "bg-surface text-fg-primary border border-border-default shadow-[var(--shadow-xs)] hover:bg-subtle hover:border-border-strong",
+    "bg-surface text-fg-primary border border-border-default hover:bg-subtle hover:border-border-strong",
   outline:
-    "bg-surface text-fg-primary border border-border-default hover:bg-brand-wash hover:border-brand-border hover:text-brand-navy dark:hover:text-brand-ink",
+    "bg-surface text-fg-primary border border-border-default hover:bg-brand-soft hover:border-brand-border hover:text-brand-ink",
   ghost:
     "bg-transparent text-fg-secondary border border-transparent hover:bg-muted hover:text-fg-primary",
   destructive:
-    "bg-danger-solid text-on-danger border border-transparent shadow-[var(--shadow-xs)] hover:opacity-92",
+    "bg-danger-solid text-on-danger border border-transparent hover:opacity-92",
   success:
-    "bg-success-solid text-white border border-transparent shadow-[var(--shadow-xs)] hover:opacity-92",
+    "bg-success-solid text-white border border-transparent hover:opacity-92",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -52,7 +52,7 @@ export function buttonClasses({
   className?: string;
 } = {}) {
   return cn(
-    "group inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[11px] font-semibold whitespace-nowrap select-none",
+    "group inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] font-semibold whitespace-nowrap select-none",
     "transition-[background-color,border-color,color,transform,box-shadow,opacity] duration-[180ms] ease-[var(--ease-quiet)]",
     "hover:-translate-y-[2px] active:scale-[0.97] active:translate-y-0 motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",

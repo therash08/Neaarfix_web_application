@@ -61,7 +61,7 @@ export function ServiceProblemFinder({
 
   return (
     <details
-      className="group rounded-[var(--radius-xl)] border border-border-subtle bg-surface shadow-[var(--shadow-xs)]"
+      className="group rounded-[var(--radius-lg)] border border-border-subtle bg-surface"
     >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-3.5 sm:px-6 [&::-webkit-details-marker]:hidden">
         <div className="min-w-0">
@@ -100,7 +100,7 @@ export function ServiceProblemFinder({
             "e.g. আমার ফ্যান খুব আস্তে ঘোরে / fridge thanda hoy na / basin block...",
             "যেমন: আমার ফ্যান খুব আস্তে ঘোরে, বাথরুমের বেসিনে পানি আটকে আছে, ফ্রিজ ঠান্ডা হচ্ছে না...",
           )}
-          className="min-h-12 w-full rounded-[var(--radius-lg)] border border-border-default bg-canvas pl-10 pr-10 text-sm text-fg-primary focus:border-brand focus:outline-none"
+          className="min-h-11 w-full rounded-[var(--radius-md)] border border-border-default bg-surface pl-10 pr-10 text-sm text-fg-primary placeholder:text-fg-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
         />
         {hasQuery ? (
           <button
@@ -124,7 +124,7 @@ export function ServiceProblemFinder({
             key={ex.id}
             type="button"
             onClick={() => setProblemInput(mode === "en" ? ex.en : ex.bn)}
-            className="cursor-pointer rounded-full border border-border-subtle bg-canvas px-3 py-1.5 text-xs font-medium text-fg-secondary transition-colors hover:border-brand-border hover:bg-brand-wash hover:text-brand-ink"
+            className="cursor-pointer rounded-[var(--radius-sm)] bg-subtle px-2.5 py-1.5 text-xs font-medium text-fg-secondary transition-colors hover:bg-brand-soft hover:text-brand-ink"
           >
             {mode === "en" ? ex.en : ex.bn}
           </button>
@@ -202,7 +202,7 @@ export function ServiceProblemFinder({
               <a
                 href="#custom-service-request"
                 onClick={() => onRequestCustom?.(problemInput)}
-                className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-[var(--radius-md)] bg-brand px-4 text-xs font-semibold text-white hover:bg-brand-hover"
+                className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-[var(--radius-md)] bg-brand-button px-4 text-xs font-semibold text-white hover:bg-brand-button-hover"
               >
                 <span>{pick("Request Custom Service", "কাস্টম সেবা অনুরোধ")}</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

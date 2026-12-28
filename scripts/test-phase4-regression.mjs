@@ -184,13 +184,16 @@ test("SEO, dark mode tokens, button variant, error boundary, and clean customer 
   }
   const layout = read("src/app/layout.tsx");
   assert.ok(layout.includes("metadataBase"));
-  assert.ok(layout.includes("#101B2A"));
+  assert.ok(layout.includes("#FAF9F6"));
+  assert.ok(layout.includes("#191919"));
   assert.ok(fs.existsSync(path.join(root, "src/app/global-error.tsx")));
 
   const globals = read("src/app/globals.css");
-  assert.ok(globals.includes("--bg-canvas: #101b2a;"));
-  assert.ok(globals.includes("--bg-surface: #182638;"));
-  assert.ok(globals.includes("--brand-primary: #8cb9ff;"));
+  assert.ok(globals.includes("--bg-canvas: #faf9f6;"));
+  assert.ok(globals.includes("--brand-primary: #176b52;"));
+  assert.ok(globals.includes("--bg-canvas: #191919;"));
+  assert.ok(globals.includes("--bg-surface: #252525;"));
+  assert.ok(globals.includes("--brand-primary: #65c49a;"));
 
   const btn = read("src/components/ui/button.tsx");
   assert.ok(btn.includes('"success"'));

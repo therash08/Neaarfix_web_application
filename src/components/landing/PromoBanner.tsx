@@ -31,7 +31,7 @@ export function PromoBanner() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 items-center gap-6 overflow-hidden rounded-[18px] border border-[#F2CEB8] bg-[#FFE4D5]/75 p-6 dark:border-[#663B28] dark:bg-[#32221B] sm:p-8 lg:grid-cols-12 lg:gap-8 lg:p-10"
+          className="grid grid-cols-1 items-center gap-6 overflow-hidden rounded-[var(--radius-lg)] border border-accent-warm-border bg-accent-warm-subtle p-6 sm:p-8 lg:grid-cols-12 lg:gap-8 lg:p-10"
         >
           <div className="lg:col-span-7">
             <h2

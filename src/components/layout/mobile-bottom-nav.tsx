@@ -86,7 +86,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label={pick("Mobile bottom navigation", "মোবাইল নিচের নেভিগেশন")}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border-subtle bg-surface/96 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(23,43,67,0.06)] backdrop-blur-md lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border-subtle bg-nav/96 pb-[env(safe-area-inset-bottom)] shadow-[var(--shadow-sm)] lg:hidden"
     >
       <ul className="mx-auto grid h-[64px] max-w-lg grid-cols-4 px-1.5">
         {items.map(({ id, label, href, Icon, active }) => (
@@ -99,7 +99,7 @@ export function MobileBottomNav() {
                 "flex h-[52px] w-full max-w-[84px] flex-col items-center justify-center gap-0.5 rounded-[12px] px-1 text-[11px] font-medium transition-colors duration-150 active:scale-[0.96] motion-reduce:active:scale-100",
                 "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring",
                 active
-                  ? "bg-pastel-blue font-semibold text-brand-button dark:bg-brand-wash dark:text-brand-ink"
+                  ? "bg-brand-soft font-semibold text-brand-ink"
                   : "text-fg-secondary hover:bg-subtle hover:text-fg-primary",
                 mode === "bn" && "font-bangla text-[11.5px]",
               )}
