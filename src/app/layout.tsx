@@ -76,7 +76,12 @@ const jetbrainsMono = localFont({
   adjustFontFallback: false,
 });
 
+const APP_URL =
+  process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
+  "https://neaarfix-web-application.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(APP_URL),
   title: {
     default: "NearFix — Sylhet Home Services & Repair Marketplace",
     template: "%s · NearFix",
@@ -89,12 +94,27 @@ export const metadata: Metadata = {
     shortcut: "/icon.svg",
   },
   manifest: "/manifest.webmanifest",
+  openGraph: {
+    type: "website",
+    locale: "en_BD",
+    siteName: "NearFix",
+    title: "NearFix — Sylhet Home Services & Repair Marketplace",
+    description:
+      "Discover and book electrical, plumbing, AC servicing, cleaning, carpentry, and appliance repair services in Sylhet City, Bangladesh.",
+    url: APP_URL,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NearFix — Sylhet Home Services & Repair Marketplace",
+    description:
+      "Home maintenance, repair, cleaning, and installation services for Sylhet City, Bangladesh.",
+  },
 };
 
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#FBF6ED" },
-    { media: "(prefers-color-scheme: dark)", color: "#181A1F" },
+    { media: "(prefers-color-scheme: dark)", color: "#101B2A" },
   ],
 };
 

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Search, Sparkles, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Search, X } from "lucide-react";
 import { BilingualText } from "@/components/i18n/bilingual-text";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { LocalizedPrice } from "@/components/shared/localized-price";
@@ -60,37 +60,33 @@ export function ServiceProblemFinder({
   const hasQuery = problemInput.trim().length > 0;
 
   return (
-    <section
-      aria-labelledby="problem-finder-heading"
-      className="rounded-[var(--radius-xl)] border border-border-subtle bg-surface p-5 shadow-[var(--shadow-xs)] sm:p-6"
+    <details
+      className="group rounded-[var(--radius-xl)] border border-border-subtle bg-surface shadow-[var(--shadow-xs)]"
     >
-      <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-        <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <BilingualText
-              en="Problem-Based Service Finder"
-              bn="সমস্যাভিত্তিক সেবা অনুসন্ধান"
-              bothLayout="inline"
-            />
-          </span>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-3.5 sm:px-6 [&::-webkit-details-marker]:hidden">
+        <div className="min-w-0">
           <BilingualText
-            as="h2"
-            en="Describe Your Problem"
-            bn="আপনার সমস্যাটি লিখুন"
+            as="span"
+            en="Not sure which service you need? Describe your problem"
+            bn="কোন সেবা লাগবে বুঝতে পারছেন না? সমস্যাটি লিখুন"
             bothLayout="inline"
-            className="mt-1 text-lg font-extrabold text-fg-primary sm:text-xl"
+            className="text-sm font-semibold text-fg-primary sm:text-[15px]"
           />
+          <p className="mt-0.5 text-xs text-fg-muted">
+            {pick(
+              "Describe the issue in English, বাংলা, or Banglish to find matching services.",
+              "ইংরেজি, বাংলা বা বাংলিশে আপনার সমস্যাটি লিখুন।",
+            )}
+          </p>
         </div>
-        <p className="text-xs text-fg-muted">
-          {pick(
-            "Type in English, বাংলা, or Banglish — deterministic matching, no AI guesswork.",
-            "ইংরেজি, বাংলা বা বাংলিশে সমস্যাটি লিখুন।",
-          )}
-        </p>
-      </div>
+        <ChevronDown
+          className="h-4 w-4 shrink-0 text-fg-muted transition-transform duration-150 group-open:rotate-180"
+          aria-hidden="true"
+        />
+      </summary>
 
-      <div className="relative mt-4">
+      <div className="border-t border-border-subtle px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
+        <div className="relative">
         <Search
           className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted"
           aria-hidden="true"
@@ -135,7 +131,7 @@ export function ServiceProblemFinder({
         ))}
       </div>
 
-      {/* Deterministic Recommendations */}
+      {/* Matched Service Recommendations */}
       {hasQuery ? (
         <div className="mt-5 border-t border-border-subtle pt-4">
           {matches.length > 0 ? (
@@ -215,6 +211,7 @@ export function ServiceProblemFinder({
           )}
         </div>
       ) : null}
-    </section>
+      </div>
+    </details>
   );
 }

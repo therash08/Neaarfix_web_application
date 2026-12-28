@@ -10,7 +10,8 @@ export type ButtonVariant =
   | "secondary"
   | "outline"
   | "ghost"
-  | "destructive";
+  | "destructive"
+  | "success";
 
 export type ButtonSize = "sm" | "md" | "lg";
 
@@ -25,6 +26,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "bg-transparent text-fg-secondary border border-transparent hover:bg-muted hover:text-fg-primary",
   destructive:
     "bg-danger-solid text-on-danger border border-transparent shadow-[var(--shadow-xs)] hover:opacity-92",
+  success:
+    "bg-success-solid text-white border border-transparent shadow-[var(--shadow-xs)] hover:opacity-92",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

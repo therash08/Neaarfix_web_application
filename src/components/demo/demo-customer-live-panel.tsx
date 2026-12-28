@@ -428,7 +428,7 @@ export function DemoCustomerLivePanel() {
 
       <p className="text-[11px] text-fg-muted">
         {pick(
-          "Sample ratings & bookings are synchronized strictly inside this browser for Phase 3 testing. ",
+          "Sample ratings & bookings are synchronized strictly inside this browser while using Demo Mode. ",
           "নমুনা রেটিং ও বুকিং শুধুমাত্র এই ব্রাউজারে সিঙ্ক হয়। ",
         )}
         <Link href="/services" className="text-brand-button underline dark:text-brand-ink">

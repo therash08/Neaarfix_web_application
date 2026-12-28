@@ -182,32 +182,32 @@
 
 :root[data-theme="dark"],
 .dark {
-  /* Surfaces — Warm Dark Charcoal Palette */
-  --bg-canvas: #181a1f;
-  --bg-surface: #22252c;
-  --bg-subtle: #1e2127;
-  --bg-nav: #1b1d23;
-  --bg-muted: #2c303a;
+  /* Surfaces — Phase 4 Deep Navy Dark Palette */
+  --bg-canvas: #101b2a;
+  --bg-surface: #182638;
+  --bg-subtle: #142132;
+  --bg-nav: #132030;
+  --bg-muted: #203047;
 
   /* Foreground Ink */
-  --fg-primary: #f7f3ea;
-  --fg-secondary: #c5c9d3;
-  --fg-muted: #98a0ae;
+  --fg-primary: #f4f6fb;
+  --fg-secondary: #b5c3d5;
+  --fg-muted: #8fa2ba;
 
-  /* Brand — Bright Accessible Blue in Dark Mode */
+  /* Brand — Accessible Sky/Blue Accent in Dark Mode */
   --brand-navy: #173d65;
-  --brand-primary: #5b93f5;
-  --brand-button: #3b76e3;
-  --brand-button-hover: #558bf0;
-  --brand-hover: #79a8f8;
-  --brand-secondary: #7ba8f5;
+  --brand-primary: #8cb9ff;
+  --brand-button: #3269d7;
+  --brand-button-hover: #467ce6;
+  --brand-hover: #a6c9ff;
+  --brand-secondary: #8cb9ff;
   --brand-sky: #38bdf8;
-  --brand-deep: #112e4d;
+  --brand-deep: #0c1522;
   --fg-on-brand: #ffffff;
-  --brand-subtle: #1e2e49;
-  --brand-wash: #1b2840;
-  --brand-border: #324c78;
-  --brand-ink: #99befa;
+  --brand-subtle: #1b2f4d;
+  --brand-wash: #162942;
+  --brand-border: #314b70;
+  --brand-ink: #8cb9ff;
 
   /* Phase 1 Pastel Category Accent Tokens (Dark) */
   --pastel-blue: #1a2d4a;
@@ -268,13 +268,13 @@
   --role-admin-border: #493678;
 
   /* Borders */
-  --border-subtle: #333844;
-  --border-default: #3c4250;
-  --border-strong: #525a6c;
+  --border-subtle: #25364c;
+  --border-default: #31435b;
+  --border-strong: #465b78;
 
   /* Focus & Scrim */
-  --focus-ring: #79a8f8;
-  --scrim: rgba(8, 10, 14, 0.74);
+  --focus-ring: #8cb9ff;
+  --scrim: rgba(7, 13, 22, 0.76);
 
   /* Semantic Status — Dark */
   --success-fg: #6ee7b7;
@@ -299,11 +299,11 @@
   --info-solid: #38bdf8;
 
   /* Deep Band Surface */
-  --band-dark-bg: #121722;
-  --band-dark-surface: #1b2232;
-  --band-dark-border: rgba(245, 241, 232, 0.14);
-  --band-dark-fg: #f7f3ea;
-  --band-dark-muted: #c5c9d3;
+  --band-dark-bg: #0c1522;
+  --band-dark-surface: #152235;
+  --band-dark-border: rgba(244, 246, 251, 0.14);
+  --band-dark-fg: #f4f6fb;
+  --band-dark-muted: #b5c3d5;
 
   /* Shadows */
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);

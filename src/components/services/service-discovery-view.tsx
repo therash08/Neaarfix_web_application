@@ -1281,7 +1281,9 @@ export function ServiceDiscoveryView({
                 {formatLocalizedNumber(filteredServices.length, mode === "bn" ? "bn" : "en")}
               </span>{" "}
               {pick("services", "টি সেবা")}
-              {currentAreaLabel ? ` · ${currentAreaLabel}, Sylhet` : " · Sylhet City"}
+              {currentAreaLabel
+                ? pick(` · ${currentAreaLabel}, Sylhet`, ` · ${currentAreaLabel}, সিলেট`)
+                : pick(" · Sylhet City", " · সিলেট সিটি")}
             </p>
 
             {activeFilterCount > 0 ? (
