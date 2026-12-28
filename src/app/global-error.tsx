@@ -22,8 +22,8 @@ export default function GlobalError({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#faf9f6",
-          color: "#202124",
+          backgroundColor: "#ffffff",
+          color: "#1a1a1a",
           fontFamily: "system-ui, -apple-system, sans-serif",
           padding: "24px",
         }}
@@ -36,7 +36,7 @@ export default function GlobalError({
               fontWeight: 700,
               letterSpacing: "0.1em",
               textTransform: "uppercase",
-              color: "#176b52",
+              color: "#6c3ed6",
             }}
           >
             NearFix
@@ -56,7 +56,7 @@ export default function GlobalError({
               margin: "0 0 24px",
               fontSize: "15px",
               lineHeight: 1.6,
-              color: "#60646c",
+              color: "#666666",
             }}
           >
             An unexpected error interrupted this page. Your saved demo bookings
@@ -77,7 +77,7 @@ export default function GlobalError({
                 cursor: "pointer",
                 borderRadius: "8px",
                 border: "none",
-                backgroundColor: "#176b52",
+                backgroundColor: "#1a1a1a",
                 color: "#ffffff",
                 padding: "10px 20px",
                 fontSize: "14px",
@@ -90,9 +90,9 @@ export default function GlobalError({
               href="/"
               style={{
                 borderRadius: "8px",
-                border: "1px solid #dcdad5",
+                border: "1px solid #e5e5e5",
                 backgroundColor: "#ffffff",
-                color: "#202124",
+                color: "#1a1a1a",
                 padding: "10px 20px",
                 fontSize: "14px",
                 fontWeight: 600,

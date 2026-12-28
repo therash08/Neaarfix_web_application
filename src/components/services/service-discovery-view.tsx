@@ -1050,7 +1050,7 @@ export function ServiceDiscoveryView({
                   className={cn(
                     "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] transition-colors",
                     viewMode === "grid"
-                      ? "bg-brand-button text-white"
+                      ? "bg-brand-button text-on-brand"
                       : "text-fg-secondary hover:bg-subtle",
                   )}
                 >
@@ -1064,7 +1064,7 @@ export function ServiceDiscoveryView({
                   className={cn(
                     "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] transition-colors",
                     viewMode === "list"
-                      ? "bg-brand-button text-white"
+                      ? "bg-brand-button text-on-brand"
                       : "text-fg-secondary hover:bg-subtle",
                   )}
                 >
@@ -1196,7 +1196,7 @@ export function ServiceDiscoveryView({
             className={cn(
               "min-h-10 cursor-pointer rounded-[var(--radius-md)] border px-3.5 text-xs font-semibold transition-colors",
               selectedSubcategory === "all"
-                ? "border-brand-button bg-brand-button text-white"
+                ? "border-brand-button bg-brand-button text-on-brand"
                 : "border-border-subtle bg-surface text-fg-secondary hover:border-brand-border",
             )}
           >
@@ -1213,7 +1213,7 @@ export function ServiceDiscoveryView({
               className={cn(
                 "min-h-10 cursor-pointer rounded-[var(--radius-md)] border px-3.5 text-xs font-medium transition-colors",
                 selectedSubcategory === sub.slug
-                  ? "border-brand-button bg-brand-button text-white"
+                  ? "border-brand-button bg-brand-button text-on-brand"
                   : "border-border-subtle bg-surface text-fg-secondary hover:border-brand-border",
               )}
             >

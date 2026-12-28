@@ -202,7 +202,7 @@ export function ServiceProblemFinder({
               <a
                 href="#custom-service-request"
                 onClick={() => onRequestCustom?.(problemInput)}
-                className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-[var(--radius-md)] bg-brand-button px-4 text-xs font-semibold text-white hover:bg-brand-button-hover"
+                className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-[var(--radius-md)] bg-brand-button px-4 text-xs font-semibold text-on-brand hover:bg-brand-button-hover"
               >
                 <span>{pick("Request Custom Service", "কাস্টম সেবা অনুরোধ")}</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

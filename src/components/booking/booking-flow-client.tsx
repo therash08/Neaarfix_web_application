@@ -606,7 +606,7 @@ export function BookingFlowClient() {
                   className={cn(
                     "flex w-full items-center justify-center gap-2 rounded-[10px] px-2 py-2.5 text-center text-xs font-semibold transition-colors sm:justify-start sm:px-3",
                     isCurrent
-                      ? "bg-brand-button text-white shadow-[var(--shadow-xs)]"
+                      ? "bg-brand-button text-on-brand shadow-[var(--shadow-xs)]"
                       : isDone
                         ? "cursor-pointer bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300"
                         : "cursor-not-allowed bg-subtle/60 text-fg-muted",
@@ -1019,7 +1019,7 @@ export function BookingFlowClient() {
                         className={cn(
                           "cursor-pointer rounded-[10px] border px-2 py-2.5 text-center transition-colors",
                           active
-                            ? "border-brand bg-brand-button text-white"
+                            ? "border-brand bg-brand-button text-on-brand"
                             : "border-border-subtle bg-canvas text-fg-primary hover:border-border-strong",
                         )}
                       >

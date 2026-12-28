@@ -7,20 +7,28 @@ export const LANDING_TRANSLATIONS = {
     bn: "সিলেট শহর, বাংলাদেশ",
   },
   heroHeadline: {
-    en: "Home repairs, made easy.",
-    bn: "ঘরের কাজ, এখন আরও সহজ।",
+    en: "Home services at your doorstep",
+    bn: "আপনার ঘরের প্রয়োজনীয় সেবা এখন হাতের কাছে",
   },
   heroHeadlineLine1: {
-    en: "Home repairs,",
-    bn: "ঘরের কাজ,",
+    en: "Home services",
+    bn: "আপনার ঘরের প্রয়োজনীয় সেবা",
   },
   heroHeadlineLine2: {
-    en: "made easy.",
-    bn: "এখন আরও সহজ।",
+    en: "at your doorstep",
+    bn: "এখন হাতের কাছে",
   },
   heroDescription: {
-    en: "Find the right help for your home in Sylhet. From everyday repairs to professional cleaning.",
-    bn: "সিলেটে আপনার ঘরের প্রয়োজনীয় মেরামত ও পরিচ্ছন্নতার সেবা খুঁজে নিন সহজেই।",
+    en: "Book trusted home repair and cleaning services across Sylhet.",
+    bn: "সিলেটে বিশ্বস্ত ঘর মেরামত ও পরিষ্কারের সেবা সহজেই বুক করুন।",
+  },
+  heroCategoryPanelTitle: {
+    en: "What service do you need?",
+    bn: "আপনার কী সেবা প্রয়োজন?",
+  },
+  heroViewAllShort: {
+    en: "View All Services",
+    bn: "সব সেবা দেখুন",
   },
   heroPrimaryCta: {
     en: "Explore Services",

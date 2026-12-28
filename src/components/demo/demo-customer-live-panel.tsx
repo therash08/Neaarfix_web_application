@@ -313,7 +313,7 @@ export function DemoCustomerLivePanel() {
                     className={cn(
                       "mx-auto flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold transition-colors",
                       reached
-                        ? "bg-brand-button text-white"
+                        ? "bg-brand-button text-on-brand"
                         : "bg-subtle text-fg-muted border border-border-subtle",
                     )}
                   >

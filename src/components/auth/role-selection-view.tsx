@@ -88,7 +88,7 @@ export function RoleSelectionView({ mode, nextPath }: RoleSelectionViewProps) {
       iconWrapClass: "bg-pastel-blue text-brand-button dark:bg-brand-wash/40 dark:text-brand-ink",
       cardHoverClass: "hover:border-brand-border",
       demoBtnClass:
-        "bg-brand-button text-white hover:bg-brand-button-hover",
+        "bg-brand-button text-on-brand hover:bg-brand-button-hover",
     },
     {
       id: "provider",

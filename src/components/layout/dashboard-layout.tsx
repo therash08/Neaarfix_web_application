@@ -435,7 +435,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen bg-dashboard text-fg-primary">
       <a
         href="#dashboard-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-[var(--radius-md)] focus:bg-brand-button focus:px-3.5 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-[var(--radius-md)] focus:bg-brand-button focus:px-3.5 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-brand"
       >
         {pick("Skip to customer portal", "কাস্টমার পোর্টালে যান")}
       </a>
@@ -693,7 +693,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                   <span className="relative">
                     <Icon className="h-5 w-5" aria-hidden={true} />
                     {count > 0 ? (
-                      <span className="absolute -top-1 -right-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-button px-1 font-mono text-[10px] font-bold text-white">
+                      <span className="absolute -top-1 -right-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-button px-1 font-mono text-[10px] font-bold text-on-brand">
                         {count}
                       </span>
                     ) : null}

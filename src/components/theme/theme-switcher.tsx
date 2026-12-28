@@ -1,9 +1,11 @@
 "use client";
 
 import * as React from "react";
+import { motion } from "motion/react";
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { cn } from "@/lib/cn";
+import { MOTION_EASE } from "@/lib/motion/tokens";
 import { useTheme, type ThemeMode } from "./theme-provider";
 
 interface ThemeOption {
@@ -25,8 +27,8 @@ export interface ThemeSwitcherProps {
 }
 
 /**
- * Compact segmented theme selector using Lucide React icons (Sun, Moon, Monitor).
- * Defaults to Light for new visitors while preserving Light, Dark, and System modes.
+ * Compact segmented theme selector (Light / Dark / System) with smooth spring
+ * indicator pill and subtle icon response.
  */
 export function ThemeSwitcher({
   variant = "segmented",
@@ -34,6 +36,7 @@ export function ThemeSwitcher({
 }: ThemeSwitcherProps) {
   const { theme, mounted, setTheme } = useTheme();
   const { pick } = useLanguage();
+  const indicatorId = React.useId();
   const activeMode: ThemeMode = mounted ? theme : "light";
 
   return (
@@ -41,7 +44,7 @@ export function ThemeSwitcher({
       role="radiogroup"
       aria-label={pick("Color theme", "রঙের থিম")}
       className={cn(
-        "inline-flex shrink-0 items-center rounded-[6px] border border-border-default bg-subtle p-0.5",
+        "inline-flex shrink-0 items-center rounded-[8px] bg-subtle p-0.5",
         variant === "compact" ? "h-9" : "grid w-full grid-cols-3",
         className,
       )}
@@ -61,16 +64,32 @@ export function ThemeSwitcher({
             title={ariaTitle}
             onClick={() => setTheme(value)}
             className={cn(
-              "inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[4px] text-xs font-medium transition-[background-color,color,box-shadow] duration-150 ease-[var(--ease-quiet)]",
+              "relative inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[6px] text-xs font-medium transition-colors duration-150 ease-[var(--ease-quiet)]",
               "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus-ring",
               variant === "compact" ? "h-full w-8" : "h-9 px-2.5",
               isActive
-                ? "bg-surface text-brand-ink shadow-[var(--shadow-xs)]"
+                ? "text-brand-ink"
                 : "text-fg-muted hover:text-fg-primary",
             )}
           >
-            <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden={true} />
-            {variant === "segmented" ? <span>{label}</span> : null}
+            {isActive ? (
+              <motion.span
+                layoutId={`theme-pill-${indicatorId}`}
+                transition={MOTION_EASE.springIndicator}
+                aria-hidden="true"
+                className="absolute inset-0 rounded-[6px] bg-surface shadow-[var(--shadow-xs)]"
+              />
+            ) : null}
+            <Icon
+              className={cn(
+                "relative z-10 h-3.5 w-3.5 shrink-0 transition-transform duration-200 ease-[var(--ease-quiet)]",
+                isActive ? "scale-105" : "scale-100",
+              )}
+              aria-hidden={true}
+            />
+            {variant === "segmented" ? (
+              <span className="relative z-10">{label}</span>
+            ) : null}
           </button>
         );
       })}

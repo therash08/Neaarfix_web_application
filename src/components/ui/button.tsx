@@ -17,7 +17,7 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand-button text-white border border-transparent shadow-[var(--shadow-xs)] hover:bg-brand-button-hover active:bg-brand-button-active",
+    "bg-brand-button text-on-brand border border-transparent hover:bg-brand-button-hover active:bg-brand-button-active",
   secondary:
     "bg-surface text-fg-primary border border-border-default hover:bg-subtle hover:border-border-strong",
   outline:
@@ -54,7 +54,7 @@ export function buttonClasses({
   return cn(
     "group inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] font-semibold whitespace-nowrap select-none",
     "transition-[background-color,border-color,color,transform,box-shadow,opacity] duration-[180ms] ease-[var(--ease-quiet)]",
-    "hover:-translate-y-[2px] active:scale-[0.97] active:translate-y-0 motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100",
+    "hover:-translate-y-[1.5px] active:scale-[0.98] active:translate-y-0 motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
     "disabled:pointer-events-none disabled:opacity-50",
     VARIANT_CLASSES[variant],
@@ -159,7 +159,7 @@ export const LinkButton = React.forwardRef<HTMLAnchorElement, LinkButtonProps>(
         {leftIcon}
         <span>{children}</span>
         {rightIcon ? (
-          <span className="inline-flex transition-transform duration-150 group-hover:translate-x-0.5">
+          <span className="inline-flex transition-transform duration-[180ms] ease-[var(--ease-quiet)] group-hover:translate-x-[3px] motion-reduce:group-hover:translate-x-0">
             {rightIcon}
           </span>
         ) : null}

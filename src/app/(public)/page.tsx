@@ -5,7 +5,6 @@ import { FeaturedServices } from "@/components/landing/FeaturedServices";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { PromoBanner } from "@/components/landing/PromoBanner";
-import { ServiceCategories } from "@/components/landing/ServiceCategories";
 import { WelcomeSplash } from "@/components/landing/WelcomeSplash";
 
 export const metadata: Metadata = {
@@ -62,7 +61,6 @@ export default function HomePage() {
       />
       <WelcomeSplash />
       <HeroSection />
-      <ServiceCategories />
       <FeaturedServices />
       <PromoBanner />
       <BrowseByRoom />

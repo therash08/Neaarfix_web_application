@@ -175,8 +175,8 @@ export function RoomBrowserClient({ initialRoomId }: { initialRoomId?: RoomId })
                   className={cn(
                     "absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full border-2 border-white px-2.5 py-1 text-[11px] font-bold shadow-md transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white",
                     isSpotActive
-                      ? "scale-110 bg-brand-button text-white"
-                      : "bg-neutral-900/80 text-white hover:scale-105 hover:bg-brand-button",
+                      ? "scale-110 bg-brand-button text-on-brand"
+                      : "bg-neutral-900/80 text-white hover:scale-105 hover:bg-brand-button hover:text-on-brand",
                   )}
                 >
                   <span className="mr-1 font-mono opacity-80">{idx + 1}.</span>
@@ -220,7 +220,7 @@ export function RoomBrowserClient({ initialRoomId }: { initialRoomId?: RoomId })
                   className={cn(
                     "min-h-9 cursor-pointer rounded-full border px-3 text-xs font-semibold transition-colors",
                     activeHotspotId === null
-                      ? "border-brand-button bg-brand-button text-white"
+                      ? "border-brand-button bg-brand-button text-on-brand"
                       : "border-border-subtle bg-canvas text-fg-secondary hover:border-brand",
                   )}
                 >
@@ -238,7 +238,7 @@ export function RoomBrowserClient({ initialRoomId }: { initialRoomId?: RoomId })
                       className={cn(
                         "min-h-9 cursor-pointer rounded-full border px-3 text-xs font-semibold transition-colors",
                         isSpotActive
-                          ? "border-brand-button bg-brand-button text-white"
+                          ? "border-brand-button bg-brand-button text-on-brand"
                           : "border-border-subtle bg-canvas text-fg-secondary hover:border-brand",
                       )}
                     >

@@ -3,12 +3,21 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, LogOut, Menu, ShieldCheck, UserRound, Wrench } from "lucide-react";
+import { motion } from "motion/react";
+import {
+  ChevronDown,
+  LogOut,
+  ShieldCheck,
+  UserRound,
+  Wrench,
+} from "lucide-react";
+import { MOTION_EASE } from "@/lib/motion/tokens";
 import { AccountDropdown } from "@/components/auth/account-dropdown";
 import { useAuth } from "@/components/auth/auth-provider";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
+import { ServiceSearch } from "@/components/landing/ServiceSearch";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
 import {
   Button,
@@ -39,7 +48,17 @@ interface NavLinkDef {
   href: string;
 }
 
-const PRIMARY_NAV_ITEMS: readonly NavLinkDef[] = [
+const DESKTOP_NAV_ITEMS: readonly NavLinkDef[] = [
+  { id: "services", labelKey: "navigation.services", href: "/services" },
+  {
+    id: "how-it-works",
+    labelKey: "navigation.howItWorks",
+    href: "/#how-it-works",
+  },
+  { id: "support", labelKey: "navigation.support", href: "/support" },
+];
+
+const ALL_NAV_ITEMS: readonly NavLinkDef[] = [
   { id: "home", labelKey: "navigation.home", href: "/" },
   { id: "services", labelKey: "navigation.services", href: "/services" },
   {
@@ -48,11 +67,7 @@ const PRIMARY_NAV_ITEMS: readonly NavLinkDef[] = [
     href: "/#how-it-works",
   },
   { id: "about", labelKey: "navigation.about", href: "/#about" },
-  {
-    id: "support",
-    labelKey: "navigation.support",
-    href: "/support",
-  },
+  { id: "support", labelKey: "navigation.support", href: "/support" },
 ];
 
 export function PublicHeader() {
@@ -60,6 +75,16 @@ export function PublicHeader() {
   const { mode, t, pick } = useLanguage();
   const { user, capabilities, logout } = useAuth();
   const [activeHash, setActiveHash] = React.useState<string>("");
+  const [isScrolled, setIsScrolled] = React.useState(false);
+
+  React.useEffect(() => {
+    const syncScroll = () => {
+      setIsScrolled(window.scrollY > 8);
+    };
+    syncScroll();
+    window.addEventListener("scroll", syncScroll, { passive: true });
+    return () => window.removeEventListener("scroll", syncScroll);
+  }, []);
 
   React.useEffect(() => {
     const syncHash = () => {
@@ -72,7 +97,11 @@ export function PublicHeader() {
 
   const isRouteActive = (item: NavLinkDef) => {
     if (item.id === "home") {
-      return pathname === "/" && activeHash !== "#how-it-works" && activeHash !== "#about";
+      return (
+        pathname === "/" &&
+        activeHash !== "#how-it-works" &&
+        activeHash !== "#about"
+      );
     }
     if (item.id === "how-it-works") {
       return pathname === "/" && activeHash === "#how-it-works";
@@ -103,7 +132,7 @@ export function PublicHeader() {
     href: string,
   ) => {
     if (!href.startsWith("/#")) return;
-    const hash = href.slice(1); // "#how-it-works" | "#about"
+    const hash = href.slice(1);
     if (pathname === "/") {
       const target = document.getElementById(hash.slice(1));
       if (target) {
@@ -119,82 +148,149 @@ export function PublicHeader() {
     user?.role === UserRole.ADMIN
       ? "/admin/dashboard"
       : user?.role === UserRole.PROVIDER
-        ? user.providerApplication?.status === ProviderApplicationStatus.APPROVED
+        ? user.providerApplication?.status ===
+          ProviderApplicationStatus.APPROVED
           ? "/provider/dashboard"
           : "/provider/application-status"
         : "/customer/dashboard";
 
+  // Keep strictly one primary search bar per viewport (services/search pages have their own full filter search)
+  const pageHasDedicatedSearch =
+    pathname === "/services" ||
+    pathname.startsWith("/services/category/") ||
+    pathname === "/search";
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border-subtle bg-nav">
+    <header
+      data-scrolled={isScrolled ? "true" : "false"}
+      className={cn(
+        "sticky top-0 z-40 border-b bg-nav transition-[box-shadow,border-color] duration-200 ease-[var(--ease-quiet)]",
+        isScrolled
+          ? "border-border-default shadow-[var(--shadow-sm)]"
+          : "border-border-subtle shadow-none",
+      )}
+    >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-[6px] focus:bg-brand focus:px-3.5 focus:py-2 focus:text-sm focus:font-medium focus:text-on-brand"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-[6px] focus:bg-brand-button focus:px-3.5 focus:py-2 focus:text-sm focus:font-medium focus:text-on-brand"
       >
         {pick("Skip to main content", "মূল অংশে যান")}
       </a>
 
-      <div className="nf-container flex h-[60px] items-center justify-between gap-3 lg:h-16">
-        {/* Left: Official NearFix Logo (110px–140px compact width) */}
+      {/* DESKTOP HEADER (lg+): Clean 76px Marketplace Bar */}
+      <div className="nf-container hidden h-[76px] items-center justify-between gap-6 xl:gap-7 lg:flex">
+        {/* LEFT: Official NearFix Logo & Wordmark */}
         <Link
           href="/"
           aria-label={pick("NearFix home", "NearFix হোম")}
           onClick={() => setActiveHash("")}
           className="inline-flex shrink-0 items-center rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
-          <BrandLogo
-            variant="compact"
-            placement="navbar-mobile"
-            className="max-w-[132px]"
-          />
+          <BrandLogo variant="compact" placement="navbar-desktop" />
         </Link>
 
-        {/* Center: Clean Text Navigation (Desktop lg+) */}
-        <nav
-          aria-label={pick("Primary navigation", "প্রধান নেভিগেশন")}
-          className="hidden items-center gap-5 xl:gap-6 lg:flex"
-        >
-          {PRIMARY_NAV_ITEMS.map((item) => {
-            const active = isRouteActive(item);
-            return (
-              <Link
-                key={item.id}
-                href={item.href}
-                onClick={(e) => handleAnchorClick(e, item.href)}
-                aria-current={active ? "page" : undefined}
-                lang={mode}
-                className={cn(
-                  "relative inline-flex h-16 items-center text-[14px] whitespace-nowrap transition-colors duration-150",
-                  mode === "bn" && "font-bangla text-[14.5px]",
-                  active
-                    ? "font-medium text-fg-primary"
-                    : "font-normal text-fg-secondary hover:text-fg-primary",
-                )}
-              >
-                <span>{t(item.labelKey)}</span>
-                <span
-                  aria-hidden="true"
+        {/* CENTER: Navigation Links + Location Selector + Header Search */}
+        <div className="flex min-w-0 flex-1 items-center justify-between gap-4 xl:gap-5">
+          <nav
+            aria-label={pick("Primary navigation", "প্রধান নেভিগেশন")}
+            className="flex shrink-0 items-center gap-4 xl:gap-5"
+          >
+            {DESKTOP_NAV_ITEMS.map((item) => {
+              const active = isRouteActive(item);
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  onClick={(e) => handleAnchorClick(e, item.href)}
+                  aria-current={active ? "page" : undefined}
+                  lang={mode}
                   className={cn(
-                    "pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-brand transition-opacity duration-200",
-                    active ? "opacity-100" : "opacity-0",
+                    "relative inline-flex h-[76px] items-center text-[14.5px] whitespace-nowrap transition-colors duration-150",
+                    mode === "bn" && "font-bangla text-[15px]",
+                    active
+                      ? "font-semibold text-fg-primary"
+                      : "font-medium text-fg-secondary hover:text-fg-primary",
                   )}
-                />
-              </Link>
-            );
-          })}
-        </nav>
+                >
+                  <span>{t(item.labelKey)}</span>
+                  {active ? (
+                    <motion.span
+                      layoutId="desktop-nav-active-underline"
+                      transition={MOTION_EASE.springIndicator}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-brand"
+                    />
+                  ) : null}
+                </Link>
+              );
+            })}
 
-        {/* Right: Compact Functional Controls (Desktop lg+) */}
-        <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-2.5">
-          {/* Location Selector on xl+ (1280px+); tucked inside drawer at 1024px to prevent crowding */}
-          <div className="hidden xl:block">
+            {/* Secondary Destinations Menu (About & Contact) */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  lang={mode}
+                  className={cn(
+                    "group inline-flex h-10 cursor-pointer items-center gap-1 rounded-[6px] px-1.5 text-[14.5px] font-medium text-fg-secondary transition-colors duration-150 hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
+                    mode === "bn" && "font-bangla text-[15px]",
+                  )}
+                >
+                  <span>{pick("More", "আরও")}</span>
+                  <ChevronDown
+                    className="h-3.5 w-3.5 text-fg-muted transition-transform duration-200 group-data-[state=open]:rotate-180"
+                    aria-hidden="true"
+                  />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="start"
+                className="w-44 rounded-[10px] border border-border-default bg-surface p-1 shadow-[var(--shadow-sm)]"
+              >
+                <DropdownMenuItem asChild>
+                  <Link
+                    href="/#about"
+                    onClick={(e) => handleAnchorClick(e, "/#about")}
+                    className={cn(mode === "bn" && "font-bangla")}
+                  >
+                    {t("navigation.about")}
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link
+                    href="/contact"
+                    className={cn(mode === "bn" && "font-bangla")}
+                  >
+                    {t("navigation.supportContact")}
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link
+                    href="/services/rooms"
+                    className={cn(mode === "bn" && "font-bangla")}
+                  >
+                    {pick("Browse by Room", "ঘর অনুযায়ী খুঁজুন")}
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </nav>
+
+          {/* Location Selector + Header Search (when sufficient width) */}
+          <div className="flex items-center gap-2.5">
             <LocationSelector variant="compact" />
+            {!pageHasDedicatedSearch ? (
+              <div className="hidden xl:block">
+                <ServiceSearch variant="header" />
+              </div>
+            ) : null}
           </div>
+        </div>
 
+        {/* RIGHT: Language, Theme, Outlined Sign In or Account */}
+        <div className="flex shrink-0 items-center gap-2">
           <LanguageSwitcher variant="compact" />
-
-          <div className="hidden xl:block">
-            <ThemeSwitcher variant="compact" />
-          </div>
+          <ThemeSwitcher variant="compact" />
 
           {user ? (
             <AccountDropdown />
@@ -204,25 +300,32 @@ export function PublicHeader() {
                 <button
                   type="button"
                   className={cn(
-                    "inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-[var(--radius-md)] bg-brand-button px-4 text-sm font-semibold text-white transition-[background-color,transform] duration-[180ms] hover:bg-brand-button-hover active:bg-brand-button-active active:scale-[0.98]",
+                    "group inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] border border-border-default bg-surface px-3.5 text-[14px] font-medium text-fg-primary transition-[background-color,border-color,transform] duration-150 hover:border-border-strong hover:bg-subtle active:scale-[0.98] motion-reduce:active:scale-100",
                     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
                     mode === "bn" && "font-bangla",
                   )}
                 >
+                  <UserRound className="h-4 w-4 text-fg-secondary" aria-hidden="true" />
                   <span>{t("navigation.signIn")}</span>
-                  <ChevronDown className="h-3.5 w-3.5 opacity-90" aria-hidden="true" />
+                  <ChevronDown
+                    className="h-3.5 w-3.5 text-fg-muted transition-transform duration-200 group-data-[state=open]:rotate-180"
+                    aria-hidden="true"
+                  />
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
-                className="w-56 rounded-[12px] border border-border-default bg-surface p-1.5 shadow-[var(--shadow-md)]"
+                className="w-56 rounded-[10px] border border-border-default bg-surface p-1.5 shadow-[var(--shadow-md)]"
               >
                 {capabilities.demoMode ? (
-                  <div className="mb-1 flex items-center justify-between rounded-[8px] bg-subtle px-2.5 py-1.5 text-[11px] font-medium text-fg-secondary">
-                    <span lang={mode} className={cn(mode === "bn" && "font-bangla")}>
+                  <div className="mb-1 flex items-center justify-between rounded-[6px] bg-subtle px-2.5 py-1.5 text-[11px] font-medium text-fg-secondary">
+                    <span
+                      lang={mode}
+                      className={cn(mode === "bn" && "font-bangla")}
+                    >
                       {t("navigation.choosePortal")}
                     </span>
-                    <span className="rounded-full bg-pastel-yellow px-2 py-0.5 text-[10px] font-semibold text-[#B45309] dark:text-[#FCD34D]">
+                    <span className="rounded-[4px] bg-brand-soft px-1.5 py-0.5 text-[10px] font-semibold text-brand-ink">
                       {t("navigation.demoModeBadge")}
                     </span>
                   </div>
@@ -230,27 +333,45 @@ export function PublicHeader() {
                 <DropdownMenuItem asChild>
                   <Link
                     href="/login/customer"
-                    className={cn("flex items-center gap-2.5", mode === "bn" && "font-bangla")}
+                    className={cn(
+                      "flex items-center gap-2.5",
+                      mode === "bn" && "font-bangla",
+                    )}
                   >
-                    <UserRound className="h-4 w-4 text-role-customer-fg" aria-hidden="true" />
+                    <UserRound
+                      className="h-4 w-4 text-fg-secondary"
+                      aria-hidden="true"
+                    />
                     <span>{t("navigation.customerLogin")}</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link
                     href="/login/provider"
-                    className={cn("flex items-center gap-2.5", mode === "bn" && "font-bangla")}
+                    className={cn(
+                      "flex items-center gap-2.5",
+                      mode === "bn" && "font-bangla",
+                    )}
                   >
-                    <Wrench className="h-4 w-4 text-role-provider-fg" aria-hidden="true" />
+                    <Wrench
+                      className="h-4 w-4 text-fg-secondary"
+                      aria-hidden="true"
+                    />
                     <span>{t("navigation.providerLogin")}</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link
                     href="/login/admin"
-                    className={cn("flex items-center gap-2.5", mode === "bn" && "font-bangla")}
+                    className={cn(
+                      "flex items-center gap-2.5",
+                      mode === "bn" && "font-bangla",
+                    )}
                   >
-                    <ShieldCheck className="h-4 w-4 text-role-admin-fg" aria-hidden="true" />
+                    <ShieldCheck
+                      className="h-4 w-4 text-fg-secondary"
+                      aria-hidden="true"
+                    />
                     <span>{t("navigation.adminLogin")}</span>
                   </Link>
                 </DropdownMenuItem>
@@ -259,7 +380,7 @@ export function PublicHeader() {
                   <Link
                     href="/register"
                     className={cn(
-                      "font-semibold text-brand",
+                      "font-semibold text-brand-ink",
                       mode === "bn" && "font-bangla",
                     )}
                   >
@@ -269,9 +390,31 @@ export function PublicHeader() {
               </DropdownMenuContent>
             </DropdownMenu>
           )}
+        </div>
+      </div>
 
-          {/* At 1024px–1279px (lg only), offer drawer trigger for Location & Theme */}
-          <div className="xl:hidden">
+      {/* MOBILE & TABLET HEADER (< lg): App-First Two-Row Structure */}
+      <div className="nf-container lg:hidden">
+        {/* Row 1: Logo + Current Location + Menu / Account Trigger */}
+        <div className="flex h-[56px] items-center justify-between gap-2">
+          <Link
+            href="/"
+            aria-label={pick("NearFix home", "NearFix হোম")}
+            onClick={() => setActiveHash("")}
+            className="inline-flex shrink-0 items-center rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+          >
+            <BrandLogo
+              variant="compact"
+              placement="navbar-mobile"
+              className="max-w-[116px]"
+            />
+          </Link>
+
+          <div className="flex min-w-0 flex-1 items-center justify-end gap-1">
+            <LocationSelector
+              variant="mobile-inline"
+              className="max-w-[160px] sm:max-w-[220px]"
+            />
             <MobileNavDrawer
               pathname={pathname}
               isRouteActive={isRouteActive}
@@ -283,21 +426,12 @@ export function PublicHeader() {
           </div>
         </div>
 
-        {/* Mobile & Tablet Header Controls (< lg): Compact Location (sm+), Language Switcher, Menu */}
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
-          <div className="hidden sm:block">
-            <LocationSelector variant="compact" />
+        {/* Row 2: Full-Width Service Search (hidden on /services & /search to avoid duplicate search) */}
+        {!pageHasDedicatedSearch ? (
+          <div className="pb-3">
+            <ServiceSearch variant="mobile-header" />
           </div>
-          <LanguageSwitcher variant="compact" />
-          <MobileNavDrawer
-            pathname={pathname}
-            isRouteActive={isRouteActive}
-            handleAnchorClick={handleAnchorClick}
-            dashboardHref={dashboardHref}
-            user={user}
-            logout={logout}
-          />
-        </div>
+        ) : null}
       </div>
     </header>
   );
@@ -323,17 +457,46 @@ function MobileNavDrawer({
   logout,
 }: MobileNavDrawerProps) {
   const { mode, t, pick } = useLanguage();
+  const [open, setOpen] = React.useState(false);
 
   return (
-    <Drawer>
+    <Drawer open={open} onOpenChange={setOpen}>
       <DrawerTrigger asChild>
         <IconButton
-          aria-label={pick("Open navigation menu", "নেভিগেশন মেনু খুলুন")}
-          variant="outline"
-          size="sm"
-          className="h-9 w-9 rounded-[6px]"
+          aria-label={
+            open
+              ? pick("Close navigation menu", "নেভিগেশন মেনু বন্ধ করুন")
+              : pick("Open navigation menu", "নেভিগেশন মেনু খুলুন")
+          }
+          aria-expanded={open}
+          variant="ghost"
+          size="md"
+          className="h-11 w-11 shrink-0 rounded-[8px] text-fg-primary active:scale-[0.96]"
         >
-          <Menu className="h-4 w-4" aria-hidden="true" />
+          {/* Animated 3-bar hamburger morphing smoothly to X */}
+          <span
+            aria-hidden="true"
+            className="relative flex h-4 w-[18px] flex-col items-center justify-between"
+          >
+            <span
+              className={cn(
+                "block h-[1.8px] w-full rounded-full bg-current transition-transform duration-200 ease-[var(--ease-quiet)]",
+                open && "translate-y-[7px] rotate-45",
+              )}
+            />
+            <span
+              className={cn(
+                "block h-[1.8px] w-full rounded-full bg-current transition-opacity duration-150",
+                open ? "opacity-0" : "opacity-100",
+              )}
+            />
+            <span
+              className={cn(
+                "block h-[1.8px] w-full rounded-full bg-current transition-transform duration-200 ease-[var(--ease-quiet)]",
+                open && "-translate-y-[7px] -rotate-45",
+              )}
+            />
+          </span>
         </IconButton>
       </DrawerTrigger>
 
@@ -345,12 +508,12 @@ function MobileNavDrawer({
         </DrawerHeader>
 
         <DrawerBody className="flex flex-col gap-5 py-4">
-          {/* Clean Vertical Navigation Links */}
+          {/* Navigation Links */}
           <nav
             aria-label={pick("Mobile navigation", "মোবাইল নেভিগেশন")}
             className="flex flex-col gap-0.5"
           >
-            {PRIMARY_NAV_ITEMS.map((item) => {
+            {ALL_NAV_ITEMS.map((item) => {
               const active = isRouteActive(item);
               return (
                 <DrawerClose asChild key={item.id}>
@@ -360,11 +523,11 @@ function MobileNavDrawer({
                     aria-current={active ? "page" : undefined}
                     lang={mode}
                     className={cn(
-                      "flex min-h-11 items-center rounded-[6px] px-3 text-[15px] transition-colors duration-150",
+                      "flex min-h-11 items-center rounded-[8px] px-3 text-[15px] transition-colors duration-150",
                       mode === "bn" && "font-bangla",
                       active
-                        ? "bg-muted font-medium text-brand-ink"
-                        : "font-normal text-fg-primary hover:bg-muted/70",
+                        ? "bg-brand-soft font-semibold text-brand-ink"
+                        : "font-medium text-fg-primary hover:bg-subtle",
                     )}
                   >
                     {t(item.labelKey)}
@@ -374,7 +537,7 @@ function MobileNavDrawer({
             })}
           </nav>
 
-          {/* Selected Location */}
+          {/* Language Switcher */}
           <div className="border-t border-border-subtle pt-4">
             <p
               className={cn(
@@ -382,12 +545,12 @@ function MobileNavDrawer({
                 mode === "bn" && "font-bangla",
               )}
             >
-              {t("navigation.selectLocation")}
+              {pick("Language", "ভাষা")}
             </p>
-            <LocationSelector variant="full" />
+            <LanguageSwitcher variant="drawer" />
           </div>
 
-          {/* Theme Selector (Note: Language switcher stays single in the header — never duplicated) */}
+          {/* Theme Selector */}
           <div className="border-t border-border-subtle pt-4">
             <p
               className={cn(
@@ -404,7 +567,7 @@ function MobileNavDrawer({
         <DrawerFooter className="flex-col items-stretch gap-2 border-t border-border-subtle bg-nav">
           {user ? (
             <>
-              <div className="rounded-[6px] border border-border-subtle bg-surface px-3 py-2 text-xs">
+              <div className="rounded-[8px] border border-border-subtle bg-surface px-3 py-2 text-xs">
                 <p className="truncate font-medium text-fg-primary">
                   {user.fullName}
                 </p>
@@ -428,11 +591,7 @@ function MobileNavDrawer({
           ) : (
             <>
               <DrawerClose asChild>
-                <LinkButton
-                  href="/login/customer"
-                  size="md"
-                  className="w-full"
-                >
+                <LinkButton href="/login/customer" size="md" className="w-full">
                   {t("navigation.customerLogin")}
                 </LinkButton>
               </DrawerClose>

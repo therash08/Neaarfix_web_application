@@ -258,7 +258,7 @@ export function BookingHistoryClient() {
               className={cn(
                 "cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
                 active
-                  ? "bg-brand-button text-white"
+                  ? "bg-brand-button text-on-brand"
                   : "bg-surface text-fg-secondary border border-border-subtle hover:border-border-strong hover:text-fg-primary",
               )}
             >
@@ -544,7 +544,7 @@ export function BookingHistoryClient() {
                   className={cn(
                     "cursor-pointer rounded-[8px] border px-2 py-2 text-center text-xs transition-colors",
                     newDate === d.dateStr
-                      ? "border-brand bg-brand-button text-white font-semibold"
+                      ? "border-brand bg-brand-button text-on-brand font-semibold"
                       : "border-border-subtle bg-canvas text-fg-primary hover:border-border-strong",
                   )}
                 >

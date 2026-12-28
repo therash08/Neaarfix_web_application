@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   Check,
   ChevronDown,
@@ -10,6 +11,7 @@ import {
   Search,
   X,
 } from "lucide-react";
+import { MOTION_DURATION, MOTION_EASE } from "@/lib/motion/tokens";
 import { useLanguage } from "@/components/i18n/language-provider";
 import {
   DEFAULT_AREA_ID,
@@ -23,8 +25,8 @@ import { formatLocalizedNumber } from "@/lib/format";
 import { usePublicShell } from "./public-shell-context";
 
 export interface LocationSelectorProps {
-  /** "compact" for desktop navbar (160-185px), "full" for mobile drawer. */
-  variant?: "compact" | "full";
+  /** "compact" for desktop navbar, "mobile-inline" for mobile top bar, "full" for drawers. */
+  variant?: "compact" | "mobile-inline" | "full";
   className?: string;
 }
 
@@ -180,11 +182,16 @@ export function LocationSelector({
     mode === "bn" ? `${activeName}, সিলেট` : `${activeName}, Sylhet`;
 
   const isCompact = variant === "compact";
+  const isMobileInline = variant === "mobile-inline";
 
   return (
     <div
       ref={containerRef}
-      className={cn("relative", isCompact ? "shrink-0" : "w-full", className)}
+      className={cn(
+        "relative",
+        isCompact || isMobileInline ? "min-w-0 shrink" : "w-full",
+        className,
+      )}
     >
       <button
         ref={triggerRef}
@@ -197,21 +204,25 @@ export function LocationSelector({
         )}
         onClick={() => setOpen((prev) => !prev)}
         className={cn(
-          "inline-flex cursor-pointer items-center justify-between gap-1.5 rounded-[9px] border border-border-default bg-surface px-2.5 text-xs font-medium text-fg-primary transition-[background-color,border-color] duration-150",
-          "hover:border-border-strong hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
-          isCompact ? "h-9 w-[172px]" : "h-11 w-full text-sm",
+          "inline-flex cursor-pointer items-center justify-between gap-1.5 rounded-[8px] border transition-[background-color,border-color] duration-150",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
+          isCompact
+            ? "h-10 w-[170px] border-border-default bg-input px-2.5 text-[13px] font-medium text-fg-primary hover:border-border-strong hover:bg-surface"
+            : isMobileInline
+              ? "h-11 max-w-full border-transparent bg-transparent px-1.5 text-[13px] font-medium text-fg-primary hover:bg-subtle"
+              : "h-11 w-full border-border-default bg-input px-3 text-sm font-medium text-fg-primary hover:border-border-strong",
         )}
       >
         <span className="flex min-w-0 items-center gap-1.5">
           <MapPin
-            className="h-3.5 w-3.5 shrink-0 text-brand"
+            className="h-3.5 w-3.5 shrink-0 text-fg-secondary"
             aria-hidden="true"
           />
           <span
             lang={mode}
             className={cn("truncate", mode === "bn" && "font-bangla")}
           >
-            {displayLabel}
+            {isMobileInline ? activeName : displayLabel}
           </span>
         </span>
         <ChevronDown
@@ -223,15 +234,25 @@ export function LocationSelector({
         />
       </button>
 
-      {open ? (
-        <div
-          role="dialog"
-          aria-label={pick("Select Sylhet location", "সিলেটের এলাকা নির্বাচন")}
-          className={cn(
-            "nearfix-dropdown absolute z-50 mt-1.5 overflow-hidden rounded-[12px] border border-border-default bg-surface shadow-[var(--shadow-md)]",
-            isCompact ? "right-0 w-[300px]" : "left-0 right-0",
-          )}
-        >
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            key="location-dialog"
+            role="dialog"
+            aria-label={pick("Select Sylhet location", "সিলেটের এলাকা নির্বাচন")}
+            initial={{ opacity: 0, y: 6, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.985 }}
+            transition={{ duration: MOTION_DURATION.micro, ease: MOTION_EASE.out }}
+            className={cn(
+              "absolute z-50 mt-1.5 overflow-hidden rounded-[12px] border border-border-default bg-surface shadow-[var(--shadow-md)]",
+              isCompact
+                ? "left-0 w-[300px]"
+                : isMobileInline
+                  ? "right-0 w-[min(300px,calc(100vw-2rem))]"
+                  : "left-0 right-0",
+            )}
+          >
           {/* Search Input */}
           <div className="border-b border-border-subtle p-2.5">
             <div className="relative flex items-center">
@@ -363,7 +384,7 @@ export function LocationSelector({
                 <button
                   type="submit"
                   disabled={!manualInput.trim()}
-                  className="cursor-pointer rounded-[6px] bg-brand-button px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-button-hover disabled:cursor-not-allowed disabled:opacity-50"
+                  className="cursor-pointer rounded-[6px] bg-brand-button px-3 py-1.5 text-xs font-semibold text-on-brand transition-colors hover:bg-brand-button-hover disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {pick("Save area", "সংরক্ষণ")}
                 </button>
@@ -452,7 +473,7 @@ export function LocationSelector({
                     type="button"
                     onClick={() => setShowManualBox(true)}
                     className={cn(
-                      "cursor-pointer text-xs font-medium text-brand-button hover:underline underline-offset-2 dark:text-brand-ink",
+                      "cursor-pointer text-xs font-medium text-brand-ink hover:underline underline-offset-2",
                       mode === "bn" && "font-bangla",
                     )}
                   >
@@ -493,8 +514,9 @@ export function LocationSelector({
               </div>
             </>
           )}
-        </div>
-      ) : null}
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }

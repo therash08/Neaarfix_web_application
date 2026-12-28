@@ -3,15 +3,17 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import { CalendarCheck, Home, LayoutGrid, UserRound } from "lucide-react";
 import { useAuth } from "@/components/auth/auth-provider";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { ProviderApplicationStatus, UserRole } from "@/lib/auth/types";
 import { cn } from "@/lib/cn";
+import { MOTION_EASE } from "@/lib/motion/tokens";
 
 /**
- * Sticky mobile-only bottom app navigation bar (Home, Services, Bookings, Account).
- * Respects device safe-area inset and stays hidden on desktop (lg+).
+ * Clean native-style mobile bottom navigation bar (Home, Services, Bookings, Account).
+ * White in Light Mode, charcoal in Dark Mode, 44px+ touch targets, safe-area aware.
  */
 export function MobileBottomNav() {
   const pathname = usePathname();
@@ -22,7 +24,8 @@ export function MobileBottomNav() {
     ? user.role === UserRole.ADMIN
       ? "/admin/dashboard"
       : user.role === UserRole.PROVIDER
-        ? user.providerApplication?.status === ProviderApplicationStatus.APPROVED
+        ? user.providerApplication?.status ===
+          ProviderApplicationStatus.APPROVED
           ? "/provider/dashboard"
           : "/provider/application-status"
         : "/customer/dashboard"
@@ -32,7 +35,8 @@ export function MobileBottomNav() {
     ? user.role === UserRole.ADMIN
       ? "/admin/bookings"
       : user.role === UserRole.PROVIDER
-        ? user.providerApplication?.status === ProviderApplicationStatus.APPROVED
+        ? user.providerApplication?.status ===
+          ProviderApplicationStatus.APPROVED
           ? "/provider/assigned"
           : "/provider/application-status"
         : "/customer/bookings"
@@ -86,27 +90,40 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label={pick("Mobile bottom navigation", "মোবাইল নিচের নেভিগেশন")}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border-subtle bg-nav/96 pb-[env(safe-area-inset-bottom)] shadow-[var(--shadow-sm)] lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border-subtle bg-nav pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
-      <ul className="mx-auto grid h-[64px] max-w-lg grid-cols-4 px-1.5">
+      <ul className="mx-auto grid h-[60px] max-w-lg grid-cols-4">
         {items.map(({ id, label, href, Icon, active }) => (
-          <li key={id} className="flex items-center justify-center">
+          <li key={id} className="flex items-stretch">
             <Link
               href={href}
               aria-current={active ? "page" : undefined}
               lang={mode}
               className={cn(
-                "flex h-[52px] w-full max-w-[84px] flex-col items-center justify-center gap-0.5 rounded-[12px] px-1 text-[11px] font-medium transition-colors duration-150 active:scale-[0.96] motion-reduce:active:scale-100",
+                "group relative flex min-h-[44px] w-full flex-col items-center justify-center gap-1 px-1 text-[11px] transition-colors duration-150 active:scale-[0.97] motion-reduce:active:scale-100",
                 "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring",
                 active
-                  ? "bg-brand-soft font-semibold text-brand-ink"
-                  : "text-fg-secondary hover:bg-subtle hover:text-fg-primary",
+                  ? "font-semibold text-fg-primary"
+                  : "font-medium text-fg-muted hover:text-fg-primary",
                 mode === "bn" && "font-bangla text-[11.5px]",
               )}
             >
+              {active ? (
+                <motion.span
+                  layoutId="mobile-bottom-nav-indicator"
+                  transition={MOTION_EASE.springIndicator}
+                  aria-hidden="true"
+                  className="absolute top-0 left-1/2 h-[2px] w-8 -translate-x-1/2 rounded-b-full bg-brand"
+                />
+              ) : null}
               <Icon
-                className={cn("h-[19px] w-[19px]", active && "stroke-[2.25]")}
-                strokeWidth={1.85}
+                className={cn(
+                  "h-[19px] w-[19px] transition-transform duration-180 ease-[var(--ease-quiet)] motion-reduce:transition-none",
+                  active
+                    ? "scale-105 text-fg-primary"
+                    : "scale-100 text-fg-muted group-active:scale-95",
+                )}
+                strokeWidth={active ? 2.15 : 1.75}
                 aria-hidden="true"
               />
               <span className="truncate leading-tight">{label}</span>

@@ -255,7 +255,7 @@ export function ServiceCardsDiagnostics({
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-[8px] bg-brand-button px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-brand-button-hover"
+            className="inline-flex cursor-pointer items-center gap-1 rounded-[8px] bg-brand-button px-2.5 py-1 text-[11px] font-semibold text-on-brand hover:bg-brand-button-hover"
           >
             {copied ? (
               <>

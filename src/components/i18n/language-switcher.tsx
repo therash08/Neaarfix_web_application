@@ -1,7 +1,9 @@
 "use client";
 
 import * as React from "react";
+import { motion } from "motion/react";
 import { cn } from "@/lib/cn";
+import { MOTION_EASE } from "@/lib/motion/tokens";
 import { useLanguage, type LanguageMode } from "./language-provider";
 
 export interface LanguageSwitcherProps {
@@ -31,15 +33,15 @@ const LANGUAGE_OPTIONS: ReadonlyArray<{
 ];
 
 /**
- * Compact segmented two-language switcher (EN | বাংলা).
- * Keeps fixed language choices, thin warm beige border, 6px radius,
- * accessible radio semantics, and 150ms calm transition.
+ * Compact segmented two-language switcher (EN | বাংলা) with smooth spring
+ * active indicator pill and accessible radio semantics.
  */
 export function LanguageSwitcher({
   variant = "compact",
   className,
 }: LanguageSwitcherProps) {
   const { mode, mounted, setMode } = useLanguage();
+  const indicatorId = React.useId();
   const activeMode: LanguageMode = mounted ? mode : "en";
   const isDrawer = variant === "drawer";
 
@@ -48,7 +50,7 @@ export function LanguageSwitcher({
       role="radiogroup"
       aria-label="Language"
       className={cn(
-        "inline-flex shrink-0 items-center rounded-[6px] border border-border-default bg-subtle p-0.5",
+        "inline-flex shrink-0 items-center rounded-[8px] bg-subtle p-0.5",
         isDrawer ? "grid w-full grid-cols-2" : "h-9",
         className,
       )}
@@ -65,16 +67,24 @@ export function LanguageSwitcher({
             lang={opt.langAttr}
             onClick={() => setMode(opt.value)}
             className={cn(
-              "inline-flex cursor-pointer items-center justify-center rounded-[4px] font-medium whitespace-nowrap transition-[background-color,color,box-shadow] duration-150 ease-[var(--ease-quiet)]",
+              "relative inline-flex cursor-pointer items-center justify-center rounded-[6px] font-medium whitespace-nowrap transition-colors duration-150 ease-[var(--ease-quiet)]",
               "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus-ring",
               isDrawer ? "h-9 px-3 text-sm" : "h-full px-2.5 text-xs",
               opt.value === "bn" && "font-bangla",
               isActive
-                ? "bg-surface text-brand-ink shadow-[var(--shadow-xs)]"
-                : "bg-transparent text-fg-secondary hover:text-fg-primary",
+                ? "text-brand-ink"
+                : "text-fg-secondary hover:text-fg-primary",
             )}
           >
-            {opt.label}
+            {isActive ? (
+              <motion.span
+                layoutId={`lang-pill-${indicatorId}`}
+                transition={MOTION_EASE.springIndicator}
+                aria-hidden="true"
+                className="absolute inset-0 rounded-[6px] bg-surface shadow-[var(--shadow-xs)]"
+              />
+            ) : null}
+            <span className="relative z-10">{opt.label}</span>
           </button>
         );
       })}
