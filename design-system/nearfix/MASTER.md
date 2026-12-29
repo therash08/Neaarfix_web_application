@@ -78,3 +78,4 @@ All tokens are defined in `src/app/globals.css` (`:root`, `:root[data-theme="dar
 - **Radii:** `--radius-sm: 6px`, `--radius-md: 8px`, `--radius-lg: 12px`, `--radius-xl: 14px`.
 - **Shadows:** Ultra-subtle neutral elevation only where needed (modals, dropdowns); zero glowing or colored shadows.
 - **Accessibility:** WCAG AA (`>= 4.5:1` normal text, `>= 3:1` large text), `44px` minimum mobile touch targets, `2px solid var(--focus-ring)` focus indicators, `prefers-reduced-motion: reduce` respected globally, strictly one primary search bar per viewport.
+ki
