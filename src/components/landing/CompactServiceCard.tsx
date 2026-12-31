@@ -7,7 +7,6 @@ import { ArrowRight, Clock, Wrench } from "lucide-react";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { CATEGORY_ICONS } from "@/components/shared/CategoryCard";
 import { buttonClasses } from "@/components/ui";
-import { CATEGORY_ACCENTS } from "@/data/landing-config";
 import { getCategoryBySlug } from "@/data/mock-services";
 import { cn } from "@/lib/cn";
 import { formatBDT, formatBDTRange, formatDurationMinutes } from "@/lib/format";
@@ -19,20 +18,25 @@ export interface CompactServiceCardProps {
 }
 
 /**
- * Phase 1 Compact Popular Service Card.
- * - Image height: 108px mobile / 136px tablet / 144px desktop (compact!)
- * - Clean title, short 2-line description, estimated duration, preserved price/quote,
- *   and solid Book Now / View Details button.
+ * Phase 02 Creative Popular Service Card.
+ * - Alternating Soft Purple / Powder Blue subtle accent pills (zero green/orange/yellow).
+ * - Smooth 240ms card elevation (-3px), 1.04x photo zoom, layered indigo shadow,
+ *   animated arrow indicator, and preserved BDT starter pricing.
  */
 export function CompactServiceCard({
   service,
+  index = 0,
 }: CompactServiceCardProps) {
   const { mode, t } = useLanguage();
   const [imgError, setImgError] = React.useState(false);
 
   const category = getCategoryBySlug(service.category);
-  const accent = CATEGORY_ACCENTS[service.category];
   const CategoryIcon = CATEGORY_ICONS[service.category] ?? Wrench;
+
+  const isBlueTone = index % 2 === 1;
+  const pillClasses = isBlueTone
+    ? "bg-powder-blue/90 text-brand-indigo dark:bg-powder-blue dark:text-brand-periwinkle"
+    : "bg-soft-purple text-brand-ink dark:bg-brand-soft dark:text-brand";
 
   const title = mode === "bn" ? service.titleBn : service.title;
   const description =
@@ -66,15 +70,15 @@ export function CompactServiceCard({
     : t("navigation.bookNow");
 
   return (
-    <article
-      className="group flex h-full flex-col overflow-hidden rounded-[14px] border border-border-subtle bg-surface shadow-[var(--shadow-xs)] transition-[border-color,transform,box-shadow] duration-[200ms] hover:-translate-y-1 hover:border-brand-border hover:shadow-[var(--shadow-md)] motion-reduce:hover:translate-y-0"
-    >
-      {/* Compact Real Photograph (108px mobile, 136px tablet, 144px desktop) */}
+    <article className="group flex h-full flex-col overflow-hidden rounded-[16px] border border-border-subtle bg-surface shadow-[var(--shadow-xs)] transition-[border-color,transform,box-shadow] duration-[240ms] ease-[var(--ease-quiet)] hover:-translate-y-[3px] hover:border-brand-border hover:shadow-[var(--shadow-md)] motion-reduce:hover:translate-y-0">
+      {/* Compact Real Photograph with 1.04x hover zoom */}
       <Link
         href={`/services/${service.slug}`}
         aria-label={title}
-        className="relative block h-[108px] w-full shrink-0 overflow-hidden bg-subtle sm:h-[136px] lg:h-[144px]"
-        style={imgError ? { backgroundColor: accent.softBgHex } : undefined}
+        className={cn(
+          "relative block h-[120px] w-full shrink-0 overflow-hidden sm:h-[144px] lg:h-[154px]",
+          isBlueTone ? "bg-powder-blue/40" : "bg-soft-purple/60",
+        )}
       >
         {!imgError && service.imageSrc ? (
           <Image
@@ -88,13 +92,12 @@ export function CompactServiceCard({
             loading="lazy"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             onError={() => setImgError(true)}
-            className="object-cover transition-transform duration-300 ease-[var(--ease-quiet)] group-hover:scale-[1.04]"
+            className="object-cover transition-transform duration-300 ease-[var(--ease-tactile)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-3 text-center">
             <CategoryIcon
-              className="h-6 w-6"
-              style={{ color: accent.accentHex }}
+              className="h-6 w-6 text-brand"
               aria-hidden="true"
             />
             <span className="text-[11px] font-medium text-fg-muted">
@@ -102,47 +105,42 @@ export function CompactServiceCard({
             </span>
           </div>
         )}
+
+        {/* Editorial Floating Category Pill */}
+        <span
+          lang={mode}
+          className={cn(
+            "pointer-events-none absolute top-2.5 left-2.5 inline-flex max-w-[78%] items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold shadow-[var(--shadow-xs)] backdrop-blur-xs",
+            pillClasses,
+            mode === "bn" && "font-bangla",
+          )}
+        >
+          <CategoryIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
+          <span className="truncate">{categoryLabel}</span>
+        </span>
       </Link>
 
       {/* Card Body */}
-      <div className="flex flex-1 flex-col justify-between gap-3 p-4 sm:p-4.5">
+      <div className="flex flex-1 flex-col justify-between gap-3.5 p-4 sm:p-5">
         <div className="min-w-0">
-          <div className="flex items-center justify-between gap-2 text-xs text-fg-muted">
-            <span
-              lang={mode}
-              className={cn(
-                "inline-flex min-w-0 items-center gap-1 font-medium text-fg-secondary",
-                mode === "bn" && "font-bangla",
-              )}
-            >
-              <CategoryIcon
-                className="h-3.5 w-3.5 shrink-0"
-                style={{ color: accent.accentHex }}
-                aria-hidden="true"
-              />
-              <span className="truncate">{categoryLabel}</span>
-            </span>
-
-            {service.durationMinutes > 0 ? (
+          {service.durationMinutes > 0 ? (
+            <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-fg-muted">
+              <Clock className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
               <span
                 lang={mode}
-                className={cn(
-                  "inline-flex shrink-0 items-center gap-1 whitespace-nowrap",
-                  mode === "bn" && "font-bangla",
-                )}
+                className={cn(mode === "bn" && "font-bangla")}
               >
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                 {formatDurationMinutes(service.durationMinutes, mode)}
               </span>
-            ) : null}
-          </div>
+            </div>
+          ) : null}
 
-          <h3 className="mt-2">
+          <h3 className="mt-1.5">
             <Link
               href={`/services/${service.slug}`}
               lang={mode}
               className={cn(
-                "block text-[16px] font-semibold leading-snug text-fg-primary transition-colors duration-150 group-hover:text-brand-button dark:group-hover:text-brand-ink sm:text-[17.5px]",
+                "block text-[16.5px] font-semibold leading-snug text-fg-primary transition-colors duration-150 group-hover:text-brand sm:text-[18px]",
                 mode === "bn" && "font-bangla leading-[1.35]",
               )}
             >
@@ -167,7 +165,7 @@ export function CompactServiceCard({
             <span
               lang={mode}
               className={cn(
-                "block text-[15px] font-bold tabular-nums text-fg-primary sm:text-[16px]",
+                "block text-[15.5px] font-bold tabular-nums text-fg-primary sm:text-[16.5px]",
                 mode === "bn" ? "font-bangla" : "nf-price",
               )}
             >
@@ -185,12 +183,10 @@ export function CompactServiceCard({
             })}
           >
             <span>{actionLabel}</span>
-            {isQuote ? (
-              <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-[180ms] group-hover:translate-x-[3px]"
-                aria-hidden="true"
-              />
-            ) : null}
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform duration-[170ms] ease-[var(--ease-quiet)] group-hover:translate-x-[3px] motion-reduce:group-hover:translate-x-0"
+              aria-hidden="true"
+            />
           </Link>
         </div>
       </div>

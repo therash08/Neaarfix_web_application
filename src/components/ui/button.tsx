@@ -31,9 +31,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "min-h-10 px-3.5 text-[13px] gap-1.5",
-  md: "min-h-11 px-4.5 text-[14px] gap-2",
-  lg: "min-h-11 px-5.5 text-[15px] gap-2",
+  sm: "min-h-10 px-4 text-[13.5px] gap-1.5",
+  md: "min-h-12 px-5 text-[14.5px] gap-2",
+  lg: "min-h-[52px] px-6 text-[15.5px] gap-2",
 };
 
 const ICON_SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -53,8 +53,8 @@ export function buttonClasses({
 } = {}) {
   return cn(
     "group inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] font-semibold whitespace-nowrap select-none",
-    "transition-[background-color,border-color,color,transform,box-shadow,opacity] duration-[180ms] ease-[var(--ease-quiet)]",
-    "hover:-translate-y-[1.5px] active:scale-[0.98] active:translate-y-0 motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100",
+    "transition-[background-color,border-color,color,transform,box-shadow,opacity] duration-[170ms] ease-[var(--ease-quiet)]",
+    "hover:-translate-y-[1.5px] hover:shadow-[var(--shadow-sm)] active:scale-[0.98] active:translate-y-0 motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
     "disabled:pointer-events-none disabled:opacity-50",
     VARIANT_CLASSES[variant],

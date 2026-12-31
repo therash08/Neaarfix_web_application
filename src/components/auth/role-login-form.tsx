@@ -210,7 +210,7 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
                   onClick={() =>
                     void handleDemoQuickLogin("provider@nearfix.test", "Nearfix123!")
                   }
-                  className="cursor-pointer rounded-[var(--radius-sm)] border border-emerald-400/70 bg-surface px-2.5 py-1.5 font-semibold text-emerald-700 transition-colors hover:bg-emerald-600 hover:text-white dark:text-emerald-300"
+                  className="cursor-pointer rounded-[var(--radius-sm)] border border-brand-border bg-surface px-2.5 py-1.5 font-semibold text-brand-indigo transition-colors hover:bg-[#37307D] hover:text-white dark:text-brand-periwinkle dark:hover:bg-brand-periwinkle dark:hover:text-[#1A1A1A]"
                 >
                   Demo Approved Provider
                 </button>
@@ -220,7 +220,7 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
                   onClick={() =>
                     void handleDemoQuickLogin("pending@nearfix.demo", "Nearfix123!")
                   }
-                  className="cursor-pointer rounded-[var(--radius-sm)] border border-amber-400/70 bg-surface px-2.5 py-1.5 font-semibold text-amber-800 transition-colors hover:bg-amber-600 hover:text-white dark:text-amber-300"
+                  className="cursor-pointer rounded-[var(--radius-sm)] border border-accent-sky-border bg-surface px-2.5 py-1.5 font-semibold text-brand-ink transition-colors hover:bg-brand hover:text-fg-on-brand"
                 >
                   Demo Pending Provider
                 </button>
@@ -432,7 +432,7 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
           <p className="text-fg-secondary">
             <Link
               href="/register/provider"
-              className="font-semibold text-[#059669] hover:underline dark:text-emerald-300"
+              className="font-semibold text-brand-ink hover:underline"
             >
               <BilingualText tKey="auth.becomeProfessional" bothLayout="inline" />
             </Link>

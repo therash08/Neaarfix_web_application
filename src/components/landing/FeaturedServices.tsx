@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { SubtleGridBackdrop } from "@/components/creative";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { MOCK_SAMPLE_SERVICES } from "@/data/mock-services";
 import { cn } from "@/lib/cn";
@@ -41,16 +42,17 @@ export function FeaturedServices() {
     <section
       id="featured-services"
       aria-labelledby="popular-services-heading"
-      className="border-b border-border-subtle bg-canvas py-10 sm:py-13 lg:py-15"
+      className="relative overflow-hidden border-b border-border-subtle bg-canvas py-10 sm:py-13 lg:py-16"
     >
-      <div className="nf-container">
+      <SubtleGridBackdrop variant="dots" className="opacity-45" />
+      <div className="nf-container relative z-10">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
             <h2
               id="popular-services-heading"
               lang={mode}
               className={cn(
-                "font-display text-[26px] font-semibold leading-tight text-fg-primary sm:text-[32px]",
+                "nf-h2 text-fg-primary",
                 mode === "bn" && "leading-[1.3]",
               )}
             >
