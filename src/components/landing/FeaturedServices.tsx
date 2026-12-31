@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SubtleGridBackdrop } from "@/components/creative";
 import { useLanguage } from "@/components/i18n/language-provider";
+import { StaggerContainer, StaggerItem } from "@/components/motion";
 import { MOCK_SAMPLE_SERVICES } from "@/data/mock-services";
 import { cn } from "@/lib/cn";
 import type { ServiceItem } from "@/types/domain";
@@ -85,15 +86,31 @@ export function FeaturedServices() {
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-8 lg:grid-cols-3 lg:gap-6">
-          {featured.map((service, index) => (
-            <CompactServiceCard
-              key={service.id}
-              service={service}
-              index={index}
-            />
-          ))}
-        </div>
+        {/* Phase 04 Varied Editorial Service Grid: 2 Horizontal Lead Cards + 4 Compact Cards */}
+        <StaggerContainer
+          trigger="view"
+          staggerDelay={0.05}
+          className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-8 lg:grid-cols-12 lg:gap-5"
+        >
+          {featured.map((service, index) => {
+            const isLead = index < 2;
+            return (
+              <StaggerItem
+                key={service.id}
+                y={10}
+                className={cn(
+                  isLead ? "lg:col-span-6" : "lg:col-span-3",
+                )}
+              >
+                <CompactServiceCard
+                  service={service}
+                  index={index}
+                  variant={isLead ? "featured" : "default"}
+                />
+              </StaggerItem>
+            );
+          })}
+        </StaggerContainer>
       </div>
     </section>
   );

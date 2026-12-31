@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/components/i18n/language-provider";
 import {
@@ -37,6 +38,7 @@ export function WelcomeSplash() {
 
   const [visible, setVisible] = React.useState(false);
   const rootRef = React.useRef<HTMLDivElement | null>(null);
+  const avatarWrapRef = React.useRef<HTMLDivElement | null>(null);
   const logoWrapRef = React.useRef<HTMLDivElement | null>(null);
   const houseOutlineRef = React.useRef<SVGPathElement | null>(null);
   const wordmarkRef = React.useRef<HTMLDivElement | null>(null);
@@ -150,49 +152,55 @@ export function WelcomeSplash() {
             },
           });
 
-          // 0–160ms: Backdrop entrance
+          // 0–160ms: Backdrop entrance & technician gentle 8px rise (face & raised hand immediately visible)
           tl.fromTo(
             rootRef.current,
-            { opacity: 0 },
-            { opacity: 1, duration: 0.16 },
+            { opacity: 0.92 },
+            { opacity: 1, duration: 0.14 },
             0,
           )
-            // 80–460ms: Logo scale & opacity + SVG outline draw
+            .fromTo(
+              avatarWrapRef.current,
+              { opacity: 0.78, y: 8 },
+              { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" },
+              0,
+            )
+            // 80–460ms: Brand emblem scale & SVG outline draw
             .fromTo(
               logoWrapRef.current,
               { opacity: 0, scale: 0.88 },
-              { opacity: 1, scale: 1, duration: 0.36 },
+              { opacity: 1, scale: 1, duration: 0.34 },
               0.08,
             )
             .to(
               houseOutlineRef.current,
-              { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" },
+              { strokeDashoffset: 0, duration: 0.38, ease: "power2.out" },
               0.1,
             )
-            // 280–640ms: Brand text reveal
+            // 240–600ms: Brand text reveal
             .fromTo(
               wordmarkRef.current,
               { opacity: 0, y: 10 },
               { opacity: 1, y: 0, duration: 0.34 },
-              0.28,
+              0.24,
             )
-            // 460–820ms: Tagline & subtle progress bar (no artificial %)
+            // 420–780ms: Tagline & subtle progress bar (no artificial %)
             .fromTo(
               taglineRef.current,
               { opacity: 0, y: 8 },
               { opacity: 1, y: 0, duration: 0.32 },
-              0.46,
+              0.42,
             )
             .fromTo(
               progressBarRef.current,
               { scaleX: 0 },
               { scaleX: 1, duration: 0.36, ease: "power2.inOut" },
-              0.46,
+              0.42,
             )
-            // 780–980ms: Smooth scale + fade exit (~0.98s total)
+            // 780–980ms: Smooth scale + fade exit (~0.98s total, within 1.2s)
             .to(
               rootRef.current,
-              { opacity: 0, scale: 1.025, duration: 0.2, ease: "power2.in" },
+              { opacity: 0, scale: 1.02, duration: 0.2, ease: "power2.in" },
               0.78,
             );
         }, rootRef);
@@ -233,44 +241,72 @@ export function WelcomeSplash() {
       />
 
       <div className="relative z-10 flex flex-col items-center text-center">
-        {/* Animated Brand Mark with SVG Stroke Outline Draw */}
+        {/* NearFix Illustrated Technician Avatar (Face & Raised Hand Immediately Visible) */}
         <div
-          ref={logoWrapRef}
-          className="flex h-20 w-20 items-center justify-center rounded-[22px] border border-white/25 bg-white/12 shadow-[0_18px_44px_rgba(12,8,36,0.45)] backdrop-blur-sm"
+          ref={avatarWrapRef}
+          className="relative flex h-[210px] w-[176px] items-end justify-center overflow-hidden rounded-[28px] border border-white/20 bg-gradient-to-b from-[#E4D9FA]/22 via-[#A8B5F3]/14 to-white/6 px-2 pt-2 shadow-[0_22px_50px_rgba(12,8,36,0.45)] backdrop-blur-xs sm:h-[256px] sm:w-[214px]"
         >
-          <svg
-            viewBox="0 0 48 48"
-            fill="none"
-            className="h-12 w-12"
+          <div
             aria-hidden="true"
-          >
-            <path
-              ref={houseOutlineRef}
-              d="M24 9.5L9.5 21.2C9.18 21.46 9 21.85 9 22.26V36.5C9 37.6 9.9 38.5 11 38.5H37C38.1 38.5 39 37.6 39 36.5V22.26C39 21.85 38.82 21.46 38.5 21.2L24 9.5Z"
-              stroke="#FCFBFF"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M19.2 24.4C19.2 21.85 21.35 19.8 24 19.8C26.65 19.8 28.8 21.85 28.8 24.4H19.2Z"
-              fill="#A8B5F3"
-            />
-            <path
-              d="M17.8 24.6H30.2M24 27.6V33.4"
-              stroke="#FCFBFF"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-          </svg>
+            className="pointer-events-none absolute inset-x-4 top-5 h-32 rounded-full bg-[#E4D9FA]/28 blur-2xl"
+          />
+          <Image
+            src="/images/nearfix/technician-avatar.webp"
+            alt={
+              mode === "bn"
+                ? "টুলকিট হাতে বন্ধুত্বপূর্ণ নিয়ারফিক্স টেকনিশিয়ান"
+                : "Friendly NearFix Sylhet technician waving with a violet toolkit"
+            }
+            width={720}
+            height={900}
+            priority
+            unoptimized
+            loading="eager"
+            decoding="sync"
+            data-testid="splash-technician-avatar"
+            className="relative z-10 h-full w-auto object-contain object-bottom drop-shadow-[0_10px_22px_rgba(14,10,40,0.42)]"
+          />
         </div>
 
-        {/* NearFix Brand Wordmark */}
-        <div
-          ref={wordmarkRef}
-          className="mt-5 font-display text-[32px] font-bold tracking-[-0.03em] text-white sm:text-[38px]"
-        >
-          Near<span className="text-[#E4D9FA]">Fix</span>
+        {/* Brand Mark + NearFix Wordmark */}
+        <div className="mt-5 flex items-center gap-3">
+          <div
+            ref={logoWrapRef}
+            className="flex h-11 w-11 items-center justify-center rounded-[13px] border border-white/25 bg-white/14 shadow-[0_10px_24px_rgba(12,8,36,0.35)] backdrop-blur-sm sm:h-12 sm:w-12"
+          >
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              className="h-7 w-7 sm:h-8 sm:w-8"
+              aria-hidden="true"
+            >
+              <path
+                ref={houseOutlineRef}
+                d="M24 9.5L9.5 21.2C9.18 21.46 9 21.85 9 22.26V36.5C9 37.6 9.9 38.5 11 38.5H37C38.1 38.5 39 37.6 39 36.5V22.26C39 21.85 38.82 21.46 38.5 21.2L24 9.5Z"
+                stroke="#FCFBFF"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M19.2 24.4C19.2 21.85 21.35 19.8 24 19.8C26.65 19.8 28.8 21.85 28.8 24.4H19.2Z"
+                fill="#A8B5F3"
+              />
+              <path
+                d="M17.8 24.6H30.2M24 27.6V33.4"
+                stroke="#FCFBFF"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+
+          <div
+            ref={wordmarkRef}
+            className="font-display text-[30px] font-bold tracking-[-0.03em] text-white sm:text-[36px]"
+          >
+            Near<span className="text-[#E4D9FA]">Fix</span>
+          </div>
         </div>
 
         {/* Tagline */}
