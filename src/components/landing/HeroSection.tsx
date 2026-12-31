@@ -10,7 +10,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { MapPin } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { usePublicShell } from "@/components/layout/public-shell-context";
 import {
@@ -110,12 +110,13 @@ const HERO_CATEGORY_TILES: readonly HeroCategoryTile[] = [
   },
 ];
 
-const HERO_MOSAIC = {
-  topLeft: MEDIA_REGISTRY.heroElectrician,
-  topRight: MEDIA_REGISTRY.serviceAc,
-  bottomLeft: MEDIA_REGISTRY.serviceHomeCleaning,
-  bottomRight: MEDIA_REGISTRY.servicePlumbingSink,
-};
+const TECHNICIAN_AVATAR_SRC = "/images/nearfix/technician-avatar.webp";
+
+const HERO_SERVICE_PREVIEWS = [
+  MEDIA_REGISTRY.serviceAc,
+  MEDIA_REGISTRY.heroElectrician,
+  MEDIA_REGISTRY.servicePlumbingSink,
+] as const;
 
 /**
  * Phase 5.1A Enhanced Urban Company-Inspired Marketplace Hero Section.
@@ -142,15 +143,11 @@ export function HeroSection() {
   const smoothX = useSpring(pointerX, { stiffness: 120, damping: 24, mass: 0.6 });
   const smoothY = useSpring(pointerY, { stiffness: 120, damping: 24, mass: 0.6 });
 
-  // Calibrated 6–9px parallax layers (only applied on desktop fine-pointer devices)
-  const col1TopX = useTransform(smoothX, [-1, 1], [-8, 8]);
-  const col1TopY = useTransform(smoothY, [-1, 1], [-7, 7]);
-  const col1BotX = useTransform(smoothX, [-1, 1], [-6, 6]);
-  const col1BotY = useTransform(smoothY, [-1, 1], [-6, 6]);
-  const col2TopX = useTransform(smoothX, [-1, 1], [6, -6]);
-  const col2TopY = useTransform(smoothY, [-1, 1], [-6, 6]);
-  const col2BotX = useTransform(smoothX, [-1, 1], [9, -9]);
-  const col2BotY = useTransform(smoothY, [-1, 1], [7, -7]);
+  // Calibrated subtle desktop-only parallax for the illustrated technician showcase
+  const avatarShiftX = useTransform(smoothX, [-1, 1], [-7, 7]);
+  const avatarShiftY = useTransform(smoothY, [-1, 1], [-5, 5]);
+  const glowShiftX = useTransform(smoothX, [-1, 1], [10, -10]);
+  const glowShiftY = useTransform(smoothY, [-1, 1], [8, -8]);
 
   React.useEffect(() => {
     if (prefersReduced || isCoarsePointerDevice()) {
@@ -207,8 +204,8 @@ export function HeroSection() {
       <PremiumBackground />
 
       <div className="nf-container relative z-10 py-5 sm:py-7 lg:py-10">
-        <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[46fr_54fr] lg:items-center lg:gap-10">
-          {/* LEFT COLUMN: Stable Headline + Staggered 3x3 Service Selection Panel */}
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[48fr_52fr] lg:items-center lg:gap-10">
+          {/* LEFT COLUMN: Headline + Mobile Technician Cutout + Search & Staggered 3x3 Service Panel */}
           <div className="min-w-0">
             {/* Desktop-only live Sylhet neighborhood indicator (mobile header already shows location) */}
             <motion.p
@@ -228,40 +225,77 @@ export function HeroSection() {
               <span>{activeAreaDisplay}</span>
             </motion.p>
 
-            {/* Smooth Heading Reveal */}
-            <motion.h1
-              lang={mode}
-              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: MOTION_DURATION.hero,
-                ease: MOTION_EASE.out,
-              }}
-              className={cn(
-                "nf-hero font-bold text-fg-primary lg:mt-2.5",
-                mode === "bn" && "leading-[1.24] tracking-normal",
-              )}
-            >
-              {t("landing.heroHeadline")}
-            </motion.h1>
+            {/* Top Hero Row: Headline + Supporting Copy beside Compact Mobile Technician Cutout */}
+            <div className="flex items-center justify-between gap-3.5 lg:block">
+              <div className="min-w-0 flex-1">
+                {/* Smooth Heading Reveal */}
+                <motion.h1
+                  lang={mode}
+                  initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: MOTION_DURATION.hero,
+                    ease: MOTION_EASE.out,
+                  }}
+                  className={cn(
+                    "nf-hero font-bold text-fg-primary lg:mt-2.5",
+                    mode === "bn" && "leading-[1.24] tracking-normal",
+                  )}
+                >
+                  {t("landing.heroHeadline")}
+                </motion.h1>
 
-            {/* Subtle Supporting Text Entrance */}
-            <motion.p
-              lang={mode}
-              initial={prefersReduced ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: MOTION_DURATION.reveal,
-                delay: prefersReduced ? 0 : 0.08,
-                ease: MOTION_EASE.out,
-              }}
-              className={cn(
-                "mt-2.5 max-w-[46ch] text-[14.5px] leading-relaxed text-fg-secondary sm:text-[15.5px]",
-                mode === "bn" && "font-bangla text-[15px]",
-              )}
-            >
-              {t("landing.heroDescription")}
-            </motion.p>
+                {/* Subtle Supporting Text Entrance */}
+                <motion.p
+                  lang={mode}
+                  initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: MOTION_DURATION.reveal,
+                    delay: prefersReduced ? 0 : 0.08,
+                    ease: MOTION_EASE.out,
+                  }}
+                  className={cn(
+                    "mt-2 max-w-[46ch] text-[13.5px] leading-relaxed text-fg-secondary sm:mt-2.5 sm:text-[15.5px]",
+                    mode === "bn" && "font-bangla text-[14px] sm:text-[15px]",
+                  )}
+                >
+                  {t("landing.heroDescription")}
+                </motion.p>
+              </div>
+
+              {/* Mobile & Tablet (< lg) Compact Technician Showcase cropped around face & raised hand */}
+              <motion.div
+                initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: MOTION_DURATION.reveal,
+                  delay: prefersReduced ? 0 : 0.06,
+                  ease: MOTION_EASE.out,
+                }}
+                className="relative h-[132px] w-[118px] shrink-0 overflow-hidden rounded-[18px] border border-brand-border/80 bg-gradient-to-br from-[#F4F0FF] via-[#EAE2FD] to-[#DCE9FC] shadow-[var(--shadow-sm)] dark:from-[#262140] dark:via-[#1F1C36] dark:to-[#192038] sm:h-[164px] sm:w-[146px] lg:hidden"
+                data-testid="hero-technician-card-mobile"
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-4 -right-4 h-20 w-20 rounded-full bg-[#A8B5F3]/35 blur-xl"
+                />
+                <Image
+                  src={TECHNICIAN_AVATAR_SRC}
+                  alt={
+                    mode === "bn"
+                      ? "সিলেটের বন্ধুত্বপূর্ণ নিয়ারফিক্স টেকনিশিয়ান"
+                      : "Friendly NearFix Sylhet technician waving hello"
+                  }
+                  width={720}
+                  height={900}
+                  priority
+                  unoptimized
+                  data-testid="hero-technician-avatar-mobile"
+                  className="relative z-10 h-full w-full object-cover object-[38%_6%] drop-shadow-[0_6px_12px_rgba(55,48,125,0.16)]"
+                />
+              </motion.div>
+            </div>
 
             {/* 1024px–1279px (lg only) Search Bar with gentle entrance */}
             <motion.div
@@ -397,144 +431,141 @@ export function HeroSection() {
                 </StaggerItem>
               </StaggerContainer>
             </motion.div>
-
-            {/* Mobile & Tablet (< lg) Compact 2-Photo Visual Strip (No Mouse Parallax) */}
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: MOTION_DURATION.reveal,
-                delay: prefersReduced ? 0 : 0.16,
-                ease: MOTION_EASE.out,
-              }}
-              className="mt-4 grid grid-cols-2 gap-2.5 lg:hidden"
-            >
-              <div className="relative h-[126px] overflow-hidden rounded-[12px] bg-subtle sm:h-[176px]">
-                <Image
-                  src={HERO_MOSAIC.topLeft.localPath}
-                  alt={
-                    mode === "bn"
-                      ? HERO_MOSAIC.topLeft.altBn
-                      : HERO_MOSAIC.topLeft.altEn
-                  }
-                  fill
-                  priority
-                  sizes="50vw"
-                  style={{ objectPosition: HERO_MOSAIC.topLeft.objectPosition }}
-                  className="object-cover"
-                />
-              </div>
-              <div className="relative h-[126px] overflow-hidden rounded-[12px] bg-subtle sm:h-[176px]">
-                <Image
-                  src={HERO_MOSAIC.topRight.localPath}
-                  alt={
-                    mode === "bn"
-                      ? HERO_MOSAIC.topRight.altBn
-                      : HERO_MOSAIC.topRight.altEn
-                  }
-                  fill
-                  sizes="50vw"
-                  style={{ objectPosition: HERO_MOSAIC.topRight.objectPosition }}
-                  className="object-cover"
-                />
-              </div>
-            </motion.div>
           </div>
 
-          {/* RIGHT COLUMN (Desktop lg+): Asymmetric 4-Photo Editorial Mosaic with Subtle 6–9px Parallax */}
+          {/* RIGHT COLUMN (Desktop lg+): Soft Lavender NearFix Illustrated Technician Showcase */}
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, scale: 0.985 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: MOTION_DURATION.hero,
-              delay: prefersReduced ? 0 : 0.1,
+              delay: prefersReduced ? 0 : 0.06,
               ease: MOTION_EASE.out,
             }}
-            className="hidden lg:grid lg:grid-cols-2 lg:gap-3"
-            data-testid="hero-photo-mosaic"
+            className="relative hidden min-h-[530px] flex-col justify-between overflow-hidden rounded-[22px] border border-brand-border/80 bg-gradient-to-br from-[#F4F0FF] via-[#EAE2FD] to-[#DCE9FC] shadow-[var(--shadow-sm)] dark:from-[#24203C] dark:via-[#1E1C34] dark:to-[#192038] lg:flex xl:min-h-[566px]"
+            data-testid="hero-technician-showcase"
           >
-            {/* Mosaic Column 1: Tall Top + Medium Bottom */}
-            <div className="flex flex-col gap-3">
-              <motion.div
-                style={parallaxEnabled ? { x: col1TopX, y: col1TopY } : undefined}
-                className="group relative h-[296px] w-full overflow-hidden rounded-[12px] bg-subtle xl:h-[312px]"
+            {/* Subtle Architectural Grid & Ambient Lavender Halo */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-45"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle at 1px 1px, rgba(108, 62, 214, 0.14) 1px, transparent 0)",
+                backgroundSize: "24px 24px",
+              }}
+            />
+            <motion.div
+              aria-hidden="true"
+              style={parallaxEnabled ? { x: glowShiftX, y: glowShiftY } : undefined}
+              className="pointer-events-none absolute top-10 left-1/2 h-[340px] w-[340px] -translate-x-1/2 rounded-full bg-white/60 blur-3xl dark:bg-[#6C3ED6]/22"
+            />
+
+            {/* Top Framing Pill */}
+            <div className="relative z-20 flex items-center justify-between px-6 pt-5">
+              <span
+                lang={mode}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full border border-brand-border/80 bg-surface/90 px-3 py-1 text-xs font-semibold text-brand-ink shadow-[var(--shadow-xs)] backdrop-blur-xs",
+                  mode === "bn" && "font-bangla",
+                )}
               >
-                <Image
-                  src={HERO_MOSAIC.topLeft.localPath}
-                  alt={
-                    mode === "bn"
-                      ? HERO_MOSAIC.topLeft.altBn
-                      : HERO_MOSAIC.topLeft.altEn
-                  }
-                  fill
-                  priority
-                  sizes="(min-width: 1280px) 340px, 28vw"
-                  style={{ objectPosition: HERO_MOSAIC.topLeft.objectPosition }}
-                  className="object-cover transition-transform duration-[320ms] ease-[var(--ease-tactile)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
-                />
-              </motion.div>
-              <motion.div
-                style={parallaxEnabled ? { x: col1BotX, y: col1BotY } : undefined}
-                className="group relative h-[228px] w-full overflow-hidden rounded-[12px] bg-subtle xl:h-[236px]"
+                <MapPin className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
+                <span>{activeAreaDisplay}</span>
+              </span>
+
+              <span
+                lang={mode}
+                className={cn(
+                  "rounded-full border border-brand-border/60 bg-surface/80 px-3 py-1 text-[11.5px] font-medium text-fg-secondary backdrop-blur-xs",
+                  mode === "bn" && "font-bangla",
+                )}
               >
-                <Image
-                  src={HERO_MOSAIC.bottomLeft.localPath}
-                  alt={
-                    mode === "bn"
-                      ? HERO_MOSAIC.bottomLeft.altBn
-                      : HERO_MOSAIC.bottomLeft.altEn
-                  }
-                  fill
-                  sizes="(min-width: 1280px) 340px, 28vw"
-                  style={{
-                    objectPosition: HERO_MOSAIC.bottomLeft.objectPosition,
-                  }}
-                  className="object-cover transition-transform duration-[320ms] ease-[var(--ease-tactile)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
-                />
-              </motion.div>
+                {mode === "bn" ? "নিয়ারফিক্স হোম কেয়ার" : "NearFix Home Care"}
+              </span>
             </div>
 
-            {/* Mosaic Column 2: Medium Top + Tall Bottom */}
-            <div className="flex flex-col gap-3">
-              <motion.div
-                style={parallaxEnabled ? { x: col2TopX, y: col2TopY } : undefined}
-                className="group relative h-[228px] w-full overflow-hidden rounded-[12px] bg-subtle xl:h-[236px]"
+            {/* Centerpiece Transparent Technician Cutout (Full Face, Raised Hand & Toolkit Visible) */}
+            <motion.div
+              style={parallaxEnabled ? { x: avatarShiftX, y: avatarShiftY } : undefined}
+              className="relative z-10 -mt-2 flex flex-1 items-end justify-center px-6 pt-2"
+            >
+              <Image
+                src={TECHNICIAN_AVATAR_SRC}
+                alt={
+                  mode === "bn"
+                    ? "টুলকিট হাতে বন্ধুত্বপূর্ণ নিয়ারফিক্স সিলেট টেকনিশিয়ান"
+                    : "Friendly NearFix Sylhet technician waving with a violet toolkit"
+                }
+                width={720}
+                height={900}
+                priority
+                unoptimized
+                data-testid="hero-technician-avatar-desktop"
+                className="h-[418px] w-auto object-contain object-bottom drop-shadow-[0_20px_32px_rgba(55,48,125,0.2)] xl:h-[452px]"
+              />
+            </motion.div>
+
+            {/* Grounded Bottom Service Strip with Real Project Photography */}
+            <div className="relative z-20 flex items-center justify-between gap-4 border-t border-brand-border/70 bg-surface/90 px-5 py-3.5 backdrop-blur-sm">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex -space-x-2.5 shrink-0">
+                  {HERO_SERVICE_PREVIEWS.map((photo) => (
+                    <span
+                      key={photo.localPath}
+                      className="relative block h-9 w-9 overflow-hidden rounded-full border-2 border-surface bg-subtle shadow-[var(--shadow-xs)]"
+                    >
+                      <Image
+                        src={photo.localPath}
+                        alt={mode === "bn" ? photo.altBn : photo.altEn}
+                        fill
+                        sizes="36px"
+                        style={{ objectPosition: photo.objectPosition }}
+                        className="object-cover"
+                      />
+                    </span>
+                  ))}
+                </div>
+                <div className="min-w-0">
+                  <p
+                    lang={mode}
+                    className={cn(
+                      "truncate text-[13px] font-semibold text-fg-primary",
+                      mode === "bn" && "font-bangla",
+                    )}
+                  >
+                    {mode === "bn"
+                      ? "এসি, ইলেকট্রিক্যাল, প্লাম্বিং ও ক্লিনিং"
+                      : "AC, Electrical, Plumbing & Cleaning"}
+                  </p>
+                  <p
+                    lang={mode}
+                    className={cn(
+                      "truncate text-[11.5px] text-fg-secondary",
+                      mode === "bn" && "font-bangla",
+                    )}
+                  >
+                    {mode === "bn"
+                      ? "স্বচ্ছ প্রাথমিক মূল্য ও সহজ বুকিং"
+                      : "Transparent starter estimates in Sylhet"}
+                  </p>
+                </div>
+              </div>
+
+              <Link
+                href={`/services${areaQuery}`}
+                lang={mode}
+                className={cn(
+                  "group inline-flex shrink-0 items-center gap-1 rounded-[10px] border border-brand-border bg-soft-purple px-3 py-2 text-xs font-semibold text-brand-ink transition-colors hover:bg-lavender/80",
+                  mode === "bn" && "font-bangla",
+                )}
               >
-                <Image
-                  src={HERO_MOSAIC.topRight.localPath}
-                  alt={
-                    mode === "bn"
-                      ? HERO_MOSAIC.topRight.altBn
-                      : HERO_MOSAIC.topRight.altEn
-                  }
-                  fill
-                  priority
-                  sizes="(min-width: 1280px) 340px, 28vw"
-                  style={{
-                    objectPosition: HERO_MOSAIC.topRight.objectPosition,
-                  }}
-                  className="object-cover transition-transform duration-[320ms] ease-[var(--ease-tactile)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
+                <span>{t("landing.heroViewAllShort")}</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                  aria-hidden="true"
                 />
-              </motion.div>
-              <motion.div
-                style={parallaxEnabled ? { x: col2BotX, y: col2BotY } : undefined}
-                className="group relative h-[296px] w-full overflow-hidden rounded-[12px] bg-subtle xl:h-[312px]"
-              >
-                <Image
-                  src={HERO_MOSAIC.bottomRight.localPath}
-                  alt={
-                    mode === "bn"
-                      ? HERO_MOSAIC.bottomRight.altBn
-                      : HERO_MOSAIC.bottomRight.altEn
-                  }
-                  fill
-                  sizes="(min-width: 1280px) 340px, 28vw"
-                  style={{
-                    objectPosition: HERO_MOSAIC.bottomRight.objectPosition,
-                  }}
-                  className="object-cover transition-transform duration-[320ms] ease-[var(--ease-tactile)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
-                />
-              </motion.div>
+              </Link>
             </div>
           </motion.div>
         </div>

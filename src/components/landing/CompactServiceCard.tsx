@@ -15,18 +15,22 @@ import type { ServiceItem } from "@/types/domain";
 export interface CompactServiceCardProps {
   service: ServiceItem;
   index?: number;
+  variant?: "default" | "featured";
 }
 
 /**
- * Phase 02 Creative Popular Service Card.
+ * Phase 02/04 Creative Popular Service Card.
  * - Alternating Soft Purple / Powder Blue subtle accent pills (zero green/orange/yellow).
+ * - Supports horizontal editorial `featured` variant on desktop (`lg+`) for varied grid layouts.
  * - Smooth 240ms card elevation (-3px), 1.04x photo zoom, layered indigo shadow,
  *   animated arrow indicator, and preserved BDT starter pricing.
  */
 export function CompactServiceCard({
   service,
   index = 0,
+  variant = "default",
 }: CompactServiceCardProps) {
+  const isFeatured = variant === "featured";
   const { mode, t } = useLanguage();
   const [imgError, setImgError] = React.useState(false);
 
@@ -70,13 +74,21 @@ export function CompactServiceCard({
     : t("navigation.bookNow");
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[16px] border border-border-subtle bg-surface shadow-[var(--shadow-xs)] transition-[border-color,transform,box-shadow] duration-[240ms] ease-[var(--ease-quiet)] hover:-translate-y-[3px] hover:border-brand-border hover:shadow-[var(--shadow-md)] motion-reduce:hover:translate-y-0">
-      {/* Compact Real Photograph with 1.04x hover zoom */}
+    <article
+      className={cn(
+        "group flex h-full flex-col overflow-hidden rounded-[16px] border border-border-subtle bg-surface shadow-[var(--shadow-xs)] transition-[border-color,transform,box-shadow] duration-[240ms] ease-[var(--ease-quiet)] hover:-translate-y-[3px] hover:border-brand-border hover:shadow-[var(--shadow-md)] motion-reduce:hover:translate-y-0",
+        isFeatured && "lg:flex-row",
+      )}
+    >
+      {/* Real Service Photograph with 1.04x hover zoom */}
       <Link
         href={`/services/${service.slug}`}
         aria-label={title}
         className={cn(
-          "relative block h-[120px] w-full shrink-0 overflow-hidden sm:h-[144px] lg:h-[154px]",
+          "relative block shrink-0 overflow-hidden",
+          isFeatured
+            ? "h-[156px] w-full sm:h-[172px] lg:h-auto lg:min-h-[214px] lg:w-[46%]"
+            : "h-[126px] w-full sm:h-[144px] lg:h-[152px]",
           isBlueTone ? "bg-powder-blue/40" : "bg-soft-purple/60",
         )}
       >
@@ -90,7 +102,11 @@ export function CompactServiceCard({
             }
             fill
             loading="lazy"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            sizes={
+              isFeatured
+                ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 28vw"
+                : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 24vw"
+            }
             onError={() => setImgError(true)}
             className="object-cover transition-transform duration-300 ease-[var(--ease-tactile)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
           />

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/components/i18n/language-provider";
+import { LocationPickerModal } from "@/components/location/location-picker-modal";
 import {
   Button,
   Dialog,
@@ -25,6 +26,7 @@ import type { ServiceCategorySlug } from "@/types/domain";
 export const LOCATION_STORAGE_KEY = "nearfix-location-area";
 export const CUSTOM_LOCATION_STORAGE_KEY = "nearfix-custom-area-text";
 export const RECENT_AREAS_STORAGE_KEY = "nearfix-recent-areas";
+export const LOCATION_CONFIRMED_STORAGE_KEY = "nearfix-location-confirmed";
 
 export type LegalDocKey = "privacy" | "terms" | "guidelines";
 
@@ -43,6 +45,14 @@ interface PublicShellContextValue {
   resetSelectedArea: () => void;
   selectedAreaName: string;
   selectedAreaNameBn: string;
+  locationConfirmed: boolean;
+  locationHydrated: boolean;
+  locationModalOpen: boolean;
+  locationOnboardingMode: boolean;
+  openLocationModal: (opts?: { onboarding?: boolean }) => void;
+  closeLocationModal: () => void;
+  confirmLocation: (areaId: string, customLabel?: string) => void;
+  clearSavedLocation: () => void;
   openBooking: (prefill?: BookingPrefill) => void;
   openLogin: () => void;
   openLegalDoc: (doc: LegalDocKey) => void;
@@ -66,7 +76,7 @@ const LEGAL_COPY: Record<
         "How NearFix handles customer contact, location, and browser preferences in Sylhet.",
       points: [
         "Only contact, address, and service scope information required to coordinate visits is requested when booking.",
-        "Theme, language, and selected Sylhet neighborhood preferences are stored locally in your browser.",
+        "Theme, language, and selected Sylhet neighborhood preferences are stored locally in your browser without storing raw GPS logs.",
         "Passwords and sensitive booking credentials are never stored in browser localStorage.",
       ],
     },
@@ -142,6 +152,11 @@ export function PublicShellProvider({
     React.useState(DEFAULT_AREA_ID);
   const [customAreaText, setCustomAreaTextState] = React.useState("");
   const [recentAreaIds, setRecentAreaIds] = React.useState<string[]>([]);
+  const [locationConfirmed, setLocationConfirmed] = React.useState(false);
+  const [locationHydrated, setLocationHydrated] = React.useState(false);
+  const [locationModalOpen, setLocationModalOpen] = React.useState(false);
+  const [locationOnboardingMode, setLocationOnboardingMode] =
+    React.useState(false);
   const [legalDoc, setLegalDoc] = React.useState<LegalDocKey | null>(null);
 
   React.useEffect(() => {
@@ -150,21 +165,35 @@ export function PublicShellProvider({
       if (isValidAreaId(stored)) {
         setSelectedAreaIdState(stored);
       }
-      const storedCustom = window.localStorage.getItem(CUSTOM_LOCATION_STORAGE_KEY);
+      const storedCustom = window.localStorage.getItem(
+        CUSTOM_LOCATION_STORAGE_KEY,
+      );
       if (storedCustom) {
         setCustomAreaTextState(storedCustom);
+      }
+      const storedConfirmed = window.localStorage.getItem(
+        LOCATION_CONFIRMED_STORAGE_KEY,
+      );
+      if (storedConfirmed === "1" || isValidAreaId(stored)) {
+        setLocationConfirmed(true);
       }
       const storedRecent = window.localStorage.getItem(RECENT_AREAS_STORAGE_KEY);
       if (storedRecent) {
         const parsed = JSON.parse(storedRecent);
         if (Array.isArray(parsed)) {
           setRecentAreaIds(
-            parsed.filter((id): id is string => typeof id === "string" && isValidAreaId(id)).slice(0, 4),
+            parsed
+              .filter(
+                (id): id is string => typeof id === "string" && isValidAreaId(id),
+              )
+              .slice(0, 4),
           );
         }
       }
     } catch {
       // Storage unavailable
+    } finally {
+      setLocationHydrated(true);
     }
   }, []);
 
@@ -173,9 +202,15 @@ export function PublicShellProvider({
     setSelectedAreaIdState(resolved);
     setRecentAreaIds((prev) => {
       if (resolved === OTHER_SYLHET_AREA_ID) return prev;
-      const next = [resolved, ...prev.filter((id) => id !== resolved)].slice(0, 4);
+      const next = [resolved, ...prev.filter((id) => id !== resolved)].slice(
+        0,
+        4,
+      );
       try {
-        window.localStorage.setItem(RECENT_AREAS_STORAGE_KEY, JSON.stringify(next));
+        window.localStorage.setItem(
+          RECENT_AREAS_STORAGE_KEY,
+          JSON.stringify(next),
+        );
       } catch {
         // Storage unavailable
       }
@@ -198,10 +233,50 @@ export function PublicShellProvider({
     }
   }, []);
 
+  const confirmLocation = React.useCallback(
+    (areaId: string, customLabel?: string) => {
+      setSelectedAreaId(areaId);
+      setCustomAreaText(customLabel ?? "");
+      setLocationConfirmed(true);
+      try {
+        window.localStorage.setItem(LOCATION_CONFIRMED_STORAGE_KEY, "1");
+      } catch {
+        // Storage unavailable
+      }
+    },
+    [setSelectedAreaId, setCustomAreaText],
+  );
+
+  const clearSavedLocation = React.useCallback(() => {
+    setSelectedAreaIdState(DEFAULT_AREA_ID);
+    setCustomAreaTextState("");
+    setLocationConfirmed(false);
+    try {
+      window.localStorage.removeItem(LOCATION_STORAGE_KEY);
+      window.localStorage.removeItem(CUSTOM_LOCATION_STORAGE_KEY);
+      window.localStorage.removeItem(LOCATION_CONFIRMED_STORAGE_KEY);
+    } catch {
+      // Storage unavailable
+    }
+  }, []);
+
   const resetSelectedArea = React.useCallback(() => {
     setSelectedAreaId(DEFAULT_AREA_ID);
     setCustomAreaText("");
   }, [setSelectedAreaId, setCustomAreaText]);
+
+  const openLocationModal = React.useCallback(
+    (opts?: { onboarding?: boolean }) => {
+      setLocationOnboardingMode(Boolean(opts?.onboarding));
+      setLocationModalOpen(true);
+    },
+    [],
+  );
+
+  const closeLocationModal = React.useCallback(() => {
+    setLocationModalOpen(false);
+    setLocationOnboardingMode(false);
+  }, []);
 
   const selectedArea = React.useMemo(
     () =>
@@ -211,13 +286,9 @@ export function PublicShellProvider({
   );
 
   const selectedAreaName =
-    selectedArea.id === OTHER_SYLHET_AREA_ID && customAreaText.trim()
-      ? customAreaText.trim()
-      : selectedArea.name;
+    customAreaText.trim() ? customAreaText.trim() : selectedArea.name;
   const selectedAreaNameBn =
-    selectedArea.id === OTHER_SYLHET_AREA_ID && customAreaText.trim()
-      ? customAreaText.trim()
-      : selectedArea.nameBn;
+    customAreaText.trim() ? customAreaText.trim() : selectedArea.nameBn;
 
   const openBooking = React.useCallback(
     (prefill?: BookingPrefill) => {
@@ -257,6 +328,14 @@ export function PublicShellProvider({
       resetSelectedArea,
       selectedAreaName,
       selectedAreaNameBn,
+      locationConfirmed,
+      locationHydrated,
+      locationModalOpen,
+      locationOnboardingMode,
+      openLocationModal,
+      closeLocationModal,
+      confirmLocation,
+      clearSavedLocation,
       openBooking,
       openLogin,
       openLegalDoc,
@@ -270,6 +349,14 @@ export function PublicShellProvider({
       resetSelectedArea,
       selectedAreaName,
       selectedAreaNameBn,
+      locationConfirmed,
+      locationHydrated,
+      locationModalOpen,
+      locationOnboardingMode,
+      openLocationModal,
+      closeLocationModal,
+      confirmLocation,
+      clearSavedLocation,
       openBooking,
       openLogin,
       openLegalDoc,
@@ -283,6 +370,9 @@ export function PublicShellProvider({
   return (
     <PublicShellContext.Provider value={value}>
       {children}
+
+      {/* Unified Urban Company-Style Location Picker Modal */}
+      <LocationPickerModal />
 
       {/* Legal / Guidelines Information Dialog */}
       <Dialog

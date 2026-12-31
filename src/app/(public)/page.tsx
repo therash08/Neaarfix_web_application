@@ -53,6 +53,12 @@ const LOCAL_BUSINESS_JSON_LD = {
 export default function HomePage() {
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        href="/images/nearfix/technician-avatar.webp"
+        type="image/webp"
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
