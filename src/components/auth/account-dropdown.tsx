@@ -241,7 +241,7 @@ export function AccountDropdown() {
               }}
               className="flex items-center gap-2"
             >
-              <Wrench className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+              <Wrench className="h-3.5 w-3.5 text-brand-indigo dark:text-brand-periwinkle" aria-hidden="true" />
               <span>{pick("Provider Demo", "সেবাদাতা ডেমো")}</span>
             </DropdownMenuItem>
             <DropdownMenuItem

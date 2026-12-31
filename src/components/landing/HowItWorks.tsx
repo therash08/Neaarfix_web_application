@@ -3,9 +3,14 @@
 import * as React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { CalendarClock, CheckCircle2, Search } from "lucide-react";
+import {
+  SoftBlueGradientBackground,
+  SubtleSpotlightCard,
+} from "@/components/creative";
 import { useLanguage } from "@/components/i18n/language-provider";
 import type { TranslationKey } from "@/i18n";
 import { cn } from "@/lib/cn";
+import { MOTION_EASE } from "@/lib/motion/tokens";
 
 interface WorkflowStep {
   numEn: string;
@@ -13,7 +18,8 @@ interface WorkflowStep {
   titleKey: TranslationKey;
   descKey: TranslationKey;
   Icon: React.ElementType;
-  circleClass: string;
+  cardTone: "lavender" | "powder" | "pearl";
+  badgeClass: string;
 }
 
 const STEPS: readonly WorkflowStep[] = [
@@ -23,7 +29,9 @@ const STEPS: readonly WorkflowStep[] = [
     titleKey: "landing.howStep1Title",
     descKey: "landing.howStep1Desc",
     Icon: Search,
-    circleClass: "bg-brand-soft text-brand-ink",
+    cardTone: "lavender",
+    badgeClass:
+      "bg-soft-purple text-brand border border-brand-border/80 dark:bg-brand-soft dark:text-brand",
   },
   {
     numEn: "02",
@@ -31,7 +39,9 @@ const STEPS: readonly WorkflowStep[] = [
     titleKey: "landing.howStep2Title",
     descKey: "landing.howStep2Desc",
     Icon: CalendarClock,
-    circleClass: "bg-accent-warm-subtle text-accent-warm-fg",
+    cardTone: "powder",
+    badgeClass:
+      "bg-powder-blue text-brand-indigo border border-accent-sky-border/80 dark:bg-powder-blue dark:text-brand-periwinkle",
   },
   {
     numEn: "03",
@@ -39,13 +49,16 @@ const STEPS: readonly WorkflowStep[] = [
     titleKey: "landing.howStep3Title",
     descKey: "landing.howStep3Desc",
     Icon: CheckCircle2,
-    circleClass: "bg-success-bg text-success-fg",
+    cardTone: "lavender",
+    badgeClass:
+      "bg-lavender text-brand-indigo border border-brand-border/80 dark:bg-lavender dark:text-brand",
   },
 ];
 
 /**
- * Clean 3-step How It Works section with distinct pastel icon circles,
- * subtle desktop connecting lines, and scroll-triggered entrance animations.
+ * Phase 02 Editorial 3-Step "How It Works" Section.
+ * Replaces legacy green/warm circles with cohesive Lavender, Powder Blue, and
+ * Deep Indigo spotlight cards over a soft Powder Blue editorial backdrop.
  */
 export function HowItWorks() {
   const { mode, t } = useLanguage();
@@ -55,15 +68,17 @@ export function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="scroll-mt-20 bg-surface py-11 sm:py-14 lg:py-16"
+      className="relative scroll-mt-20 overflow-hidden bg-surface py-12 sm:py-15 lg:py-18"
     >
-      <div className="nf-container">
+      <SoftBlueGradientBackground className="opacity-70" />
+
+      <div className="nf-container relative z-10">
         <div className="max-w-xl">
           <h2
             id="how-it-works-heading"
             lang={mode}
             className={cn(
-              "font-display text-[26px] font-semibold leading-tight text-fg-primary sm:text-[32px]",
+              "nf-h2 text-fg-primary",
               mode === "bn" && "leading-[1.3]",
             )}
           >
@@ -72,7 +87,7 @@ export function HowItWorks() {
           <p
             lang={mode}
             className={cn(
-              "mt-1.5 text-[15px] text-fg-secondary",
+              "mt-2 text-[15px] leading-relaxed text-fg-secondary",
               mode === "bn" && "font-bangla",
             )}
           >
@@ -80,68 +95,73 @@ export function HowItWorks() {
           </p>
         </div>
 
-        <ol className="relative mt-8 grid grid-cols-1 gap-6 md:mt-10 md:grid-cols-3 md:gap-8">
-          {/* Subtle connecting dashed line on desktop */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-[16%] right-[16%] top-7 hidden border-t-2 border-dashed border-border-default md:block"
-          />
+        <ol className="mt-8 grid grid-cols-1 gap-4 sm:gap-5 md:mt-10 md:grid-cols-3 md:gap-6">
+          {STEPS.map(
+            (
+              { numEn, numBn, titleKey, descKey, Icon, cardTone, badgeClass },
+              idx,
+            ) => (
+              <motion.li
+                key={numEn}
+                initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.38,
+                  delay: prefersReduced ? 0 : idx * 0.08,
+                  ease: MOTION_EASE.out,
+                }}
+              >
+                <SubtleSpotlightCard
+                  tone={cardTone}
+                  className="h-full p-5 sm:p-6"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      className={cn(
+                        "inline-flex h-12 w-12 items-center justify-center rounded-[12px] shadow-[var(--shadow-xs)]",
+                        badgeClass,
+                      )}
+                    >
+                      <Icon
+                        className="h-5 w-5"
+                        strokeWidth={1.9}
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span
+                      lang={mode}
+                      className={cn(
+                        "rounded-full bg-surface/90 px-2.5 py-0.5 text-xs font-bold tracking-[0.06em] text-brand-indigo shadow-[var(--shadow-xs)] dark:text-brand-periwinkle",
+                        mode === "bn" ? "font-bangla text-sm" : "font-mono",
+                      )}
+                    >
+                      {mode === "bn" ? numBn : numEn}
+                    </span>
+                  </div>
 
-          {STEPS.map(({ numEn, numBn, titleKey, descKey, Icon, circleClass }, idx) => (
-            <motion.li
-              key={numEn}
-              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.35,
-                delay: prefersReduced ? 0 : idx * 0.08,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="relative flex items-start gap-4 md:flex-col md:items-center md:text-center"
-            >
-              <div className="relative z-10 flex shrink-0 flex-col items-center">
-                <span
-                  className={cn(
-                    "inline-flex h-14 w-14 items-center justify-center rounded-full border-4 border-surface shadow-[var(--shadow-xs)]",
-                    circleClass,
-                  )}
-                >
-                  <Icon className="h-6 w-6" strokeWidth={1.9} aria-hidden="true" />
-                </span>
-              </div>
-
-              <div className="min-w-0 pt-0.5 md:pt-1">
-                <span
-                  lang={mode}
-                  className={cn(
-                    "text-xs font-bold tracking-[0.06em] text-fg-muted",
-                    mode === "bn" ? "font-bangla text-sm" : "font-mono",
-                  )}
-                >
-                  {mode === "bn" ? numBn : numEn}
-                </span>
-                <h3
-                  lang={mode}
-                  className={cn(
-                    "mt-1 text-[17px] font-semibold text-fg-primary sm:text-[18px]",
-                    mode === "bn" && "font-bangla leading-[1.35]",
-                  )}
-                >
-                  {t(titleKey)}
-                </h3>
-                <p
-                  lang={mode}
-                  className={cn(
-                    "mt-1 max-w-[32ch] text-[14px] leading-relaxed text-fg-secondary md:mx-auto",
-                    mode === "bn" && "font-bangla",
-                  )}
-                >
-                  {t(descKey)}
-                </p>
-              </div>
-            </motion.li>
-          ))}
+                  <h3
+                    lang={mode}
+                    className={cn(
+                      "mt-4 text-[17.5px] font-semibold text-fg-primary sm:text-[18.5px]",
+                      mode === "bn" && "font-bangla leading-[1.35]",
+                    )}
+                  >
+                    {t(titleKey)}
+                  </h3>
+                  <p
+                    lang={mode}
+                    className={cn(
+                      "mt-1.5 text-[14px] leading-relaxed text-fg-secondary",
+                      mode === "bn" && "font-bangla",
+                    )}
+                  >
+                    {t(descKey)}
+                  </p>
+                </SubtleSpotlightCard>
+              </motion.li>
+            ),
+          )}
         </ol>
       </div>
     </section>

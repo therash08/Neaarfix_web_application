@@ -500,7 +500,7 @@ export function ProviderOnboardingWizard() {
                     className={cn(
                       "min-h-11 cursor-pointer rounded-[var(--radius-md)] border px-3 text-sm font-semibold transition-colors",
                       providerType === type
-                        ? "border-[#059669] bg-[#ECFDF5] text-[#047857] dark:bg-emerald-950/70 dark:text-emerald-300"
+                        ? "border-brand bg-brand-soft text-brand-ink"
                         : "border-border-default bg-canvas text-fg-secondary",
                     )}
                   >
@@ -580,7 +580,7 @@ export function ProviderOnboardingWizard() {
                     className={cn(
                       "flex min-h-12 cursor-pointer items-center justify-between gap-2 rounded-[var(--radius-md)] border px-3.5 py-2 text-left text-xs font-medium transition-colors sm:text-sm",
                       selected
-                        ? "border-[#059669] bg-[#ECFDF5] text-[#047857] dark:bg-emerald-950/70 dark:text-emerald-300"
+                        ? "border-brand bg-brand-soft text-brand-ink"
                         : "border-border-subtle bg-canvas text-fg-primary hover:border-border-strong",
                     )}
                   >
@@ -620,7 +620,7 @@ export function ProviderOnboardingWizard() {
                     className={cn(
                       "inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-[var(--radius-md)] border px-3.5 py-2 text-sm font-medium transition-colors",
                       selected
-                        ? "border-[#059669] bg-[#ECFDF5] font-semibold text-[#047857] dark:bg-emerald-950/70 dark:text-emerald-300"
+                        ? "border-brand bg-brand-soft font-semibold text-brand-ink"
                         : "border-border-subtle bg-canvas text-fg-secondary hover:border-border-strong",
                     )}
                   >
@@ -760,10 +760,7 @@ export function ProviderOnboardingWizard() {
             type="button"
             onClick={handleNext}
             disabled={submitting}
-            className={cn(
-              buttonClasses({ size: "md", className: "min-h-11 px-6" }),
-              "from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46]",
-            )}
+            className={buttonClasses({ size: "md", className: "min-h-12 px-6" })}
           >
             {submitting ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -776,10 +773,7 @@ export function ProviderOnboardingWizard() {
             type="button"
             onClick={handleFinalSubmit}
             disabled={submitting}
-            className={cn(
-              buttonClasses({ size: "md", className: "min-h-11 px-6" }),
-              "from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46]",
-            )}
+            className={buttonClasses({ size: "md", className: "min-h-12 px-6" })}
           >
             {submitting ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

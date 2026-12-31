@@ -7,75 +7,66 @@
 ---
 
 **Project:** NearFix (Local home services & repair booking marketplace — Sylhet, Bangladesh)  
-**Visual Revision:** Phase 5.1 — Urban Company-Inspired Clean Neutral Marketplace System  
-**Default Theme:** Light Mode (`#FFFFFF`) for first-time visitors (user preference persisted in `localStorage["nearfix-theme"]`, zero-flash pre-paint init in `src/lib/theme-script.ts`).
+**Visual Revision:** Phase 02 — Creative Violet, Deep Indigo, Periwinkle & Powder Blue Design System  
+**Default Theme:** Light Mode (`#FCFBFF` Pearl White) for first-time visitors (user preference persisted in `localStorage["nearfix-theme"]`, zero-flash pre-paint init in `src/lib/theme-script.ts`).
 
 ---
 
 ## Global Design Principles
 
-- **Clean Neutral Marketplace Architecture:** Pure white primary canvas (`#FFFFFF`), soft neutral secondary/input surfaces (`#F7F7F7`), high-contrast monochrome ink and primary CTA buttons (`#1A1A1A` light / `#FFFFFF` dark), and a disciplined single accent purple (`#6C3ED6` light / `#B69AFF` dark) reserved strictly for active states, subtle highlights, and focus rings.
-- **No Green/Navy/Brown Clutter or Generic SaaS Styling:** Avoid dark navy surfaces, green brand styling, brown promotional banners, gratuitous gradients, glowing shadows, heavy decorative badges, and nested bordered card stacks.
-- **Hierarchy Through Whitespace, Alignment & Real Photography:** Let generous breathing room, crisp `1px` neutral borders (`#E5E5E5` / `#363636`), clean sans-serif typography, and authentic Sylhet home-service photography carry the page.
-- **Brand Assets:** Preserve the official NearFix brand logo identity (`src/components/brand/brand-logo.tsx`) and real photography with zero text overlays on hero photos.
+- **Editorial Marketplace Richness:** Pearl White (`#FCFBFF`) canvas, crisp white cards (`#FFFFFF`), Soft Purple (`#F4F0FF`), Lavender (`#E4D9FA`), and Powder Blue (`#D9E8FA`) editorial accents, Primary Violet (`#6C3ED6`), Deep Indigo (`#37307D`), Periwinkle (`#A8B5F3`), and high-contrast Charcoal (`#1A1A1A`).
+- **Zero Decorative Green / Orange / Yellow / Golden Branding:** Avoid green, emerald, orange, yellow, or golden branding across decorative UI surfaces and cards. Reserve accessible semantic status tokens (`--success-*`, `--warning-*`, `--error-*`, `--rating-*`) strictly for functional status indicators with icons and text labels.
+- **No Rainbow Gradients or Cluttered Chrome:** Keep gradients disciplined to Violet / Deep Indigo / Periwinkle / Powder Blue editorial bands, Haikei-inspired subtle SVG waves, and restrained light-beam/spotlight surfaces.
 
 ---
 
-## Color Palette (Phase 5.1 — Semantic CSS Tokens)
+## Color Palette (Phase 02 — Semantic CSS Tokens)
 
 All tokens are defined in `src/app/globals.css` (`:root`, `:root[data-theme="dark"]` / `.dark`) and exposed via Tailwind CSS v4 `@theme inline`.
 
 ### Light Mode (Default)
-| Color Name | HEX | CSS Variable | Intended Usage & WCAG Contrast |
+| Color Name | HEX | CSS Variable | Intended Usage |
 |---|---|---|---|
-| Main Background | `#FFFFFF` | `--bg-canvas`, `--bg-public`, `--bg-surface`, `--bg-card`, `--bg-nav` | Primary page canvas, cards, sticky navbar |
-| Secondary / Input Surface | `#F7F7F7` | `--bg-subtle`, `--bg-secondary`, `--bg-input`, `--bg-dashboard`, `--action-secondary-bg` | Inputs, search controls, category icon tiles, secondary bands |
-| Muted Surface | `#EFEFEF` | `--bg-muted` | Hover neutrals, skeletons, subtle wells |
-| Primary Text & Primary CTA | `#1A1A1A` | `--fg-primary`, `--brand-button` | Headings, primary copy, solid primary CTA buttons (`17.4:1` on `#FFFFFF`) |
-| Secondary Text | `#666666` | `--fg-secondary` | Supporting copy, descriptions (`5.74:1` on `#FFFFFF`) |
-| Muted Text | `#707070` | `--fg-muted`, `--fg-muted-soft` | Captions, metadata, helper copy (`4.95:1` on `#FFFFFF`, `4.61:1` on `#F7F7F7`) |
-| Primary Button Hover | `#333333` | `--brand-button-hover` | Hover state for primary buttons (`--fg-on-brand: #FFFFFF`) |
-| Sparing Accent Purple | `#6C3ED6` | `--brand-primary`, `--brand-ink`, `--focus-ring` | Active nav underline, active states, subtle highlights, focus rings (`6.65:1` on `#FFFFFF`) |
-| Accent Hover | `#5730B8` | `--brand-hover` | Purple link/accent hover state |
-| Soft Purple Highlight | `#F4F0FF` | `--brand-soft`, `--brand-subtle`, `--state-selected-bg` | Selected pills, soft icon fills (`--brand-border: #DDD2FA`) |
-| Neutral Border | `#E5E5E5` / `#CCCCCC` | `--border-subtle`, `--border-default` / `--border-strong` | Hairline dividers, search/panel borders, hover outlines |
+| Pearl White (Canvas) | `#FCFBFF` | `--bg-canvas`, `--bg-public`, `--surface-pearl` | Primary page canvas |
+| Crisp White (Card / Nav) | `#FFFFFF` | `--bg-surface`, `--bg-card`, `--bg-nav` | Cards, navigation, dialogs |
+| Soft Purple | `#F4F0FF` | `--brand-soft`, `--brand-subtle`, `--surface-soft-purple` | Active states, editorial card tints |
+| Lavender | `#E4D9FA` | `--surface-lavender`, `--pastel-lavender` | Editorial surfaces, SVG waves, category tints |
+| Powder Blue | `#D9E8FA` | `--surface-powder-blue`, `--accent-sky-bg` | Secondary editorial bands, provider accents |
+| Periwinkle | `#A8B5F3` | `--brand-periwinkle` | Gradient border beams, subtle highlights |
+| Primary Violet | `#6C3ED6` | `--brand-primary`, `--focus-ring` | Active indicators, focus rings, brand accents (`--brand-ink: #5A2EC0`) |
+| Deep Indigo | `#37307D` | `--brand-indigo`, `--brand-navy`, `--brand-button-hover` | Editorial promo banners, high-contrast badges, CTA hover |
+| Charcoal (Text / CTA) | `#1A1A1A` | `--fg-primary`, `--brand-button` | Primary ink & high-contrast CTA buttons (`--fg-on-brand: #FFFFFF`) |
+| Secondary / Muted Text | `#565368` / `#6C6880` | `--fg-secondary` / `--fg-muted` | Descriptions, metadata (`>= 4.9:1` AA on `#FCFBFF`) |
+| Cool Neutral Borders | `#EAE6F5` / `#DDD6F0` / `#C2B6E3` | `--border-subtle` / `--border-default` / `--border-strong` | Hairlines, inputs, hover borders |
 
-### Dark Mode (Optional — Pure Neutral Charcoal, Zero Navy/Green)
-| Color Name | HEX | CSS Variable | Intended Usage & WCAG Contrast |
+### Dark Mode (Obsidian-Indigo)
+| Color Name | HEX | CSS Variable | Intended Usage |
 |---|---|---|---|
-| Main Background | `#121212` | `--bg-canvas`, `--bg-public`, `--bg-dashboard` | Primary neutral dark canvas |
-| Navigation & Secondary Surface | `#191919` | `--bg-nav`, `--bg-subtle`, `--bg-secondary` | Sticky header, mobile bottom bar, secondary bands |
-| Card Surface | `#222222` | `--bg-surface`, `--bg-card`, `--bg-dashboard-surface` | Cards, panels, dialogs |
-| Elevated / Input Surface | `#262626` | `--bg-elevated`, `--bg-input`, `--bg-muted` | Search inputs, hover wells, dropdown menus |
-| Primary Text & Primary CTA | `#F5F5F5` / `#FFFFFF` | `--fg-primary` / `--brand-button` | Headings & solid primary buttons (`--fg-on-brand: #151515` for `18.3:1` contrast) |
-| Secondary Text | `#BDBDBD` | `--fg-secondary` | Supporting copy (`10.2:1` on `#121212`) |
-| Muted Text | `#9A9A9A` | `--fg-muted` | Metadata & captions (`6.5:1` on `#121212`) |
-| Sparing Accent Purple | `#B69AFF` | `--brand-primary`, `--brand-ink`, `--focus-ring` | Active indicators, subtle highlights, focus rings (`8.6:1` on `#121212`) |
-| Soft Purple Dark | `#241D36` (border `#3D2F63`) | `--brand-soft`, `--brand-subtle`, `--state-selected-bg` | Selected states & soft icon fills |
-| Dark Border | `#2C2C2C` / `#363636` / `#4A4A4A` | `--border-subtle` / `--border-default` / `--border-strong` | Hairlines, panel frames, hover outlines |
-
-### Semantic Status Accents
-- **Success:** Light (`#15803D` fg / `#F0FDF4` bg / `#16A34A` base) | Dark (`#4ADE80` fg / `#14261B` bg)
-- **Warning:** Light (`#92400E` fg / `#FFFBEB` bg / `#D97706` base) | Dark (`#FBBF24` fg / `#292114` bg)
-- **Error:** Light (`#B91C1C` fg / `#FEF2F2` bg / `#DC2626` base) | Dark (`#F87171` fg / `#2B1717` bg)
+| Obsidian-Indigo Canvas | `#111019` | `--bg-canvas`, `--bg-public`, `--bg-dashboard` | Primary dark canvas |
+| Navigation & Subtle | `#161522` / `#171624` | `--bg-nav` / `--bg-subtle` | Sticky header, bottom nav, secondary surfaces |
+| Card Surface | `#1E1C2E` | `--bg-surface`, `--bg-card` | Cards, panels, dialogs |
+| Elevated / Input | `#26233A` / `#242138` | `--bg-elevated` / `--bg-input` | Search bars, popovers |
+| Lavender / Powder Dark | `#251E42` / `#18233A` | `--surface-lavender` / `--surface-powder-blue` | Editorial dark card tints |
+| Primary Text & CTA | `#F7F5FF` / `#FCFBFF` | `--fg-primary` / `--brand-button` | Primary ink & solid CTAs (`--fg-on-brand: #1A1A1A`) |
+| Violet / Periwinkle Accent | `#B89CFF` / `#A8B5F3` | `--brand-primary`, `--brand-ink` / `--brand-periwinkle` | Active links, highlights, focus rings |
+| Indigo Borders | `#2A2740` / `#343050` / `#4E4775` | `--border-subtle` / `--border-default` / `--border-strong` | Hairlines, controls, hover states |
 
 ---
 
-## Typography System (Self-Hosted `next/font/local` — Clean Sans-Serif Only)
+## Typography & Button Scale (Self-Hosted `next/font/local`)
 
-| Role | Font Family | CSS Variable | Responsive Scale (`clamp()`) |
-|---|---|---|---|
-| **English Headings** | `Plus Jakarta Sans` (`500–700`) | `--font-display` | Hero `.nf-hero`: `28–46px` (`line-height: 1.12`) · Page `.nf-h1`: `26–38px` · Section `.nf-h2`: `22–32px` · Card `.nf-card-title`: `16–19px` |
-| **English Body & UI** | `DM Sans` (`400–700`) | `--font-sans` | Body: `14–16px` (`line-height: 1.6`) · Small `.nf-small`: `12–13.5px` |
-| **Bengali Headings & Body** | `Hind Siliguri` (`400–700`) | `--font-bangla` | Clean sans-serif Bangla across headings and body (`line-height: 1.24–1.68`, `letter-spacing: 0`, zero matra clipping) |
-| **Numbers, Prices & Refs** | `JetBrains Mono` (`400–600`) | `--font-mono` | `font-variant-numeric: tabular-nums` (`.nf-price`, `.tabular-nums`) for BDT (`৳`), booking IDs, and KPI counters |
+| Role | Font Family | Scale |
+|---|---|---|
+| **Hero Heading (`.nf-hero`)** | `Plus Jakarta Sans` / `Hind Siliguri` | `30–36px` mobile (`clamp(1.875rem, 1.35rem + 2.35vw, 3.5rem)`) → `48–56px` desktop |
+| **Section Heading (`.nf-h2`)** | `Plus Jakarta Sans` / `Hind Siliguri` | `26–32px` (`clamp(1.625rem, 1.42rem + 0.65vw, 2rem)`) |
+| **Body & UI** | `DM Sans` / `Hind Siliguri` | `14–16px` (`line-height: 1.62` EN / `1.72` BN) |
+| **Primary Buttons** | `Button` / `ShimmerButton` | `sm: 40px`, `md: 48px`, `lg: 52px` (`150–180ms` hover/tap) |
+| **Prices & Refs** | `JetBrains Mono` | `tabular-nums` (`.nf-price`) |
 
 ---
 
-## Motion, Layout & Accessibility Standards
+## Reusable Creative Components (`src/components/creative/`)
 
-- **Container Width:** `.nf-container` max-width `1264px` (`16px` mobile / `24px` tablet / `32px` desktop padding).
-- **Radii:** `--radius-sm: 6px`, `--radius-md: 8px`, `--radius-lg: 12px`, `--radius-xl: 14px`.
-- **Shadows:** Ultra-subtle neutral elevation only where needed (modals, dropdowns); zero glowing or colored shadows.
-- **Accessibility:** WCAG AA (`>= 4.5:1` normal text, `>= 3:1` large text), `44px` minimum mobile touch targets, `2px solid var(--focus-ring)` focus indicators, `prefers-reduced-motion: reduce` respected globally, strictly one primary search bar per viewport.
-ki
+- **Backgrounds (`backgrounds.tsx`):** `LavenderMeshBackground`, `PeriwinkleGradientBackground`, `SoftBlueGradientBackground`, `SubtleGridBackdrop`, `AbstractWaveBackdrop` (Haikei-inspired SVG waves).
+- **Interactive Surfaces:** `HoverBorderGradient`, `BorderBeam`, `SubtleSpotlightCard` (optional desktop tilt), `BlurFade`, `AnimatedGradientText`, `ShimmerButton` / `ShimmerLinkButton`.
+- **Accessibility:** WCAG AA contrast, `44px+` mobile touch targets, `2px solid var(--focus-ring)`, `prefers-reduced-motion: reduce` respected globally.

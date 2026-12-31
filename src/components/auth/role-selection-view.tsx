@@ -109,10 +109,10 @@ export function RoleSelectionView({ mode, nextPath }: RoleSelectionViewProps) {
       secondaryBn: mode === "login" ? "সেবাদাতা আবেদন" : "সাইন ইন",
       demoCtaEn: "Try Provider Demo",
       demoCtaBn: "সেবাদাতা ডেমো দেখুন",
-      iconWrapClass: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300",
-      cardHoverClass: "hover:border-emerald-300 dark:hover:border-emerald-700",
+      iconWrapClass: "bg-powder-blue text-brand-indigo dark:bg-powder-blue dark:text-brand-periwinkle",
+      cardHoverClass: "hover:border-brand-periwinkle dark:hover:border-brand-periwinkle",
       demoBtnClass:
-        "bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500",
+        "bg-[#37307D] text-white hover:bg-[#4A3FA3] dark:bg-[#A8B5F3] dark:text-[#1A1A1A] dark:hover:bg-[#C1CAFA]",
     },
     {
       id: "admin",

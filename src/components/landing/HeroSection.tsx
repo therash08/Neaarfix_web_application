@@ -286,7 +286,7 @@ export function HeroSection() {
                 delay: prefersReduced ? 0 : 0.12,
                 ease: MOTION_EASE.out,
               }}
-              className="mt-5 rounded-[14px] border border-border-default bg-surface p-4 sm:p-5 lg:mt-6"
+              className="mt-5 rounded-[16px] border border-brand-border/80 bg-surface/96 p-4 shadow-[var(--shadow-sm)] backdrop-blur-xs sm:p-5 lg:mt-6"
             >
               <h2
                 lang={mode}

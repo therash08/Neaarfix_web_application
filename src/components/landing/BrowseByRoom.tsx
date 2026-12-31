@@ -72,7 +72,7 @@ export function BrowseByRoom() {
               id="browse-by-room-heading"
               lang={mode}
               className={cn(
-                "font-display text-[26px] font-semibold leading-tight text-fg-primary sm:text-[32px]",
+                "nf-h2 text-fg-primary",
                 mode === "bn" && "leading-[1.3]",
               )}
             >
@@ -122,7 +122,7 @@ export function BrowseByRoom() {
               >
                 <Link
                   href={`/services?room=${room.id}`}
-                  className="group relative block h-[156px] w-full overflow-hidden rounded-[14px] bg-subtle shadow-[var(--shadow-xs)] transition-shadow duration-[200ms] hover:shadow-[var(--shadow-md)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring sm:h-[188px] lg:h-[210px]"
+                  className="group relative block h-[162px] w-full overflow-hidden rounded-[16px] border border-border-subtle bg-subtle shadow-[var(--shadow-xs)] transition-[border-color,box-shadow,transform] duration-[240ms] ease-[var(--ease-quiet)] hover:-translate-y-[3px] hover:border-brand-border hover:shadow-[var(--shadow-md)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:hover:translate-y-0 sm:h-[192px] lg:h-[214px]"
                 >
                   <Image
                     src={media.localPath}
@@ -131,12 +131,12 @@ export function BrowseByRoom() {
                     loading="lazy"
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     style={{ objectPosition: media.objectPosition }}
-                    className="object-cover transition-transform duration-300 ease-[var(--ease-quiet)] group-hover:scale-[1.04]"
+                    className="object-cover transition-transform duration-300 ease-[var(--ease-tactile)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
                   />
 
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E1E33]/85 via-[#0E1E33]/25 to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E184A]/90 via-[#37307D]/28 to-transparent"
                   />
 
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3.5 sm:p-4">

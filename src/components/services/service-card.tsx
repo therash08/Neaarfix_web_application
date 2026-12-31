@@ -190,7 +190,7 @@ export function ServiceCard({
             </span>
           ) : null}
           {service.requiresQualification ? (
-            <span className="hidden sm:inline-flex items-center gap-1 text-amber-700 dark:text-amber-300">
+            <span className="hidden sm:inline-flex items-center gap-1 text-brand-ink">
               <span aria-hidden="true">·</span>
               <ShieldAlert className="h-3 w-3 shrink-0" aria-hidden="true" />
               {pick("Specialist", "বিশেষজ্ঞ")}

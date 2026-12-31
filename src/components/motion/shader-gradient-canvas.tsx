@@ -48,23 +48,22 @@ const FRAGMENT_SHADER = `
 type RgbTuple = readonly [number, number, number];
 
 /**
- * Exact sRGB channel tuples (0..1) so ShaderMaterial outputs exact CSS hex values
- * without Three.js linear-color darkening.
- * Light Mode: #FFFFFF, #F8F8FA, #F2EEFF, #F5F5F5
- * Dark Mode:  #121212, #191919, #211E29, #17171B
+ * Exact sRGB channel tuples (0..1) aligned with Phase 02 Design System:
+ * Light Mode: Pearl White (#FCFBFF), Soft Purple (#F4F0FF), Lavender (#E4D9FA), Powder Blue (#D9E8FA)
+ * Dark Mode:  Obsidian-Indigo (#111019), Deep Surface (#171624), Violet Tint (#251E42), Blue Tint (#18233A)
  */
 const LIGHT_RGB: Record<"a" | "b" | "c" | "d", RgbTuple> = {
-  a: [255 / 255, 255 / 255, 255 / 255], // #FFFFFF
-  b: [248 / 255, 248 / 255, 250 / 255], // #F8F8FA
-  c: [242 / 255, 238 / 255, 255 / 255], // #F2EEFF
-  d: [245 / 255, 245 / 255, 245 / 255], // #F5F5F5
+  a: [252 / 255, 251 / 255, 255 / 255], // #FCFBFF Pearl White
+  b: [244 / 255, 240 / 255, 255 / 255], // #F4F0FF Soft Purple
+  c: [228 / 255, 217 / 255, 250 / 255], // #E4D9FA Lavender
+  d: [217 / 255, 232 / 255, 250 / 255], // #D9E8FA Powder Blue
 };
 
 const DARK_RGB: Record<"a" | "b" | "c" | "d", RgbTuple> = {
-  a: [18 / 255, 18 / 255, 18 / 255], // #121212
-  b: [25 / 255, 25 / 255, 25 / 255], // #191919
-  c: [33 / 255, 30 / 255, 41 / 255], // #211E29
-  d: [23 / 255, 23 / 255, 27 / 255], // #17171B
+  a: [17 / 255, 16 / 255, 25 / 255], // #111019
+  b: [23 / 255, 22 / 255, 36 / 255], // #171624
+  c: [37 / 255, 30 / 255, 66 / 255], // #251E42
+  d: [24 / 255, 35 / 255, 58 / 255], // #18233A
 };
 
 /**

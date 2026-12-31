@@ -35,7 +35,7 @@
   height: auto;
   min-height: 0;
   min-width: 0;
-  border-radius: 14px;
+  border-radius: 16px;
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
   box-shadow: var(--shadow-xs);
@@ -44,13 +44,13 @@
   visibility: visible;
   overflow: visible;
   transition:
-    border-color 200ms var(--ease-quiet),
-    transform 200ms var(--ease-quiet),
-    box-shadow 200ms var(--ease-quiet);
+    border-color 220ms var(--ease-quiet),
+    transform 220ms var(--ease-quiet),
+    box-shadow 220ms var(--ease-quiet);
 }
 
 .serviceCard:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   border-color: var(--brand-border);
   box-shadow: var(--shadow-md);
 }

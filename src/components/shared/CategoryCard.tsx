@@ -119,7 +119,7 @@ export function CategoryCard({
             loading="lazy"
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             onError={() => setImgError(true)}
-            className="object-cover transition-transform duration-200 ease-out group-hover:scale-[1.02]"
+            className="object-cover transition-transform duration-300 ease-[var(--ease-tactile)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-3 text-center">
@@ -130,7 +130,7 @@ export function CategoryCard({
           </div>
         )}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-slate-950/30 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#1E184A]/38 to-transparent"
           aria-hidden="true"
         />
         {/* Colourful category icon badge */}

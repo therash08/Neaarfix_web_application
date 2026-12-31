@@ -6,15 +6,27 @@ export type CardVariant =
   | "subtle"
   | "interactive"
   | "outline"
-  | "plain";
+  | "plain"
+  | "lavender"
+  | "powder"
+  | "indigo";
 
 const CARD_VARIANTS: Record<CardVariant, string> = {
-  default: "bg-surface border border-border-subtle",
-  subtle: "bg-subtle border border-border-subtle/70",
-  outline: "bg-transparent border border-border-default",
+  default:
+    "bg-surface border border-border-subtle shadow-[var(--shadow-xs)]",
+  subtle:
+    "bg-subtle border border-border-subtle/80",
+  outline:
+    "bg-transparent border border-border-default",
   interactive:
-    "bg-surface border border-border-subtle transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-[2px] hover:border-border-strong hover:shadow-[var(--shadow-xs)]",
+    "bg-surface border border-border-subtle shadow-[var(--shadow-xs)] transition-[border-color,box-shadow,transform] duration-[240ms] ease-[var(--ease-quiet)] hover:-translate-y-[3px] hover:border-brand-border hover:shadow-[var(--shadow-md)] motion-reduce:hover:translate-y-0",
   plain: "bg-surface",
+  lavender:
+    "border border-brand-border/80 bg-[linear-gradient(145deg,var(--bg-surface)_0%,var(--surface-soft-purple)_100%)] shadow-[var(--shadow-xs)]",
+  powder:
+    "border border-accent-sky-border/85 bg-[linear-gradient(145deg,var(--bg-surface)_0%,var(--surface-powder-blue)_100%)] shadow-[var(--shadow-xs)]",
+  indigo:
+    "border border-white/15 bg-[var(--grad-indigo-editorial)] text-white shadow-[var(--shadow-md)]",
 };
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -29,7 +41,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-[var(--radius-lg)] text-fg-primary",
+        "rounded-[16px] text-fg-primary",
         CARD_VARIANTS[variant],
         className,
       )}
@@ -57,7 +69,7 @@ export function CardTitle({
   return (
     <h3
       className={cn(
-        "font-display text-lg font-medium leading-snug text-fg-primary",
+        "font-display text-lg font-semibold leading-snug tracking-[-0.01em] text-fg-primary",
         className,
       )}
       {...props}

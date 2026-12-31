@@ -85,7 +85,7 @@ export function DemoRoleSwitcher({
           onClick={() => void handleSwitch("provider")}
           className="flex cursor-pointer items-center gap-2"
         >
-          <Wrench className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+          <Wrench className="h-3.5 w-3.5 text-brand-indigo dark:text-brand-periwinkle" aria-hidden="true" />
           <span>{pick("Provider Demo (Approved)", "সেবাদাতা ডেমো")}</span>
         </DropdownMenuItem>
         <DropdownMenuItem
